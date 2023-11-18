@@ -1,0 +1,19 @@
+{
+	"cjc_version": "0.39.8",
+	"organization": "hnu",
+	"name": "commonsNet",
+	"description": "nothing here",
+	"version": "1.0.0",
+	"requires": {},
+	"dev_requires": {},
+	"package_requires": {
+		"path_option": [],
+		"package_option": {}
+	},
+	"foreign_requires": {},
+	"output_type": "executable",
+	"command_option": "",
+	"condition_option": {},
+	"link_option": "",
+	"package_configuration": {}
+}
