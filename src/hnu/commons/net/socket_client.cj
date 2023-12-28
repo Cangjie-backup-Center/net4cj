@@ -5,6 +5,7 @@ from std import time.Duration
 from std import io.InputStream
 from std import io.OutputStream
 from std import io.IOStream
+from std import io.IOException
 
 /**
  * The SocketClient provides the basic operations that are required of client objects accessing sockets. It is meant to be subclassed to avoid having to rewrite
@@ -24,16 +25,16 @@ public abstract class SocketClient {
     public static let NETASCII_EOL: String = "\r\n"
 
     /** The default SocketFactory shared by all SocketClient instances. */
-    private static let DEFAULT_SOCKET_FACTORY: SocketFactory = DefalutSocketFactory()
+    private static let DEFAULT_SOCKET_FACTORY: SocketFactory = DefalutSocketFactory.DEFAULT
 
     /** The socket's connect timeout (0 = infinite timeout) */
-    private static let DEFAULT_CONNECT_TIMEOUT: Int64 = 60000
+    private static let DEFAULT_CONNECT_TIMEOUT: Duration = Duration.millisecond * 60000
 
     /** The timeout to use after opening a socket. */
     protected var _timeout_: Int64
 
     /** The socket used for the connection. */
-    protected var _socket_: ?TcpSocket
+    protected var _socket_: ?StreamingSocket
 
     /** The hostname used for the connection (null = no hostname supplied). */
     protected var _hostname_: ?String
@@ -50,12 +51,22 @@ public abstract class SocketClient {
     /**
      * Defaults to {@link #DEFAULT_CONNECT_TIMEOUT}.
      */
-    protected var _connectTimeout_ = DEFAULT_CONNECT_TIMEOUT
+    protected var _connectTimeout_: Duration = DEFAULT_CONNECT_TIMEOUT
 
     /**
      * A ProtocolCommandSupport object used to manage the registering of ProtocolCommandListeners and the firing of ProtocolCommandEvents.
      */
     private var _commandSupport: ?ProtocolCommandSupport = None
+
+    private var _sendBufferSize: Int64
+    private var _receiveBufferSize: Int64
+
+    private var _connector: (SocketAddress, ?SocketAddress) -> StreamingSocket = {
+        address, localAddress =>
+        let socket = TcpSocket(address, localAddress: localAddress)
+        socket.connect()
+        return socket
+    }
 
     /**
      * Default constructor for SocketClient. Initializes _socket_ to null, _timeout_ to 0, _defaultPort to 0,
@@ -68,6 +79,9 @@ public abstract class SocketClient {
         _defaultPort_ = 0
         _socketFactory_ = DEFAULT_SOCKET_FACTORY
         _remoteSocketAddress_ = None
+
+        _sendBufferSize = -1
+        _receiveBufferSize = -1
     }
 
     /**
@@ -88,10 +102,19 @@ public abstract class SocketClient {
         }
     }
 
+    public mut prop defaultPort: UInt16 {
+        get() {
+            this._defaultPort_
+        }
+        set(value) {
+            this._defaultPort_ = value
+        }
+    }
+
     /**
      * The connection timeout in milliseconds, which will be passed to the {@link Socket} object's connect() method.
      */
-    public mut prop connectTimeout: Int64 {
+    public mut prop connectTimeout: Duration {
         get() {
             this._connectTimeout_
         }
@@ -120,53 +143,23 @@ public abstract class SocketClient {
         }
     }
 
-    /** SO_LINGER */
-    public mut prop linger: ?Duration {
-        get() {
-            this._socket_.getOrThrow().linger
-        }
-        set(value) {
-            this._socket_.getOrThrow().linger = value
-        }
-    }
-
-    /** TCP_NODELAY */
-    public mut prop noDelay: Bool {
-        get() {
-            this._socket_.getOrThrow().noDelay
-        }
-        set(value) {
-            this._socket_.getOrThrow().noDelay = value
-        }
-    }
-
-    /** keepAlive */
-    public mut prop keepAlive: ?SocketKeepAliveConfig {
-        get() {
-            return this._socket_.getOrThrow().keepAlive
-        }
-        set(value) {
-            this._socket_.getOrThrow().keepAlive = value
-        }
-    }
-
     /** SO_SNDBUF */
     public mut prop sendBufferSize: Int64 {
         get() {
-            return this._socket_.getOrThrow().sendBufferSize
+            return this._sendBufferSize
         }
         set(value) {
-            this._socket_.getOrThrow().sendBufferSize = value
+            this._sendBufferSize = value
         }
     }
 
     /** SO_RCVBUF */
     public mut prop receiveBufferSize: Int64 {
         get() {
-            return this._socket_.getOrThrow().receiveBufferSize
+            return this._receiveBufferSize
         }
         set(value) {
-            this._socket_.getOrThrow().receiveBufferSize = value
+            this._receiveBufferSize = value
         }
     }
 
@@ -175,10 +168,8 @@ public abstract class SocketClient {
      *
      * @return the CommandSupport instance, may be {@code null}
      */
-    protected open prop getCommandSupport: ?ProtocolCommandSupport {
-        get() {
-            return this._commandSupport
-        }
+    protected open func getCommandSupport(): ?ProtocolCommandSupport {
+        return this._commandSupport
     }
 
     /**
@@ -194,14 +185,14 @@ public abstract class SocketClient {
         }
     }
 
-    public func setSocketFactory(socketFactory: SocketFactory) {
+    public func setSocketFactory(socketFactory: SocketFactory): Unit {
         this._socketFactory_ = socketFactory
     }
 
     /**
      * Applies socket attributes.
      */
-    public func applySocketAttributes() {
+    public func applySocketAttributes(): Unit {
         if (this._timeout_ > 0) {
             this._socket_.getOrThrow().readTimeout = Duration.millisecond * this._timeout_
             this._socket_.getOrThrow().writeTimeout = Duration.millisecond * this._timeout_
@@ -213,7 +204,7 @@ public abstract class SocketClient {
      *
      * @param address The address of the remote host.
      */
-    public open func connect(address: String) {
+    public open func connect(address: String): Unit {
         connect(address, this._defaultPort_)
     }
 
@@ -223,7 +214,7 @@ public abstract class SocketClient {
      * @param address  The address of the remote host.
      * @param port     The port to connect to on the remote host.
      */
-    public open func connect(address: String, port: UInt16) {
+    public open func connect(address: String, port: UInt16): Unit {
         connect(address, port, localAddress: None)
     }
 
@@ -234,7 +225,7 @@ public abstract class SocketClient {
      * @param port     The port to connect to on the remote host.
      * @param localAddress The local address to use.
      */
-    public open func connect(address: String, port: UInt16, localAddress!: Option<SocketAddress>) {
+    public open func connect(address: String, port: UInt16, localAddress!: Option<SocketAddress>): Unit {
         _hostname_ = address
         _connect(SocketAddress(address, port), localAddress: localAddress)
     }
@@ -244,7 +235,7 @@ public abstract class SocketClient {
      *
      * @param address The remote address.
      */
-    public open func connect(address: SocketAddress) {
+    public open func connect(address: SocketAddress): Unit {
         connect(address, localAddress: None)
     }
 
@@ -254,7 +245,7 @@ public abstract class SocketClient {
      * @param address  The address of the remote host.
      * @param localAddress The local address to use.
      */
-    public open func connect(address: SocketAddress, localAddress!: Option<SocketAddress>) {
+    public open func connect(address: SocketAddress, localAddress!: Option<SocketAddress>): Unit {
         _hostname_ = None
         _connect(address, localAddress: localAddress)
     }
@@ -264,8 +255,8 @@ public abstract class SocketClient {
      *
      * @param listener The ProtocolCommandListener to add.
      */
-    public func addProtocolCommandListener(listener: ProtocolCommandListener) {
-        this.getCommandSupport?.addProtocolCommandListener(listener)
+    public func addProtocolCommandListener(listener: ProtocolCommandListener): Unit {
+        this.getCommandSupport()?.addProtocolCommandListener(listener)
     }
 
     /**
@@ -273,8 +264,8 @@ public abstract class SocketClient {
      *
      * @param listener The ProtocolCommandListener to remove.
      */
-    public func removeProtocolCommandListener(listener: ProtocolCommandListener) {
-        this.getCommandSupport?.removeProtocolCommandListener(listener)
+    public func removeProtocolCommandListener(listener: ProtocolCommandListener): Unit {
+        this.getCommandSupport()?.removeProtocolCommandListener(listener)
     }
 
     /**
@@ -284,7 +275,7 @@ public abstract class SocketClient {
      * @param message the complete message, including command name
      */
     public func fireCommandSent(command: String, message: String) {
-        if (let Some(cs) <- getCommandSupport) {
+        if (let Some(cs) <- getCommandSupport()) {
             if (cs.listenerCount > 0) {
                 cs.fireCommandSent(command, message)
             }
@@ -298,7 +289,7 @@ public abstract class SocketClient {
      * @param reply     the full reply text
      */
     public func fireReplyReceived(replyCode: Int64, message: String) {
-        if (let Some(cs) <- getCommandSupport) {
+        if (let Some(cs) <- getCommandSupport()) {
             if (cs.listenerCount > 0) {
                 cs.fireReplyReceived(replyCode, message)
             }
@@ -330,7 +321,7 @@ public abstract class SocketClient {
     /**
      * Create the CommandSupport instance if required
      */
-    protected func createCommandSupport() {
+    public func createCommandSupport() {
         this._commandSupport = ProtocolCommandSupport(this)
     }
 
@@ -350,19 +341,21 @@ public abstract class SocketClient {
     private func _connect(address: SocketAddress, localAddress!: Option<SocketAddress>) {
         this._remoteSocketAddress_ = address
 
-        if (let Some(localAddress) <- localAddress) {
-            this._socket_ = this._socketFactory_.createSocket(address, localAddress: localAddress)
-        } else {
-            this._socket_ = this._socketFactory_.createSocket(address)
-        }
+        this._socket_ = this._socketFactory_.createSocket(address, localAddress: localAddress)
 
-        this._socket_.getOrThrow().connect(
-            timeout: if (this.connectTimeout > 0) {
-                Duration.millisecond * this.connectTimeout
-            } else {
-                None
-            }
-        )
+        match (this._socket_) {
+            case Some(socket: TcpSocket) =>
+                if (sendBufferSize != -1) {
+                    socket.sendBufferSize = sendBufferSize
+                }
+                if (receiveBufferSize != -1) {
+                    socket.receiveBufferSize = receiveBufferSize
+                }
+                socket.connect(timeout: this.connectTimeout)
+
+            case Some(socket) => throw IOException("unsupported socket ${socket}")
+            case None => this._socket_.getOrThrow()
+        }
 
         _connectAction_()
     }
