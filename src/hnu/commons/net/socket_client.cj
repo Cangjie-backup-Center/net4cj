@@ -61,6 +61,13 @@ public abstract class SocketClient {
     private var _sendBufferSize: Int64
     private var _receiveBufferSize: Int64
 
+    private var _connector: (SocketAddress, ?SocketAddress) -> StreamingSocket = {
+        address, localAddress =>
+        let socket = TcpSocket(address, localAddress: localAddress)
+        socket.connect()
+        return socket
+    }
+
     /**
      * Default constructor for SocketClient. Initializes _socket_ to null, _timeout_ to 0, _defaultPort to 0,
      * and _socketFactory_ to a shared instance of DEFAULT_SOCKET_FACTORY.
@@ -92,6 +99,15 @@ public abstract class SocketClient {
     public prop remotePort: UInt16 {
         get() {
             _socket_.getOrThrow().remoteAddress.port
+        }
+    }
+
+    public mut prop defaultPort: UInt16 {
+        get() {
+            this._defaultPort_
+        }
+        set(value) {
+            this._defaultPort_ = value
         }
     }
 
@@ -305,7 +321,7 @@ public abstract class SocketClient {
     /**
      * Create the CommandSupport instance if required
      */
-    protected func createCommandSupport() {
+    public func createCommandSupport() {
         this._commandSupport = ProtocolCommandSupport(this)
     }
 
