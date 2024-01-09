@@ -31,8 +31,8 @@ public class TimeUDPClient <: DatagramSocketClient {
     /** 从服务器检索时间并返回自1900年1月1日00:00以来的秒数 */
     public func getTime(host: String, port: UInt16): UInt64{
         /** 向指定地址和端口发送请求，并接受数据 */
-        checkOpen().getOrThrow().sendTo(SocketAddress(host, port), dummyData)
-        checkOpen().getOrThrow().receiveFrom(timeData)
+        checkOpen().sendTo(SocketAddress(host, port), dummyData)
+        checkOpen().receiveFrom(timeData)
         
         /** 将Array<Byte>中存储的时间转换成无符号整数 */
         var time: UInt64 = 0

@@ -27,8 +27,8 @@ public class DaytimeUDPClient <: DatagramSocketClient {
     */
     public func getTime(host: String, port: UInt16): String{
         /** 向指定地址和端口发送请求，并接受数据 */
-        checkOpen().getOrThrow().sendTo(SocketAddress(host,port),dummyData)
-        checkOpen().getOrThrow().receiveFrom(timeData)
+        checkOpen().sendTo(SocketAddress(host,port),dummyData)
+        checkOpen().receiveFrom(timeData)
 
         let len: Int64 = timeData.size
         for(i in 0..len){
