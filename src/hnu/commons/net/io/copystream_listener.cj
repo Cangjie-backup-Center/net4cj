@@ -32,5 +32,5 @@ public interface CopyStreamListener <: EventListener {
      * @param streamSize            The number of bytes in the stream being copied. This may be equal to CopyStreamEvent.UNKNOWN_STREAM_SIZE if the size is
      *                              unknown.
      */
-    func bytesTransferred(totalBytesTransferred : Int32, bytesTransferred : Int32,streamSize : Int32) : Unit;
+    func bytesTransferred(totalBytesTransferred : Int64, bytesTransferred : Int32,streamSize : Int64) : Unit;
 }

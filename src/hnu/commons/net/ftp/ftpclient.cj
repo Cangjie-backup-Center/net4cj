@@ -2,8 +2,9 @@ package hnu.commons.net.ftp;
 
 from std import regex.*;
 from std import random.*;
+from std import collection.*;
 
-public class FTPClient <: FTP & Configurable {
+public class FTP_Client <: FTP & Configurable {
 
     //系统属性，可用于重写系统类型（被定义后可用于创建任何自动创建的解析器）
     public static let  FTP_SYSTEM_TYPE : String = "org.apache.commons.net.ftp.systemType";
@@ -58,9 +59,9 @@ public class FTPClient <: FTP & Configurable {
 
     private static let properties_singleton : PropertiesSingleton = PropertiesSingleton();
 
-    private static func getOverrideProperties() : Properties{
-        return properties_singleton.PROPERTIES;
-    }
+    //private static func getOverrideProperties() : Properties{
+    //    return properties_singleton.PROPERTIES;
+    //}
 
 
     static func parsePathname(reply: String) : String {
@@ -104,13 +105,13 @@ public class FTPClient <: FTP & Configurable {
     private let random : Random;
     private var activeMinPort : Int32;
     private var activeMaxPort : Int32;
-    private InetAddress activeExternalHost;
+    //private InetAddress activeExternalHost;
 
     /** overrides __activeExternalHost in EPRT/PORT commands. */
-    private InetAddress reportActiveExternalHost;
+    //private InetAddress reportActiveExternalHost;
 
     /** The address to bind to on passive connections, if necessary. */
-    private InetAddress passiveLocalHost;
+    //private InetAddress passiveLocalHost;
     private var fileType : Int32;
     
     private var fileFormat : Int32;// fields are written, but currently not read
@@ -121,7 +122,7 @@ public class FTPClient <: FTP & Configurable {
 
     private var restartOffset : Int64;
 
-    private var parserFactory : FTPFileEntryParserFactory;
+    //private var parserFactory : FTPFileEntryParserFactory;
 
     private var bufferSize : Int32; // buffersize for buffered data streams
 
@@ -139,7 +140,7 @@ public class FTPClient <: FTP & Configurable {
 
     // __entryParser is a cached value that should not be referenced directly
     // except when assigned in listFiles(String, String) and __initDefaults.
-    private var entryParser : FTPFileEntryParser ;
+    //private var entryParser : FTPFileEntryParser ;
 
     // Key used to create the parser; necessary to ensure that the parser type is not ignored
     private var entryParserKey : String;
@@ -150,11 +151,11 @@ public class FTPClient <: FTP & Configurable {
     private var copyStreamListener : CopyStreamListener;
 
     // How long to wait before sending another control keep-alive message
-    private var controlKeepAliveTimeout : Duration= Duration.ZERO;
+    private var controlKeepAliveTimeout : Duration= Duration.Zero;
 
     // How long to wait for keepalive message replies before continuing
     // Most FTP servers don't seem to support concurrent control and data connection usage
-    private var controlKeepAliveReplyTimeout : Duration= Duration.ofSeconds(1);
+    private var controlKeepAliveReplyTimeout : Duration= Duration.second;
 
     // Debug counts for NOOP acks
     private var cslDebug : Array<Int32>;
@@ -162,7 +163,7 @@ public class FTPClient <: FTP & Configurable {
     /**
      * Enable or disable replacement of internal IP in passive mode. Default enabled using {code NatServerResolverImpl}.
      */
-    private var passiveNatWorkaroundStrategy : HostnameResolver= new NatServerResolverImpl(this);
+    //private var passiveNatWorkaroundStrategy : HostnameResolver= new NatServerResolverImpl(this);
 
     /** Controls the automatic server encoding detection (only UTF-8 supported). */
     private var autodetectEncoding : Bool;
@@ -170,7 +171,7 @@ public class FTPClient <: FTP & Configurable {
     /** Map of FEAT responses. If null, has not been initialized. */
     private var featuresMap : HashMap<String, Set<String>>;
 
-    private  ipAddressFromPasvResponse : Bool= Boolean.getBoolean(FTPClient.FTP_IP_ADDRESS_FROM_PASV_RESPONSE);
+    //private var ipAddressFromPasvResponse : Bool= Boolean.getBoolean(FTPClient.FTP_IP_ADDRESS_FROM_PASV_RESPONSE);
 
 
     /**
@@ -187,17 +188,22 @@ public class FTPClient <: FTP & Configurable {
      * ftp.configure(config);
      * </pre>
      */
-    public FTPClient() {
+    
+    public FTP_Client() {
         initDefaults();
-        dataTimeout = Duration.ofMillis(-1);
+        dataTimeout = Duration.millisecond * (-1);
         remoteVerificationEnabled = true;
         parserFactory = new DefaultFTPFileEntryParserFactory();
         configuration = null;
         listHiddenFiles = false;
         useEPSVwithIPv4 = false;
-        random = new Random();
+        random = Random();
         passiveLocalHost = null;
     }
+
+   // protected override func _connectAction_() : Unit{
+   //     _connectAction_(None);
+   // }
 
 }
 
