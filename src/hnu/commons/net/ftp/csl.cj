@@ -1,17 +1,18 @@
- package hnu.commons.net.ftp;
- // @since 3.0
+package hnu.commons.net.ftp;
 
 from std import time.Duration;
 from std import time.*;
 from std import socket.SocketTimeoutException;
 from std import io.IOException;
 import hnu.commons.net.io.CopyStreamListener;
+import hnu.commons.net.io.CopyStreamEvent;
 
 public class CSL <: CopyStreamListener {
 
     private let parent : FTPClient;
     private let idleMillis: Int64;
-    private let currentSoTimeoutMillis : Int64;
+    private let current_read_TimeoutMillis : Int64;
+    private let current_write_TimeoutMillis : Int64;
 
     //当前时间与 1970 年 1 月 1 日午夜 UTC（协调世界时）之间的差异，以毫秒为单位
     private var lastIdleTimeMillis : Int64= Duration.since(DateTime.UnixEpoch).toMilliseconds(); 
@@ -24,8 +25,10 @@ public class CSL <: CopyStreamListener {
     CSL(parent : FTPClient, idleDuration : Duration, maxWaitDuration : Duration){
         this.idleMillis = idleDuration.toMilliseconds();
         this.parent = parent;
-        this.currentSoTimeoutMillis = parent.getSoTimeout();
-        parent.setSoTimeout(DurationUtils.toMillisInt(maxWaitDuration));
+        this.current_write_TimeoutMillis = parent.writeTimeout.getOrThrow().toMilliseconds();
+        this.current_read_TimeoutMillis = parent.readTimeout.getOrThrow().toMilliseconds();
+        parent.writeTimeout=maxWaitDuration;
+        parent.readTimeout=maxWaitDuration;
 
         notAcked=0;
         acksAcked=0;
@@ -38,7 +41,7 @@ public class CSL <: CopyStreamListener {
     }
 
    
-    public func bytesTransferred(totalBytesTransferred : Int32, bytesTransferred : Int32, streamSize : Int32) : Unit {
+    public func bytesTransferred(totalBytesTransferred : Int64, bytesTransferred : Int32, streamSize : Int64) : Unit {
         
         let nowMillis : Int64= Duration.since(DateTime.UnixEpoch).toMilliseconds();
 
@@ -66,7 +69,8 @@ public class CSL <: CopyStreamListener {
         } catch (e : SocketTimeoutException) { // NET-584
             // ignored
         } finally {
-            parent.setSoTimeout(currentSoTimeoutMillis);
+            parent.writeTimeout=Duration.millisecond * current_write_TimeoutMillis;
+            parent.readTimeout=Duration.millisecond * current_read_TimeoutMillis;
         }
 
         var debug_counts : Array<Int32> =[acksAcked, remain, notAcked, ioErrors];
