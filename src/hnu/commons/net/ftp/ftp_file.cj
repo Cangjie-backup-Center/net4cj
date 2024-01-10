@@ -59,8 +59,8 @@ public class FTPFile {
     private var link: String
 
     // TODO Consider changing internal representation to java.time.
-    // cangjie对于instant和calendar似乎没有定义，这二者都和时间戳转换为具体的日期和时间这一功能有关
-    private var calendar: DateTime
+    //仓颉没有calender类型，用datatime代替
+    private var calendar: ?DateTime
 
     /** If this is null, then list entry parsing failed. */
     // e.g. _permissions[USER_ACCESS][READ_PERMISSION]
@@ -162,8 +162,8 @@ public class FTPFile {
      *
      * @return A Calendar instance representing the file timestamp.
      */
-    public func getTimestamp():DateTime {
-        return calendar
+    public func getTimestamp(): ?DateTime {
+        return calendar.getOrThrow()
     }
 
     /**
@@ -171,10 +171,15 @@ public class FTPFile {
      *
      * @return A Calendar instance representing the file timestamp.
      * @since 3.9.0
-    public func getTimestampInstant(): Instant {
-        return calendar == None ? None : calendar.toInstant()
+     */
+    //仓颉没有instant类型，这里用datatime类型代替
+    public func getTimestampInstant(): ?DateTime {
+        if (calendar == None) {
+            return None
+        }
+        return calendar.getOrThrow()
     }
-    */
+    
 
     /**
      * Gets the type of the file (one of the {@code _TYPE} constants), e.g., if it is a directory, a regular file, or a symbolic link.

@@ -102,6 +102,18 @@ public abstract class SocketClient {
         }
     }
 
+    /**
+     * the local address to which the client's socket is bound. Delegates to {@link Socket#getLocalAddress()}
+     *
+     * @return The local address to which the client's socket is bound.
+     * @throws NullPointerException if the socket is not currently open
+     */
+    public prop localAddress: SocketAddress {
+        get() {
+            _socket_.getOrThrow().localAddress
+        }
+    }
+
     public mut prop defaultPort: UInt16 {
         get() {
             this._defaultPort_
@@ -300,7 +312,7 @@ public abstract class SocketClient {
      * Disconnects the socket connection. You should call this method after you've finished using the class instance and also before you call {@link #connect
      * connect() } again. _socket_ is set to None.
      */
-    public func disconnect() {
+    public open func disconnect() {
         this._socket_.getOrThrow().close()
         _socket_ = None
         _hostname_ = None
