@@ -1,12 +1,12 @@
-*-lock.json
-
 .vscode
 .vnext
 
-build
-
+*-lock.json
 .cjpm-history
 
-src/main.cj
-
 .cache
+build
+unittest
+
+src/main.cj
+*.macrocall

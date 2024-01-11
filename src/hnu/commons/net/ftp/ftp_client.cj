@@ -14,6 +14,7 @@ from std import collection.HashMap
 from std import collection.HashSet
 from std import collection.Set
 from std import os.getEnv
+from std import random.Random
 
 public class FTPClient <: FTP {
 
@@ -48,11 +49,11 @@ public class FTPClient <: FTP {
 
     private var bufferSize = 0 // buffersize for buffered data streams
 
-    private var activeExternalHost: ?SocketAddress = None
+    private var activeExternalHost: ?String = None
     /** overrides __activeExternalHost in EPRT/PORT commands. */
-    private var reportActiveExternalHost: ?SocketAddress = None
+    private var reportActiveExternalHost: ?String = None
     /** The address to bind to on passive connections, if necessary. */
-    private var passiveLocalHost: ?SocketAddress = None
+    private var passiveLocalHost: ?String = None
 
     private var fileType: Int64
 
@@ -210,6 +211,13 @@ public class FTPClient <: FTP {
         var socket: ?StreamingSocket = None
         match (dataConnectionMode) {
             case ACTIVE_LOCAL_DATA_CONNECTION_MODE => try (server = TcpServerSocket(bindAt: 0)) { // TODO 解构server socket的创建
+                server.bind()
+
+                if (!FTPReply.isPositiveCompletion(
+                    port(SocketAddress(getReportHostAddress(), server.localAddress.port)))) {
+                    return None
+                }
+
                 if (!FTPReply.isPositivePreliminary(sendCommand(command, arg))) {
                     return None
                 }
@@ -233,6 +241,14 @@ public class FTPClient <: FTP {
         }
 
         return socket
+    }
+
+    public func completePendingCommand(): Bool {
+        return FTPReply.isPositiveCompletion(getReply());
+    }
+
+    func createParser(parserKey: ?String): Unit {
+        entryParser = DefaultFTPFileEntryParser()
     }
 
     /**
@@ -534,7 +550,7 @@ public class FTPClient <: FTP {
             return activeExternalHost.getOrThrow()
         }
         // default local address
-        return super.localAddress
+        return super.localAddress.hostAddress
     }
 
     /**
@@ -963,8 +979,8 @@ public class FTPClient <: FTP {
      * @see FTPListParseEngine
      */
     public func initiateListParsing(parserKey: ?String, pathname: ?String): FTPListParseEngine {
-        createParser(parserKey); // create and cache parser
-        return initiateListParsing(entryParser.getOrThrow(), pathname);
+        createParser(parserKey) // create and cache parser
+        return initiateListParsing(entryParser.getOrThrow(), pathname)
     }
 
     /**
@@ -974,7 +990,7 @@ public class FTPClient <: FTP {
      * @throws IOException on error
      */
     public func initiateMListParsing(): FTPListParseEngine {
-        return initiateMListParsing(None);
+        return initiateMListParsing(None)
     }
 
     /**
@@ -1043,7 +1059,7 @@ public class FTPClient <: FTP {
     }
 
     public func listFiles(): Array<FTPFile> {
-        return listFiles(None);
+        return listFiles(None)
     }
 
     public func listFiles(pathname: ?String): Array<FTPFile> {
