@@ -4,6 +4,8 @@ from std import collection.ArrayList
 from std import collection.filter
 from std import collection.map
 from std import collection.collectArray
+from std import io.InputStream
+from std import io.StringReader
 
 public class FTPListParseEngine {
 
@@ -130,14 +132,12 @@ public class FTPListParseEngine {
      * @param charsetName The encoding to use.
      *
      */
-    private func read(inputStream: InputStream): Unit {
-        let reader = StringReader<InputStream>(inputStream)
-
-        while (let Some(line) <- this.parser.readNextEntry(reader)) {
-            this.entries.append(line)
+    private func read(inputStream: StreamingSocket): Unit {
+        try (reader = StringReader<StreamingSocket>(inputStream)) {
+            while (let Some(line) <- this.parser.readNextEntry(reader)) {
+                this.entries.append(line)
+            }
         }
-
-        // TODO close reader
     }
 
     /**
@@ -149,7 +149,7 @@ public class FTPListParseEngine {
      *
      * @throws IOException thrown on any failure to read from the sever.
      */
-    public func readServerList(inputStream: InputStream): Unit {
+    public func readServerList(inputStream: StreamingSocket): Unit {
         this.entries = ArrayList<String>()
         read(inputStream)
         this.parser.preParse(this.entries)
