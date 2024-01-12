@@ -209,12 +209,12 @@ public class FTPClient <: FTP {
 
     protected func _openDataConnection_(command: String, arg: ?String): ?StreamingSocket {
         var socket: ?StreamingSocket = None
-        match (dataConnectionMode) {
-            case ACTIVE_LOCAL_DATA_CONNECTION_MODE => try (server = TcpServerSocket(bindAt: 0)) { // TODO 解构server socket的创建
+        if (dataConnectionMode == ACTIVE_LOCAL_DATA_CONNECTION_MODE) {
+            try (server = TcpServerSocket(bindAt: 0)) { // TODO 解构server socket的创建
                 server.bind()
 
-                if (!FTPReply.isPositiveCompletion(
-                    port(SocketAddress(getReportHostAddress(), server.localAddress.port)))) {
+                if (!FTPReply.isPositiveCompletion(port(SocketAddress(getReportHostAddress(), server.localAddress.port))
+                )) {
                     return None
                 }
 
@@ -224,20 +224,20 @@ public class FTPClient <: FTP {
                 // TODO 参数验证和设置
                 socket = server.accept()
             }
-            case PASSIVE_LOCAL_DATA_CONNECTION_MODE =>
-                if (pasv() != FTPReply.ENTERING_PASSIVE_MODE) {
-                    return None
-                }
-                _parsePassiveModeReply(_replyLines.get(0).getOrThrow())
-                socket = super._socketFactory_.createSocket(SocketAddress(passiveHost, passivePort))
-                (socket.getOrThrow() as TcpSocket).getOrThrow().connect()
+        } else if (dataConnectionMode == PASSIVE_LOCAL_DATA_CONNECTION_MODE) {
+            if (pasv() != FTPReply.ENTERING_PASSIVE_MODE) {
+                return None
+            }
+            _parsePassiveModeReply(_replyLines.get(0).getOrThrow())
+            socket = super._socketFactory_.createSocket(SocketAddress(passiveHost, passivePort))
+            (socket.getOrThrow() as TcpSocket).getOrThrow().connect()
 
-                if (!FTPReply.isPositivePreliminary(sendCommand(command, arg))) {
-                    socket.getOrThrow().close();
-                    return None
-                }
-
-            case _ => return None
+            if (!FTPReply.isPositivePreliminary(sendCommand(command, arg))) {
+                socket.getOrThrow().close();
+                return None
+            }
+        } else {
+            return None
         }
 
         return socket

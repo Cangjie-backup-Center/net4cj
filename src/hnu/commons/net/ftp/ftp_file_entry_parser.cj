@@ -3,6 +3,11 @@ package hnu.commons.net.ftp
 from std import collection.ArrayList
 from std import io.InputStream
 from std import io.StringReader
+from std import regex.Regex
+from std import regex.RegexOption
+from std import regex.RegexException
+from std import regex.Matcher
+from std import regex.MatchData
 
 public interface FTPFileEntryParser {
     /**
@@ -80,5 +85,164 @@ public class DefaultFTPFileEntryParser <: FTPFileEntryParserImpl {
      */
     public override func parseFTPEntry(listEntry: String): ?FTPFile {
         return FTPFile(listEntry)
+    }
+}
+
+/**
+ * This implementation allows to pack some FileEntryParsers together and handle the case where the returned dir style isn't clearly defined. The matching parser
+ * will be cached. If the cached parser won't match due to the server changed the dir style, a new matching parser will be searched.
+ */
+public class CompositeFileEntryParser <: FTPFileEntryParserImpl {
+    private let ftpFileEntryParsers: Array<FTPFileEntryParser>
+    private var cachedFtpFileEntryParser: ?FTPFileEntryParser
+
+    public init(parsers: Array<FTPFileEntryParser>) {
+        cachedFtpFileEntryParser = None
+        ftpFileEntryParsers = parsers
+    }
+
+    public override func parseFTPEntry(listEntry: String): ?FTPFile {
+        if (let Some(p) <- cachedFtpFileEntryParser) {
+            return p.parseFTPEntry(listEntry)
+        }
+        for (p in ftpFileEntryParsers) {
+            if (let Some(matched) <- p.parseFTPEntry(listEntry)) {
+                cachedFtpFileEntryParser = p
+                return matched
+            }
+        }
+
+        return None
+    }
+}
+
+public abstract class RegexFTPFileEntryParserImpl <: FTPFileEntryParserImpl {
+
+    /**
+     * internal pattern the matcher tries to match, representing a file entry
+     */
+    private var pattern: Regex
+
+    /**
+     * internal match result used by the parser
+     */
+    private var result: ?MatchData = None
+
+    /**
+     * Internal PatternMatcher object used by the parser. It has protected scope in case subclasses want to make use of it for their own purposes.
+     */
+    protected var _matcher_: ?Matcher = None
+
+    /**
+     * The constructor for a RegexFTPFileEntryParserImpl object. The expression is compiled with flags = 0.
+     *
+     * @param regex The new regular expression
+     */
+    public init(regex: String) {
+        this(regex, RegexOption())
+    }
+
+    /**
+     * The constructor for a RegexFTPFileEntryParserImpl object.
+     *
+     * @param regex The new regular expression
+     * @param option the option to apply, see {@link RegexOption}.
+     */
+    public init(regex: String, option: RegexOption) {
+        try {
+            pattern = Regex(regex, option)
+        } catch (e: RegexException) {
+            throw IllegalArgumentException("Unparseable regex supplied: " + regex)
+        }
+    }
+
+    /**
+     * Convenience method
+     *
+     * @return the number of groups in the internal MatchResult.
+     */
+    public func getGroupCnt(): Int64 {
+        return result?.groupNumber() ?? 0
+    }
+
+    /**
+     * For debugging purposes - returns a string shows each match group by number.
+     *
+     * @return a string shows each match group by number.
+     */
+    public func getGroupsAsString(): String {
+        let b = StringBuilder()
+        if (let Some(res) <- result) {
+            for (i in 1..=(res.groupNumber())) {
+                b.append("${i}) ${res.matchStr(i)}\n")
+            }
+        }
+        return b.toString()
+    }
+
+    /**
+     * Convenience method delegates to the internal MatchResult's matchStr() method.
+     *
+     * @param group match group number to be retrieved
+     *
+     * @return the content of the <code>group'th</code> group of the internal match or null if this method is called without a match having been made.
+     */
+    public func group(group: Int64): ?String {
+        return result?.matchStr(group)
+    }
+
+    /**
+     * Convenience method delegates to the internal MatchResult's matches() method.
+     *
+     * @param s the String to be matched
+     * @return true if s matches this object's regular expression.
+     */
+    public func matches(s: String): Bool {
+        this.result = None
+        _matcher_ = pattern.matcher(s)
+        this.result = _matcher_.getOrThrow().fullMatch()
+        return this.result.isSome()
+    }
+
+    /**
+     * Alter the current regular expression being utilised for entry parsing and create a new {@link Pattern} instance.
+     *
+     * @param regex The new regular expression
+     * @param option the option to apply, see {@link RegexOption}.
+     */
+    public func setRegex(regex: String): Unit {
+        setRegex(regex, RegexOption())
+    }
+
+    /**
+     * Alter the current regular expression being utilised for entry parsing and create a new {@link Pattern} instance.
+     *
+     * @param regex The new regular expression
+     * @param option the option to apply, see {@link RegexOption}.
+     */
+    public func setRegex(regex: String, option: RegexOption): Unit {
+        try {
+            pattern = Regex(regex, option)
+        } catch (e: RegexException) {
+            throw IllegalArgumentException("Unparseable regex supplied: " + regex)
+        }
+    }
+}
+
+/**
+ * <p>
+ * This abstract class implements the common timestamp parsing algorithm for all the concrete parsers. Classes derived from this one will parse file listings
+ * via a supplied regular expression that pulls out the date portion as a separate string which is passed to the underlying {@link FTPTimestampParser delegate}
+ * to handle parsing of the file timestamp.
+ * <p>
+ * This class also implements the {@link Configurable Configurable} interface to allow the parser to be configured from the outside.
+ */
+public abstract class ConfigurableFTPFileEntryParserImpl <: RegexFTPFileEntryParserImpl & Configurable {
+    public init(regex: String) {
+        super(regex)
+    }
+
+    public init(regex: String, option: RegexOption) {
+        super(regex, option)
     }
 }
