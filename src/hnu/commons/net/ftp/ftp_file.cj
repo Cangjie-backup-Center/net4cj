@@ -419,39 +419,31 @@ public class FTPFile {
             sb.append(permissionToString(USER_ACCESS))
             sb.append(permissionToString(GROUP_ACCESS))
             sb.append(permissionToString(WORLD_ACCESS))    
-            /*
-            fmt.format(" %4d", Integer.valueOf(getHardLinkCount()))
-            fmt.format(" %-8s %-8s", getUser(), getGroup())
-            fmt.format(" %8d", Long.valueOf(getSize()))
+            sb.append(' ')
+            sb.append(getHardLinkCount().format("4"))
+            sb.append(' ')
+            sb.append(getUser().padRight(8))
+            sb.append(' ')
+            sb.append(getGroup().padRight(8))
+            sb.append(' ')
+            sb.append(getSize().format("8"))
 
-            Calendar timestamp = getTimestamp()
-            if (timestamp != null) {
-                if (timezone != null) {
-                    final TimeZone newZone = TimeZone.getTimeZone(timezone)
-                    if (!newZone.equals(timestamp.getTimeZone())) {
-                        final Date original = timestamp.getTime()
-                        final Calendar newStamp = Calendar.getInstance(newZone)
-                        newStamp.setTime(original)
+            var timestamp: ?DateTime = getTimestamp()
+            if (timestamp != None) {
+                if (timezone != None) {
+                    if (timezone != timestamp.getOrThrow().zoneId) {
+                        /*
+                         * TimeZone.load : 从系统中加载指定的时区
+                         * 如果是windows系统，需要用户自行下载 IANA 时区文件
+                         * 如果是Linux系统，可以直接加载成功
+                        */
+                        let newStamp: ?DateTime = timestamp.getOrThrow().inTimeZone(TimeZone.load(timezone.getOrThrow()))
                         timestamp = newStamp
                     }
                 }
-                fmt.format(" %1$tY-%1$tm-%1$td", timestamp)
-                // Only display time units if they are present
-                if (timestamp.isSet(Calendar.HOUR_OF_DAY)) {
-                    fmt.format(" %1$tH", timestamp)
-                    if (timestamp.isSet(Calendar.MINUTE)) {
-                        fmt.format(":%1$tM", timestamp)
-                        if (timestamp.isSet(Calendar.SECOND)) {
-                            fmt.format(":%1$tS", timestamp)
-                            if (timestamp.isSet(Calendar.MILLISECOND)) {
-                                fmt.format(".%1$tL", timestamp)
-                            }
-                        }
-                    }
-                    fmt.format(" %1$tZ", timestamp)
-                }
+                sb.append(timestamp.getOrThrow().toString(" YYYY-MM-dd HH:mm:ss.S z"))
             }
-            */
+            
             sb.append(' ')
             sb.append(getName())
 
