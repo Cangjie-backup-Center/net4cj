@@ -23,3 +23,19 @@ public class ParserInitializationException <: Exception {
         super(message)
     }
 }
+
+public class MalformedServerReplyException <: Exception {
+    public init() {}
+
+    public init(message: String) {
+        super(message)
+    }
+}
+
+public class NumberFormatException <: Exception {
+    public init() {}
+
+    public init(message: String) {
+        super(message)
+    }
+}

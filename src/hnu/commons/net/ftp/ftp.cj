@@ -258,7 +258,7 @@ public open class FTP <: SocketClient {
         __getReplyNoReport() // This may time out
     }
 
-    protected override func _connectAction_(): Unit {
+    protected open override func _connectAction_(): Unit {
         _connectAction_(None)
     }
 
@@ -301,6 +301,15 @@ public open class FTP <: SocketClient {
         return sendCommand(FTPCmd.ACCT, account)
     }
 
+
+
+    public func allo(bytes: Int32) {
+        return sendCommand(FTPCmd.ALLO, bytes.toString())
+    }
+
+    public func allo(bytes: Int32, recordSize: Int32) {
+        return sendCommand(FTPCmd.ALLO, "${bytes} R ${recordSize}")
+    }
     /**
      * A convenience method to send the FTP ALLO command to the server, receive the reply, and return the reply code.
      *
@@ -318,7 +327,7 @@ public open class FTP <: SocketClient {
      * @param recordSize The size of a record.
      * @return The reply code received from the server.
      */
-    public func allo(bytes: Int64, recordSize: Int64) {
+    public func allo(bytes: Int64, recordSize: Int32) {
         return sendCommand(FTPCmd.ALLO, "${bytes} R ${recordSize}")
     }
 
