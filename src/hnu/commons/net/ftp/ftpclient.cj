@@ -108,13 +108,12 @@ public class FTP_Client <: FTP & Configurable {
     private let random : Random;
     private var activeMinPort : Int32;
     private var activeMaxPort : Int32;
-    //private InetAddress activeExternalHost;
+    private var activeExternalHost: ?String = None;
 
     /** overrides __activeExternalHost in EPRT/PORT commands. */
-    private  reportActiveExternalHost : InetAddress;
-
+    private var reportActiveExternalHost: ?String = None;
     /** The address to bind to on passive connections, if necessary. */
-    private  passiveLocalHost :? InetAddress;
+    private var passiveLocalHost: ?String = None;
     private var fileType : Int64;
     
     private var fileFormat : Int32;// fields are written, but currently not read

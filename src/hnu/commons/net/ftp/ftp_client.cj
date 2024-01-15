@@ -17,7 +17,7 @@ from std import collection.Set
 from std import os.getEnv
 from std import random.Random
 
-public class FTPClient <: FTP {
+public class FTPClient <: FTP & Configurable{
 
     //一个常数，表示FTP会话希望所有传输都发生在客户端（本地）和服务器之间，并且服务器应连接到客户端的数据端口以启动数据传输。
     //这是创建FTPClient实例时的默认数据连接模式。
@@ -87,7 +87,7 @@ public class FTPClient <: FTP {
     // Key used to create the parser; necessary to ensure that the parser type is not ignored
     private var entryParserKey: String
 
-    private var configuration: FTPClientConfig
+    private var configuration:? FTPClientConfig
 
     // Listener used by store/retrieve methods to handle keepalive
     private var copyStreamListener: ?CopyStreamListener = None
@@ -100,7 +100,7 @@ public class FTPClient <: FTP {
     private var controlKeepAliveReplyTimeout: Duration = Duration.second * 1;
 
     // Debug counts for NOOP acks
-    private var cslDebug: Array<Int64> = []
+    private var cslDebug: Array<Int32> = []
 
     /**
      * Enable or disable replacement of internal IP in passive mode. Default enabled using {code NatServerResolverImpl}.
@@ -166,34 +166,51 @@ public class FTPClient <: FTP {
         parserFactory = DefaultFTPFileEntryParserFactory()
     }
 
-    protected func _parsePassiveModeReply(reply: String) {
-        let m = PARMS_PAT.matcher(reply)
 
-        if (let Some(data) <- m.find()) {
-            let h = data.matchStr(1)
+    protected override func _connectAction_() : Unit{
+        _connectAction_(None);
+    }
 
-            let pasvHost = if (h == "0.0.0.0") {
-                _socket_.getOrThrow().remoteAddress.hostAddress
-            } else {
-                h.replace(",", ".")
+    /**
+     * @param socketIsReader the reader to reuse (if non-null)
+     * @throws IOException on error
+     * @since 3.4
+     */
+   
+    protected override func _connectAction_(socketIsReader: ?InputStream) : Unit {
+        super._connectAction_(socketIsReader); // sets up _input_ and _output_
+        initDefaults();
+        // must be after super._connectAction_(), because otherwise we get an
+        // Exception claiming we're not connected
+        if (autodetectEncoding) {
+            let oldReplyLines :  ArrayList<String>= ArrayList(_replyLines);
+            let oldReplyCode : Int64= _replyCode;
+            if (hasFeature("UTF8") || hasFeature("UTF-8")) // UTF8 appears to be the default
+            {
+                _controlInput_ = CRLFLineReader(_socket_.getOrThrow());
+                _controlOutput_ = StringWriter<OutputStream>(_socket_.getOrThrow());
             }
-
-            var pasvPort: UInt16 = 0
-            try {
-                let oct1 = UInt16.parse(data.matchStr(2))
-                let oct2 = UInt16.parse(data.matchStr(3))
-                pasvPort = oct1 << 8 | oct2
-            } catch (e: IllegalArgumentException) {
-                throw MalformedServerReplyException("Could not parse passive host information.\nServer Reply: ${reply}")
-            }
-
-            this.passiveHost = pasvHost
-            this.passivePort = pasvPort
-        } else {
-            throw MalformedServerReplyException("Could not parse passive host information.\nServer Reply: ${reply}")
+            // restore the original reply (server greeting)
+            _replyLines.clear();
+            _replyLines.appendAll(oldReplyLines);
+            _replyCode = oldReplyCode;
+            _newReplyString = true;
         }
     }
 
+
+    /**
+     * Establishes a data connection with the FTP server, returning a Socket for the connection if successful. If a restart offset has been set with
+     * {@link #setRestartOffset(long)}, a REST command is issued to the server with the offset as an argument before establishing the data connection. Active
+     * mode connections also cause a local PORT command to be issued.
+     *
+     * @param command The text representation of the FTP command to send.
+     * @param arg     The arguments to the FTP command. If this parameter is set to null, then the command is sent with no argument.
+     * @return A Socket corresponding to the established data connection. Null is returned if an FTP protocol error is reported at any point during the
+     *         establishment and initialization of the connection.
+     * @throws IOException If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @since 3.1
+     */
     protected func _openDataConnection_(command: String, arg: ?String): ?StreamingSocket {
         var socket: ?StreamingSocket = None
         if (dataConnectionMode == ACTIVE_LOCAL_DATA_CONNECTION_MODE) {
@@ -230,9 +247,412 @@ public class FTPClient <: FTP {
         return socket
     }
 
-    public func completePendingCommand(): Bool {
+
+    protected func _parseExtendedPassiveModeReply(reply_src : String) : Unit{
+        var reply : String =reply_src[(reply_src.indexOf("(").getOrThrow()+1)..reply_src.indexOf(")").getOrThrow()].trimAscii();
+
+        let delim1 : Char= Char(reply[0]);
+        let delim2 : Char= Char(reply[1]);
+        let delim3 : Char= Char(reply[2]);
+        let delim4 : Char= Char(reply[(reply.size-1)]);  //reply.charAt(reply.length() - 1)  //reply.size-1=reply.length() - 1
+
+        if (delim1 != delim2 || delim2 != delim3 || delim3 != delim4) {
+            throw MalformedServerReplyException("Could not parse extended passive host information.\nServer Reply: " + reply);
+        }
+
+        let  port : UInt16;
+        try {
+            var poor_string : String =reply[3..(reply.size-1)];
+            port = UInt16.tryParse(poor_string).getOrThrow();
+        } catch ( e : NumberFormatException) {
+            throw MalformedServerReplyException("Could not parse extended passive host information.\nServer Reply: " + reply);
+        }
+
+        // in EPSV mode, the passive host address is implicit
+        this.passiveHost = remoteAddress.hostAddress;
+        this.passivePort = port;
+    }
+
+    /**
+     * @since 3.1
+     * @param reply the reply to parse
+     * @throws MalformedServerReplyException if the server reply does not match (n,n,n,n),(n),(n)
+     */
+    protected func _parsePassiveModeReply(reply: String) {
+        let m = PARMS_PAT.matcher(reply)
+
+        if (let Some(data) <- m.find()) {
+            let h = data.matchStr(1)
+
+            let pasvHost = if (h == "0.0.0.0") {
+                _socket_.getOrThrow().remoteAddress.hostAddress
+            } else {
+                h.replace(",", ".")
+            }
+
+            var pasvPort: UInt16 = 0
+            try {
+                let oct1 = UInt16.parse(data.matchStr(2))
+                let oct2 = UInt16.parse(data.matchStr(3))
+                pasvPort = oct1 << 8 | oct2
+            } catch (e: IllegalArgumentException) {
+                throw MalformedServerReplyException("Could not parse passive host information.\nServer Reply: ${reply}")
+            }
+
+            this.passiveHost = pasvHost
+            this.passivePort = pasvPort
+        } else {
+            throw MalformedServerReplyException("Could not parse passive host information.\nServer Reply: ${reply}")
+        }
+    }
+
+
+    /**
+     * @param command the command to get
+     * @param remote  the remote file name
+     * @param local   The local OutputStream to which to write the file.
+     * @return true if successful
+     * @throws IOException on error
+     * @since 3.1
+     */
+    protected func _retrieveFile(command : String, remote : String, local : OutputStream) : Bool{
+        let socket :? StreamingSocket = _openDataConnection_(command, remote);
+
+        if (socket.isNone()) {
+            return false;
+        }
+
+        var input :? InputStream= None;
+        var csl :? CSL = None;
+        try {
+            try {
+                if (fileType == ASCII_FILE_TYPE) {
+                    input = FromNetASCIIInputStream(getBufferedInputStream(socket.getInputStream()));
+                } else {
+                    input = getBufferedInputStream(socket.getInputStream());
+                }
+
+                if (DurationUtils.isPositive(controlKeepAliveTimeout)) {
+                    csl = CSL(this, controlKeepAliveTimeout, controlKeepAliveReplyTimeout);
+                }
+
+                // Treat everything else as binary for now
+                Util.copyStream(input, local, getBufferSize(), CopyStreamEvent.UNKNOWN_STREAM_SIZE, mergeListeners(csl), false);
+            } finally {
+                Util.closeQuietly(input);
+            }
+            // Get the transfer response
+            return completePendingCommand();
+        } finally {
+            Util.closeQuietly(socket);
+            if (!csl.isNone()) {
+                cslDebug = csl.getOrThrow().cleanUp(); // fetch any outstanding keepalive replies
+            }
+        }
+    }    
+
+    /**
+     * @param command the command to send
+     * @param remote  the remote file name
+     * @return the stream from which to read the file
+     * @throws IOException on error
+     * @since 3.1
+     */
+    protected func _retrieveFileStream(command :String , remote : String ) :? InputStream {
+        let socket :? StreamingSocket= _openDataConnection_(command, remote);
+
+        if (socket.isNone()) {
+            return None;
+        }
+
+        let input : InputStream;
+        if (fileType == ASCII_FILE_TYPE) {
+            // We buffer ascii transfers because the buffering has to
+            // be interposed between FromNetASCIIOutputSream and the underlying
+            // socket input stream. We don't buffer binary transfers
+            // because we don't want to impose a buffering policy on the
+            // programmer if possible. Programmers can decide on their
+            // own if they want to wrap the SocketInputStream we return
+            // for file types other than ASCII.
+            input =FromNetASCIIInputStream(getBufferedInputStream(socket.getInputStream()));
+        } else {
+            input = socket.getOrThrow().getInputStream();
+        }
+        return org.apache.commons.net.io.SocketInputStream(socket, input);
+    }
+   
+   /**
+     * @since 3.1
+     * @param command the command to send
+     * @param remote  the remote file name
+     * @param local   The local InputStream from which to read the data to be written/appended to the remote file.
+     * @return true if successful
+     * @throws IOException on error
+     */
+    protected func _storeFile(command : String, remote : String, local : InputStream) : Bool{
+        let socket :? StreamingSocket= _openDataConnection_(command, remote);
+
+        if (socket.isNone()) {
+            return false;
+        }
+
+        let output : OutputStream;
+
+        if (fileType == ASCII_FILE_TYPE) {
+            output = ToNetASCIIOutputStream(getBufferedOutputStream(socket.getOutputStream()));
+        } else {
+            output = getBufferedOutputStream(socket.getOutputStream());
+        }
+
+        var csl :? CSL = None;
+        if (DurationUtils.isPositive(controlKeepAliveTimeout)) {
+            csl = CSL(this, controlKeepAliveTimeout, controlKeepAliveReplyTimeout);
+        }
+
+        // Treat everything else as binary for now
+        try {
+            Util.copyStream(local, output, getBufferSize(), CopyStreamEvent.UNKNOWN_STREAM_SIZE, mergeListeners(csl), false);
+            output.flush(); // ensure the file is fully written
+            socket.getOrThrow().close(); // done writing the file
+
+            // Get the transfer response
+            return completePendingCommand();
+        } catch (e:IOException) {
+            Util.closeQuietly(output); // ignore close errors here
+            Util.closeQuietly(socket); // ignore close errors here
+            throw e;
+        } finally {
+            if (!csl.isNone()) {
+                cslDebug = csl.getOrThrow().cleanUp(); // fetch any outstanding keepalive replies
+            }
+        }
+    }
+    
+
+    /**
+     * @param command the command to send
+     * @param remote  the remote file name
+     * @return the output stream to write to
+     * @throws IOException on error
+     * @since 3.1
+     */
+    protected func _storeFileStream(command : String, remote : String) :? OutputStream{
+        let socket :? StreamingSocket = _openDataConnection_(command, remote);
+
+        if (socket.isNone()) {
+            return None;
+        }
+
+        let output : OutputStream;
+        if (fileType == ASCII_FILE_TYPE) {
+            // We buffer ascii transfers because the buffering has to
+            // be interposed between ToNetASCIIOutputSream and the underlying
+            // socket output stream. We don't buffer binary transfers
+            // because we don't want to impose a buffering policy on the
+            // programmer if possible. Programmers can decide on their
+            // own if they want to wrap the SocketOutputStream we return
+            // for file types other than ASCII.
+            output = ToNetASCIIOutputStream(getBufferedOutputStream(socket.getOutputStream()));
+        } else {
+            output = socket.getOutputStream();
+        }
+        return SocketOutputStream(socket, output);
+    }
+
+    
+    /**
+     * Abort a transfer in progress.
+     *
+     * @return True if successfully completed, false if not.
+     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
+     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
+     *                                      independently as itself.
+     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     */
+    public func abort() : Bool{
+        return FTPReply.isPositiveCompletion(abor());
+    }
+
+    /**
+     * Reserve a number of bytes on the server for the next file transfer.
+     *
+     * @param bytes The number of bytes which the server should allocate.
+     * @return True if successfully completed, false if not.
+     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
+     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
+     *                                      independently as itself.
+     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     */
+    public func allocate(bytes : Int32) : Bool{
+        return FTPReply.isPositiveCompletion(allo(bytes));
+    }
+
+    /**
+     * Reserve space on the server for the next file transfer.
+     *
+     * @param bytes      The number of bytes which the server should allocate.
+     * @param recordSize The size of a file record.
+     * @return True if successfully completed, false if not.
+     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
+     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
+     *                                      independently as itself.
+     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     */
+    public func allocate(bytes : Int32, recordSize : Int32) : Bool {
+        return FTPReply.isPositiveCompletion(allo(bytes, recordSize));
+    }
+
+    /**
+     * Reserve a number of bytes on the server for the next file transfer.
+     *
+     * @param bytes The number of bytes which the server should allocate.
+     * @return True if successfully completed, false if not.
+     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
+     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
+     *                                      independently as itself.
+     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     */
+    public func allocate(bytes : Int64) : Bool{
+        return FTPReply.isPositiveCompletion(allo(bytes));
+    }
+
+    /**
+     * Reserve space on the server for the next file transfer.
+     *
+     * @param bytes      The number of bytes which the server should allocate.
+     * @param recordSize The size of a file record.
+     * @return True if successfully completed, false if not.
+     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
+     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
+     *                                      independently as itself.
+     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     */
+    public func allocate(bytes : Int64, recordSize : Int32) : Bool{
+        return FTPReply.isPositiveCompletion(allo(bytes, recordSize));
+    }
+
+    /**
+     * Appends to a file on the server with the given name, taking input from the given InputStream. This method does NOT close the given InputStream. If the
+     * current file type is ASCII, line separators in the file are transparently converted to the NETASCII format (i.e., you should not attempt to create a
+     * special InputStream to do this).
+     *
+     * @param remote The name of the remote file.
+     * @param local  The local InputStream from which to read the data to be appended to the remote file.
+     * @return True if successfully completed, false if not.
+     * @throws FTPConnectionClosedException                  If the FTP server prematurely closes the connection as a result of the client being idle or some
+     *                                                       other reason causing the server to send FTP reply code 421. This exception may be caught either as
+     *                                                       an IOException or independently as itself.
+     * @throws org.apache.commons.net.io.CopyStreamException If an I/O error occurs while actually transferring the file. The CopyStreamException allows you to
+     *                                                       determine the number of bytes transferred and the IOException causing the error. This exception may
+     *                                                       be caught either as an IOException or independently as itself.
+     * @throws IOException                                   If an I/O error occurs while either sending a command to the server or receiving a reply from the
+     *                                                       server.
+     */
+    public func appendFile(remote : String,local : InputStream) : Bool{
+        return storeFile(FTPCmd.APPE, remote, local);
+    }
+
+    /**
+     * Returns an OutputStream through which data can be written to append to a file on the server with the given name. If the current file type is ASCII, the
+     * returned OutputStream will convert line separators in the file to the NETASCII format (i.e., you should not attempt to create a special OutputStream to
+     * do this). You must close the OutputStream when you finish writing to it. The OutputStream itself will take care of closing the parent data connection
+     * socket upon being closed.
+     * <p>
+     * <b>To finalize the file transfer you must call {@link #completePendingCommand completePendingCommand } and check its return value to verify success.</b>
+     * If this is not done, subsequent commands may behave unexpectedly.
+     *
+     * @param remote The name of the remote file.
+     * @return An OutputStream through which the remote file can be appended. If the data connection cannot be opened (e.g., the file does not exist), null is
+     *         returned (in which case you may check the reply code to determine the exact reason for failure).
+     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
+     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
+     *                                      independently as itself.
+     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     */
+    public func appendFileStream(remote : String) :?OutputStream {
+        return storeFileStream(FTPCmd.APPE, remote);
+    }
+
+    /**
+     * Change to the parent directory of the current working directory.
+     *
+     * @return True if successfully completed, false if not.
+     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
+     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
+     *                                      independently as itself.
+     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     */
+    public func  changeToParentDirectory() : Bool {
+        return FTPReply.isPositiveCompletion(cdup());
+    }
+
+    /**
+     * Change the current working directory of the FTP session.
+     *
+     * @param pathname The new current working directory.
+     * @return True if successfully completed, false if not.
+     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
+     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
+     *                                      independently as itself.
+     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     */
+    public func changeWorkingDirectory(pathname : String): Bool {
+        return FTPReply.isPositiveCompletion(cwd(pathname));
+    }
+
+    /**
+     * There are a few FTPClient methods that do not complete the entire sequence of FTP commands to complete a transaction. These commands require some action
+     * by the programmer after the reception of a positive intermediate command. After the programmer's code completes its actions, it must call this method to
+     * receive the completion reply from the server and verify the success of the entire transaction.
+     * <p>
+     * For example,
+     *
+     * <pre>
+     * InputStream input;
+     * OutputStream output;
+     * input  = new FileInputStream("foobaz.txt");
+     * output = ftp.storeFileStream("foobar.txt")
+     * if (!FTPReply.isPositiveIntermediate(ftp.getReplyCode())) {
+     *     input.close();
+     *     output.close();
+     *     ftp.logout();
+     *     ftp.disconnect();
+     *     System.err.println("File transfer failed.");
+     *     System.exit(1);
+     * }
+     * Util.copyStream(input, output);
+     * input.close();
+     * output.close();
+     * // Must call completePendingCommand() to finish command.
+     * if (!ftp.completePendingCommand()) {
+     *     ftp.logout();
+     *     ftp.disconnect();
+     *     System.err.println("File transfer failed.");
+     *     System.exit(1);
+     * }
+     * </pre>
+     *
+     * @return True if successfully completed, false if not.
+     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
+     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
+     *                                      independently as itself.
+     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     */
+    public func completePendingCommand() : Bool {
         return FTPReply.isPositiveCompletion(getReply());
     }
+
+    /**
+     * Implementation of the {@link Configurable Configurable} interface. In the case of this class, configuring merely makes the config object available for
+     * the factory methods that construct parsers.
+     *
+     * @param config {@link FTPClientConfig FTPClientConfig} object used to provide non-standard configurations to the parser.
+     * @since 1.4
+     */
+    public override func configure( config : FTPClientConfig) : Unit{
+        this.configuration = config;
+    }
+
 
     func createParser(parserKey: ?String): Unit {
         entryParser = DefaultFTPFileEntryParser()
@@ -2024,7 +2444,7 @@ public class FTPClient <: FTP {
     }
 
     private func storeFile(command: String, remote: ?String, local: InputStream): Bool {
-        return _storeFile(command, remote, local)
+        return _storeFile(command, remote.getOrThrow(), local)
     }
 
     /**
@@ -2048,8 +2468,8 @@ public class FTPClient <: FTP {
         return storeFile(FTPCmd.STOR, remote, local)
     }
 
-    private func storeFileStream(command: String, remote: ?String): OutputStream {
-        return _storeFileStream(command, remote)
+    private func storeFileStream(command: String, remote: ?String):? OutputStream {
+        return _storeFileStream(command, remote.getOrThrow())
     }
 
     /**
@@ -2069,7 +2489,7 @@ public class FTPClient <: FTP {
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func storeFileStream(remote: ?String): OutputStream {
+    public func storeFileStream(remote: ?String):? OutputStream {
         return storeFileStream(FTPCmd.STOR, remote)
     }
 
@@ -2130,7 +2550,7 @@ public class FTPClient <: FTP {
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func storeUniqueFileStream(): OutputStream {
+    public func storeUniqueFileStream():? OutputStream {
         return storeFileStream(FTPCmd.STOU, None)
     }
 
@@ -2151,7 +2571,7 @@ public class FTPClient <: FTP {
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func storeUniqueFileStream(remote: ?String): OutputStream {
+    public func storeUniqueFileStream(remote: ?String):? OutputStream {
         return storeFileStream(FTPCmd.STOU, remote)
     }
 
