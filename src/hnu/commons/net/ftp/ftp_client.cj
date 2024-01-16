@@ -1,7 +1,11 @@
 package hnu.commons.net.ftp
 
-import hnu.commons.net.util.closeQuietly
+import hnu.commons.net.io.closeQuietly
+import hnu.commons.net.io.copyStream
 import hnu.commons.net.util.NetConstants
+import hnu.commons.net.io.FromNetAsciiInputStream
+import hnu.commons.net.io.ToNetAsciiInputStream
+import hnu.commons.net.io.ToNetAsciiOutputStream
 from std import socket.StreamingSocket
 from std import socket.ServerSocket
 from std import socket.TcpServerSocket
@@ -17,7 +21,7 @@ from std import collection.Set
 from std import os.getEnv
 from std import random.Random
 
-public class FTPClient <: FTP & Configurable{
+public class FTPClient <: FTP & Configurable {
 
     //一个常数，表示FTP会话希望所有传输都发生在客户端（本地）和服务器之间，并且服务器应连接到客户端的数据端口以启动数据传输。
     //这是创建FTPClient实例时的默认数据连接模式。
@@ -87,7 +91,7 @@ public class FTPClient <: FTP & Configurable{
     // Key used to create the parser; necessary to ensure that the parser type is not ignored
     private var entryParserKey: String
 
-    private var configuration:? FTPClientConfig
+    private var configuration: ?FTPClientConfig
 
     // Listener used by store/retrieve methods to handle keepalive
     private var copyStreamListener: ?CopyStreamListener = None
@@ -105,7 +109,7 @@ public class FTPClient <: FTP & Configurable{
     /**
      * Enable or disable replacement of internal IP in passive mode. Default enabled using {code NatServerResolverImpl}.
      */
-    // private var passiveNatWorkaroundStrategy : HostnameResolver=  NatServerResolverImpl(this);
+    private var passiveNatWorkaroundStrategy: ?HostnameResolver = None
 
     /** Controls the automatic server encoding detection (only UTF-8 supported). */
     private var autodetectEncoding: Bool = false
@@ -164,10 +168,10 @@ public class FTPClient <: FTP & Configurable{
         autodetectEncoding = false
         configuration = FTPClientConfig()
         parserFactory = DefaultFTPFileEntryParserFactory()
+        passiveNatWorkaroundStrategy = NatServerResolverImpl(this)
     }
 
-
-    protected override func _connectAction_() : Unit{
+    protected override func _connectAction_(): Unit {
         _connectAction_(None);
     }
 
@@ -176,28 +180,26 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException on error
      * @since 3.4
      */
-   
-    protected override func _connectAction_(socketIsReader: ?InputStream) : Unit {
+    protected override func _connectAction_(socketIsReader: ?InputStream): Unit {
         super._connectAction_(socketIsReader); // sets up _input_ and _output_
         initDefaults();
         // must be after super._connectAction_(), because otherwise we get an
         // Exception claiming we're not connected
         if (autodetectEncoding) {
-            let oldReplyLines :  ArrayList<String>= ArrayList(_replyLines);
-            let oldReplyCode : Int64= _replyCode;
+            let oldReplyLines: ArrayList<String> = ArrayList(_replyLines);
+            let oldReplyCode: Int64 = _replyCode;
             if (hasFeature("UTF8") || hasFeature("UTF-8")) // UTF8 appears to be the default
             {
-                _controlInput_ = CRLFLineReader(_socket_.getOrThrow());
-                _controlOutput_ = StringWriter<OutputStream>(_socket_.getOrThrow());
+                _controlInput_ = CRLFLineReader(_socket_.getOrThrow())
+                _controlOutput_ = StringWriter<OutputStream>(_socket_.getOrThrow())
             }
             // restore the original reply (server greeting)
             _replyLines.clear();
             _replyLines.appendAll(oldReplyLines);
-            _replyCode = oldReplyCode;
-            _newReplyString = true;
+            _replyCode = oldReplyCode
+            _newReplyString = true
         }
     }
-
 
     /**
      * Establishes a data connection with the FTP server, returning a Socket for the connection if successful. If a restart offset has been set with
@@ -247,30 +249,32 @@ public class FTPClient <: FTP & Configurable{
         return socket
     }
 
+    protected func _parseExtendedPassiveModeReply(reply_src: String): Unit {
+        var reply: String = reply_src[(reply_src.indexOf("(").getOrThrow() + 1)..reply_src.indexOf(")").getOrThrow()].
+            trimAscii();
 
-    protected func _parseExtendedPassiveModeReply(reply_src : String) : Unit{
-        var reply : String =reply_src[(reply_src.indexOf("(").getOrThrow()+1)..reply_src.indexOf(")").getOrThrow()].trimAscii();
-
-        let delim1 : Char= Char(reply[0]);
-        let delim2 : Char= Char(reply[1]);
-        let delim3 : Char= Char(reply[2]);
-        let delim4 : Char= Char(reply[(reply.size-1)]);  //reply.charAt(reply.length() - 1)  //reply.size-1=reply.length() - 1
+        let delim1: Char = Char(reply[0]);
+        let delim2: Char = Char(reply[1]);
+        let delim3: Char = Char(reply[2]);
+        let delim4: Char = Char(reply[(reply.size - 1)]); //reply.charAt(reply.length() - 1)  //reply.size-1=reply.length() - 1
 
         if (delim1 != delim2 || delim2 != delim3 || delim3 != delim4) {
-            throw MalformedServerReplyException("Could not parse extended passive host information.\nServer Reply: " + reply);
+            throw MalformedServerReplyException(
+                "Could not parse extended passive host information.\nServer Reply: " + reply);
         }
 
-        let  port : UInt16;
+        let port: UInt16
         try {
-            var poor_string : String =reply[3..(reply.size-1)];
-            port = UInt16.tryParse(poor_string).getOrThrow();
-        } catch ( e : NumberFormatException) {
-            throw MalformedServerReplyException("Could not parse extended passive host information.\nServer Reply: " + reply);
+            var poor_string: String = reply[3..(reply.size - 1)];
+            port = UInt16.tryParse(poor_string).getOrThrow()
+        } catch (e: NumberFormatException) {
+            throw MalformedServerReplyException(
+                "Could not parse extended passive host information.\nServer Reply: " + reply);
         }
 
         // in EPSV mode, the passive host address is implicit
-        this.passiveHost = remoteAddress.hostAddress;
-        this.passivePort = port;
+        this.passiveHost = remoteAddress.hostAddress
+        this.passivePort = port
     }
 
     /**
@@ -306,7 +310,6 @@ public class FTPClient <: FTP & Configurable{
         }
     }
 
-
     /**
      * @param command the command to get
      * @param remote  the remote file name
@@ -315,41 +318,48 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException on error
      * @since 3.1
      */
-    protected func _retrieveFile(command : String, remote : String, local : OutputStream) : Bool{
-        let socket :? StreamingSocket = _openDataConnection_(command, remote);
+    protected func _retrieveFile(command: String, remote: String, local: OutputStream): Bool {
+        let socket: ?StreamingSocket = _openDataConnection_(command, remote);
 
         if (socket.isNone()) {
             return false;
         }
 
-        var input :? InputStream= None;
-        var csl :? CSL = None;
+        var input: ?InputStream = None;
+        var csl: ?CSL = None;
         try {
             try {
                 if (fileType == ASCII_FILE_TYPE) {
-                    input = FromNetASCIIInputStream(getBufferedInputStream(socket.getInputStream()));
+                    input = FromNetAsciiInputStream(getBufferedInputStream(socket.getOrThrow()))
                 } else {
-                    input = getBufferedInputStream(socket.getInputStream());
+                    input = getBufferedInputStream(socket.getOrThrow())
                 }
 
                 if (DurationUtils.isPositive(controlKeepAliveTimeout)) {
-                    csl = CSL(this, controlKeepAliveTimeout, controlKeepAliveReplyTimeout);
+                    csl = CSL(this, controlKeepAliveTimeout, controlKeepAliveReplyTimeout)
                 }
 
                 // Treat everything else as binary for now
-                Util.copyStream(input, local, getBufferSize(), CopyStreamEvent.UNKNOWN_STREAM_SIZE, mergeListeners(csl), false);
+                copyStream(
+                    input.getOrThrow(),
+                    local,
+                    getBufferSize(),
+                    CopyStreamEvent.UNKNOWN_STREAM_SIZE,
+                    mergeListeners(csl ?? None),
+                    false
+                );
             } finally {
-                Util.closeQuietly(input);
+                closeQuietly(input as Resource)
             }
             // Get the transfer response
             return completePendingCommand();
         } finally {
-            Util.closeQuietly(socket);
+            closeQuietly(socket);
             if (!csl.isNone()) {
-                cslDebug = csl.getOrThrow().cleanUp(); // fetch any outstanding keepalive replies
+                cslDebug = csl.getOrThrow().cleanUp() // fetch any outstanding keepalive replies
             }
         }
-    }    
+    }
 
     /**
      * @param command the command to send
@@ -358,14 +368,14 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException on error
      * @since 3.1
      */
-    protected func _retrieveFileStream(command :String , remote : String ) :? InputStream {
-        let socket :? StreamingSocket= _openDataConnection_(command, remote);
+    protected func _retrieveFileStream(command: String, remote: String): ?InputStream {
+        let socket: ?StreamingSocket = _openDataConnection_(command, remote);
 
         if (socket.isNone()) {
             return None;
         }
 
-        let input : InputStream;
+        let input: InputStream
         if (fileType == ASCII_FILE_TYPE) {
             // We buffer ascii transfers because the buffering has to
             // be interposed between FromNetASCIIOutputSream and the underlying
@@ -374,14 +384,14 @@ public class FTPClient <: FTP & Configurable{
             // programmer if possible. Programmers can decide on their
             // own if they want to wrap the SocketInputStream we return
             // for file types other than ASCII.
-            input =FromNetASCIIInputStream(getBufferedInputStream(socket.getInputStream()));
+            input = FromNetAsciiInputStream(getBufferedInputStream(socket.getOrThrow()))
         } else {
-            input = socket.getOrThrow().getInputStream();
+            input = socket.getOrThrow()
         }
-        return org.apache.commons.net.io.SocketInputStream(socket, input);
+        return input
     }
-   
-   /**
+
+    /**
      * @since 3.1
      * @param command the command to send
      * @param remote  the remote file name
@@ -389,45 +399,51 @@ public class FTPClient <: FTP & Configurable{
      * @return true if successful
      * @throws IOException on error
      */
-    protected func _storeFile(command : String, remote : String, local : InputStream) : Bool{
-        let socket :? StreamingSocket= _openDataConnection_(command, remote);
+    protected func _storeFile(command: String, remote: String, local: InputStream): Bool {
+        let socket: ?StreamingSocket = _openDataConnection_(command, remote);
 
         if (socket.isNone()) {
             return false;
         }
 
-        let output : OutputStream;
+        let output: OutputStream
 
         if (fileType == ASCII_FILE_TYPE) {
-            output = ToNetASCIIOutputStream(getBufferedOutputStream(socket.getOutputStream()));
+            output = ToNetAsciiOutputStream(getBufferedOutputStream(socket.getOrThrow()))
         } else {
-            output = getBufferedOutputStream(socket.getOutputStream());
+            output = getBufferedOutputStream(socket.getOrThrow())
         }
 
-        var csl :? CSL = None;
+        var csl: ?CSL = None;
         if (DurationUtils.isPositive(controlKeepAliveTimeout)) {
-            csl = CSL(this, controlKeepAliveTimeout, controlKeepAliveReplyTimeout);
+            csl = CSL(this, controlKeepAliveTimeout, controlKeepAliveReplyTimeout)
         }
 
         // Treat everything else as binary for now
         try {
-            Util.copyStream(local, output, getBufferSize(), CopyStreamEvent.UNKNOWN_STREAM_SIZE, mergeListeners(csl), false);
+            copyStream(
+                local,
+                output,
+                getBufferSize(),
+                CopyStreamEvent.UNKNOWN_STREAM_SIZE,
+                mergeListeners(csl ?? None),
+                false
+            );
             output.flush(); // ensure the file is fully written
             socket.getOrThrow().close(); // done writing the file
 
             // Get the transfer response
             return completePendingCommand();
-        } catch (e:IOException) {
-            Util.closeQuietly(output); // ignore close errors here
-            Util.closeQuietly(socket); // ignore close errors here
+        } catch (e: IOException) {
+            closeQuietly(output as Resource); // ignore close errors here
+            closeQuietly(socket); // ignore close errors here
             throw e;
         } finally {
             if (!csl.isNone()) {
-                cslDebug = csl.getOrThrow().cleanUp(); // fetch any outstanding keepalive replies
+                cslDebug = csl.getOrThrow().cleanUp() // fetch any outstanding keepalive replies
             }
         }
     }
-    
 
     /**
      * @param command the command to send
@@ -436,14 +452,14 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException on error
      * @since 3.1
      */
-    protected func _storeFileStream(command : String, remote : String) :? OutputStream{
-        let socket :? StreamingSocket = _openDataConnection_(command, remote);
+    protected func _storeFileStream(command: String, remote: String): ?OutputStream {
+        let socket: ?StreamingSocket = _openDataConnection_(command, remote);
 
         if (socket.isNone()) {
             return None;
         }
 
-        let output : OutputStream;
+        let output: OutputStream
         if (fileType == ASCII_FILE_TYPE) {
             // We buffer ascii transfers because the buffering has to
             // be interposed between ToNetASCIIOutputSream and the underlying
@@ -452,14 +468,13 @@ public class FTPClient <: FTP & Configurable{
             // programmer if possible. Programmers can decide on their
             // own if they want to wrap the SocketOutputStream we return
             // for file types other than ASCII.
-            output = ToNetASCIIOutputStream(getBufferedOutputStream(socket.getOutputStream()));
+            output = ToNetAsciiOutputStream(getBufferedOutputStream(socket.getOrThrow()))
         } else {
-            output = socket.getOutputStream();
+            output = socket.getOrThrow()
         }
-        return SocketOutputStream(socket, output);
+        return output
     }
 
-    
     /**
      * Abort a transfer in progress.
      *
@@ -469,7 +484,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func abort() : Bool{
+    public func abort(): Bool {
         return FTPReply.isPositiveCompletion(abor());
     }
 
@@ -483,7 +498,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func allocate(bytes : Int32) : Bool{
+    public func allocate(bytes: Int32): Bool {
         return FTPReply.isPositiveCompletion(allo(bytes));
     }
 
@@ -498,7 +513,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func allocate(bytes : Int32, recordSize : Int32) : Bool {
+    public func allocate(bytes: Int32, recordSize: Int32): Bool {
         return FTPReply.isPositiveCompletion(allo(bytes, recordSize));
     }
 
@@ -512,7 +527,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func allocate(bytes : Int64) : Bool{
+    public func allocate(bytes: Int64): Bool {
         return FTPReply.isPositiveCompletion(allo(bytes));
     }
 
@@ -527,7 +542,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func allocate(bytes : Int64, recordSize : Int32) : Bool{
+    public func allocate(bytes: Int64, recordSize: Int32): Bool {
         return FTPReply.isPositiveCompletion(allo(bytes, recordSize));
     }
 
@@ -548,7 +563,7 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException                                   If an I/O error occurs while either sending a command to the server or receiving a reply from the
      *                                                       server.
      */
-    public func appendFile(remote : String,local : InputStream) : Bool{
+    public func appendFile(remote: String, local: InputStream): Bool {
         return storeFile(FTPCmd.APPE, remote, local);
     }
 
@@ -569,7 +584,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func appendFileStream(remote : String) :?OutputStream {
+    public func appendFileStream(remote: String): ?OutputStream {
         return storeFileStream(FTPCmd.APPE, remote);
     }
 
@@ -582,7 +597,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func  changeToParentDirectory() : Bool {
+    public func changeToParentDirectory(): Bool {
         return FTPReply.isPositiveCompletion(cdup());
     }
 
@@ -596,7 +611,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func changeWorkingDirectory(pathname : String): Bool {
+    public func changeWorkingDirectory(pathname: String): Bool {
         return FTPReply.isPositiveCompletion(cwd(pathname));
     }
 
@@ -638,7 +653,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func completePendingCommand() : Bool {
+    public func completePendingCommand(): Bool {
         return FTPReply.isPositiveCompletion(getReply());
     }
 
@@ -649,13 +664,50 @@ public class FTPClient <: FTP & Configurable{
      * @param config {@link FTPClientConfig FTPClientConfig} object used to provide non-standard configurations to the parser.
      * @since 1.4
      */
-    public override func configure( config : FTPClientConfig) : Unit{
-        this.configuration = config;
+    public override func configure(config: FTPClientConfig): Unit {
+        this.configuration = config
     }
 
-
+    // package access for test purposes
     func createParser(parserKey: ?String): Unit {
-        entryParser = DefaultFTPFileEntryParser()
+        // We cache the value to avoid creation of a new object every
+        // time a file listing is generated.
+        // Note: we don't check against a null parserKey (NET-544)
+        if (entryParser.isNone() || parserKey.isNone() && !(entryParserKey == parserKey.getOrThrow())) {
+            if (!parserKey.isNone()) {
+                // if a parser key was supplied in the parameters,
+                // use that to create the parser
+                entryParser = parserFactory.createFileEntryParser(parserKey.getOrThrow())
+                entryParserKey = parserKey.getOrThrow()
+            } else // if no parserKey was supplied, check for a configuration
+                                // in the params, and if it has a non-empty system type, use that.
+                                if (!configuration.isNone() && configuration.getOrThrow().getServerSystemKey().size > 0) {
+                entryParser = parserFactory.createFileEntryParser(configuration.getOrThrow())
+                entryParserKey = configuration.getOrThrow().getServerSystemKey()
+            } else {
+                // if a parserKey hasn't been supplied, and a configuration
+                // hasn't been supplied, and the override property is not set
+                // then autodetect by calling
+                // the SYST command and use that to choose the parser.
+                var systemType = getSystemType() // cannot be null
+
+                // let _override_: ?Properties = getOverrideProperties();
+                // if (!_override_.isNone()) {
+                //     let newType: ?String = _override_.getProperty(systemType);
+                //     if (!newType.isNone()) {
+                //         systemType = newType
+                //     }
+                // }
+
+                if (!configuration.isNone()) { // system type must have been empty above
+                    entryParser = parserFactory.createFileEntryParser(
+                        FTPClientConfig(systemType, configuration.getOrThrow()))
+                } else {
+                    entryParser = parserFactory.createFileEntryParser(systemType)
+                }
+                entryParserKey = systemType
+            }
+        }
     }
 
     /**
@@ -1527,18 +1579,16 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func listNames(pathname: ?String): ?Array<String>{
+    public func listNames(pathname: ?String): ?Array<String> {
         let results = ArrayList<String>()
         let socket = _openDataConnection_(FTPCmd.NLST, getListArguments(pathname))
 
         if (socket.isNone()) {
             return None
         }
-        
+
         try (_socket = socket.getOrThrow()) {
-
             try (reader = StringReader(_socket)) {
-
                 while (let Some(line) <- reader.readln()) {
                     results.append(line)
                 }
@@ -1563,8 +1613,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func login(User: String, password: String):Bool {
-
+    public func login(User: String, password: String): Bool {
         user(User)
 
         if (FTPReply.isPositiveCompletion(_replyCode)) {
@@ -1593,7 +1642,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func login(User: String, password: String, account: String):Bool {
+    public func login(User: String, password: String, account: String): Bool {
         user(User)
 
         if (FTPReply.isPositiveCompletion(_replyCode)) {
@@ -1630,7 +1679,7 @@ public class FTPClient <: FTP & Configurable{
     public func logout(): Bool {
         return FTPReply.isPositiveCompletion(quit())
     }
- 
+
     /**
      * Creates a new subdirectory on the FTP server in the current directory (if a relative pathname is given) or where specified (if an absolute pathname is
      * given).
@@ -1644,7 +1693,7 @@ public class FTPClient <: FTP & Configurable{
      */
     public func makeDirectory(pathname: String): Bool {
         return FTPReply.isPositiveCompletion(mkd(pathname))
-    } 
+    }
 
     /**
      * Issue the FTP MDTM command (not supported by all servers) to retrieve the last modification time of a file. The modification string should be in the ISO
@@ -1655,13 +1704,13 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException if an I/O error occurs.
      * @since 3.8.0
      */
-    public func mdtmCalendar(pathname: String): ?DateTime{
+    public func mdtmCalendar(pathname: String): ?DateTime {
         let modificationTime: ?String = getModificationTime(pathname)
         if (modificationTime.isSome()) {
-            return MLSxEntryParser.parseGMTdateTime(modificationTime)
+            return MLSxEntryParser.parseGMTdateTime(modificationTime.getOrThrow())
         }
         return None
-    }   
+    }
 
     /**
      * Issue the FTP MDTM command (not supported by all servers) to retrieve the last modification time of a file. The modification string should be in the ISO
@@ -1675,10 +1724,10 @@ public class FTPClient <: FTP & Configurable{
     public func mdtmFile(pathname: String): ?FTPFile {
         let modificationTime: ?String = getModificationTime(pathname);
         if (modificationTime.isSome()) {
-            let file = FTPFile() 
+            let file = FTPFile()
             file.setName(pathname)
             file.setRawListing(modificationTime.getOrThrow())
-            file.setTimestamp(MLSxEntryParser.parseGMTdateTime(modificationTime))
+            file.setTimestamp(MLSxEntryParser.parseGMTdateTime(modificationTime.getOrThrow()))
             return file
         }
         return None
@@ -1693,13 +1742,14 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException if an I/O error occurs.
      * @since 3.9.0
      */
-    public func mdtmInstant(pathname: String): ?DateTime {
-        let modificationTime: ?String = getModificationTime(pathname)
-        if (modificationTime.isSome()) {
-            return MLSxEntryParser.parseGmtInstant(modificationTime)
-        }
-        return None
-    }
+    // public func mdtmInstant(pathname: String): ?DateTime {
+    //     let modificationTime: ?String = getModificationTime(pathname)
+    //     if (modificationTime.isSome()) {
+    //         return MLSxEntryParser.parseGmtInstant(modificationTime)
+    //     }
+    //     return None
+    // }
+
     /**
      * Merge two copystream listeners, either or both of which may be null.
      *
@@ -1753,8 +1803,8 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException on error
      * @since 3.0
      */
-    public func mlistDir(pathname: ?String, filter: FTPFileFilter) : Array<FTPFile> {
-        return initiateMListParsing(pathname).getFiles(filter)
+    public func mlistDir(pathname: ?String, filter: (?FTPFile) -> Bool): Array<FTPFile> {
+        return initiateMListParsing(pathname).getFiles(filter) |> map {f: ?FTPFile => f.getOrThrow()} |> collectArray
     }
 
     /**
@@ -1765,7 +1815,7 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException on error
      * @since 3.0
      */
-    public func mlistFile(pathname: String) : ?FTPFile {
+    public func mlistFile(pathname: String): ?FTPFile {
         let success: Bool = FTPReply.isPositiveCompletion(sendCommand(FTPCmd.MLST, pathname))
         if (success) {
             var reply: String = getReplyString(1).getOrThrow()
@@ -1781,7 +1831,7 @@ public class FTPClient <: FTP & Configurable{
                 throw MalformedServerReplyException("Invalid server reply (MLST): '" + reply + "'")
             }
             // some FTP server reply contains more than one space before fact(s)
-            let entry: String = reply.trimAsciiLeft()             // skip leading space for parser
+            let entry: String = reply.trimAsciiLeft() // skip leading space for parser
             return MLSxEntryParser.parseEntry(entry)
         }
         return None
@@ -1817,8 +1867,8 @@ public class FTPClient <: FTP & Configurable{
     public func reinitialize(): Bool {
         rein()
 
-        if (FTPReply.isPositiveCompletion(_replyCode) || FTPReply.isPositivePreliminary(_replyCode) && FTPReply.isPositiveCompletion(getReply())) {
-
+        if (FTPReply.isPositiveCompletion(_replyCode) || FTPReply.isPositivePreliminary(_replyCode) &&
+            FTPReply.isPositiveCompletion(getReply())) {
             initDefaults()
 
             return true
@@ -1841,7 +1891,8 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
     public func remoteAppend(fileName: String): Bool {
-        if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode == PASSIVE_REMOTE_DATA_CONNECTION_MODE) {
+        if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode ==
+            PASSIVE_REMOTE_DATA_CONNECTION_MODE) {
             return FTPReply.isPositivePreliminary(appe(fileName))
         }
         return false
@@ -1858,7 +1909,8 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
     public func remoteRetrieve(fileName: String): Bool {
-        if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode == PASSIVE_REMOTE_DATA_CONNECTION_MODE) {
+        if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode ==
+            PASSIVE_REMOTE_DATA_CONNECTION_MODE) {
             return FTPReply.isPositivePreliminary(retr(fileName))
         }
         return false
@@ -1876,7 +1928,8 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
     public func remoteStore(fileName: String): Bool {
-        if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode == PASSIVE_REMOTE_DATA_CONNECTION_MODE) {
+        if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode ==
+            PASSIVE_REMOTE_DATA_CONNECTION_MODE) {
             return FTPReply.isPositivePreliminary(stor(fileName))
         }
         return false
@@ -1894,7 +1947,8 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
     public func remoteStoreUnique(): Bool {
-        if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode == PASSIVE_REMOTE_DATA_CONNECTION_MODE) {
+        if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode ==
+            PASSIVE_REMOTE_DATA_CONNECTION_MODE) {
             return FTPReply.isPositivePreliminary(stou())
         }
         return false
@@ -1912,7 +1966,8 @@ public class FTPClient <: FTP & Configurable{
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
     public func remoteStoreUnique(fileName: String): Bool {
-        if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode == PASSIVE_REMOTE_DATA_CONNECTION_MODE) {
+        if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode ==
+            PASSIVE_REMOTE_DATA_CONNECTION_MODE) {
             return FTPReply.isPositivePreliminary(stou(fileName))
         }
         return false
@@ -1988,7 +2043,7 @@ public class FTPClient <: FTP & Configurable{
      *                                                       server.
      */
     public func retrieveFile(remote: String, local: OutputStream): Bool {
-        return _retrieveFile(FTPCmd.RETR.getCommand(), remote, local)
+        return _retrieveFile(FTPCmd.RETR, remote, local)
     }
 
     /**
@@ -2009,8 +2064,8 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func retrieveFileStream(remote: String): InputStream {
-        return _retrieveFileStream(FTPCmd.RETR.getCommand(), remote)
+    public func retrieveFileStream(remote: String): ?InputStream {
+        return _retrieveFileStream(FTPCmd.RETR, remote)
     }
 
     /**
@@ -2036,7 +2091,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func sendSiteCommand(arguments: String): Bool{
+    public func sendSiteCommand(arguments: String): Bool {
         return FTPReply.isPositiveCompletion(site(arguments))
     }
 
@@ -2101,11 +2156,11 @@ public class FTPClient <: FTP & Configurable{
      * @param timeoutMillis number of milliseconds to wait (defaults to 1,000).
      * @since 3.0
      * @see #setControlKeepAliveTimeout(long)
-    @Deprecated
-    public func setControlKeepAliveReplyTimeout(timeoutMillis: Int64): Unit {
+       @Deprecated
+       public func setControlKeepAliveReplyTimeout(timeoutMillis: Int64): Unit {
         controlKeepAliveReplyTimeout = Duration.ofMillis(timeoutMillis)
-    }
-    */
+       }
+     */
 
     /**
      * Sets the duration to wait between sending control connection keepalive messages when processing file upload or download.
@@ -2131,11 +2186,11 @@ public class FTPClient <: FTP & Configurable{
      * @param controlIdleSeconds the wait in seconds between keepalive messages. Zero (or less) disables.
      * @since 3.0
      * @see #setControlKeepAliveReplyTimeout(int)
-    @Deprecated
-    public func setControlKeepAliveTimeout(controlIdleSeconds: Long): Unit {
+       @Deprecated
+       public func setControlKeepAliveTimeout(controlIdleSeconds: Long): Unit {
         controlKeepAliveTimeout = Duration.ofSeconds(controlIdleSeconds)
-    }
-    */
+       }
+     */
 
     /**
      * Sets the listener to be used when performing store/retrieve operations. The default value (if not set) is {@code null}.
@@ -2169,12 +2224,11 @@ public class FTPClient <: FTP & Configurable{
      *
      * @deprecated Use {@link #setDataTimeout(Duration)}.
      * @param timeoutMillis The default timeout in milliseconds that is used when opening a data connection socket. The value 0 means an infinite timeout.
-    @Deprecated
-    public func setDataTimeout(timeoutMillis: Int64): Unit {
+       @Deprecated
+       public func setDataTimeout(timeoutMillis: Int64): Unit {
         dataTimeout = Duration.ofMillis(timeoutMillis)
-    }
+       }
      */
-    
 
     /**
      * Sets the file structure. The default structure is <code> FTP.FILE_STRUCTURE </code> if this method is never called or if a connect method is called.
@@ -2290,7 +2344,7 @@ public class FTPClient <: FTP & Configurable{
      * @since 2.0
      */
     public func setListHiddenFiles(listHiddenFiles: Bool): Unit {
-        this.listHiddenFiles = listHiddenFiles;
+        this.listHiddenFiles = listHiddenFiles
     }
 
     /**
@@ -2352,11 +2406,11 @@ public class FTPClient <: FTP & Configurable{
      *
      * @deprecated (3.6) use {@link #setPassiveNatWorkaroundStrategy(HostnameResolver)} instead
      * @param enabled true to enable replacing internal IP's in passive mode.
-    @Deprecated
-    public func setPassiveNatWorkaround(enabled: Bool): Unit {
+       @Deprecated
+       public func setPassiveNatWorkaround(enabled: Bool): Unit {
         this.passiveNatWorkaroundStrategy = enabled ? new NatServerResolverImpl(this) : null
-    }
-    */
+       }
+     */
 
     /**
      * Sets the workaround strategy to replace the PASV mode reply addresses. This gets around the problem that some NAT boxes may change the reply.
@@ -2468,7 +2522,7 @@ public class FTPClient <: FTP & Configurable{
         return storeFile(FTPCmd.STOR, remote, local)
     }
 
-    private func storeFileStream(command: String, remote: ?String):? OutputStream {
+    private func storeFileStream(command: String, remote: ?String): ?OutputStream {
         return _storeFileStream(command, remote.getOrThrow())
     }
 
@@ -2489,7 +2543,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func storeFileStream(remote: ?String):? OutputStream {
+    public func storeFileStream(remote: ?String): ?OutputStream {
         return storeFileStream(FTPCmd.STOR, remote)
     }
 
@@ -2550,7 +2604,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func storeUniqueFileStream():? OutputStream {
+    public func storeUniqueFileStream(): ?OutputStream {
         return storeFileStream(FTPCmd.STOU, None)
     }
 
@@ -2571,7 +2625,7 @@ public class FTPClient <: FTP & Configurable{
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func storeUniqueFileStream(remote: ?String):? OutputStream {
+    public func storeUniqueFileStream(remote: ?String): ?OutputStream {
         return storeFileStream(FTPCmd.STOU, remote)
     }
 
@@ -2588,6 +2642,4 @@ public class FTPClient <: FTP & Configurable{
     public func structureMount(pathname: String): Bool {
         return FTPReply.isPositiveCompletion(smnt(pathname))
     }
-
-
 }

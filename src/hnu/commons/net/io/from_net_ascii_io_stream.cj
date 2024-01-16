@@ -78,7 +78,7 @@ public class FromNetAsciiInputStream<T> <: InputStream where T <: InputStream {
 public class FromNetAsciiOutputStream<T> <: OutputStream where T <: OutputStream {
     private let out: T
 
-    private var lastWasCr: Bool
+    var lastWasCr: Bool
 
     prop resource: T {
         get() {
@@ -140,6 +140,10 @@ extend FromNetAsciiOutputStream<T> <: Resource where T <: Resource {
     }
 
     public func close(): Unit {
+        if (!NO_CONVERESION && lastWasCr) {
+            lastWasCr = false
+            resource.write([b'\r'])
+        }
         resource.close()
     }
 }

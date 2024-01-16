@@ -65,9 +65,9 @@ public class FTPClientConfig {
     public static let SYST_MACOS_PETER = "MACOS PETER"; // NET-436
 
     private let serverSystemKey: String
-    private var defaultDateFormatStr: String = ""
+    private var defaultDateFormatStr: ?String = None
 
-    private var recentDateFormatStr: String = ""
+    private var recentDateFormatStr: ?String = None
 
     private var lenientFutureDates = true; // NET-407
 
@@ -75,7 +75,7 @@ public class FTPClientConfig {
 
     private var shortMonthNames: String = ""
 
-    private var serverTimeZoneId: String = ""
+    private var serverTimeZoneId: ?String = None
 
     private var saveUnparseableEntries: Bool = false
 
@@ -132,7 +132,7 @@ public class FTPClientConfig {
      * @param defaultDateFormatStr See {@link #setDefaultDateFormatStr(String) defaultDateFormatStr}
      * @param recentDateFormatStr  See {@link #setRecentDateFormatStr(String) recentDateFormatStr}
      */
-    public init(systemKey: String, defaultDateFormatStr: String, recentDateFormatStr: String) {
+    public init(systemKey: String, defaultDateFormatStr: String, recentDateFormatStr: ?String) {
         this(systemKey)
         this.defaultDateFormatStr = defaultDateFormatStr
         this.recentDateFormatStr = recentDateFormatStr
@@ -151,7 +151,7 @@ public class FTPClientConfig {
     public init(
         systemKey: String,
         defaultDateFormatStr: String,
-        recentDateFormatStr: String,
+        recentDateFormatStr: ?String,
         serverLanguageCode: String,
         shortMonthNames: String,
         serverTimeZoneId: String
@@ -179,7 +179,7 @@ public class FTPClientConfig {
     public init(
         systemKey: String,
         defaultDateFormatStr: String,
-        recentDateFormatStr: String,
+        recentDateFormatStr: ?String,
         serverLanguageCode: String,
         shortMonthNames: String,
         serverTimeZoneId: String,
@@ -289,7 +289,7 @@ public class FTPClientConfig {
      *
      * @param defaultDateFormatStr The defaultDateFormatStr to set.
      */
-    public func setDefaultDateFormatStr(defaultDateFormatStr: String): Unit {
+    public func setDefaultDateFormatStr(defaultDateFormatStr: ?String): Unit {
         this.defaultDateFormatStr = defaultDateFormatStr
     }
 
@@ -326,7 +326,7 @@ public class FTPClientConfig {
      *
      * @param recentDateFormatStr The recentDateFormatStr to set.
      */
-    public func setRecentDateFormatStr(ecentDateFormatStr: String): Unit {
+    public func setRecentDateFormatStr(ecentDateFormatStr: ?String): Unit {
         this.recentDateFormatStr = recentDateFormatStr
     }
 

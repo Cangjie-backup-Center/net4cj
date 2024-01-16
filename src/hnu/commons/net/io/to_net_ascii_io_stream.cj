@@ -89,7 +89,7 @@ public class ToNetAsciiOutputStream<T> <: OutputStream where T <: OutputStream {
                 out.write([b'\r'])
             case b'\n' =>
                 if (!lastWasCr) {
-                    out.write([b'\r', b'\n'])
+                    out.write(b"\r\n")
                 } else {
                     out.write([b'\n'])
                 }
@@ -107,10 +107,6 @@ public class ToNetAsciiOutputStream<T> <: OutputStream where T <: OutputStream {
     }
 
     public override func flush() {
-        if (lastWasCr) {
-            lastWasCr = false
-            out.write([b'\r'])
-        }
         out.flush()
     }
 }
