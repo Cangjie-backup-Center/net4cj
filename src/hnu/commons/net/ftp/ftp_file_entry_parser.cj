@@ -56,7 +56,7 @@ public abstract class FTPFileEntryParserImpl <: FTPFileEntryParser {
      *
      * @return Original list as processed by this method.
      */
-    public override func preParse(original: ArrayList<String>): ArrayList<String> {
+    public open override func preParse(original: ArrayList<String>): ArrayList<String> {
         return original
     }
 
