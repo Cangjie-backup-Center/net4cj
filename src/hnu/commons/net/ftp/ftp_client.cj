@@ -155,6 +155,8 @@ public class FTPClient <: FTP & Configurable {
 
     public init() {
         initDefaults()
+        passiveNatWorkaroundStrategy=NatServerResolverImpl(this)
+        
     }
 
     protected override func _connectAction_(): Unit {
