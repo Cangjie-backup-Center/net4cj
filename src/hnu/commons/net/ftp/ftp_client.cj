@@ -1,8 +1,9 @@
 package hnu.commons.net.ftp
 
+import hnu.commons.net.util.NetConstants
+import hnu.commons.net.io.CopyStreamAdapter
 import hnu.commons.net.io.closeQuietly
 import hnu.commons.net.io.copyStream
-import hnu.commons.net.util.NetConstants
 import hnu.commons.net.io.FromNetAsciiInputStream
 import hnu.commons.net.io.ToNetAsciiInputStream
 import hnu.commons.net.io.ToNetAsciiOutputStream
@@ -10,6 +11,7 @@ from std import socket.StreamingSocket
 from std import socket.ServerSocket
 from std import socket.TcpServerSocket
 from std import socket.TcpSocket
+from std import socket.UnixSocket
 from std import regex.Regex
 from std import convert.Parsable
 from std import io.StringReader
@@ -43,8 +45,8 @@ public class FTPClient <: FTP & Configurable {
 
     private static let PARMS_PAT = Regex("(\\d{1,3},\\d{1,3},\\d{1,3},\\d{1,3}),(\\d{1,3}),(\\d{1,3})")
 
-    private var dataConnectionMode: Int64
-    private var dataTimeout: Duration
+    private var dataConnectionMode: Int64 = ACTIVE_LOCAL_DATA_CONNECTION_MODE
+    private var dataTimeout: ?Duration = None
     private var passiveHost = ""
     private var passivePort: UInt16 = 0
     private var activeMinPort: UInt16 = 0
@@ -60,17 +62,17 @@ public class FTPClient <: FTP & Configurable {
     /** The address to bind to on passive connections, if necessary. */
     private var passiveLocalHost: ?String = None
 
-    private var fileType: Int64
+    private var fileType: Int64 = FTP.ASCII_FILE_TYPE
 
-    private var fileFormat: Int64 // fields are written, but currently not read
-    private var fileStructure: Int64 // field is written, but currently not read
-    private var fileTransferMode: Int64 // field is written, but currently not read
+    private var fileFormat: Int64 = FTP.NON_PRINT_TEXT_FORMAT
+    private var fileStructure: Int64 = FTP.FILE_STRUCTURE
+    private var fileTransferMode: Int64 = FTP.STREAM_TRANSFER_MODE
 
     private var remoteVerificationEnabled: Bool = false
 
     private var restartOffset: Int64 = 0
 
-    private var parserFactory: FTPFileEntryParserFactory
+    private var parserFactory: FTPFileEntryParserFactory = DefaultFTPFileEntryParserFactory()
 
     private var sendDataSocketBufferSize: Int64 = 0
 
@@ -89,9 +91,9 @@ public class FTPClient <: FTP & Configurable {
     private var entryParser: ?FTPFileEntryParser = None
 
     // Key used to create the parser; necessary to ensure that the parser type is not ignored
-    private var entryParserKey: String
+    private var entryParserKey: String = ""
 
-    private var configuration: ?FTPClientConfig
+    private var configuration: ?FTPClientConfig = None
 
     // Listener used by store/retrieve methods to handle keepalive
     private var copyStreamListener: ?CopyStreamListener = None
@@ -152,23 +154,7 @@ public class FTPClient <: FTP & Configurable {
     }
 
     public init() {
-        dataConnectionMode = PASSIVE_LOCAL_DATA_CONNECTION_MODE
-        dataTimeout = Duration.Zero
-        activeMinPort = 0
-        activeMaxPort = 0
-        fileType = FTP.ASCII_FILE_TYPE
-        fileStructure = FTP.FILE_STRUCTURE
-        fileFormat = FTP.NON_PRINT_TEXT_FORMAT
-        fileTransferMode = FTP.STREAM_TRANSFER_MODE
-        restartOffset = 0
-        systemName = ""
-        entryParser = None
-        entryParserKey = ""
-        featuresMap = None
-        autodetectEncoding = false
-        configuration = FTPClientConfig()
-        parserFactory = DefaultFTPFileEntryParserFactory()
-        passiveNatWorkaroundStrategy = NatServerResolverImpl(this)
+        initDefaults()
     }
 
     protected override func _connectAction_(): Unit {
@@ -215,28 +201,98 @@ public class FTPClient <: FTP & Configurable {
      */
     protected func _openDataConnection_(command: String, arg: ?String): ?StreamingSocket {
         var socket: ?StreamingSocket = None
+        let isIPv6 = super.remoteAddress.kind == SocketAddressKind.IPv6
+
         if (dataConnectionMode == ACTIVE_LOCAL_DATA_CONNECTION_MODE) {
             try (server = TcpServerSocket(bindAt: 0)) { // TODO 解构server socket的创建
                 server.bind()
 
-                if (!FTPReply.isPositiveCompletion(port(SocketAddress(getReportHostAddress(), server.localAddress.port))
-                )) {
+                let address = SocketAddress(getReportHostAddress(), server.localAddress.port)
+
+                if (isIPv6) {
+                    if (!FTPReply.isPositiveCompletion(eprt(address))) {
+                        return None
+                    }
+                } else if (!FTPReply.isPositiveCompletion(port(address))) {
+                    return None
+                }
+
+                if (restartOffset > 0 && !restart(restartOffset)) {
                     return None
                 }
 
                 if (!FTPReply.isPositivePreliminary(sendCommand(command, arg))) {
                     return None
                 }
-                // TODO 参数验证和设置
-                socket = server.accept()
+
+                socket = server.accept(timeout: dataTimeout)
+                socket.getOrThrow().readTimeout = dataTimeout
+
+                match (socket) {
+                    case Some(socket: TcpSocket) =>
+                        if (receiveDataSocketBufferSize > 0) {
+                            socket.receiveBufferSize = receiveDataSocketBufferSize
+                        }
+                        if (sendDataSocketBufferSize > 0) {
+                            socket.sendBufferSize = sendDataSocketBufferSize
+                        }
+                    case Some(socket: UnixSocket) =>
+                        if (receiveDataSocketBufferSize > 0) {
+                            socket.receiveBufferSize = receiveDataSocketBufferSize
+                        }
+                        if (sendDataSocketBufferSize > 0) {
+                            socket.sendBufferSize = sendDataSocketBufferSize
+                        }
+                    case _ => ()
+                }
             }
         } else if (dataConnectionMode == PASSIVE_LOCAL_DATA_CONNECTION_MODE) {
-            if (pasv() != FTPReply.ENTERING_PASSIVE_MODE) {
+            let attemptEPSV = isUseEPSVwithIPv4() || isIPv6
+            if (attemptEPSV && epsv() == FTPReply.ENTERING_EPSV_MODE) {
+                _parseExtendedPassiveModeReply(_replyLines[0])
+            } else {
+                if (isIPv6) {
+                    return None // Must use EPSV for IPV6
+                }
+
+                // If EPSV failed on IPV4, revert to PASV
+                if (pasv() != FTPReply.ENTERING_PASSIVE_MODE) {
+                    return None
+                }
+                _parsePassiveModeReply(_replyLines[0])
+            }
+
+            socket = super._socketFactory_.createSocket(
+                SocketAddress(passiveHost, passivePort),
+                localAddress: if (let Some(local) <- passiveLocalHost) {
+                    SocketAddress(local, 0)
+                } else {
+                    None
+                }
+            )
+            match (socket) {
+                case Some(socket: TcpSocket) =>
+                    if (receiveDataSocketBufferSize > 0) {
+                        socket.receiveBufferSize = receiveDataSocketBufferSize
+                    }
+                    if (sendDataSocketBufferSize > 0) {
+                        socket.sendBufferSize = sendDataSocketBufferSize
+                    }
+                    socket.connect(timeout: connectTimeout)
+                case Some(socket: UnixSocket) =>
+                    if (receiveDataSocketBufferSize > 0) {
+                        socket.receiveBufferSize = receiveDataSocketBufferSize
+                    }
+                    if (sendDataSocketBufferSize > 0) {
+                        socket.sendBufferSize = sendDataSocketBufferSize
+                    }
+                    socket.connect(timeout: connectTimeout)
+                case _ => ()
+            }
+
+            if (restartOffset > 0 && !restart(restartOffset)) {
                 return None
             }
-            _parsePassiveModeReply(_replyLines.get(0).getOrThrow())
-            socket = super._socketFactory_.createSocket(SocketAddress(passiveHost, passivePort))
-            (socket.getOrThrow() as TcpSocket).getOrThrow().connect()
 
             if (!FTPReply.isPositivePreliminary(sendCommand(command, arg))) {
                 socket.getOrThrow().close();
@@ -244,6 +300,21 @@ public class FTPClient <: FTP & Configurable {
             }
         } else {
             return None
+        }
+
+        match (socket) {
+            case Some(socket) => if (remoteVerificationEnabled && !verifyRemote(socket)) {
+                // Grab the host before we close the socket to avoid NET-663
+                let socketHost = socket.remoteAddress
+
+                socket.close()
+
+                throw IOException(
+                    "Host attempting data connection " + socketHost.hostAddress + " is not same as server " + super.
+                        remoteAddress.hostAddress
+                )
+            }
+            case None => return None
         }
 
         return socket
@@ -302,6 +373,7 @@ public class FTPClient <: FTP & Configurable {
             } catch (e: IllegalArgumentException) {
                 throw MalformedServerReplyException("Could not parse passive host information.\nServer Reply: ${reply}")
             }
+            // TODO Replacing PASV mode reply address
 
             this.passiveHost = pasvHost
             this.passivePort = pasvPort
@@ -325,35 +397,32 @@ public class FTPClient <: FTP & Configurable {
             return false;
         }
 
-        var input: ?InputStream = None;
+        let input: InputStream
+        if (fileType == ASCII_FILE_TYPE) {
+            input = FromNetAsciiInputStream(getBufferedInputStream(socket.getOrThrow()))
+        } else {
+            input = getBufferedInputStream(socket.getOrThrow())
+        }
+
         var csl: ?CSL = None;
+        if (DurationUtils.isPositive(controlKeepAliveTimeout)) {
+            csl = CSL(this, controlKeepAliveTimeout, controlKeepAliveReplyTimeout)
+        }
+
         try {
-            try {
-                if (fileType == ASCII_FILE_TYPE) {
-                    input = FromNetAsciiInputStream(getBufferedInputStream(socket.getOrThrow()))
-                } else {
-                    input = getBufferedInputStream(socket.getOrThrow())
-                }
-
-                if (DurationUtils.isPositive(controlKeepAliveTimeout)) {
-                    csl = CSL(this, controlKeepAliveTimeout, controlKeepAliveReplyTimeout)
-                }
-
-                // Treat everything else as binary for now
-                copyStream(
-                    input.getOrThrow(),
-                    local,
-                    getBufferSize(),
-                    CopyStreamEvent.UNKNOWN_STREAM_SIZE,
-                    mergeListeners(csl ?? None),
-                    false
-                );
-            } finally {
-                closeQuietly(input as Resource)
-            }
+            // Treat everything else as binary for now
+            copyStream(
+                input,
+                local,
+                getBufferSize(),
+                CopyStreamEvent.UNKNOWN_STREAM_SIZE,
+                mergeListeners(csl ?? None),
+                false
+            );
             // Get the transfer response
             return completePendingCommand();
         } finally {
+            closeQuietly(input as Resource)
             closeQuietly(socket);
             if (!csl.isNone()) {
                 cslDebug = csl.getOrThrow().cleanUp() // fetch any outstanding keepalive replies
@@ -673,7 +742,7 @@ public class FTPClient <: FTP & Configurable {
         // We cache the value to avoid creation of a new object every
         // time a file listing is generated.
         // Note: we don't check against a null parserKey (NET-544)
-        if (entryParser.isNone() || parserKey.isNone() && !(entryParserKey == parserKey.getOrThrow())) {
+        if (entryParser.isNone() || parserKey.isSome() && !(entryParserKey == parserKey.getOrThrow())) {
             if (!parserKey.isNone()) {
                 // if a parser key was supplied in the parameters,
                 // use that to create the parser
@@ -1766,8 +1835,8 @@ public class FTPClient <: FTP & Configurable {
         }
         // Both are non-null
         let merged = CopyStreamAdapter()
-        merged.addCopyStreamListener(local)
-        merged.addCopyStreamListener(copyStreamListener)
+        merged.addCopyStreamListener(local.getOrThrow())
+        merged.addCopyStreamListener(copyStreamListener.getOrThrow())
         return merged
     }
 
@@ -2211,8 +2280,8 @@ public class FTPClient <: FTP & Configurable {
      * @param timeout The default timeout that is used when opening a data connection socket. The value 0 (or null) means an infinite timeout.
      * @since 3.9.0
      */
-    public func setDataTimeout(timeout: Duration): Unit {
-        dataTimeout = DurationUtils.zeroIfNull(timeout)
+    public func setDataTimeout(timeout: ?Duration): Unit {
+        dataTimeout = timeout
     }
 
     /**

@@ -36,12 +36,12 @@ public class CSL <: CopyStreamListener {
     }
 
 
-    public func bytesTransferred(event : CopyStreamEvent) : Unit {
+    public override func bytesTransferred(event : CopyStreamEvent) : Unit {
         bytesTransferred(event.getTotalBytesTransferred(), event.getBytesTransferred(), event.getStreamSize());
     }
 
    
-    public func bytesTransferred(totalBytesTransferred : Int64, bytesTransferred : Int32, streamSize : Int64) : Unit {
+    public override func bytesTransferred(totalBytesTransferred : Int64, bytesTransferred : Int64, streamSize : Int64) : Unit {
         
         let nowMillis : Int64= Duration.since(DateTime.UnixEpoch).toMilliseconds();
 

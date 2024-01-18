@@ -11,9 +11,7 @@ from std import io.OutputStream
  * @see FTPFileEntryParser
  * @see FTPClient#listFiles
  */
-public class FTPFile {
-
-    private static let serialVersionUID: Int64 = 9010790363003271996
+public class FTPFile <: ToString {
 
     /** A constant indicating an FTPFile is a file. */
     public static let FILE_TYPE: Int64 = 0
@@ -67,16 +65,14 @@ public class FTPFile {
 
     private let permissions: ?Array<Array<Bool>>
 
-    
     public init() {
         this.rawListing = ""
         this.calendar = DateTime.now()
-        this.permissions = None     
+        this.permissions = Array<Array<Bool>>(3, {_ => Array<Bool>(3, item: false)})
         this.hardLinkCount = 0
         this.name = ""
         this.link = ""
     }
-    
 
     /**
      * Constructor for use by {@link FTPListParseEngine} only. Used to create FTPFile entries for failed parses
@@ -87,18 +83,18 @@ public class FTPFile {
     public init(RawListing: String) {
         this.rawListing = RawListing
         this.calendar = DateTime.now()
-        this.permissions = None     
+        this.permissions = None
         this.hardLinkCount = 0
         this.name = ""
         this.link = ""
     }
 
     private func formatType(): Char {
-       match (_type) {
-        case 0 => return '-'
-        case 1 => return 'd'
-        case 2 => return 'l'
-        case _ => return '?'
+        match (_type) {
+            case 0 => return '-'
+            case 1 => return 'd'
+            case 2 => return 'l'
+            case _ => return '?'
         }
     }
 
@@ -179,7 +175,6 @@ public class FTPFile {
         }
         return calendar.getOrThrow()
     }
-    
 
     /**
      * Gets the type of the file (one of the {@code _TYPE} constants), e.g., if it is a directory, a regular file, or a symbolic link.
@@ -265,7 +260,7 @@ public class FTPFile {
     }
 
     private func permissionToString(access: Int64): String {
-        let  sb = StringBuilder()
+        let sb = StringBuilder()
         if (hasPermission(access, READ_PERMISSION)) {
             sb.append('r')
         } else {
@@ -284,9 +279,9 @@ public class FTPFile {
         return sb.toString()
     }
 
-    private func readObject(In: InputStream): Unit {
-        throw UnsupportedOperationException("Serialization is not supported")
-    }
+    // private func readObject(In: InputStream): Unit {
+    //     throw UnsupportedOperationException("Serialization is not supported")
+    // }
 
     /**
      * Sets the name of the group owning the file. This may be a string representation of the group number.
@@ -409,16 +404,15 @@ public class FTPFile {
      * @since 3.4
      */
     public func toFormattedString(timezone: ?String): String {
-
         if (!isValid()) {
             return "[Invalid: could not parse file entry]"
         }
         let sb = StringBuilder()
-        try  {
+        try {
             sb.append(formatType())
             sb.append(permissionToString(USER_ACCESS))
             sb.append(permissionToString(GROUP_ACCESS))
-            sb.append(permissionToString(WORLD_ACCESS))    
+            sb.append(permissionToString(WORLD_ACCESS))
             sb.append(' ')
             sb.append(getHardLinkCount().format("4"))
             sb.append(' ')
@@ -436,18 +430,25 @@ public class FTPFile {
                          * TimeZone.load : 从系统中加载指定的时区
                          * 如果是windows系统，需要用户自行下载 IANA 时区文件
                          * 如果是Linux系统，可以直接加载成功
-                        */
-                        let newStamp: ?DateTime = timestamp.getOrThrow().inTimeZone(TimeZone.load(timezone.getOrThrow()))
+                         */
+                        let newStamp: ?DateTime = timestamp.getOrThrow().inTimeZone(
+                            TimeZone.load(timezone.getOrThrow()))
                         timestamp = newStamp
                     }
                 }
-                sb.append(timestamp.getOrThrow().toString(" YYYY-MM-dd HH:mm:ss.S z"))
+                let time = timestamp.getOrThrow()
+                sb.append(time.toString(" YYYY-MM-dd HH:mm"))
+                if (time.nanosecond > 0) {
+                    sb.append(time.toString(":ss.S"))
+                } else if (time.second > 0) {
+                    sb.append(time.toString(":ss"))
+                }
+                sb.append(time.toString(" z"))
             }
-            
+
             sb.append(' ')
             sb.append(getName())
-
-        } catch (e : Exception) {
+        } catch (e: Exception) {
             // None
         }
 
@@ -469,8 +470,7 @@ public class FTPFile {
         return getRawListing()
     }
 
-    private func writeObject(out: OutputStream): Unit {
-        throw UnsupportedOperationException("Serialization is not supported")
-    }
-
+    // private func writeObject(out: OutputStream): Unit {
+    //     throw UnsupportedOperationException("Serialization is not supported")
+    // }
 }

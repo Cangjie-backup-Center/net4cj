@@ -70,7 +70,10 @@ public abstract class FTPFileEntryParserImpl <: FTPFileEntryParser {
      * @throws IOException thrown on any IO Error reading from the reader.
      */
     public override func readNextEntry(reader: StringReader<StreamingSocket>): ?String {
-        return reader.readln()
+        return match (reader.readln()) {
+            case Some(line) => line.trimRight("\r")
+            case None => None
+        }
     }
 }
 
@@ -238,11 +241,54 @@ public abstract class RegexFTPFileEntryParserImpl <: FTPFileEntryParserImpl {
  * This class also implements the {@link Configurable Configurable} interface to allow the parser to be configured from the outside.
  */
 public abstract class ConfigurableFTPFileEntryParserImpl <: RegexFTPFileEntryParserImpl & Configurable {
+    private let timestampParser: FTPTimestampParser
+
     public init(regex: String) {
         super(regex)
+        timestampParser = FTPTimestampParserImpl()
     }
 
     public init(regex: String, option: RegexOption) {
         super(regex, option)
+        timestampParser = FTPTimestampParserImpl()
+    }
+
+    public func configure(config: ?FTPClientConfig) {
+        configure(getDefaultConfiguration())
+    }
+
+    public override func configure(config: FTPClientConfig) {
+        if (this.timestampParser is Configurable) {
+            let defaultCfg = getDefaultConfiguration()
+
+            if (config.getDefaultDateFormatStr().isNone()) {
+                config.setDefaultDateFormatStr(defaultCfg.getDefaultDateFormatStr())
+            }
+            if (config.getRecentDateFormatStr().isNone()) {
+                config.setRecentDateFormatStr(defaultCfg.getRecentDateFormatStr())
+            }
+
+            (this.timestampParser as Configurable).getOrThrow().configure(config)
+        }
+    }
+
+    /**
+     * Each concrete subclass must define this member to create a default configuration to be used when that subclass is instantiated without a
+     * {@link FTPClientConfig FTPClientConfig} parameter being specified.
+     *
+     * @return the default configuration for the subclass.
+     */
+    protected func getDefaultConfiguration(): FTPClientConfig
+
+    /**
+     * This method is called by the concrete parsers to delegate timestamp parsing to the timestamp parser.
+     *
+     * @param timestampStr the timestamp string pulled from the file listing by the regular expression parser, to be submitted to the
+     *                     <code>timestampParser</code> for extracting the timestamp.
+     * @return a <code>java.util.Calendar</code> containing results of the timestamp parse.
+     * @throws ParseException on parse error
+     */
+    public func parseTimestamp(timestampStr: String): DateTime {
+        return this.timestampParser.parseTimestamp(timestampStr)
     }
 }

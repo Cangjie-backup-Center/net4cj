@@ -326,7 +326,7 @@ public abstract class SocketClient {
      * @param socket the item to check against
      * @return True if the remote hosts are the same, false if not.
      */
-    public func verifyRemote(socket: TcpSocket) {
+    public func verifyRemote(socket: StreamingSocket) {
         return socket.remoteAddress.hostAddress == this.remoteAddress.hostAddress
     }
 
