@@ -39,3 +39,11 @@ public class NumberFormatException <: Exception {
         super(message)
     }
 }
+
+public class ParseException <: Exception {
+    public init() {}
+
+    public init(message: String) {
+        super(message)
+    }
+}
