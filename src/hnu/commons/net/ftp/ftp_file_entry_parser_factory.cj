@@ -77,7 +77,7 @@ public class DefaultFTPFileEntryParserFactory <: FTPFileEntryParserFactory {
         } else if (ukey.contains(FTPClientConfig.SYST_UNIX)) { // must check this after SYST_UNIX_TRIM_LEADING as it is a substring of it
             parser = UnixFTPEntryParser(config, false)
         } else if (ukey.contains(FTPClientConfig.SYST_VMS)) {
-            parser = VMSVersioningFTPEntryParser(config)
+            parser = VMSFTPEntryParser(config, true)
         } else if (ukey.contains(FTPClientConfig.SYST_NT)) {
             parser = createNTFTPEntryParser(config)
         } else if (ukey.contains(FTPClientConfig.SYST_OS2)) {
@@ -185,6 +185,6 @@ public class DefaultFTPFileEntryParserFactory <: FTPFileEntryParserFactory {
     }
 
     public func createVMSVersioningFTPEntryParser(): FTPFileEntryParser {
-        return VMSVersioningFTPEntryParser()
+        return VMSFTPEntryParser(true)
     }
 }

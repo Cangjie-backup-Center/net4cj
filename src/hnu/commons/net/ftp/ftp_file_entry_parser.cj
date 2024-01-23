@@ -30,7 +30,7 @@ public interface FTPFileEntryParser {
      *
      * @return Original list as processed by this method.
      */
-    func preParse(original: ArrayList<String>): ArrayList<String>
+    func preParse(original: LinkedList<String>): LinkedList<String>
 
     /**
      * Reads the next entry using the supplied BufferedReader object up to whatever delimits one entry from the next. Implementors must define this for the
@@ -56,7 +56,7 @@ public abstract class FTPFileEntryParserImpl <: FTPFileEntryParser {
      *
      * @return Original list as processed by this method.
      */
-    public open override func preParse(original: ArrayList<String>): ArrayList<String> {
+    public open override func preParse(original: LinkedList<String>): LinkedList<String> {
         return original
     }
 
@@ -69,7 +69,7 @@ public abstract class FTPFileEntryParserImpl <: FTPFileEntryParser {
      * @return A string representing the next ftp entry or null if none found.
      * @throws IOException thrown on any IO Error reading from the reader.
      */
-    public override func readNextEntry(reader: StringReader<StreamingSocket>): ?String {
+    public open override func readNextEntry(reader: StringReader<StreamingSocket>): ?String {
         return match (reader.readln()) {
             case Some(line) => line.trimRight("\r")
             case None => None

@@ -90,9 +90,7 @@ public class UnixFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
      */
 
     public init() {
-        super(REGEX)
-        this.trimLeadingSpaces = None
-        configure(None)
+        this(None)
     }
 
     /**
@@ -104,9 +102,7 @@ public class UnixFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
      * @since 1.4
      */
     public init(config: ?FTPClientConfig) {
-        super(REGEX)
-        this.trimLeadingSpaces = false
-        configure(config)
+        this(config, false)
     }
 
     /**
@@ -156,7 +152,7 @@ public class UnixFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             let filesize = group(18).getOrThrow()
             let datestr = group(19).getOrThrow() + " " + group(20).getOrThrow()
             var name = group(21).getOrThrow()
-            if (trimLeadingSpaces.isNone()) {
+            if (trimLeadingSpaces.isSome()) {
                 name = Regex("^\\s+").matcher(name).replace("")
             }
 
@@ -246,7 +242,7 @@ public class UnixFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     /**
      * Preparses the list to discard "total nnn" lines.
      */
-    public override func preParse(original: ArrayList<String>): ArrayList<String> {
+    public override func preParse(original: LinkedList<String>): LinkedList<String> {
         // NET-389
         original.removeIf{entry => TOTAL_PATTERN.matcher(entry).fullMatch().isSome()}
         return original

@@ -14,7 +14,7 @@ public class FTPListParseEngine {
      */
     private static let EMPTY_FTP_FILE_ARRAY: Array<FTPFile> = []
 
-    private var entries: ArrayList<String> = ArrayList<String>()
+    private var entries: LinkedList<String> = LinkedList<String>()
 
     private var internalIterator = entries.iterator()
 
@@ -150,7 +150,7 @@ public class FTPListParseEngine {
      * @throws IOException thrown on any failure to read from the sever.
      */
     public func readServerList(inputStream: StreamingSocket): Unit {
-        this.entries = ArrayList<String>()
+        this.entries = LinkedList<String>()
         read(inputStream)
         this.parser.preParse(this.entries)
         resetIterator()
