@@ -735,7 +735,7 @@ public class FTPClient <: FTP & Configurable {
      * @param config {@link FTPClientConfig FTPClientConfig} object used to provide non-standard configurations to the parser.
      * @since 1.4
      */
-    public override func configure(config: FTPClientConfig): Unit {
+    public override func configure(config: ?FTPClientConfig): Unit {
         this.configuration = config
     }
 
@@ -1775,10 +1775,10 @@ public class FTPClient <: FTP & Configurable {
      * @throws IOException if an I/O error occurs.
      * @since 3.8.0
      */
-    public func mdtmCalendar(pathname: String): ?DateTime {
+    public func mdtmDateTime(pathname: String): ?DateTime {
         let modificationTime: ?String = getModificationTime(pathname)
         if (modificationTime.isSome()) {
-            return MLSxEntryParser.parseGMTdateTime(modificationTime.getOrThrow())
+            return MLSxEntryParser.parseGMTDateTime(modificationTime.getOrThrow())
         }
         return None
     }
@@ -1798,7 +1798,7 @@ public class FTPClient <: FTP & Configurable {
             let file = FTPFile()
             file.setName(pathname)
             file.setRawListing(modificationTime.getOrThrow())
-            file.setTimestamp(MLSxEntryParser.parseGMTdateTime(modificationTime.getOrThrow()))
+            file.setTimestamp(MLSxEntryParser.parseGMTDateTime(modificationTime.getOrThrow()))
             return file
         }
         return None

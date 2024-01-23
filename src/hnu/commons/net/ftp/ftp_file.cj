@@ -46,19 +46,19 @@ public class FTPFile <: ToString {
     private var _type: Int64 = UNKNOWN_TYPE
 
     /** 0 is invalid as a link count. */
-    private var hardLinkCount: Int64
+    private var hardLinkCount: Int64 = 0
 
     /** 0 is valid, so use -1. */
     private var size: Int64 = -1
     private var rawListing: String
     private var user: String = ""
     private var group: String = ""
-    private var name: String
-    private var link: String
+    private var name: String = ""
+    private var link: String = ""
 
     // TODO Consider changing internal representation to java.time.
     //仓颉没有calender类型，用datatime代替
-    private var calendar: ?DateTime
+    private var calendar: ?DateTime = None
 
     /** If this is null, then list entry parsing failed. */
     // e.g. _permissions[USER_ACCESS][READ_PERMISSION]
@@ -67,11 +67,7 @@ public class FTPFile <: ToString {
 
     public init() {
         this.rawListing = ""
-        this.calendar = DateTime.now()
         this.permissions = Array<Array<Bool>>(3, {_ => Array<Bool>(3, item: false)})
-        this.hardLinkCount = 0
-        this.name = ""
-        this.link = ""
     }
 
     /**
@@ -82,11 +78,7 @@ public class FTPFile <: ToString {
      */
     public init(RawListing: String) {
         this.rawListing = RawListing
-        this.calendar = DateTime.now()
         this.permissions = None
-        this.hardLinkCount = 0
-        this.name = ""
-        this.link = ""
     }
 
     private func formatType(): Char {
@@ -159,7 +151,7 @@ public class FTPFile <: ToString {
      * @return A Calendar instance representing the file timestamp.
      */
     public func getTimestamp(): ?DateTime {
-        return calendar.getOrThrow()
+        return calendar
     }
 
     /**
@@ -170,10 +162,7 @@ public class FTPFile <: ToString {
      */
     //仓颉没有instant类型，这里用datatime类型代替
     public func getTimestampInstant(): ?DateTime {
-        if (calendar == None) {
-            return None
-        }
-        return calendar.getOrThrow()
+        return calendar
     }
 
     /**
@@ -356,7 +345,7 @@ public class FTPFile <: ToString {
      *
      * @param date A Calendar instance representing the file timestamp.
      */
-    public func setTimestamp(date: DateTime): Unit {
+    public func setTimestamp(date: ?DateTime): Unit {
         this.calendar = date
     }
 

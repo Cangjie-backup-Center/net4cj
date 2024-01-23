@@ -23,6 +23,9 @@ public class NTFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     public init(config: ?FTPClientConfig) {
         super(REGEX)
         let config2 = FTPClientConfig(FTPClientConfig.SYST_NT, DEFAULT_DATE_FORMAT2, None)
+        if (let Some(config) <- config) {
+            config2.setServerTimeZone(config.getServerTimeZone())
+        }
         this.timestampParser = FTPTimestampParserImpl()
         (this.timestampParser as Configurable).getOrThrow().configure(config2)
         configure(config)
@@ -56,11 +59,11 @@ public class NTFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             let name = group(5)
 
             try {
-                f.setTimestamp(super.parseTimestamp(datestr));
+                f.setTimestamp(super.parseTimestamp(datestr))
             } catch (e: TimeParseException | IllegalArgumentException) {
                 // parsing fails, try the other date format
                 try {
-                    f.setTimestamp(timestampParser.parseTimestamp(datestr));
+                    f.setTimestamp(timestampParser.parseTimestamp(datestr))
                 } catch (_) {
                     // intentionally do nothing
                 }

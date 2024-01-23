@@ -75,7 +75,7 @@ public class FTPClientConfig {
 
     private var shortMonthNames: String = ""
 
-    private var serverTimeZoneId: ?String = None
+    private var serverTimeZone: ?TimeZone = None
 
     private var saveUnparseableEntries: Bool = false
 
@@ -109,7 +109,7 @@ public class FTPClientConfig {
         this.recentDateFormatStr = config.recentDateFormatStr
         this.saveUnparseableEntries = config.saveUnparseableEntries
         this.serverLanguageCode = config.serverLanguageCode
-        this.serverTimeZoneId = config.serverTimeZoneId
+        this.serverTimeZone = config.serverTimeZone
         this.shortMonthNames = config.shortMonthNames
     }
 
@@ -121,7 +121,7 @@ public class FTPClientConfig {
         this.recentDateFormatStr = config.recentDateFormatStr
         this.saveUnparseableEntries = config.saveUnparseableEntries
         this.serverLanguageCode = config.serverLanguageCode
-        this.serverTimeZoneId = config.serverTimeZoneId
+        this.serverTimeZone = config.serverTimeZone
         this.shortMonthNames = config.shortMonthNames
     }
 
@@ -154,14 +154,14 @@ public class FTPClientConfig {
         recentDateFormatStr: ?String,
         serverLanguageCode: String,
         shortMonthNames: String,
-        serverTimeZoneId: String
+        serverTimeZone: ?TimeZone
     ) {
         this(systemKey)
         this.defaultDateFormatStr = defaultDateFormatStr
         this.recentDateFormatStr = recentDateFormatStr
         this.serverLanguageCode = serverLanguageCode
         this.shortMonthNames = shortMonthNames
-        this.serverTimeZoneId = serverTimeZoneId
+        this.serverTimeZone = serverTimeZone
     }
 
     /**
@@ -182,7 +182,7 @@ public class FTPClientConfig {
         recentDateFormatStr: ?String,
         serverLanguageCode: String,
         shortMonthNames: String,
-        serverTimeZoneId: String,
+        serverTimeZone: ?TimeZone,
         lenientFutureDates: Bool,
         saveUnparseableEntries: Bool
     ) {
@@ -193,7 +193,7 @@ public class FTPClientConfig {
         this.saveUnparseableEntries = saveUnparseableEntries
         this.serverLanguageCode = serverLanguageCode
         this.shortMonthNames = shortMonthNames
-        this.serverTimeZoneId = serverTimeZoneId
+        this.serverTimeZone = serverTimeZone
     }
 
     /**
@@ -241,8 +241,8 @@ public class FTPClientConfig {
      *
      * @return Returns the serverTimeZoneId property.
      */
-    public func getServerTimeZoneId() {
-        return serverTimeZoneId
+    public func getServerTimeZone() {
+        return serverTimeZone
     }
 
     /**
@@ -370,8 +370,8 @@ public class FTPClientConfig {
      *
      * @param serverTimeZoneId The serverTimeZoneId to set.
      */
-    public func setServerTimeZoneId(serverTimeZoneId: String): Unit {
-        this.serverTimeZoneId = serverTimeZoneId
+    public func setServerTimeZone(serverTimeZone: ?TimeZone): Unit {
+        this.serverTimeZone = serverTimeZone
     }
 
     /**

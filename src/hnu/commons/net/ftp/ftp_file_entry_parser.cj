@@ -253,22 +253,20 @@ public abstract class ConfigurableFTPFileEntryParserImpl <: RegexFTPFileEntryPar
         timestampParser = FTPTimestampParserImpl()
     }
 
-    public func configure(config: ?FTPClientConfig) {
-        configure(getDefaultConfiguration())
-    }
-
-    public override func configure(config: FTPClientConfig) {
+    public override func configure(config: ?FTPClientConfig) {
         if (this.timestampParser is Configurable) {
             let defaultCfg = getDefaultConfiguration()
-
-            if (config.getDefaultDateFormatStr().isNone()) {
-                config.setDefaultDateFormatStr(defaultCfg.getDefaultDateFormatStr())
+            if (let Some(config) <- config) {
+                if (config.getDefaultDateFormatStr().isNone()) {
+                    config.setDefaultDateFormatStr(defaultCfg.getDefaultDateFormatStr())
+                }
+                if (config.getRecentDateFormatStr().isNone()) {
+                    config.setRecentDateFormatStr(defaultCfg.getRecentDateFormatStr())
+                }
+                (this.timestampParser as Configurable).getOrThrow().configure(config)
+            } else {
+                (this.timestampParser as Configurable).getOrThrow().configure(defaultCfg)
             }
-            if (config.getRecentDateFormatStr().isNone()) {
-                config.setRecentDateFormatStr(defaultCfg.getRecentDateFormatStr())
-            }
-
-            (this.timestampParser as Configurable).getOrThrow().configure(config)
         }
     }
 
