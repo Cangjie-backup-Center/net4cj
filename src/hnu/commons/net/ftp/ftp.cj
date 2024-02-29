@@ -301,8 +301,6 @@ public open class FTP <: SocketClient {
         return sendCommand(FTPCmd.ACCT, account)
     }
 
-
-
     public func allo(bytes: Int32) {
         return sendCommand(FTPCmd.ALLO, bytes.toString())
     }
@@ -339,7 +337,7 @@ public open class FTP <: SocketClient {
      * @param pathname The pathname to use for the file when stored at the remote end of the transfer.
      * @return The reply code received from the server.
      */
-    public func appe(pathname: String) {
+    public func appe(pathname: ?String) {
         return sendCommand(FTPCmd.APPE, pathname)
     }
 
@@ -368,7 +366,7 @@ public open class FTP <: SocketClient {
      * @param pathname The pathname to delete.
      * @return The reply code received from the server.
      */
-    public func dele(pathname: String) {
+    public func dele(pathname: ?String) {
         return sendCommand(FTPCmd.DELE, pathname)
     }
 
@@ -458,7 +456,7 @@ public open class FTP <: SocketClient {
      * @param pathname The pathname to list, may be {@code null} in which case the command is sent with no parameters
      * @return The reply code received from the server.
      */
-    public func list(pathname: String) {
+    public func list(pathname: ?String) {
         return sendCommand(FTPCmd.LIST, pathname)
     }
 
@@ -480,8 +478,8 @@ public open class FTP <: SocketClient {
      * @return The reply code received from the server.
      * @see <a href="http://tools.ietf.org/html/draft-somers-ftp-mfxx-04">http://tools.ietf.org/html/draft-somers-ftp-mfxx-04</a>
      **/
-    public func mfmt(pathname: String, timeval: String) {
-        return sendCommand(FTPCmd.MFMT, timeval + " " + pathname)
+    public func mfmt(pathname: ?String, timeval: String) {
+        return sendCommand(FTPCmd.MFMT, timeval + " " + (pathname ?? ""))
     }
 
     /**
@@ -490,7 +488,7 @@ public open class FTP <: SocketClient {
      * @param pathname The pathname of the new directory to create.
      * @return The reply code received from the server.
      */
-    public func mkd(pathname: String) {
+    public func mkd(pathname: ?String) {
         return sendCommand(FTPCmd.MKD, pathname)
     }
 
@@ -569,7 +567,7 @@ public open class FTP <: SocketClient {
      * @param pathname The pathname to list, may be {@code null} in which case the command is sent with no parameters
      * @return The reply code received from the server.
      */
-    public func nlst(pathname: String) {
+    public func nlst(pathname: ?String) {
         return sendCommand(FTPCmd.NLST, pathname)
     }
 
@@ -663,7 +661,7 @@ public open class FTP <: SocketClient {
      * @param pathname The pathname of the file to retrieve.
      * @return The reply code received from the server.
      */
-    public func retr(pathname: String) {
+    public func retr(pathname: ?String) {
         return sendCommand(FTPCmd.RETR, pathname)
     }
 
@@ -673,7 +671,7 @@ public open class FTP <: SocketClient {
      * @param pathname The pathname of the directory to remove.
      * @return The reply code received from the server.
      */
-    public func rmd(pathname: String) {
+    public func rmd(pathname: ?String) {
         return sendCommand(FTPCmd.RMD, pathname)
     }
 
@@ -683,7 +681,7 @@ public open class FTP <: SocketClient {
      * @param pathname The pathname to rename from.
      * @return The reply code received from the server.
      */
-    public func rnfr(pathname: String) {
+    public func rnfr(pathname: ?String) {
         return sendCommand(FTPCmd.RNFR, pathname)
     }
 
@@ -693,7 +691,7 @@ public open class FTP <: SocketClient {
      * @param pathname The pathname to rename to
      * @return The reply code received from the server.
      */
-    public func rnto(pathname: String) {
+    public func rnto(pathname: ?String) {
         return sendCommand(FTPCmd.RNTO, pathname)
     }
 
@@ -742,7 +740,7 @@ public open class FTP <: SocketClient {
      * @param pathname A pathname to list.
      * @return The reply code received from the server.
      */
-    public func stat(pathname: String) {
+    public func stat(pathname: ?String) {
         return sendCommand(FTPCmd.STAT, pathname)
     }
 
@@ -754,7 +752,7 @@ public open class FTP <: SocketClient {
      * @param pathname The pathname to use for the file when stored at the remote end of the transfer.
      * @return The reply code received from the server.
      */
-    public func stor(pathname: String) {
+    public func stor(pathname: ?String) {
         return sendCommand(FTPCmd.STOR, pathname)
     }
 
@@ -777,7 +775,7 @@ public open class FTP <: SocketClient {
      * @param pathname The base pathname to use for the file when stored at the remote end of the transfer. Some FTP servers require this.
      * @return The reply code received from the server.
      */
-    public func stou(pathname: String) {
+    public func stou(pathname: ?String) {
         return sendCommand(FTPCmd.STOU, pathname)
     }
 

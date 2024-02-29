@@ -326,7 +326,7 @@ public class FTPClientConfig {
      *
      * @param recentDateFormatStr The recentDateFormatStr to set.
      */
-    public func setRecentDateFormatStr(ecentDateFormatStr: ?String): Unit {
+    public func setRecentDateFormatStr(recentDateFormatStr: ?String): Unit {
         this.recentDateFormatStr = recentDateFormatStr
     }
 

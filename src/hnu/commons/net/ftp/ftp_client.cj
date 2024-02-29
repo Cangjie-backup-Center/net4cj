@@ -23,7 +23,7 @@ from std import collection.Set
 from std import os.getEnv
 from std import random.Random
 
-public class FTPClient <: FTP & Configurable {
+public open class FTPClient <: FTP & Configurable {
 
     //一个常数，表示FTP会话希望所有传输都发生在客户端（本地）和服务器之间，并且服务器应连接到客户端的数据端口以启动数据传输。
     //这是创建FTPClient实例时的默认数据连接模式。
@@ -154,13 +154,13 @@ public class FTPClient <: FTP & Configurable {
     }
 
     public init() {
-        initDefaults()
-        passiveNatWorkaroundStrategy=NatServerResolverImpl(this)
-        
+        // initDefaults()
+        // passiveNatWorkaroundStrategy=NatServerResolverImpl(this)
+
     }
 
-    protected override func _connectAction_(): Unit {
-        _connectAction_(None);
+    protected open override func _connectAction_(): Unit {
+        _connectAction_(None)
     }
 
     /**
@@ -201,12 +201,13 @@ public class FTPClient <: FTP & Configurable {
      * @throws IOException If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      * @since 3.1
      */
-    protected func _openDataConnection_(command: String, arg: ?String): ?StreamingSocket {
+    protected open func _openDataConnection_(command: String, arg: ?String): ?StreamingSocket {
         var socket: ?StreamingSocket = None
         let isIPv6 = super.remoteAddress.kind == SocketAddressKind.IPv6
 
         if (dataConnectionMode == ACTIVE_LOCAL_DATA_CONNECTION_MODE) {
-            try (server = TcpServerSocket(bindAt: 0)) { // TODO 解构server socket的创建
+
+            try (server = super._serverSocketFactory_.createServerSocket()) {
                 server.bind()
 
                 let address = SocketAddress(getReportHostAddress(), server.localAddress.port)
@@ -470,7 +471,7 @@ public class FTPClient <: FTP & Configurable {
      * @return true if successful
      * @throws IOException on error
      */
-    protected func _storeFile(command: String, remote: String, local: InputStream): Bool {
+    protected func _storeFile(command: String, remote: ?String, local: InputStream): Bool {
         let socket: ?StreamingSocket = _openDataConnection_(command, remote);
 
         if (socket.isNone()) {
@@ -795,7 +796,7 @@ public class FTPClient <: FTP & Configurable {
      * Closes the connection to the FTP server and restores connection parameters to the default values.
      *
      */
-    public override func disconnect(): Unit {
+    public open override func disconnect(): Unit {
         super.disconnect()
         initDefaults()
     }
@@ -1471,7 +1472,7 @@ public class FTPClient <: FTP & Configurable {
      * @see FTPListParseEngine
      */
     public func initiateListParsing(pathname: ?String): FTPListParseEngine {
-        return initiateListParsing(None, None)
+        return initiateListParsing(None, pathname)
     }
 
     /**
@@ -2569,7 +2570,7 @@ public class FTPClient <: FTP & Configurable {
     }
 
     private func storeFile(command: String, remote: ?String, local: InputStream): Bool {
-        return _storeFile(command, remote.getOrThrow(), local)
+        return _storeFile(command, remote, local)
     }
 
     /**

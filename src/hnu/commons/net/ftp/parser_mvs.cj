@@ -416,12 +416,12 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
      *     <li>unix file lists.</li>
      * </ul>
      */
-    public override func preParse(orig: ArrayList<String>): ArrayList<String> {
+    public override func preParse(orig: LinkedList<String>): LinkedList<String> {
         // simply remove the header line. Composite logic will take care of the
         // two different types of
         // list in short order.
         if (!orig.isEmpty()) {
-            let header = orig[0]
+            let header = orig.first.getOrThrow()
             if (header.contains("Volume") && header.contains("Dsname")) {
                 setType(FILE_LIST_TYPE)
                 super.setRegex(FILE_LIST_REGEX)
@@ -442,7 +442,7 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             }
 
             if (isType != JES_LEVEL_1_LIST_TYPE) { // remove header is necessary
-                orig.remove(0)
+                orig.remove(orig.firstNode().getOrThrow())
             }
         }
 

@@ -1,6 +1,8 @@
 package hnu.commons.net
 
 import hnu.commons.net.util.SocketFactory
+import hnu.commons.net.util.ServerSocketFactory
+import hnu.commons.net.util.DEFAULT_SERVER_SOCKET_FACTORY
 from std import time.Duration
 from std import io.InputStream
 from std import io.OutputStream
@@ -48,6 +50,8 @@ public abstract class SocketClient {
     /** The socket's SocketFactory. */
     protected var _socketFactory_: SocketFactory
 
+    protected var _serverSocketFactory_: ServerSocketFactory
+
     /**
      * Defaults to {@link #DEFAULT_CONNECT_TIMEOUT}.
      */
@@ -78,6 +82,7 @@ public abstract class SocketClient {
         _timeout_ = 0
         _defaultPort_ = 0
         _socketFactory_ = DEFAULT_SOCKET_FACTORY
+        _serverSocketFactory_ = DEFAULT_SERVER_SOCKET_FACTORY
         _remoteSocketAddress_ = None
 
         _sendBufferSize = -1
@@ -92,6 +97,13 @@ public abstract class SocketClient {
             _socket_.getOrThrow().remoteAddress
         }
     }
+    /**
+     * @return The remote address to which the client is connected. Delegates to {@link Socket#getInetAddress()}
+     * @throws NullPointerException if the socket is not currently open
+     */
+    public func getRemoteAddress() {
+        return _socket_.getOrThrow().remoteAddress
+    }
 
     /**
      * The port number of the remote host to which the client is connected. Delegates to {@link Socket#remotePort}
@@ -100,6 +112,16 @@ public abstract class SocketClient {
         get() {
             _socket_.getOrThrow().remoteAddress.port
         }
+    }
+
+    /**
+     * Returns the port number of the remote host to which the client is connected. Delegates to {@link Socket#getPort()}
+     *
+     * @return The port number of the remote host to which the client is connected.
+     * @throws NullPointerException if the socket is not currently open
+     */
+    public func getRemotePort() {
+        return _socket_.getOrThrow().remoteAddress.port
     }
 
     /**
@@ -114,6 +136,16 @@ public abstract class SocketClient {
         }
     }
 
+    /**
+     * Returns the local address to which the client's socket is bound. Delegates to {@link Socket#getLocalAddress()}
+     *
+     * @return The local address to which the client's socket is bound.
+     * @throws NullPointerException if the socket is not currently open
+     */
+    public func getLocalAddress() {
+        return _socket_.getOrThrow().localAddress
+    }
+
     public mut prop defaultPort: UInt16 {
         get() {
             this._defaultPort_
@@ -121,6 +153,23 @@ public abstract class SocketClient {
         set(value) {
             this._defaultPort_ = value
         }
+    }
+    /**
+     * Returns the current value of the default port (stored in {@link #_defaultPort_ _defaultPort_ }).
+     *
+     * @return The current value of the default port.
+     */
+    public func getDefaultPort() {
+        return _defaultPort_
+    }
+    /**
+     * Sets the default port the SocketClient should connect to when a port is not specified. The {@link #_defaultPort_ _defaultPort_ } variable stores this
+     * value. If never set, the default port is equal to zero.
+     *
+     * @param port The default port to set.
+     */
+    public func setDefaultPort(port: UInt16) {
+        _defaultPort_ = port
     }
 
     /**
@@ -133,6 +182,22 @@ public abstract class SocketClient {
         set(value) {
             this._connectTimeout_ = value
         }
+    }
+    /**
+     * Gets the underlying socket connection timeout.
+     *
+     * @return timeout
+     */
+    public func getConnectTimeout() {
+        return this._connectTimeout_
+    }
+    /**
+     * Sets the connection timeout in milliseconds, which will be passed to the {@link Socket} object's connect() method.
+     *
+     * @param connectTimeout The connection timeout to use (in ms)
+     */
+    public func setConnectTimeout(connectTimeout: Duration) {
+        this._connectTimeout_ = connectTimeout
     }
 
     /** readTimeout */
@@ -155,6 +220,33 @@ public abstract class SocketClient {
         }
     }
 
+    /** SO_RCVBUF */
+    public mut prop receiveBufferSize: Int64 {
+        get() {
+            return this._receiveBufferSize
+        }
+        set(value) {
+            this._receiveBufferSize = value
+        }
+    }
+    /**
+     * Gets the current receivedBuffer size
+     *
+     * @return the size, or -1 if not initialized
+     */
+    protected func getReceiveBufferSize() {
+        return this._receiveBufferSize
+    }
+    /**
+     * Sets the underlying socket receive buffer size.
+     *
+     * @param size The size of the buffer in bytes.
+     * @throws SocketException never (but subclasses may wish to do so)
+     */
+    public func setReceiveBufferSize(size: Int64) {
+        this._receiveBufferSize = size
+    }
+
     /** SO_SNDBUF */
     public mut prop sendBufferSize: Int64 {
         get() {
@@ -164,15 +256,24 @@ public abstract class SocketClient {
             this._sendBufferSize = value
         }
     }
+    /**
+     * Sets the underlying socket send buffer size.
+     *
+     * @param size The size of the buffer in bytes.
+     * @throws SocketException never thrown, but subclasses might want to do so
+     * @since 2.0
+     */
+    public func setSendBufferSize(size: Int64) {
+        this._sendBufferSize = size
+    }
 
-    /** SO_RCVBUF */
-    public mut prop receiveBufferSize: Int64 {
-        get() {
-            return this._receiveBufferSize
-        }
-        set(value) {
-            this._receiveBufferSize = value
-        }
+    /**
+     * Gets the current sendBuffer size
+     *
+     * @return the size, or -1 if not initialized
+     */
+    protected func getSendBufferSize() {
+        return this._sendBufferSize
     }
 
     /**
@@ -189,16 +290,16 @@ public abstract class SocketClient {
      *
      * @return True if the socket is not None, false otherwise.
      */
-    public func isConnected(): Bool {
-        if (let Some(s) <- _socket_) {
-            true
-        } else {
-            false
-        }
+    public func isConnected(): Bool { // TODO is connected?
+        return this._socket_.isSome()
     }
 
-    public func setSocketFactory(socketFactory: SocketFactory): Unit {
-        this._socketFactory_ = socketFactory
+    public func setSocketFactory(socketFactory: ?SocketFactory): Unit {
+        this._socketFactory_ = socketFactory ?? DEFAULT_SOCKET_FACTORY
+    }
+
+    public func setServerSocketFactory(serverSocketFactory: ?ServerSocketFactory): Unit {
+        this._serverSocketFactory_ = serverSocketFactory ?? DEFAULT_SERVER_SOCKET_FACTORY
     }
 
     /**
@@ -312,7 +413,7 @@ public abstract class SocketClient {
      * Disconnects the socket connection. You should call this method after you've finished using the class instance and also before you call {@link #connect
      * connect() } again. _socket_ is set to None.
      */
-    public open func disconnect() {
+    public open func disconnect():Unit {
         this._socket_.getOrThrow().close()
         _socket_ = None
         _hostname_ = None

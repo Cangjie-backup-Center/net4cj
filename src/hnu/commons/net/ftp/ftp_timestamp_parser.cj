@@ -44,13 +44,11 @@ public class FTPTimestampParserImpl <: FTPTimestampParser & Configurable {
 
     public func parseTimestamp(timestampStr: String, serverTime: DateTime): DateTime { // TODO java 代码中这一部分做了更多的操作，不确定目前这样写是否能应对一些特殊情况
         let now = serverTime.inTimeZone(serverTimeZone)
-        var str = "${timestampStr} ${serverTimeZone}"
-        var format = "${defaultDateFormatString} z"
         if (let Some(recentFormatStr) <- recentDateFormatString) { // 尝试使用近期格式解析
             try {
                 // 使用现在的年份
-                str = "${timestampStr} ${now.year} ${serverTimeZone}"
-                format = "${defaultDateFormatString} yyyy z"
+                let str = "${timestampStr} ${now.year} ${serverTimeZone}"
+                let format = "${recentFormatStr} yyyy z"
                 var parsed = DateTime.parse(str, format)
                 if (now < parsed) { // 时间晚于现在，说明是去年
                     parsed = parsed.addYears(-1)
@@ -58,11 +56,14 @@ public class FTPTimestampParserImpl <: FTPTimestampParser & Configurable {
                 return parsed
             } catch (e: TimeParseException) { // 如果是2月29，今年不是润年会解析失败，尝试用去年进行解析
                 try {
-                    str = "${timestampStr} ${now.year - 1} ${serverTimeZone}"
+                    let str = "${timestampStr} ${now.year - 1} ${serverTimeZone}"
+                    let format = "${recentFormatStr} yyyy z"
                     return DateTime.parse(str, format)
                 } catch (_) {}
-            } catch (e: IllegalArgumentException) {}
+            } catch (_: IllegalArgumentException) {}
         }
+        let str = "${timestampStr} ${serverTimeZone}"
+        let format = "${defaultDateFormatString} z"
         // 近期格式解析失败，使用默认格式
         return DateTime.parse(str, format)
     }

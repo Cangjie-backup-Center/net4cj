@@ -32,7 +32,7 @@ public class DaytimeUDPClient <: DatagramSocketClient {
 
         let len: Int64 = timeData.size
         for(i in 0..len){
-            timeData_char[len] = Char(timeData[len])
+            timeData_char[i] = Char(timeData[len])
         }
         return String(timeData_char)
     }

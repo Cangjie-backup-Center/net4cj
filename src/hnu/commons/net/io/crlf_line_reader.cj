@@ -24,16 +24,19 @@ public class CRLFLineReader <: Reader {
     protected let lock = ReentrantMutex()
     private static let CR = '\r'
     private static let LF = '\n'
-    private let reader: StringReader<InputStream>
+    private let source: InputStream
 
-    public init(input: InputStream, encoding!: StringEncoding = UTF8, endian!: Endian = CURRENT_ENDIAN) {
-        reader = StringReader(input, encoding: encoding, endian: endian)
+    public init(input: InputStream) {
+        this.source = input
     }
 
-    public override func read() {
-        synchronized(lock) {
-            return reader.read()
+    public override func read(): ?Char {
+        let b: Array<Byte> = [0]
+        let len = source.read(b)
+        if (len == 0) {
+            return None
         }
+        return Char(b[0])
     }
 
     public override func readln() {
@@ -41,12 +44,11 @@ public class CRLFLineReader <: Reader {
         var preWasCR = false
 
         synchronized(lock) {
-            while (let Some(ch) <- reader.read()) {
+            while (let Some(ch) <- read()) {
                 if (preWasCR && ch == LF) {
                     chars.remove(chars.size - 1)
                     return String(chars)
                 }
-
                 chars.append(ch)
                 preWasCR = ch == CR
             }
