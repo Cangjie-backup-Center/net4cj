@@ -376,23 +376,12 @@ public class FTPSClient <: FTPClient {
      */
     protected override func _openDataConnection_(command: String, arg: ?String): ?StreamingSocket {
         let socket = super._openDataConnection_(command, arg)
-        _prepareDataSocket_(socket)
         if (let Some(socket) <- socket) {
             let s = TlsSocket.client(socket, session: None, clientConfig: tlsClientConfig)
             s.handshake()
             return s
         }
         return socket
-    }
-
-    /**
-     * Performs any custom initialization for a newly created SSLSocket (before the SSL handshake happens). Called by {@link #_openDataConnection_(int, String)}
-     * immediately after creating the socket. The default implementation is a no-op
-     *
-     * @param socket the socket to set up
-     * @throws IOException on error
-     */
-    protected open func _prepareDataSocket_(socket: ?StreamingSocket): Unit {
     }
 
     /**
