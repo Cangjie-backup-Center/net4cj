@@ -7,6 +7,8 @@ import hnu.commons.net.io.copyStream
 import hnu.commons.net.io.FromNetAsciiInputStream
 import hnu.commons.net.io.ToNetAsciiInputStream
 import hnu.commons.net.io.ToNetAsciiOutputStream
+import hnu.commons.net.io.CopyStreamListener
+import hnu.commons.net.io.CopyStreamEvent
 from std import socket.StreamingSocket
 from std import socket.ServerSocket
 from std import socket.TcpServerSocket
@@ -22,6 +24,9 @@ from std import collection.HashSet
 from std import collection.Set
 from std import os.getEnv
 from std import random.Random
+from std import time.*
+from std import math.*
+from std import socket.SocketTimeoutException
 
 public open class FTPClient <: FTP & Configurable {
 
@@ -2711,5 +2716,120 @@ public open class FTPClient <: FTP & Configurable {
      */
     public func structureMount(pathname: String): Bool {
         return FTPReply.isPositiveCompletion(smnt(pathname))
+    }
+}
+
+public interface Configurable {
+
+    /**
+     * @param config the object containing the configuration data
+     * @throws IllegalArgumentException if the elements of the <code>config</code> are somehow inadequate to configure the Configurable object.
+     */
+    func configure(config : ?FTPClientConfig) : Unit
+}
+
+public class CSL <: CopyStreamListener {
+
+    private let parent : FTPClient;
+    private let idleMillis: Int64;
+    private let current_read_TimeoutMillis : Int64;
+    private let current_write_TimeoutMillis : Int64;
+
+    //当前时间与 1970 年 1 月 1 日午夜 UTC（协调世界时）之间的差异，以毫秒为单位
+    private var lastIdleTimeMillis : Int64= Duration.since(DateTime.UnixEpoch).toMilliseconds(); 
+    private var notAcked :Int32;
+    private var acksAcked :Int32;
+    private var ioErrors : Int32;
+
+
+    //主构造函数
+    CSL(parent : FTPClient, idleDuration : Duration, maxWaitDuration : Duration){
+        this.idleMillis = idleDuration.toMilliseconds();
+        this.parent = parent;
+        this.current_write_TimeoutMillis = parent.writeTimeout.getOrThrow().toMilliseconds();
+        this.current_read_TimeoutMillis = parent.readTimeout.getOrThrow().toMilliseconds();
+        parent.writeTimeout=maxWaitDuration;
+        parent.readTimeout=maxWaitDuration;
+
+        notAcked=0;
+        acksAcked=0;
+        ioErrors=0;
+    }
+
+
+    public override func bytesTransferred(event : CopyStreamEvent) : Unit {
+        bytesTransferred(event.getTotalBytesTransferred(), event.getBytesTransferred(), event.getStreamSize());
+    }
+
+   
+    public override func bytesTransferred(totalBytesTransferred : Int64, bytesTransferred : Int64, streamSize : Int64) : Unit {
+        
+        let nowMillis : Int64= Duration.since(DateTime.UnixEpoch).toMilliseconds();
+
+        if (nowMillis - lastIdleTimeMillis > idleMillis) {
+            try {
+                parent.__noop();
+                acksAcked++;
+            } catch (e : SocketTimeoutException) {
+                notAcked++;
+            } catch (e : IOException) {
+                ioErrors++;
+                // Ignored
+            }
+            lastIdleTimeMillis = nowMillis;
+        }
+    }
+
+    func cleanUp() : Array<Int32>{
+        let remain : Int32 = notAcked;
+        try {
+            while (notAcked > 0) {
+                parent.getReply(); // we do want to see these
+                notAcked--; // only decrement if actually received
+            }
+        } catch (e : SocketTimeoutException) { // NET-584
+            // ignored
+        } finally {
+            parent.writeTimeout=Duration.millisecond * current_write_TimeoutMillis;
+            parent.readTimeout=Duration.millisecond * current_read_TimeoutMillis;
+        }
+
+        var debug_counts : Array<Int32> =[acksAcked, remain, notAcked, ioErrors];
+        return debug_counts ;// debug counts
+    }
+}
+
+class DurationUtils {
+
+    /**
+     * Tests whether the given Duration is positive (&gt;0).
+     *
+     * @param duration the value to test
+     * @return whether the given Duration is positive (&gt;0).
+     */
+    static func isPositive(duration :? Duration) : Bool{
+        if(duration == None){
+            return false;
+        }else{
+           return (duration.getOrThrow() > Duration.Zero);
+        }
+    }
+
+    static func toMillisInt( duration : Duration ) : Int32{
+        let millis : Int64 = duration.toMilliseconds();
+
+        if(millis >0){
+            return min(Int32(millis), Int32.Max);
+        }else{
+            return max(Int32(millis), Int32.Min);
+        }
+    }
+
+    static func zeroIfNull( controlIdle :? Duration)  : Duration {
+        if(controlIdle == None){
+            return Duration.Zero;
+        }else{
+           return controlIdle.getOrThrow();
+        }
     }
 }
