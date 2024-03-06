@@ -1,6 +1,7 @@
 package hnu.commons.net.ftp
 
 from encoding import base64.*
+from std import io.IOException 
 
 public class FTPHTTPClient <: FTPClient {
     private static let CRLF : Array<Byte>= b"\r\n";
