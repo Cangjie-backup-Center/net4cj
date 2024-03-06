@@ -47,3 +47,11 @@ public class ParseException <: Exception {
         super(message)
     }
 }
+
+public class IOException <: Exception {
+    public init() {}
+
+    public init(message: String) {
+        super(message)
+    }
+}
