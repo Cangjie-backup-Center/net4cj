@@ -1,0 +1,13 @@
+.vscode
+.vnext
+.idea
+
+*-lock.json
+.cjpm-history
+
+.cache
+build
+unittest
+
+src/main.cj
+*.macrocall
