@@ -2,7 +2,11 @@
 
 // 创建 SFTP_CONTEXT
 void *malloc_sftp_ctx() {
-    return malloc(sizeof(SFTP_CONTEXT));
+    SFTP_CONTEXT *ctx = malloc(sizeof(SFTP_CONTEXT));
+    ctx->session = NULL;
+    ctx->sftp_session = NULL;
+    ctx->socket = LIBSSH2_INVALID_SOCKET;
+    return ctx;
 }
 
 // 释放 SFTP_CONTEXT
@@ -88,7 +92,6 @@ void sftp_disconnect(SFTP_CONTEXT *ctx) {
         libssh2_session_disconnect(ctx->session, "Normal Shutdown");
         libssh2_session_free(ctx->session);
     }
-
     if (ctx->socket != LIBSSH2_INVALID_SOCKET) {
         shutdown(ctx->socket, 2);
 #ifdef WIN32
@@ -99,81 +102,9 @@ void sftp_disconnect(SFTP_CONTEXT *ctx) {
     }
 }
 
-// 上传文件
-int32_t sftp_upload(SFTP_CONTEXT *ctx, const char *local_path, const char *remote_path) {
-    FILE *local = fopen(local_path, "rb");
-    if (!local) {
-        return -1;
-    }
-
-    LIBSSH2_SFTP_HANDLE *sftp_handle = libssh2_sftp_open(ctx->sftp_session, remote_path,
-                                                         LIBSSH2_FXF_WRITE | LIBSSH2_FXF_CREAT | LIBSSH2_FXF_TRUNC,
-                                                         LIBSSH2_SFTP_S_IRUSR | LIBSSH2_SFTP_S_IWUSR |
-                                                         LIBSSH2_SFTP_S_IRGRP | LIBSSH2_SFTP_S_IROTH);
-    if (!sftp_handle) {
-        fclose(local);
-        return -1;
-    }
-
-    char buffer[1024];
-    size_t nread;
-    while ((nread = fread(buffer, 1, sizeof(buffer), local)) > 0) {
-        char *ptr = buffer;
-        do {
-            ssize_t nwritten = libssh2_sftp_write(sftp_handle, ptr, nread);
-            if (nwritten < 0) {
-                libssh2_sftp_close(sftp_handle);
-                fclose(local);
-                return -1;
-            }
-            nread -= nwritten;
-            ptr += nwritten;
-        } while (nread);
-    }
-
-    libssh2_sftp_close(sftp_handle);
-    fclose(local);
-    return 0;
-}
-
-// 下载文件
-int32_t sftp_download(SFTP_CONTEXT *ctx, const char *remote_path, const char *local_path) {
-
-    LIBSSH2_SFTP_HANDLE *sftp_handle = libssh2_sftp_open(ctx->sftp_session, remote_path,
-                                                         LIBSSH2_FXF_READ, 0);
-
-    if (!sftp_handle) {
-        return -1;
-    }
-    FILE *local = fopen(local_path, "wb");
-    if (!local) {
-        libssh2_sftp_close(sftp_handle);
-        return -1;
-    }
-
-    char buffer[1024];
-    ssize_t nread;
-    while ((nread = libssh2_sftp_read(sftp_handle, buffer, sizeof(buffer))) > 0) {
-        if (fwrite(buffer, 1, nread, local) != nread) {
-            libssh2_sftp_close(sftp_handle);
-            fclose(local);
-            return -1;
-        }
-    }
-
-    libssh2_sftp_close(sftp_handle);
-    fclose(local);
-    return 0;
-}
-
 // 打开目录
 LIBSSH2_SFTP_HANDLE *sftp_open_dir(SFTP_CONTEXT *ctx, const char *path) {
     return libssh2_sftp_opendir(ctx->sftp_session, path);
-}
-
-// 关闭目录
-int32_t sftp_close_dir(LIBSSH2_SFTP_HANDLE *handle) {
-    return libssh2_sftp_close_handle(handle);
 }
 
 // 创建 LIBSSH2_SFTP_ATTRIBUTES
@@ -194,6 +125,27 @@ int32_t sftp_read_dir(SFTP_CONTEXT *ctx,
                       LIBSSH2_SFTP_ATTRIBUTES *attrs) {
     return libssh2_sftp_readdir_ex(hnd, buffer, buffer_maxlen, longentry, longentry_maxlen, attrs);
 }
+
+// 打开文件
+LIBSSH2_SFTP_HANDLE *sftp_open_file(SFTP_CONTEXT *ctx, const char *path, uint32_t flag, uint32_t mode) {
+    return libssh2_sftp_open(ctx->sftp_session, path, flag, mode);
+}
+
+// 关闭handle
+int32_t sftp_close_handle(LIBSSH2_SFTP_HANDLE *handle) {
+    return libssh2_sftp_close_handle(handle);
+}
+
+// 从handle读取数据到buffer中
+int64_t sftp_read(LIBSSH2_SFTP_HANDLE *handle, char *buffer, uint64_t buffer_maxlen) {
+    return (int64_t) libssh2_sftp_read(handle, buffer, buffer_maxlen);
+}
+
+// 将buffer数据写入handle
+int64_t sftp_write(LIBSSH2_SFTP_HANDLE *handle, char *buffer, uint64_t count) {
+    return (int64_t) libssh2_sftp_write(handle, buffer, count);
+}
+
 
 // 将 flags 返回为 uint32
 uint32_t sftp_attrs_flags(LIBSSH2_SFTP_ATTRIBUTES *attrs) {

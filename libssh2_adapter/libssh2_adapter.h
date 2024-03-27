@@ -47,17 +47,8 @@ int32_t sftp_session_init(SFTP_CONTEXT *ctx);
 // 关闭连接
 void sftp_disconnect(SFTP_CONTEXT *ctx);
 
-// 上传文件
-int32_t sftp_upload(SFTP_CONTEXT *ctx, const char *local_path, const char *remote_path);
-
-// 下载文件
-int32_t sftp_download(SFTP_CONTEXT *ctx, const char *remote_path, const char *local_path);
-
 // 打开目录
 LIBSSH2_SFTP_HANDLE *sftp_open_dir(SFTP_CONTEXT *ctx, const char *path);
-
-// 关闭目录
-int32_t sftp_close_dir(LIBSSH2_SFTP_HANDLE *handle);
 
 // 创建 LIBSSH2_SFTP_ATTRIBUTES
 LIBSSH2_SFTP_ATTRIBUTES *sftp_malloc_attr();
@@ -71,6 +62,18 @@ int32_t sftp_read_dir(SFTP_CONTEXT *ctx,
                       char *buffer, uint64_t buffer_maxlen,
                       char *longentry, uint64_t longentry_maxlen,
                       LIBSSH2_SFTP_ATTRIBUTES *attrs);
+
+// 打开文件
+LIBSSH2_SFTP_HANDLE *sftp_open_file(SFTP_CONTEXT *ctx, const char *path, uint32_t flag, uint32_t mode);
+
+// 关闭handle
+int32_t sftp_close_handle(LIBSSH2_SFTP_HANDLE *handle);
+
+// 从handle读取数据到buffer中
+int64_t sftp_read(LIBSSH2_SFTP_HANDLE *handle, char *buffer, uint64_t buffer_maxlen);
+
+// 将buffer数据写入handle
+int64_t sftp_write(LIBSSH2_SFTP_HANDLE *handle, char *buffer, uint64_t count);
 
 
 // 将 flags 返回为 uint32

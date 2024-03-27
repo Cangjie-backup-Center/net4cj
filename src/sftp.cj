@@ -2,64 +2,7 @@ from std import collection.ArrayList
 from std import collection.map
 from std import collection.collectArrayList
 from std import fs.Directory
-
-type SFTP_CONTEXT = Unit
-type LIBSSH2_SFTP_HANDLE = Unit
-type LIBSSH2_SFTP_ATTRIBUTES = Unit
-
-foreign {
-    // 创建 SFTP_CONTEXT
-    func malloc_sftp_ctx(): CPointer<SFTP_CONTEXT>
-    // 释放 SFTP_CONTEXT
-    func free_sftp_ctx(ctx: CPointer<SFTP_CONTEXT>): Unit
-
-    // libssh2 的全局初始化
-    func init_libssh2(): Int32
-
-    // 清理 libssh2 的全局资源
-    func exit_libssh2(): Unit
-
-    // 连接 sftp 服务器
-    func sftp_connect(ctx: CPointer<SFTP_CONTEXT>, hostname: CString, port: UInt16): Int32
-
-    // 使用密码进行认证
-    func sftp_auth_pass(ctx: CPointer<SFTP_CONTEXT>, username: CString, password: CString): Int32
-
-    // 初始化sftp session
-    func sftp_session_init(ctx: CPointer<SFTP_CONTEXT>): Int32
-
-    // 关闭连接
-    func sftp_disconnect(ctx: CPointer<SFTP_CONTEXT>): Unit
-
-    // 上传文件
-    func sftp_upload(ctx: CPointer<SFTP_CONTEXT>, local_path: CString, remote_path: CString): Int32
-
-    // 下载文件
-    func sftp_download(ctx: CPointer<SFTP_CONTEXT>, remote_path: CString, local_path: CString): Int32
-
-    // 打开目录
-    func sftp_open_dir(ctx: CPointer<SFTP_CONTEXT>, path: CString): CPointer<LIBSSH2_SFTP_HANDLE>
-
-    // 关闭目录
-    func sftp_close_dir(handle: CPointer<LIBSSH2_SFTP_HANDLE>): Int32
-
-    // 创建 LIBSSH2_SFTP_ATTRIBUTES
-    func sftp_malloc_attr(): CPointer<LIBSSH2_SFTP_ATTRIBUTES>
-
-    // 释放 LIBSSH2_SFTP_ATTRIBUTES
-    func sftp_free_attr(attr: CPointer<LIBSSH2_SFTP_ATTRIBUTES>): Unit
-
-    // 从目录中读取一条内容
-    func sftp_read_dir(
-        ctx: CPointer<SFTP_CONTEXT>,
-        hnd: CPointer<LIBSSH2_SFTP_HANDLE>,
-        buffer: CPointer<Byte>,
-        buffer_maxlen: UInt64,
-        longentry: CPointer<Byte>,
-        longentry_maxlen: UInt64,
-        attrs: CPointer<LIBSSH2_SFTP_ATTRIBUTES>
-    ): Int32
-}
+from std import fs.File
 
 public class Sftp {
     static init() {
@@ -117,29 +60,73 @@ public class Sftp {
         }
     }
 
-    public func upload(local: String, remote: String): Unit {
+    public func put(local: InputStream, remote: String): Unit {
         unsafe {
-            let localC = LibC.mallocCString(local)
             let remoteC = LibC.mallocCString(remote)
-            let rc = sftp_upload(sftpCtx, localC, remoteC)
-            LibC.free(localC)
+            let handle = sftp_open_file(sftpCtx, remoteC, LIBSSH2_FXF_WRITE | LIBSSH2_FXF_CREAT | LIBSSH2_FXF_TRUNC,
+                SFTP_S_IRUSR | SFTP_S_IWUSR | SFTP_S_IRGRP | SFTP_S_IROTH)
             LibC.free(remoteC)
-            if (rc != 0) {
-                throw SftpException("upload failed")
+            let bufferSize = 1024
+            let buffer = LibC.malloc<Byte>(count: bufferSize)
+            try {
+                while (true) {
+                    var nread = readFromStream(buffer, bufferSize, local)
+                    if (nread <= 0) {
+                        break
+                    }
+
+                    var ptr = buffer
+                    do {
+                        let nwritten = sftp_write(handle, buffer, UInt64(nread))
+                        if (nwritten < 0) {
+                            throw SftpException("write data failed")
+                        }
+                        nread -= nwritten
+                        ptr += nwritten
+                    } while (nread > 0)
+                }
+            } catch (e: Exception) {
+                throw e
+            } finally {
+                sftp_close_handle(handle)
+                LibC.free(buffer)
             }
         }
     }
 
-    public func download(remote: String, local: String): Unit {
+    public func put(local: String, remote: String): Unit {
+        try (input = File.openRead(local)) {
+            put(input, remote)
+        }
+    }
+
+    public func get(remote: String, local: OutputStream): Unit {
         unsafe {
             let remoteC = LibC.mallocCString(remote)
-            let localC = LibC.mallocCString(local)
-            let rc = sftp_download(sftpCtx, remoteC, localC)
+            let handle = sftp_open_file(sftpCtx, remoteC, LIBSSH2_FXF_READ, 0)
             LibC.free(remoteC)
-            LibC.free(localC)
-            if (rc != 0) {
-                throw SftpException("download failed")
+            let bufferSize = 1024
+            let buffer = LibC.malloc<Byte>(count: bufferSize)
+            try {
+                while (true) {
+                    let len = sftp_read(handle, buffer, UInt64(bufferSize))
+                    if (len <= 0) {
+                        break
+                    }
+                    writeToStream(buffer, len, local)
+                }
+            } catch (e: Exception) {
+                throw e
+            } finally {
+                sftp_close_handle(handle)
+                LibC.free(buffer)
             }
+        }
+    }
+
+    public func get(remote: String, local: String): Unit {
+        try (output = File(local, OpenOption.CreateOrTruncate(false))) {
+            get(remote, output)
         }
     }
 
@@ -159,12 +146,12 @@ public class Sftp {
             if (entry.attrs.isDir()) {
                 recursiveDownloadFolder(remote, local)
             } else {
-                
                 if (!Directory.exists(localDir)) {
                     Directory.create(localDir, recursive: true)
                 }
-
-                download(remote, local)
+                let file = File(local, OpenOption.CreateOrTruncate(false))
+                get(remote, file)
+                file.close()
             }
         }
     }
@@ -190,47 +177,39 @@ public class Sftp {
                 // throw SftpException("open dir failed")
             }
 
-            var buffer = VArray<Byte, $512>(item: 0)
-            var longEntry = VArray<Byte, $512>(item: 0)
+            let bufferSize = 512
+            let buffer = LibC.malloc<Byte>(count: bufferSize)
+            let longEntry = LibC.malloc<Byte>(count: bufferSize)
+
             let attrs = sftp_malloc_attr()
-
-            while (true) {
-                let rc = sftp_read_dir(sftpCtx, handle, inout buffer, UInt64(buffer.size), inout longEntry,
-                    UInt64(longEntry.size), attrs)
-                if (rc > 0) {
-                    let list = ArrayList<Byte>()
-                    for (i in 0..buffer.size) {
-                        if (buffer[i] == 0) {
-                            break
+            try {
+                while (true) {
+                    let rc = sftp_read_dir(sftpCtx, handle, buffer, UInt64(bufferSize), longEntry, UInt64(bufferSize),
+                        attrs)
+                    if (rc > 0) {
+                        let filename = getString(buffer, bufferSize)
+                        if (filename == "." || filename == "..") {
+                            continue
                         }
-                        list.append(buffer[i])
-                    }
-                    let filename = String.fromUtf8(list.toArray())
-                    if (filename == "." || filename == "..") {
-                        continue
-                    }
 
-                    list.clear()
-                    for (i in 0..longEntry.size) {
-                        if (longEntry[i] == 0) {
-                            break
+                        let longname = getString(longEntry, bufferSize)
+                        let sftpAttrs = SftpAttrs.of(attrs)
+                        let entry = LsEntry(filename, longname, sftpAttrs)
+                        if (filter.isNone() || (filter.getOrThrow())(entry)) {
+                            entries.append(entry)
                         }
-                        list.append(longEntry[i])
+                    } else {
+                        break
                     }
-                    let longname = String.fromUtf8(list.toArray())
-
-                    let sftpAttrs = getSftpAttrs(attrs)
-                    let entry = LsEntry(filename, longname, sftpAttrs)
-                    if (filter.isNone() || (filter.getOrThrow())(entry)) {
-                        entries.append(entry)
-                    }
-                } else {
-                    break
                 }
+            } catch (e: Exception) {
+                throw e
+            } finally {
+                LibC.free(buffer)
+                LibC.free(longEntry)
+                sftp_free_attr(attrs)
+                sftp_close_handle(handle)
             }
-
-            sftp_free_attr(attrs)
-            sftp_close_dir(handle)
 
             return entries
         }
@@ -248,7 +227,10 @@ public class Sftp {
         }) |> map {entry: LsEntry => entry.filename} |> collectArrayList
     }
 
-    public func disconnect() {
+    public func disconnect(): Unit {
+        if (sftpCtx.isNull()) {
+            return
+        }
         unsafe {
             sftp_disconnect(sftpCtx)
             free_sftp_ctx(sftpCtx)
@@ -257,13 +239,10 @@ public class Sftp {
     }
 }
 
-public class LsEntry {
+public class LsEntry <: ToString {
     public LsEntry(public let filename: String, public let longname: String, public let attrs: SftpAttrs) {}
-}
 
-public class SftpException <: Exception {
-    public init() {}
-    public init(message: String) {
-        super(message)
+    public override func toString() {
+        return longname
     }
 }
