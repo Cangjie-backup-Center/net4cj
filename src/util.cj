@@ -43,3 +43,11 @@ func getString(buf: CPointer<Byte>, maxSize: Int64) {
     }
     return String.fromUtf8(list.toArray())
 }
+
+func join(parent: String, name: String) {
+    if (parent.endsWith("/") || parent.endsWith("\\")) {
+        return parent + name
+    } else {
+        return parent + "/" + name
+    }
+}

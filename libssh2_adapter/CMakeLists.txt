@@ -1,19 +1,11 @@
 cmake_minimum_required(VERSION 3.27)
 project(libssh2_adapter LANGUAGES C)
 
-find_package(Libssh2 REQUIRED)
-
-# add_executable(main main.c)
-
-# target_link_libraries(main ws2_32)
-# target_link_libraries(main Libssh2::libssh2_shared)
-
-
 add_library(libssh2_adapter SHARED libssh2_adapter.c libssh2_adapter.h)
-
+#set(Libssh2_DIR D:/development/c/libssh2-1.11.0/build/src)
+find_package(Libssh2 REQUIRED)
 target_link_libraries(libssh2_adapter ws2_32)
 target_link_libraries(libssh2_adapter Libssh2::libssh2_shared)
-
 
 add_custom_command(
         TARGET libssh2_adapter
@@ -24,3 +16,6 @@ add_custom_command(
         VERBATIM
 )
 
+
+add_executable(sftp main.c)
+target_link_libraries(sftp libssh2_adapter)

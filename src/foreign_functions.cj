@@ -55,6 +55,24 @@ foreign {
         attrs: CPointer<LIBSSH2_SFTP_ATTRIBUTES>
     ): Int32
 
+    // 删除文件
+    func sftp_del_file(ctx: CPointer<SFTP_CONTEXT>, filename: CString): Int32
+
+    // 删除目录
+    func sftp_del_dir(ctx: CPointer<SFTP_CONTEXT>, path: CString): Int32
+
+    // 创建目录
+    func sftp_mkdir(ctx: CPointer<SFTP_CONTEXT>, path: CString, mode: UInt32): Int32
+
+    // 获取文件信息
+    func sftp_stat(ctx: CPointer<SFTP_CONTEXT>, path: CString, attrs: CPointer<LIBSSH2_SFTP_ATTRIBUTES>): Int32
+
+    // 获取sftp错误代码
+    func sftp_last_error(ctx: CPointer<SFTP_CONTEXT>): UInt32
+
+    // 获取libssh2错误代码
+    func libssh2_last_error(ctx: CPointer<SFTP_CONTEXT>): Int32
+
     // 将 flags 返回为 uint32
     func sftp_attrs_flags(attrs: CPointer<LIBSSH2_SFTP_ATTRIBUTES>): UInt32
 

@@ -1,14 +1,8 @@
-//
-// Created by cyan6 on 2024/3/22.
-//
-
 #ifndef LIBSSH2_ADAPTER_H
 #define LIBSSH2_ADAPTER_H
 
 #include <libssh2.h>
 #include <libssh2_sftp.h>
-#include <stdio.h>
-#include <string.h>
 
 #ifdef WIN32
 
@@ -16,12 +10,12 @@
 
 #endif
 
-typedef struct {
-    uint64_t socket;
+typedef struct
+{
+    libssh2_socket_t socket;
     LIBSSH2_SESSION *session;
     LIBSSH2_SFTP *sftp_session;
 } SFTP_CONTEXT;
-
 
 // 创建 SFTP_CONTEXT
 void *malloc_sftp_ctx();
@@ -75,6 +69,23 @@ int64_t sftp_read(LIBSSH2_SFTP_HANDLE *handle, char *buffer, uint64_t buffer_max
 // 将buffer数据写入handle
 int64_t sftp_write(LIBSSH2_SFTP_HANDLE *handle, char *buffer, uint64_t count);
 
+// 删除文件
+int32_t sftp_del_file(SFTP_CONTEXT *ctx, const char *filename);
+
+// 删除目录
+int32_t sftp_del_dir(SFTP_CONTEXT *ctx, const char *path);
+
+// 创建目录
+int32_t sftp_mkdir(SFTP_CONTEXT *ctx, const char *path, uint32_t mode);
+
+// 获取文件信息
+int32_t sftp_stat(SFTP_CONTEXT *ctx, const char *path, LIBSSH2_SFTP_ATTRIBUTES *attrs);
+
+// 获取sftp错误代码
+uint32_t sftp_last_error(SFTP_CONTEXT *ctx);
+
+// 获取libssh2错误代码
+int32_t libssh2_last_error(SFTP_CONTEXT *ctx);
 
 // 将 flags 返回为 uint32
 uint32_t sftp_attrs_flags(LIBSSH2_SFTP_ATTRIBUTES *attrs);
@@ -97,7 +108,4 @@ uint32_t sftp_attrs_mtime(LIBSSH2_SFTP_ATTRIBUTES *attrs);
 // 将 filesize 返回为 int64
 int64_t sftp_attrs_filesize(LIBSSH2_SFTP_ATTRIBUTES *attrs);
 
-
-#endif //LIBSSH2_ADAPTER_H
-
-
+#endif // LIBSSH2_ADAPTER_H

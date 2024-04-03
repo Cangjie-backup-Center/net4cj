@@ -77,10 +77,10 @@ int32_t sftp_auth_pass(SFTP_CONTEXT *ctx, const char *username, const char *pass
 // 初始化sftp session
 int32_t sftp_session_init(SFTP_CONTEXT *ctx) {
     ctx->sftp_session = libssh2_sftp_init(ctx->session);
-    if (!ctx->session) {
-        return -1;
+    if (!ctx->sftp_session) {
+        return libssh2_last_error(ctx);
     }
-    return 0;
+    return LIBSSH2_ERROR_NONE;
 }
 
 // 关闭连接
@@ -144,6 +144,36 @@ int64_t sftp_read(LIBSSH2_SFTP_HANDLE *handle, char *buffer, uint64_t buffer_max
 // 将buffer数据写入handle
 int64_t sftp_write(LIBSSH2_SFTP_HANDLE *handle, char *buffer, uint64_t count) {
     return (int64_t) libssh2_sftp_write(handle, buffer, count);
+}
+
+// 删除文件
+int32_t sftp_del_file(SFTP_CONTEXT *ctx, const char *filename) {
+    return libssh2_sftp_unlink(ctx->sftp_session, filename);
+}
+
+// 删除目录
+int32_t sftp_del_dir(SFTP_CONTEXT *ctx, const char *path) {
+    return libssh2_sftp_rmdir(ctx->sftp_session, path);
+}
+
+// 创建目录
+int32_t sftp_mkdir(SFTP_CONTEXT *ctx, const char *path, uint32_t mode) {
+    return libssh2_sftp_mkdir(ctx->sftp_session, path, mode);
+}
+
+// 获取文件信息
+int32_t sftp_stat(SFTP_CONTEXT *ctx, const char *path, LIBSSH2_SFTP_ATTRIBUTES *attrs) {
+    return libssh2_sftp_stat(ctx->sftp_session, path, attrs);
+}
+
+// 获取sftp错误代码
+uint32_t sftp_last_error(SFTP_CONTEXT *ctx) {
+    return libssh2_sftp_last_error(ctx->sftp_session);
+}
+
+// 获取libssh2错误代码
+int32_t libssh2_last_error(SFTP_CONTEXT *ctx) {
+    return libssh2_session_last_errno(ctx->session);
 }
 
 

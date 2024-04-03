@@ -3,6 +3,7 @@ from std import collection.map
 from std import collection.collectArrayList
 from std import fs.Directory
 from std import fs.File
+from std import fs.OpenOption
 
 public class Sftp {
     static init() {
@@ -30,7 +31,7 @@ public class Sftp {
         }
     }
 
-    public func connect(host: String, port: UInt16): Unit {
+    public func connect(host: String, port: UInt16, username: String, password: String): Unit {
         if (!sftpCtx.isNull()) {
             return
         }
@@ -39,23 +40,28 @@ public class Sftp {
             sftpCtx = malloc_sftp_ctx()
 
             let hostC = LibC.mallocCString(host)
-            let rc = sftp_connect(sftpCtx, hostC, port)
+            var rc = sftp_connect(sftpCtx, hostC, port)
             LibC.free(hostC)
-            if (rc != 0) {
-                throw SftpException("connect to ${host}:${port} failed")
-            }
-        }
-    }
 
-    public func login(username: String, password: String): Unit {
-        unsafe {
+            if (let Some(e) <- checkReturnCode(rc)) {
+                disconnect()
+                throw e
+            }
+
             let usernameC = LibC.mallocCString(username)
             let passwordC = LibC.mallocCString(password)
-            let rc = sftp_auth_pass(sftpCtx, usernameC, passwordC)
+            rc = sftp_auth_pass(sftpCtx, usernameC, passwordC)
             LibC.free(usernameC)
             LibC.free(passwordC)
-            if (sftp_session_init(sftpCtx) != 0) {
-                throw SftpException("init sftp session failed")
+
+            if (let Some(e) <- checkReturnCode(rc)) {
+                disconnect()
+                throw e
+            }
+
+            if (let Some(e) <- checkReturnCode(sftp_session_init(sftpCtx))) {
+                disconnect()
+                throw e
             }
         }
     }
@@ -66,6 +72,11 @@ public class Sftp {
             let handle = sftp_open_file(sftpCtx, remoteC, LIBSSH2_FXF_WRITE | LIBSSH2_FXF_CREAT | LIBSSH2_FXF_TRUNC,
                 SFTP_S_IRUSR | SFTP_S_IWUSR | SFTP_S_IRGRP | SFTP_S_IROTH)
             LibC.free(remoteC)
+
+            if (handle.isNull()) {
+                throw checkReturnCode(libssh2_last_error(sftpCtx)).getOrThrow()
+            }
+
             let bufferSize = 1024
             let buffer = LibC.malloc<Byte>(count: bufferSize)
             try {
@@ -79,7 +90,7 @@ public class Sftp {
                     do {
                         let nwritten = sftp_write(handle, buffer, UInt64(nread))
                         if (nwritten < 0) {
-                            throw SftpException("write data failed")
+                            throw checkReturnCode(libssh2_last_error(sftpCtx)).getOrThrow()
                         }
                         nread -= nwritten
                         ptr += nwritten
@@ -105,6 +116,10 @@ public class Sftp {
             let remoteC = LibC.mallocCString(remote)
             let handle = sftp_open_file(sftpCtx, remoteC, LIBSSH2_FXF_READ, 0)
             LibC.free(remoteC)
+            if (handle.isNull()) {
+                throw checkReturnCode(libssh2_last_error(sftpCtx)).getOrThrow()
+            }
+
             let bufferSize = 1024
             let buffer = LibC.malloc<Byte>(count: bufferSize)
             try {
@@ -132,13 +147,6 @@ public class Sftp {
 
     public func recursiveDownloadFolder(remoteDir: String, localDir: String): Unit {
         let entries = lsEntries(remoteDir)
-        let join = {
-            parent: String, name: String => if (parent.endsWith("/")) {
-                return parent + name
-            } else {
-                return parent + "/" + name
-            }
-        }
         for (entry in entries) {
             let remote = join(remoteDir, entry.filename)
             let local = join(localDir, entry.filename)
@@ -173,8 +181,11 @@ public class Sftp {
             LibC.free(pathC)
 
             if (handle.isNull()) {
-                return entries
-                // throw SftpException("open dir failed")
+                let exception = checkReturnCode(libssh2_last_error(sftpCtx)).getOrThrow()
+                if (exception is SftpException && exception.message == "No such file") {
+                    return entries
+                }
+                throw exception
             }
 
             let bufferSize = 512
@@ -227,6 +238,78 @@ public class Sftp {
         }) |> map {entry: LsEntry => entry.filename} |> collectArrayList
     }
 
+    public func delFile(filename: String): Bool {
+        unsafe {
+            let f = LibC.mallocCString(filename)
+            let rc = sftp_del_file(sftpCtx, f)
+            LibC.free(f)
+
+            match (checkReturnCode(rc)) {
+                case None => return true
+                case Some(e) => throw e
+            }
+        }
+    }
+
+    public func delDir(path: String): Bool {
+        let list = lsEntries(path)
+        for (item in list) {
+            let name = join(path, item.filename)
+            if (item.attrs.isDir()) {
+                delDir(name)
+            } else {
+                delFile(name)
+            }
+        }
+
+        unsafe {
+            let f = LibC.mallocCString(path)
+            let rc = sftp_del_dir(sftpCtx, f)
+            LibC.free(f)
+            match (checkReturnCode(rc)) {
+                case None => return true
+                case Some(e) => throw e
+            }
+        }
+    }
+
+    public func mkDir(path: String): Bool {
+        if (isDir(path)) {
+            return true
+        }
+        unsafe {
+            let f = LibC.mallocCString(path)
+            let rc = sftp_mkdir(sftpCtx, f, SFTP_S_IRWXU | SFTP_S_IRGRP | SFTP_S_IXGRP | SFTP_S_IROTH | SFTP_S_IXOTH)
+            LibC.free(f)
+
+            match (checkReturnCode(rc)) {
+                case None => return true
+                case Some(e) => throw e
+            }
+        }
+    }
+
+    public func isDir(path: String): Bool {
+        unsafe {
+            let pathC = LibC.mallocCString(path)
+            let attrs = sftp_malloc_attr()
+            let rc = sftp_stat(sftpCtx, pathC, attrs)
+            LibC.free(pathC)
+            match (checkReturnCode(rc)) {
+                case None =>
+                    let sftpAttrs = SftpAttrs.of(attrs)
+                    sftp_free_attr(attrs)
+                    return sftpAttrs.isDir()
+                case Some(exception) =>
+                    sftp_free_attr(attrs)
+                    if (exception is SftpException && exception.message == "No such file") {
+                        return false
+                    }
+                    throw exception
+            }
+        }
+    }
+
     public func disconnect(): Unit {
         if (sftpCtx.isNull()) {
             return
@@ -236,6 +319,34 @@ public class Sftp {
             free_sftp_ctx(sftpCtx)
             sftpCtx = CPointer<SFTP_CONTEXT>()
         }
+    }
+
+    private func checkReturnCode(rc: Int32): ?Exception {
+        if (rc == LIBSSH2_ERROR_NONE) {
+            return None
+        }
+
+        if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+            match (checkSftpError()) {
+                case None => return None
+                case Some(e) => return e
+            }
+        }
+
+        return Libssh2Exception("Unknow error with code ${rc}")
+    }
+
+    private func checkSftpError(): ?SftpException {
+        let error = unsafe { sftp_last_error(sftpCtx) }
+        if (error == LIBSSH2_FX_OK) {
+            return None
+        }
+
+        if (error == LIBSSH2_FX_NO_SUCH_FILE) {
+            return SftpException("No such file")
+        }
+
+        return SftpException("Unknow error with code ${error}")
     }
 }
 
