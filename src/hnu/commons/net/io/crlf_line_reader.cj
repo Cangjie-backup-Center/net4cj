@@ -8,29 +8,29 @@ from std import io.CURRENT_ENDIAN
 from std import sync.ReentrantMutex
 from std import collection.ArrayList
 
-public interface Reader {
-    /**
-     * read a character
-     */
-    func read(): Option<Char>
+// public interface Reader {
+//     /**
+//      * read a character
+//      */
+//     func read(): Option<Char>
 
-    /**
-     * read a line
-     */
-    func readln(): Option<String>
-}
+//     /**
+//      * read a line
+//      */
+//     func readln(): Option<String>
+// }
 
-public class CRLFLineReader <: Reader {
+public class CRLFLineReader<T> /* <: Reader */ where T <: InputStream {
     protected let lock = ReentrantMutex()
     private static let CR = '\r'
     private static let LF = '\n'
-    private let source: InputStream
+    let source: T
 
-    public init(input: InputStream) {
+    public init(input: T) {
         this.source = input
     }
 
-    public override func read(): ?Char {
+    public func read(): ?Char {
         let b: Array<Byte> = [0]
         let len = source.read(b)
         if (len == 0) {
@@ -39,7 +39,7 @@ public class CRLFLineReader <: Reader {
         return Char(b[0])
     }
 
-    public override func readln() {
+    public func readln() {
         let chars = ArrayList<Char>()
         var preWasCR = false
 
@@ -61,4 +61,14 @@ public class CRLFLineReader <: Reader {
     }
 }
 
-extend StringReader<InputStream> <: Reader {}
+extend CRLFLineReader<T> <: Resource where T <: Resource {
+    public func isClosed(): Bool {
+        return source.isClosed()
+    }
+
+    public func close(): Unit {
+        source.close()
+    }
+}
+
+// extend StringReader<InputStream> <: Reader {}

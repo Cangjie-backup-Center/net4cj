@@ -78,7 +78,7 @@ public class OS400FTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
 
             try {
                 file.setTimestamp(super.parseTimestamp(datestr));
-            } catch (e : ParseException ) {
+            } catch (e : TimeParseException ) {
                 // intentionally do nothing
             }
 
@@ -142,7 +142,7 @@ public class OS400FTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
                 }else{
                     file.setSize(0);
                 }
-            } catch (e : NumberFormatException) {
+            } catch (e : IllegalArgumentException) {
                 // intentionally do nothing
             }
 

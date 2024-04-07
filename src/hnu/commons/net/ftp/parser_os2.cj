@@ -68,7 +68,7 @@ public class OS2FTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
 
             try {
                 f.setTimestamp(super.parseTimestamp(datestr));
-            } catch (e : ParseException) {
+            } catch (e : TimeParseException) {
                 // intentionally do nothing
             }
 

@@ -87,7 +87,7 @@ public class NetwareFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
                 }else{
                     f.setTimestamp(super.parseTimestamp(String.empty));
                 }
-            } catch (e: ParseException) {
+            } catch (e: TimeParseException) {
                 // intentionally do nothing
             }
 

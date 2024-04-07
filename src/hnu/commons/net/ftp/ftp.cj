@@ -3,7 +3,7 @@ package hnu.commons.net.ftp
 import hnu.commons.net.SocketClient
 import hnu.commons.net.ProtocolCommandSupport
 import hnu.commons.net.MalformedServerReplyException
-import hnu.commons.net.io.Reader
+// import hnu.commons.net.io.Reader
 import hnu.commons.net.io.CRLFLineReader
 from std import io.InputStream
 from std import io.OutputStream
@@ -102,7 +102,7 @@ public open class FTP <: SocketClient {
     protected var _replyString: String
     protected let _replyLines: ArrayList<String>
 
-    protected var _controlInput_: ?Reader
+    protected var _controlInput_: ?CRLFLineReader<InputStream>
     protected var _controlOutput_: ?StringWriter<OutputStream>
 
     private var _strictMultilineParsing: Bool = false
@@ -169,9 +169,15 @@ public open class FTP <: SocketClient {
         if (let Some(input) <- _controlInput_) {
             if (let Some(line) <- input.readln()) {
                 length = line.size
+
                 var code: String
                 code = line[0..REPLY_CODE_LEN]
-                _replyCode = Int64.parse(code) // TODO: handle parse exception
+                if (let Some(code: Int64) <- Int64.tryParse(code)) {
+                    _replyCode = code
+                } else {
+                    throw MalformedServerReplyException("Could not parse response code.\nServer Reply: " + line)
+                }
+
                 _replyLines.append(line)
 
                 if (length > REPLY_CODE_LEN) {

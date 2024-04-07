@@ -344,7 +344,7 @@ public open class FTPClient <: FTP & Configurable {
         try {
             var poor_string: String = reply[3..(reply.size - 1)];
             port = UInt16.tryParse(poor_string).getOrThrow()
-        } catch (e: NumberFormatException) {
+        } catch (e: IllegalArgumentException) {
             throw MalformedServerReplyException(
                 "Could not parse extended passive host information.\nServer Reply: " + reply);
         }

@@ -413,7 +413,7 @@ public abstract class SocketClient {
      * Disconnects the socket connection. You should call this method after you've finished using the class instance and also before you call {@link #connect
      * connect() } again. _socket_ is set to None.
      */
-    public open func disconnect():Unit {
+    public open func disconnect(): Unit {
         this._socket_.getOrThrow().close()
         _socket_ = None
         _hostname_ = None
@@ -458,6 +458,15 @@ public abstract class SocketClient {
 
         match (this._socket_) {
             case Some(socket: TcpSocket) =>
+                if (sendBufferSize != -1) {
+                    socket.sendBufferSize = sendBufferSize
+                }
+                if (receiveBufferSize != -1) {
+                    socket.receiveBufferSize = receiveBufferSize
+                }
+                socket.connect(timeout: this.connectTimeout)
+
+            case Some(socket: UnixSocket) =>
                 if (sendBufferSize != -1) {
                     socket.sendBufferSize = sendBufferSize
                 }
