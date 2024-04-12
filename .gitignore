@@ -8,5 +8,4 @@
 build
 unittest
 
-src/main.cj
 *.macrocall
