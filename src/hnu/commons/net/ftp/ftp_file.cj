@@ -429,7 +429,7 @@ public class FTPFile <: ToString {
                 sb.append(time.toString(" YYYY-MM-dd HH:mm"))
                 if (time.nanosecond > 0) {
                     sb.append(time.toString(":ss.S"))
-                } else if (time.second > 0) {
+                } else if (time.second >= 0) {
                     sb.append(time.toString(":ss"))
                 }
                 sb.append(time.toString(" z"))
