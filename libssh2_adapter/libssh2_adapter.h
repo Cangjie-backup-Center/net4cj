@@ -5,10 +5,15 @@
 #include <libssh2_sftp.h>
 
 #ifdef WIN32
-
 #include <winsock2.h>
-
+#else
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <sys/socket.h>
+#define closesocket close
 #endif
+
+#include <stdlib.h>
 
 typedef struct
 {

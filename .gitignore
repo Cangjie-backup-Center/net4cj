@@ -2,11 +2,13 @@
 .vnext
 .idea
 
+*.lock
 *-lock.json
 .cjpm-history
 
 .cache
 build
+target
 unittest
 
 src/main.cj

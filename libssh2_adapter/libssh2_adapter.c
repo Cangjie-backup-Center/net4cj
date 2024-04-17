@@ -94,11 +94,7 @@ void sftp_disconnect(SFTP_CONTEXT *ctx) {
     }
     if (ctx->socket != LIBSSH2_INVALID_SOCKET) {
         shutdown(ctx->socket, 2);
-#ifdef WIN32
         closesocket(ctx->socket);
-#else
-        close(sock);
-#endif
     }
 }
 
