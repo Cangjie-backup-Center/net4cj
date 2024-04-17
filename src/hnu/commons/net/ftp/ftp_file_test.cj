@@ -8,6 +8,14 @@ from std import unittest.testmacro.*
 @Test
 class FTPFileTest {
     @TestCase
+    public func testdefaultfile():Unit {
+        var file = FTPFile()
+        @Assert(file.toString(), "")
+        @Assert(file.getTimestampInstant(), None)
+        @Assert(file.isUnknown())
+    }
+
+    @TestCase
     public func testGetTimestampInstant():Unit {
         var file = FTPFile()
 
@@ -35,6 +43,42 @@ class FTPFileTest {
         @Assert(formattedString.contains("1969-07-16 13:32:00"))
         @Assert(formattedString.contains("GMT"))
         @Assert(formattedString.contains(file.getName()))
-        
     }
+
+    @TestCase
+    public func testfile():Unit {
+        var file = FTPFile()
+        file.setRawListing("LIST")
+        @Assert(file.getRawListing(), file.toString())
+        @Assert(file.toFormattedString().startsWith("?"))
+
+        file.setType(FTPFile.SYMBOLIC_LINK_TYPE)
+        @Assert(file.toFormattedString().startsWith("l"))
+
+        file.setType(FTPFile.FILE_TYPE)
+        @Assert(file.toFormattedString().startsWith("-"))
+        
+        file.setType(FTPFile.SYMBOLIC_LINK_TYPE)
+        @Assert(file.isSymbolicLink())
+
+        file.setType(FTPFile.FILE_TYPE)
+        @Assert(file.isFile())
+
+        file.setType(FTPFile.DIRECTORY_TYPE)
+        @Assert(file.isDirectory())
+
+        file.setPermission(FTPFile.USER_ACCESS, FTPFile.READ_PERMISSION, true)
+        @Assert(file.hasPermission(FTPFile.USER_ACCESS, FTPFile.READ_PERMISSION))
+
+        file.setPermission(FTPFile.USER_ACCESS, FTPFile.WRITE_PERMISSION, false)
+        @Assert(false, file.hasPermission(FTPFile.USER_ACCESS, FTPFile.WRITE_PERMISSION))
+    }
+
+    @TestCase
+    public func testinvalidfile():Unit {
+        let invalidFile = FTPFile("LIST")
+        @Assert("[Invalid: could not parse file entry]", invalidFile.toFormattedString())
+        @Assert(false, invalidFile.hasPermission(FTPFile.GROUP_ACCESS, FTPFile.EXECUTE_PERMISSION))
+    }
+    
 }
