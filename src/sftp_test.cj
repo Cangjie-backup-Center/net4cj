@@ -8,37 +8,38 @@ class Tests {
     func testsftp() {
         var _sftp = Sftp()
         _sftp.connect("192.168.11.131", 22, "zsz", "123456")
-        _sftp.mkDir("/home/zsz/sftp")
-        _sftp.put("D:\\code\\word.txt", "/home/zsz/sftp/word.txt")
+        let path = "/home/zsz/sftp"
+        _sftp.mkDir(path)
+        _sftp.put("D:\\code\\word.txt", path + "/word.txt")
 
-        var a = _sftp.ls("/home/zsz/sftp")
-        println(a)
-        var b = _sftp.lsDirs("/home/zsz/sftp")
-        println(b)
-        var c = _sftp.lsFiles("/home/zsz/sftp")
-        println(c)
-        var d = _sftp.lsEntries("/home/zsz/sftp")
+        _sftp.ls(path)
+        _sftp.lsDirs(path)
+        _sftp.lsFiles(path)
+        var d = _sftp.lsEntries(path)
+
         println(d)
-        println(d[0].attrs.isReg())
-        println(d[0].attrs.isDir())
-        println(d[0].attrs.isBlk())
-        println(d[0].attrs.isFifo())
-        println(d[0].attrs.isLink())
-        println(d[0].attrs.isSock())
-        println(d[0].attrs.getAtime())
-        println(d[0].attrs.getMtime())
-        println(d[0].attrs.getPermissionsString())
+        @Assert(d[0].attrs.isReg())
+        @Assert(d[0].attrs.isDir(), false)
 
-        _sftp.get("/home/zsz/sftp/word.txt", "D:\\code\\word.txt")
-        _sftp.delFile("/home/zsz/sftp/word.txt")
-        _sftp.mkDir("/home/zsz/sftp/sftp2")
-        _sftp.mkDir("/home/zsz/sftp/sftp2/sftp3")
-        _sftp.recursiveDownloadFolder("/home/zsz/sftp", "D:\\code")
-        _sftp.delDir("/home/zsz/sftp")
+        @Assert(d[0].attrs.isBlk(), false)
+        @Assert(d[0].attrs.isFifo(), false)
+        @Assert(d[0].attrs.isLink(), false)
+        @Assert(d[0].attrs.isSock(), false)
+        @Assert(d[0].attrs.getPermissionsString(),"-rw-r--r--")
 
+        _sftp.get(path + "/word.txt", "D:\\code\\word.txt")
+        _sftp.delFile(path + "/word.txt")
+        _sftp.mkDir(path + "/sftp2")
+        d = _sftp.lsEntries(path)
+        println(d)
+        @Assert(d[0].attrs.isReg(), false)
+        @Assert(d[0].attrs.isDir())
+
+        _sftp.recursiveDownloadFolder(path, "D:\\code")
+
+        _sftp.delDir(path)
         _sftp.disconnect()
         Sftp.cleanup()
-
     }
 }
 
