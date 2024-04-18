@@ -8,15 +8,15 @@ from std import unittest.testmacro.*
 @Test
 class FTPFileTest {
     @TestCase
-    public func testdefaultfile():Unit {
+    public func testnullfile():Unit {
         var file = FTPFile()
         @Assert(file.toString(), "")
-        @Assert(file.getTimestampInstant(), None)
+        @Assert(file.getTimestamp(), None)
         @Assert(file.isUnknown())
     }
 
     @TestCase
-    public func testGetTimestampInstant():Unit {
+    public func testTimestamp():Unit {
         var file = FTPFile()
 
         file.setType(FTPFile.FILE_TYPE);

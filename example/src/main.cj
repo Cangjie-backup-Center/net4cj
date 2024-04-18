@@ -346,7 +346,7 @@ func ftpClientExample(args: Array<String>): Unit {
 
             if (storeFile) {
                 try (input = File.openRead(local.getOrThrow())) {
-                    ftp.storeFile(remote, input)
+                    ftp.storeFile(remote.getOrThrow(), input)
                 }
 
                 // if (keepAliveTimeoutSeconds > 0) {

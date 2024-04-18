@@ -155,17 +155,6 @@ public class FTPFile <: ToString {
     }
 
     /**
-     * Gets the file timestamp. This usually the last modification time.
-     *
-     * @return A Calendar instance representing the file timestamp.
-     * @since 3.9.0
-     */
-    //仓颉没有instant类型，这里用datatime类型代替
-    public func getTimestampInstant(): ?DateTime {
-        return calendar
-    }
-
-    /**
      * Gets the type of the file (one of the {@code _TYPE} constants), e.g., if it is a directory, a regular file, or a symbolic link.
      *
      * @return The type of the file.

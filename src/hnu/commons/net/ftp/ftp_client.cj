@@ -162,6 +162,11 @@ public open class FTPClient <: FTP & Configurable {
         // passiveNatWorkaroundStrategy=NatServerResolverImpl(this)
     }
 
+    //to test code only
+    func getEntryParser():?FTPFileEntryParser {
+        return entryParser
+    }
+
     protected open override func _connectAction_(): Unit {
         _connectAction_(None)
     }
@@ -1286,17 +1291,7 @@ public open class FTPClient <: FTP & Configurable {
      */
     public func hasFeature(feature: String): Bool {
         if (!initFeatureMap()) {
-            println("init false")
             return false
-        }
-
-        println("init true")
-        let map = featuresMap.getOrThrow()
-        for (key in map.keys()) {
-            print(key)
-            print("=")
-            let vals = map.get(key)
-            println(vals.getOrThrow().toArray())
         }
         return featuresMap.getOrThrow().contains(feature.toAsciiUpper())
     }
