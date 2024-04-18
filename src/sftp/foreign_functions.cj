@@ -1,3 +1,5 @@
+package sftp
+
 foreign {
 
     // 创建 SFTP_CONTEXT

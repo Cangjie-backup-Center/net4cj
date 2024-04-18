@@ -1,3 +1,5 @@
+package sftp
+
 /**
  * @file 关于SFTP文件属性SftAttrs的声明。
  */

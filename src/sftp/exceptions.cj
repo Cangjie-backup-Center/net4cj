@@ -1,3 +1,5 @@
+package sftp
+
 /** 
  * @file SFTP涉及到的自定义异常。
  */

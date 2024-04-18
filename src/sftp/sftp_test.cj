@@ -1,3 +1,4 @@
+package sftp
 
 from std import unittest.*
 from std import unittest.testmacro.*

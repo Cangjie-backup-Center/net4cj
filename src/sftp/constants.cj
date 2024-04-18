@@ -1,3 +1,5 @@
+package sftp
+
 type SFTP_CONTEXT = Unit
 type LIBSSH2_SFTP_HANDLE = Unit
 type LIBSSH2_SFTP_ATTRIBUTES = Unit

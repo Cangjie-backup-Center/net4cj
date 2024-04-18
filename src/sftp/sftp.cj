@@ -1,3 +1,5 @@
+package sftp
+
 /**
  * @file SFTP客户端的定义。
  */
