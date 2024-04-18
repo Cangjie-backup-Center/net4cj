@@ -5,6 +5,7 @@
 .cjpm-history
 
 .cache
+target
 build
 unittest
 

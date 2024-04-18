@@ -209,7 +209,6 @@ public open class FTPClient <: FTP & Configurable {
         let isIPv6 = super.remoteAddress.kind == SocketAddressKind.IPv6
 
         if (dataConnectionMode == ACTIVE_LOCAL_DATA_CONNECTION_MODE) {
-
             try (server = super._serverSocketFactory_.createServerSocket()) {
                 server.bind()
 
@@ -317,8 +316,7 @@ public open class FTPClient <: FTP & Configurable {
 
                 throw IOException(
                     "Host attempting data connection " + socketHost.hostAddress + " is not same as server " + super.
-                        remoteAddress.hostAddress
-                )
+                    remoteAddress.hostAddress)
             }
             case None => return None
         }
@@ -444,14 +442,7 @@ public open class FTPClient <: FTP & Configurable {
      * @since 3.1
      */
     protected func _retrieveFileStream(command: String, remote: String): ?InputStream {
-        let socket: ?StreamingSocket = _openDataConnection_(command, remote);
-
-        if (socket.isNone()) {
-            return None;
-        }
-
-        let input: InputStream
-        if (fileType == ASCII_FILE_TYPE) {
+        return if (let Some(socket: StreamingSocket) <- _openDataConnection_(command, remote)) {
             // We buffer ascii transfers because the buffering has to
             // be interposed between FromNetASCIIOutputSream and the underlying
             // socket input stream. We don't buffer binary transfers
@@ -459,11 +450,14 @@ public open class FTPClient <: FTP & Configurable {
             // programmer if possible. Programmers can decide on their
             // own if they want to wrap the SocketInputStream we return
             // for file types other than ASCII.
-            input = FromNetAsciiInputStream(getBufferedInputStream(socket.getOrThrow()))
+            if (fileType == ASCII_FILE_TYPE) {
+                FromNetAsciiInputStream(getBufferedInputStream(socket))
+            } else {
+                socket
+            }
         } else {
-            input = socket.getOrThrow()
+            None
         }
-        return input
     }
 
     /**
@@ -528,14 +522,7 @@ public open class FTPClient <: FTP & Configurable {
      * @since 3.1
      */
     protected func _storeFileStream(command: String, remote: String): ?OutputStream {
-        let socket: ?StreamingSocket = _openDataConnection_(command, remote);
-
-        if (socket.isNone()) {
-            return None;
-        }
-
-        let output: OutputStream
-        if (fileType == ASCII_FILE_TYPE) {
+        return if (let Some(socket: StreamingSocket) <- _openDataConnection_(command, remote)) {
             // We buffer ascii transfers because the buffering has to
             // be interposed between ToNetASCIIOutputSream and the underlying
             // socket output stream. We don't buffer binary transfers
@@ -543,11 +530,14 @@ public open class FTPClient <: FTP & Configurable {
             // programmer if possible. Programmers can decide on their
             // own if they want to wrap the SocketOutputStream we return
             // for file types other than ASCII.
-            output = ToNetAsciiOutputStream(getBufferedOutputStream(socket.getOrThrow()))
+            if (fileType == ASCII_FILE_TYPE) {
+                ToNetAsciiOutputStream(getBufferedOutputStream(socket))
+            } else {
+                socket
+            }
         } else {
-            output = socket.getOrThrow()
+            None
         }
-        return output
     }
 
     /**
@@ -755,8 +745,8 @@ public open class FTPClient <: FTP & Configurable {
                 entryParser = parserFactory.createFileEntryParser(parserKey.getOrThrow())
                 entryParserKey = parserKey.getOrThrow()
             } else // if no parserKey was supplied, check for a configuration
-                                // in the params, and if it has a non-empty system type, use that.
-                                if (!configuration.isNone() && configuration.getOrThrow().getServerSystemKey().size > 0) {
+                // in the params, and if it has a non-empty system type, use that.
+                if (!configuration.isNone() && configuration.getOrThrow().getServerSystemKey().size > 0) {
                 entryParser = parserFactory.createFileEntryParser(configuration.getOrThrow())
                 entryParserKey = configuration.getOrThrow().getServerSystemKey()
             } else {
@@ -994,14 +984,14 @@ public open class FTPClient <: FTP & Configurable {
         return 0;
     }
 
-    private func getBufferedInputStream(inputStream: InputStream): InputStream {
+    private func getBufferedInputStream<T>(inputStream: T): BufferedInputStream<T> where T <: InputStream {
         if (bufferSize > 0) {
             return BufferedInputStream(inputStream, bufferSize)
         }
         return BufferedInputStream(inputStream)
     }
 
-    private func getBufferedOutputStream(outputStream: OutputStream): OutputStream {
+    private func getBufferedOutputStream<T>(outputStream: T): BufferedOutputStream<T> where T <: OutputStream {
         if (bufferSize > 0) {
             return BufferedOutputStream(outputStream, bufferSize)
         }
@@ -1296,7 +1286,17 @@ public open class FTPClient <: FTP & Configurable {
      */
     public func hasFeature(feature: String): Bool {
         if (!initFeatureMap()) {
+            println("init false")
             return false
+        }
+
+        println("init true")
+        let map = featuresMap.getOrThrow()
+        for (key in map.keys()) {
+            print(key)
+            print("=")
+            let vals = map.get(key)
+            println(vals.getOrThrow().toArray())
         }
         return featuresMap.getOrThrow().contains(feature.toAsciiUpper())
     }
@@ -1360,6 +1360,8 @@ public open class FTPClient <: FTP & Configurable {
             if (!success) {
                 return false;
             }
+
+            let map = featuresMap.getOrThrow()
             for (line in _replyLines) {
                 if (line.startsWith(" ")) { // it's a FEAT entry
                     var key: String
@@ -1367,14 +1369,15 @@ public open class FTPClient <: FTP & Configurable {
                     let varsep = line.indexOf(b' ', 1)
                     if (let Some(varsep) <- varsep) {
                         key = line[1..varsep]
-                        value = line[varsep..]
+                        value = line[varsep + 1..]
                     } else {
                         key = line[1..]
                     }
                     key = key.toAsciiUpper()
-                    var entries = featuresMap.getOrThrow().get(key)
+                    var entries = map.get(key)
                     if (entries.isNone()) {
                         entries = HashSet<String>()
+                        map.put(key, entries.getOrThrow())
                     }
                     entries.getOrThrow().put(value)
                 }
@@ -2593,7 +2596,7 @@ public open class FTPClient <: FTP & Configurable {
      * @throws IOException                                   If an I/O error occurs while either sending a command to the server or receiving a reply from the
      *                                                       server.
      */
-    public func storeFile(remote: ?String, local: InputStream): Bool {
+    public func storeFile(remote: String, local: InputStream): Bool {
         return storeFile(FTPCmd.STOR, remote, local)
     }
 
@@ -2618,7 +2621,7 @@ public open class FTPClient <: FTP & Configurable {
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func storeFileStream(remote: ?String): ?OutputStream {
+    public func storeFileStream(remote: String): ?OutputStream {
         return storeFileStream(FTPCmd.STOR, remote)
     }
 
@@ -2725,77 +2728,72 @@ public interface Configurable {
      * @param config the object containing the configuration data
      * @throws IllegalArgumentException if the elements of the <code>config</code> are somehow inadequate to configure the Configurable object.
      */
-    func configure(config : ?FTPClientConfig) : Unit
+    func configure(config: ?FTPClientConfig): Unit
 }
 
 public class CSL <: CopyStreamListener {
-
-    private let parent : FTPClient;
-    private let idleMillis: Int64;
-    private let current_read_TimeoutMillis : Int64;
-    private let current_write_TimeoutMillis : Int64;
+    private let parent: FTPClient
+    private let idleMillis: Int64
+    private let current_read_TimeoutMillis: Int64
+    private let current_write_TimeoutMillis: Int64
 
     //当前时间与 1970 年 1 月 1 日午夜 UTC（协调世界时）之间的差异，以毫秒为单位
-    private var lastIdleTimeMillis : Int64= Duration.since(DateTime.UnixEpoch).toMilliseconds(); 
-    private var notAcked :Int32;
-    private var acksAcked :Int32;
-    private var ioErrors : Int32;
-
+    private var lastIdleTimeMillis: Int64 = Duration.since(DateTime.UnixEpoch).toMilliseconds();
+    private var notAcked: Int32
+    private var acksAcked: Int32
+    private var ioErrors: Int32
 
     //主构造函数
-    CSL(parent : FTPClient, idleDuration : Duration, maxWaitDuration : Duration){
-        this.idleMillis = idleDuration.toMilliseconds();
-        this.parent = parent;
-        this.current_write_TimeoutMillis = parent.writeTimeout.getOrThrow().toMilliseconds();
-        this.current_read_TimeoutMillis = parent.readTimeout.getOrThrow().toMilliseconds();
-        parent.writeTimeout=maxWaitDuration;
-        parent.readTimeout=maxWaitDuration;
+    CSL(parent: FTPClient, idleDuration: Duration, maxWaitDuration: Duration) {
+        this.idleMillis = idleDuration.toMilliseconds()
+        this.parent = parent
+        this.current_write_TimeoutMillis = parent.writeTimeout.getOrThrow().toMilliseconds()
+        this.current_read_TimeoutMillis = parent.readTimeout.getOrThrow().toMilliseconds()
+        parent.writeTimeout = maxWaitDuration
+        parent.readTimeout = maxWaitDuration
 
-        notAcked=0;
-        acksAcked=0;
-        ioErrors=0;
+        notAcked = 0
+        acksAcked = 0
+        ioErrors = 0
     }
 
-
-    public override func bytesTransferred(event : CopyStreamEvent) : Unit {
+    public override func bytesTransferred(event: CopyStreamEvent): Unit {
         bytesTransferred(event.getTotalBytesTransferred(), event.getBytesTransferred(), event.getStreamSize());
     }
 
-   
-    public override func bytesTransferred(totalBytesTransferred : Int64, bytesTransferred : Int64, streamSize : Int64) : Unit {
-        
-        let nowMillis : Int64= Duration.since(DateTime.UnixEpoch).toMilliseconds();
+    public override func bytesTransferred(totalBytesTransferred: Int64, bytesTransferred: Int64, streamSize: Int64): Unit {
+        let nowMillis: Int64 = Duration.since(DateTime.UnixEpoch).toMilliseconds();
 
         if (nowMillis - lastIdleTimeMillis > idleMillis) {
             try {
                 parent.__noop();
                 acksAcked++;
-            } catch (e : SocketTimeoutException) {
+            } catch (e: SocketTimeoutException) {
                 notAcked++;
-            } catch (e : IOException) {
+            } catch (e: IOException) {
                 ioErrors++;
                 // Ignored
             }
-            lastIdleTimeMillis = nowMillis;
+            lastIdleTimeMillis = nowMillis
         }
     }
 
-    func cleanUp() : Array<Int32>{
-        let remain : Int32 = notAcked;
+    func cleanUp(): Array<Int32> {
+        let remain: Int32 = notAcked;
         try {
             while (notAcked > 0) {
                 parent.getReply(); // we do want to see these
                 notAcked--; // only decrement if actually received
             }
-        } catch (e : SocketTimeoutException) { // NET-584
-            // ignored
+        } catch (e: SocketTimeoutException) { // NET-584
+        // ignored
         } finally {
-            parent.writeTimeout=Duration.millisecond * current_write_TimeoutMillis;
-            parent.readTimeout=Duration.millisecond * current_read_TimeoutMillis;
+            parent.writeTimeout = Duration.millisecond * current_write_TimeoutMillis
+            parent.readTimeout = Duration.millisecond * current_read_TimeoutMillis
         }
 
-        var debug_counts : Array<Int32> =[acksAcked, remain, notAcked, ioErrors];
-        return debug_counts ;// debug counts
+        var debug_counts: Array<Int32> = [acksAcked, remain, notAcked, ioErrors];
+        return debug_counts; // debug counts
     }
 }
 
@@ -2807,29 +2805,29 @@ class DurationUtils {
      * @param duration the value to test
      * @return whether the given Duration is positive (&gt;0).
      */
-    static func isPositive(duration :? Duration) : Bool{
-        if(duration == None){
+    static func isPositive(duration: ?Duration): Bool {
+        if (duration == None) {
             return false;
-        }else{
-           return (duration.getOrThrow() > Duration.Zero);
+        } else {
+            return (duration.getOrThrow() > Duration.Zero);
         }
     }
 
-    static func toMillisInt( duration : Duration ) : Int32{
-        let millis : Int64 = duration.toMilliseconds();
+    static func toMillisInt(duration: Duration): Int32 {
+        let millis: Int64 = duration.toMilliseconds();
 
-        if(millis >0){
+        if (millis > 0) {
             return min(Int32(millis), Int32.Max);
-        }else{
+        } else {
             return max(Int32(millis), Int32.Min);
         }
     }
 
-    static func zeroIfNull( controlIdle :? Duration)  : Duration {
-        if(controlIdle == None){
+    static func zeroIfNull(controlIdle: ?Duration): Duration {
+        if (controlIdle == None) {
             return Duration.Zero;
-        }else{
-           return controlIdle.getOrThrow();
+        } else {
+            return controlIdle.getOrThrow();
         }
     }
 }
