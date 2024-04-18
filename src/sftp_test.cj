@@ -7,7 +7,7 @@ class Tests {
     @TestCase
     func testsftp() {
         var _sftp = Sftp()
-        _sftp.connect("192.168.11.131", 22, "zsz", "123456")
+        _sftp.connect("ip地址", 22, "用户名", "用户密码")
         let path = "/home/zsz/sftp"
         _sftp.mkDir(path)
         _sftp.put("D:\\code\\word.txt", path + "/word.txt")
