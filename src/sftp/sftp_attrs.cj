@@ -9,25 +9,50 @@ from std import time.DateTime
  * SFTP文件属性
  */
 public class SftpAttrs <: ToString {
+
+    /**文件或目录的权限标志*/
+    public let flags: UInt32
+    /**文件的大小，单位为字节*/
+    public let filesize: Int64
+    /**用户的身份标识*/
+    public let uid: UInt32
+    /**组的身份标识*/
+    public let gid: UInt32
+    /**文件或目录的访问权限*/
+    public let permissions: UInt32
+    /**最后访问时间，单位为秒*/
+    public let atime: UInt32
+    /**最后修改时间，单位为秒*/
+    public let mtime: UInt32
+
     /**
-     * 主构造函数。
+     * 用于初始化SftpAttrs对象。
+     *
      * @param flags 文件或目录的权限标志
-     * @param filesize 文件的大小，单位是字节
+     * @param filesize 文件的大小，单位为字节
      * @param uid 用户的身份标识
      * @param gid 组的身份标识
      * @param permissions 文件或目录的访问权限
-     * @param atime 最后访问时间
-     * @param mtime 最后修改时间
+     * @param atime 最后访问时间，单位为秒
+     * @param mtime: 最后修改时间，单位为秒
      */
-    public SftpAttrs(
-        public let flags: UInt32,
-        public let filesize: Int64,
-        public let uid: UInt32,
-        public let gid: UInt32,
-        public let permissions: UInt32,
-        public let atime: UInt32,
-        public let mtime: UInt32
-    ) {}
+    public init(
+        flags: UInt32,
+        filesize: Int64,
+        uid: UInt32,
+        gid: UInt32,
+        permissions: UInt32,
+        atime: UInt32,
+        mtime: UInt32
+    ) {
+        this.flags = flags
+        this.filesize = filesize
+        this.uid = uid
+        this.gid = gid
+        this.permissions = permissions
+        this.atime = atime
+        this.mtime = mtime
+    }
 
     /**
      * 判断文件的类型是否与给定的掩码匹配。
@@ -95,7 +120,8 @@ public class SftpAttrs <: ToString {
     }
 
     /**
-     * @brief 生成文件或目录的权限字符串。
+     *
+     * 生成文件或目录的权限字符串。\n
      * 生成的字符串第0位用'd'、'l'、'-'来区分文件为目录、链接还是其他文件。\n
      * 然后分别用三位字符表示用户、组、其他用户的读、写、执行权限。
      * @return 表示所给文件或目录权限的字符串
