@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['recursivedownloadfolder_0',['recursiveDownloadFolder',['../classSftp.html#adafc6b2284eef1aafc4f65dfaf714eab',1,'Sftp']]]
+  ['recursivedownloadfolder_0',['recursiveDownloadFolder',['../classsftp_1_1Sftp.html#a26c240b69c6970447283e907c994250e',1,'sftp::Sftp']]]
 ];

@@ -1,12 +1,12 @@
 var searchData=
 [
-  ['init_0',['init',['../classLibssh2Exception.html#a7878a696c068fc1ba0a7f730cb4c57cc',1,'Libssh2Exception.init()'],['../classLibssh2Exception.html#a808fc9930e5811b3570719bba0dfd606',1,'Libssh2Exception.init(String message)'],['../classSftpException.html#a6600ca10792afe794e00c34382d726cc',1,'SftpException.init()'],['../classSftpException.html#a32e381105c565dab6fe016f67cd92a7e',1,'SftpException.init(String message)'],['../classSftp.html#aec572cb64adfd45426d692d4c8b175f0',1,'Sftp.init()']]],
-  ['isblk_1',['isBlk',['../classSftpAttrs.html#af63681493397066e0519f46511d1a470',1,'SftpAttrs']]],
-  ['ischr_2',['isChr',['../classSftpAttrs.html#a00dfa9e8a5430bf8b41dbcf6db2dbd5d',1,'SftpAttrs']]],
-  ['isdir_3',['isDir',['../classSftpAttrs.html#afecff37a8f32a7dad3c8277f4a05dbcb',1,'SftpAttrs.isDir()'],['../classSftp.html#aae6bbaea80be20d592cd20ede605ef96',1,'Sftp.isDir()']]],
-  ['isfifo_4',['isFifo',['../classSftpAttrs.html#a5eed753293defe38f1d3b4673782874b',1,'SftpAttrs']]],
-  ['islink_5',['isLink',['../classSftpAttrs.html#aeb1d59cd4396a2c5db997f63f5e1f29c',1,'SftpAttrs']]],
-  ['isreg_6',['isReg',['../classSftpAttrs.html#a161c649c0ae91d5164063fe30375a060',1,'SftpAttrs']]],
-  ['issock_7',['isSock',['../classSftpAttrs.html#ae1812481f62f08062d3b429f7e9df5a2',1,'SftpAttrs']]],
-  ['istype_8',['isType',['../classSftpAttrs.html#acb0a492731226a2e077ecc77276a3b9c',1,'SftpAttrs']]]
+  ['init_0',['init',['../classsftp_1_1Libssh2Exception.html#ab4c62006fe7fff68278c02e21a8bf90d',1,'sftp.Libssh2Exception.init()'],['../classsftp_1_1Libssh2Exception.html#ab5300aa4bff31e9e7d8780e94e435f2c',1,'sftp.Libssh2Exception.init(String message)'],['../classsftp_1_1SftpException.html#a3389cb2ec752a751d2d5034bc70e9f08',1,'sftp.SftpException.init()'],['../classsftp_1_1SftpException.html#a697c3d8ed22e1a7e6b084eb4a5b80fa2',1,'sftp.SftpException.init(String message)'],['../classsftp_1_1SftpAttrs.html#a8233ff7f7ca41903a5ea0fcb21d83c10',1,'sftp.SftpAttrs.init()'],['../classsftp_1_1Sftp.html#a2a1fa4955a6e0c2de321d82cca76c45b',1,'sftp.Sftp.init()']]],
+  ['isblk_1',['isBlk',['../classsftp_1_1SftpAttrs.html#a6da737f98707ffd3e242ee75b63717a7',1,'sftp::SftpAttrs']]],
+  ['ischr_2',['isChr',['../classsftp_1_1SftpAttrs.html#a02ca231524360a2d37f0bf602015f75a',1,'sftp::SftpAttrs']]],
+  ['isdir_3',['isDir',['../classsftp_1_1SftpAttrs.html#a1f597281761fd1850cd32fb113196308',1,'sftp.SftpAttrs.isDir()'],['../classsftp_1_1Sftp.html#af55e3aa50e78f62c5bb4cc818d35a6c1',1,'sftp.Sftp.isDir()']]],
+  ['isfifo_4',['isFifo',['../classsftp_1_1SftpAttrs.html#ac4d0a053be0db416b394e175f364781d',1,'sftp::SftpAttrs']]],
+  ['islink_5',['isLink',['../classsftp_1_1SftpAttrs.html#a928b4c7e831c191dee7d3b6640a21355',1,'sftp::SftpAttrs']]],
+  ['isreg_6',['isReg',['../classsftp_1_1SftpAttrs.html#a0454bf32bd7e878bb16d99a314129cb0',1,'sftp::SftpAttrs']]],
+  ['issock_7',['isSock',['../classsftp_1_1SftpAttrs.html#a28cddc9a4c5bea53daabe79dad34b53f',1,'sftp::SftpAttrs']]],
+  ['istype_8',['isType',['../classsftp_1_1SftpAttrs.html#a5504e2fb4a0bb8b1fa07280a5bea09d7',1,'sftp::SftpAttrs']]]
 ];

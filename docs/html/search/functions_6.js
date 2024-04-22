@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['put_0',['put',['../classSftp.html#ae40576dd33b3f83d58ddd14e30a49aae',1,'Sftp.put(InputStream local, String remote):Unit'],['../classSftp.html#a28a9ccf6f3a978ca06c02a1d92570c3b',1,'Sftp.put(String local, String remote):Unit']]]
+  ['put_0',['put',['../classsftp_1_1Sftp.html#a07afac716f801c1363dc83905d6311a0',1,'sftp.Sftp.put(InputStream local, String remote):Unit'],['../classsftp_1_1Sftp.html#a87aec72147d1dfba5cc74c7d62966f9e',1,'sftp.Sftp.put(String local, String remote):Unit']]]
 ];
