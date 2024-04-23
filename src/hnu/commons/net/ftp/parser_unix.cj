@@ -17,9 +17,9 @@ public class UnixFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     private static let JA_DAY = "\u{65e5}"
     private static let JA_YEAR = "\u{5e74}"
 
-    private static let DEFAULT_DATE_FORMAT_JA = "M'" + JA_MONTH + "' d'" + JA_DAY + "' yyyy'" + JA_YEAR + "'" // 6月 3日 2003年
+    private static let DEFAULT_DATE_FORMAT_JA = "M" + JA_MONTH + " d" + JA_DAY + " yyyy" + JA_YEAR // 6月 3日 2003年
 
-    private static let DEFAULT_RECENT_DATE_FORMAT_JA = "M'" + JA_MONTH + "' d'" + JA_DAY + "' HH:mm" // 8月 17日 20:10
+    private static let DEFAULT_RECENT_DATE_FORMAT_JA = "M" + JA_MONTH + " d" + JA_DAY + " HH:mm" // 8月 17日 20:10
 
     private static let TOTAL_PATTERN = Regex("^total \\d+$")
 
@@ -80,7 +80,7 @@ public class UnixFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
 
     // if true, leading spaces are trimmed from file names
     // this was the case for the original implementation
-    let trimLeadingSpaces: ?Bool // package protected for access from test code
+    let trimLeadingSpaces: Bool // package protected for access from test code
 
     /**
      * The default constructor for a UnixFTPEntryParser object.
@@ -114,9 +114,9 @@ public class UnixFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
      *                                  If this exception is seen, this is a sign that {@code REGEX} is not a valid regular expression.
      * @since 3.4
      */
-    public init(config: ?FTPClientConfig, _trimLeadingSpaces: Bool) {
+    public init(config: ?FTPClientConfig, trimLeadingSpaces: Bool) {
         super(REGEX)
-        this.trimLeadingSpaces = _trimLeadingSpaces
+        this.trimLeadingSpaces = trimLeadingSpaces
         configure(config)
     }
 
@@ -150,9 +150,9 @@ public class UnixFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             let usr = group(16).getOrThrow()
             let grp = group(17).getOrThrow()
             let filesize = group(18).getOrThrow()
-            let datestr = group(19).getOrThrow() + " " + group(20).getOrThrow()
+            let datestr = Regex("\\s+").matcher(group(19).getOrThrow()).replace(" ")  + " " + group(20).getOrThrow()
             var name = group(21).getOrThrow()
-            if (trimLeadingSpaces.isSome()) {
+            if (trimLeadingSpaces) {
                 name = Regex("^\\s+").matcher(name).replace("")
             }
 
@@ -222,16 +222,13 @@ public class UnixFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             // oddball cases like symbolic links, file names
             // with spaces in them.
             if (_type == FTPFile.SYMBOLIC_LINK_TYPE) {
-
-                let end: Int64 = name.indexOf(" -> ").getOrThrow()
-                // Give up if no link indicator is present
-                if (end == -1) {
-                    file.setName(name)
-                } else {
+                if (let Some(end) <- name.indexOf(" -> ")) {
                     file.setName(name[0..end])
                     file.setLink(name[end + 4 .. name.size])
+                } else {
+                    // Give up if no link indicator is present
+                    file.setName(name)
                 }
-
             } else {
                 file.setName(name)
             }
