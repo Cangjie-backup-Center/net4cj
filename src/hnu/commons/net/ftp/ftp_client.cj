@@ -113,7 +113,7 @@ public open class FTPClient <: FTP & Configurable {
     private var controlKeepAliveReplyTimeout: Duration = Duration.second * 1;
 
     // Debug counts for NOOP acks
-    private var cslDebug: Array<Int32> = []
+    private var cslDebug: Array<Int64> = []
 
     /**
      * Enable or disable replacement of internal IP in passive mode. Default enabled using {code NatServerResolverImpl}.
@@ -123,7 +123,7 @@ public open class FTPClient <: FTP & Configurable {
     /** Controls the automatic server encoding detection (only UTF-8 supported). */
     private var autodetectEncoding: Bool = false
 
-    private var ipAddressFromPasvResponse: Bool = true
+    private var ipAddressFromPasvResponse: Bool = false
 
     /** Map of FEAT responses. If null, has not been initialized. */
     private var featuresMap: ?HashMap<String, Set<String>> = None
@@ -370,7 +370,7 @@ public open class FTPClient <: FTP & Configurable {
         if (let Some(data) <- m.find()) {
             let h = data.matchStr(1)
 
-            let pasvHost = if (h == "0.0.0.0") {
+            var pasvHost = if (h == "0.0.0.0") {
                 _socket_.getOrThrow().remoteAddress.hostAddress
             } else {
                 h.replace(",", ".")
@@ -385,6 +385,17 @@ public open class FTPClient <: FTP & Configurable {
                 throw MalformedServerReplyException("Could not parse passive host information.\nServer Reply: ${reply}")
             }
             // TODO Replacing PASV mode reply address
+            if(isIpAddressFromPasvResponse()){
+                if(passiveNatWorkaroundStrategy.isSome()){
+                    let newPassiveHost = passiveNatWorkaroundStrategy.getOrThrow().resolve(pasvHost)
+                    if (pasvHost != newPassiveHost) {
+                        fireReplyReceived(0, "[Replacing PASV mode reply address " + this.passiveHost + " with " + newPassiveHost + "]\n")
+                        pasvHost = newPassiveHost
+                    }
+                }
+            }else{
+                pasvHost = _socket_.getOrThrow().remoteAddress.hostAddress
+            }
 
             this.passiveHost = pasvHost
             this.passivePort = pasvPort
@@ -415,8 +426,8 @@ public open class FTPClient <: FTP & Configurable {
             input = getBufferedInputStream(socket.getOrThrow())
         }
 
-        var csl: ?CSL = None;
-        if (DurationUtils.isPositive(controlKeepAliveTimeout)) {
+        var csl: ?CSL = None
+        if (controlKeepAliveTimeout > Duration.Zero) {
             csl = CSL(this, controlKeepAliveTimeout, controlKeepAliveReplyTimeout)
         }
 
@@ -491,7 +502,7 @@ public open class FTPClient <: FTP & Configurable {
         }
 
         var csl: ?CSL = None;
-        if (DurationUtils.isPositive(controlKeepAliveTimeout)) {
+        if (controlKeepAliveTimeout > Duration.Zero) {
             csl = CSL(this, controlKeepAliveTimeout, controlKeepAliveReplyTimeout)
         }
 
@@ -2190,7 +2201,7 @@ public open class FTPClient <: FTP & Configurable {
      * @see #setControlKeepAliveTimeout(Duration)
      */
     public func setControlKeepAliveReplyTimeout(timeout: Duration): Unit {
-        controlKeepAliveReplyTimeout = DurationUtils.zeroIfNull(timeout)
+        controlKeepAliveReplyTimeout = timeout
     }
 
     /**
@@ -2217,7 +2228,7 @@ public open class FTPClient <: FTP & Configurable {
      * @see #setControlKeepAliveReplyTimeout(Duration)
      */
     public func setControlKeepAliveTimeout(controlIdle: Duration): Unit {
-        controlKeepAliveTimeout = DurationUtils.zeroIfNull(controlIdle)
+        controlKeepAliveTimeout = controlIdle
     }
 
     /**
@@ -2697,24 +2708,26 @@ public interface Configurable {
     func configure(config: ?FTPClientConfig): Unit
 }
 
-public class CSL <: CopyStreamListener {
+class CSL <: CopyStreamListener {
     private let parent: FTPClient
-    private let idleMillis: Int64
-    private let current_read_TimeoutMillis: Option<Duration>
-    private let current_write_TimeoutMillis: Option<Duration>
+    private let idleDuration: Duration
+    private let currentReadTimeout: Option<Duration>
+    private let currentWriteTimeout: Option<Duration>
 
     //当前时间与 1970 年 1 月 1 日午夜 UTC（协调世界时）之间的差异，以毫秒为单位
-    private var lastIdleTimeMillis: Int64 = Duration.since(DateTime.UnixEpoch).toMilliseconds();
-    private var notAcked: Int32
-    private var acksAcked: Int32
-    private var ioErrors: Int32
+    // private var lastIdleTimeMillis: Int64 = Duration.since(DateTime.UnixEpoch).toMilliseconds();
+    private var lastIdleTime: Duration = DateTime.now().toUnixTimeStamp()
+
+    private var notAcked: Int64
+    private var acksAcked: Int64
+    private var ioErrors: Int64
 
     //主构造函数
     CSL(parent: FTPClient, idleDuration: Duration, maxWaitDuration: Duration) {
-        this.idleMillis = idleDuration.toMilliseconds()
+        this.idleDuration = idleDuration
         this.parent = parent
-        this.current_write_TimeoutMillis = parent.writeTimeout
-        this.current_read_TimeoutMillis = parent.readTimeout
+        this.currentWriteTimeout = parent.writeTimeout
+        this.currentReadTimeout = parent.readTimeout
         parent.writeTimeout = maxWaitDuration
         parent.readTimeout = maxWaitDuration
 
@@ -2728,9 +2741,9 @@ public class CSL <: CopyStreamListener {
     }
 
     public override func bytesTransferred(totalBytesTransferred: Int64, bytesTransferred: Int64, streamSize: Int64): Unit {
-        let nowMillis: Int64 = Duration.since(DateTime.UnixEpoch).toMilliseconds();
+        let now = DateTime.now().toUnixTimeStamp()
 
-        if (nowMillis - lastIdleTimeMillis > idleMillis) {
+        if (now - lastIdleTime > idleDuration) {
             try {
                 parent.__noop();
                 acksAcked++;
@@ -2740,12 +2753,12 @@ public class CSL <: CopyStreamListener {
                 ioErrors++;
                 // Ignored
             }
-            lastIdleTimeMillis = nowMillis
+            lastIdleTime = now
         }
     }
 
-    func cleanUp(): Array<Int32> {
-        let remain: Int32 = notAcked;
+    func cleanUp(): Array<Int64> {
+        let remain: Int64 = notAcked;
         try {
             while (notAcked > 0) {
                 parent.getReply(); // we do want to see these
@@ -2754,49 +2767,49 @@ public class CSL <: CopyStreamListener {
         } catch (e: SocketTimeoutException) { // NET-584
         // ignored
         } finally {
-            parent.writeTimeout = current_write_TimeoutMillis
-            parent.readTimeout = current_read_TimeoutMillis
+            parent.writeTimeout = currentWriteTimeout
+            parent.readTimeout = currentReadTimeout
         }
 
-        var debug_counts: Array<Int32> = [acksAcked, remain, notAcked, ioErrors];
+        var debug_counts: Array<Int64> = [acksAcked, remain, notAcked, ioErrors];
         return debug_counts; // debug counts
     }
 }
 
-class DurationUtils {
+// class DurationUtils {
 
-    /**
-     * Tests whether the given Duration is positive (&gt;0).
-     *
-     * @param duration the value to test
-     * @return whether the given Duration is positive (&gt;0).
-     */
-    static func isPositive(duration: ?Duration): Bool {
-        if (duration == None) {
-            return false;
-        } else {
-            return (duration.getOrThrow() > Duration.Zero);
-        }
-    }
+//     /**
+//      * Tests whether the given Duration is positive (&gt;0).
+//      *
+//      * @param duration the value to test
+//      * @return whether the given Duration is positive (&gt;0).
+//      */
+//     static func isPositive(duration: ?Duration): Bool {
+//         if (duration == None) {
+//             return false;
+//         } else {
+//             return (duration.getOrThrow() > Duration.Zero);
+//         }
+//     }
 
-    static func toMillisInt(duration: Duration): Int32 {
-        let millis: Int64 = duration.toMilliseconds();
+//     static func toMillisInt(duration: Duration): Int32 {
+//         let millis: Int64 = duration.toMilliseconds();
 
-        if (millis > 0) {
-            return min(Int32(millis), Int32.Max);
-        } else {
-            return max(Int32(millis), Int32.Min);
-        }
-    }
+//         if (millis > 0) {
+//             return min(Int32(millis), Int32.Max);
+//         } else {
+//             return max(Int32(millis), Int32.Min);
+//         }
+//     }
 
-    static func zeroIfNull(controlIdle: ?Duration): Duration {
-        if (controlIdle == None) {
-            return Duration.Zero;
-        } else {
-            return controlIdle.getOrThrow();
-        }
-    }
-}
+//     static func zeroIfNull(controlIdle: ?Duration): Duration {
+//         if (controlIdle == None) {
+//             return Duration.Zero;
+//         } else {
+//             return controlIdle.getOrThrow();
+//         }
+//     }
+// }
 
 public interface HostnameResolver {
         func resolve(hostname : String) : String;
@@ -2810,32 +2823,25 @@ public class NatServerResolverImpl <: HostnameResolver {
     }
 
     public func resolve(hostname : String) : String {
-       
-        var newHostname : String= hostname;
-        let host : SocketAddress = SocketAddress.resolve(newHostname,0).getOrThrow();
-
-        if (isSiteLocalAddress(host)) {
-        let  remote :  SocketAddress = this.client.remoteAddress;
-            if (!isSiteLocalAddress(remote)) {
-                newHostname = remote.hostAddress;
+        if(let Some(host) <- SocketAddress.resolve(hostname,0)){
+            if(isSiteLocalAddress(host) && !isSiteLocalAddress(this.client.remoteAddress)){
+                return this.client.remoteAddress.hostAddress
             }
         }
-        return newHostname;
+        return hostname
     }
 
-    public func isSiteLocalAddress( host : SocketAddress) : Bool {
-        var host_address : String =host.hostAddress;
-        if(host.kind==SocketAddressKind.IPv4){
-            var host_address_number : Int32=Int32.parse(host_address);
-            return ((((host_address_number >> 24) & 0x08) & 0xFF) == 10) || (((((host_address_number >> 24)& 0x08) & 0xFF) == 172) && ((((host_address_number>> 16) & 0x10) & 0xF0) == 16)) || (((((host_address_number >> 24) & 0x08) & 0xFF) == 192) && ((((host_address_number >> 16) & 0x10) & 0xFF) == 168));
-            //源程序中为无符号右移
-            //(((address >>> 24) & 0xFF) == 10) || ((((address >>> 24) & 0xFF) == 172) && (((address >>> 16) & 0xF0) == 16)) || ((((address >>> 24) & 0xFF) == 192) && (((address >>> 16) & 0xFF) == 168));
+    private func isSiteLocalAddress(host : SocketAddress) : Bool {
+        let addr = host.address
+        return match (host.kind) {
+            case IPv4 =>
+                addr[0] == 10 ||
+                addr[0] == 172 && (addr[1] & 0xf0) == 16 ||
+                addr[0] == 192 && addr[1] == 168
+            case IPv6 =>
+                (addr[0] & 0xff) == 0xfe && (addr[1] & 0xc0) == 0xc0
+            case _=>
+                false
         }
-
-        if(host.kind==SocketAddressKind.IPv6){
-            return ((host_address[0] & 0xff) == 0xfe && (host_address[1] & 0xc0) == 0xc0);
-        }
-
-       return false;
     }
 }
