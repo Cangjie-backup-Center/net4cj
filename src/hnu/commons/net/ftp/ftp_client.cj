@@ -9,11 +9,13 @@ import hnu.commons.net.io.ToNetAsciiInputStream
 import hnu.commons.net.io.ToNetAsciiOutputStream
 import hnu.commons.net.io.CopyStreamListener
 import hnu.commons.net.io.CopyStreamEvent
+from std import convert.Parsable;
 from std import socket.StreamingSocket
 from std import socket.ServerSocket
 from std import socket.TcpServerSocket
 from std import socket.TcpSocket
 from std import socket.UnixSocket
+from std import socket.SocketAddress
 from std import regex.Regex
 from std import convert.Parsable
 from std import io.StringReader
@@ -246,13 +248,13 @@ public open class FTPClient <: FTP & Configurable {
                         if (sendDataSocketBufferSize > 0) {
                             socket.sendBufferSize = sendDataSocketBufferSize
                         }
-                    case Some(socket: UnixSocket) =>
-                        if (receiveDataSocketBufferSize > 0) {
-                            socket.receiveBufferSize = receiveDataSocketBufferSize
-                        }
-                        if (sendDataSocketBufferSize > 0) {
-                            socket.sendBufferSize = sendDataSocketBufferSize
-                        }
+                    // case Some(socket: UnixSocket) =>
+                    //     if (receiveDataSocketBufferSize > 0) {
+                    //         socket.receiveBufferSize = receiveDataSocketBufferSize
+                    //     }
+                    //     if (sendDataSocketBufferSize > 0) {
+                    //         socket.sendBufferSize = sendDataSocketBufferSize
+                    //     }
                     case _ => ()
                 }
             }
@@ -289,14 +291,14 @@ public open class FTPClient <: FTP & Configurable {
                         socket.sendBufferSize = sendDataSocketBufferSize
                     }
                     socket.connect(timeout: connectTimeout)
-                case Some(socket: UnixSocket) =>
-                    if (receiveDataSocketBufferSize > 0) {
-                        socket.receiveBufferSize = receiveDataSocketBufferSize
-                    }
-                    if (sendDataSocketBufferSize > 0) {
-                        socket.sendBufferSize = sendDataSocketBufferSize
-                    }
-                    socket.connect(timeout: connectTimeout)
+                // case Some(socket: UnixSocket) =>
+                //     if (receiveDataSocketBufferSize > 0) {
+                //         socket.receiveBufferSize = receiveDataSocketBufferSize
+                //     }
+                //     if (sendDataSocketBufferSize > 0) {
+                //         socket.sendBufferSize = sendDataSocketBufferSize
+                //     }
+                //     socket.connect(timeout: connectTimeout)
                 case _ => ()
             }
 
@@ -526,7 +528,7 @@ public open class FTPClient <: FTP & Configurable {
      * @throws IOException on error
      * @since 3.1
      */
-    protected func _storeFileStream(command: String, remote: String): ?OutputStream {
+    protected func _storeFileStream(command: String, remote: ?String): ?OutputStream {
         return if (let Some(socket: StreamingSocket) <- _openDataConnection_(command, remote)) {
             // We buffer ascii transfers because the buffering has to
             // be interposed between ToNetASCIIOutputSream and the underlying
@@ -568,35 +570,6 @@ public open class FTPClient <: FTP & Configurable {
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func allocate(bytes: Int32): Bool {
-        return FTPReply.isPositiveCompletion(allo(bytes));
-    }
-
-    /**
-     * Reserve space on the server for the next file transfer.
-     *
-     * @param bytes      The number of bytes which the server should allocate.
-     * @param recordSize The size of a file record.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
-     */
-    public func allocate(bytes: Int32, recordSize: Int32): Bool {
-        return FTPReply.isPositiveCompletion(allo(bytes, recordSize));
-    }
-
-    /**
-     * Reserve a number of bytes on the server for the next file transfer.
-     *
-     * @param bytes The number of bytes which the server should allocate.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
-     */
     public func allocate(bytes: Int64): Bool {
         return FTPReply.isPositiveCompletion(allo(bytes));
     }
@@ -612,7 +585,7 @@ public open class FTPClient <: FTP & Configurable {
      *                                      independently as itself.
      * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
      */
-    public func allocate(bytes: Int64, recordSize: Int32): Bool {
+    public func allocate(bytes: Int64, recordSize: Int64): Bool {
         return FTPReply.isPositiveCompletion(allo(bytes, recordSize));
     }
 
@@ -1018,8 +991,7 @@ public open class FTPClient <: FTP & Configurable {
      * @return wait time.
      */
     public func getControlKeepAliveReplyTimeoutDuration(): Duration {
-        // return controlKeepAliveReplyTimeout;
-        return Duration.second
+        return controlKeepAliveReplyTimeout
     }
 
     /**
@@ -1031,8 +1003,7 @@ public open class FTPClient <: FTP & Configurable {
      * @return the duration between keepalive messages.
      */
     public func getControlKeepAliveTimeoutDuration(): Duration {
-        // return controlKeepAliveTimeout;
-        return Duration.second
+        return controlKeepAliveTimeout
     }
 
     /**
@@ -2596,7 +2567,7 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     private func storeFileStream(command: String, remote: ?String): ?OutputStream {
-        return _storeFileStream(command, remote.getOrThrow())
+        return _storeFileStream(command, remote)
     }
 
     /**
@@ -2729,8 +2700,8 @@ public interface Configurable {
 public class CSL <: CopyStreamListener {
     private let parent: FTPClient
     private let idleMillis: Int64
-    private let current_read_TimeoutMillis: Int64
-    private let current_write_TimeoutMillis: Int64
+    private let current_read_TimeoutMillis: Option<Duration>
+    private let current_write_TimeoutMillis: Option<Duration>
 
     //当前时间与 1970 年 1 月 1 日午夜 UTC（协调世界时）之间的差异，以毫秒为单位
     private var lastIdleTimeMillis: Int64 = Duration.since(DateTime.UnixEpoch).toMilliseconds();
@@ -2742,8 +2713,8 @@ public class CSL <: CopyStreamListener {
     CSL(parent: FTPClient, idleDuration: Duration, maxWaitDuration: Duration) {
         this.idleMillis = idleDuration.toMilliseconds()
         this.parent = parent
-        this.current_write_TimeoutMillis = parent.writeTimeout.getOrThrow().toMilliseconds()
-        this.current_read_TimeoutMillis = parent.readTimeout.getOrThrow().toMilliseconds()
+        this.current_write_TimeoutMillis = parent.writeTimeout
+        this.current_read_TimeoutMillis = parent.readTimeout
         parent.writeTimeout = maxWaitDuration
         parent.readTimeout = maxWaitDuration
 
@@ -2783,8 +2754,8 @@ public class CSL <: CopyStreamListener {
         } catch (e: SocketTimeoutException) { // NET-584
         // ignored
         } finally {
-            parent.writeTimeout = Duration.millisecond * current_write_TimeoutMillis
-            parent.readTimeout = Duration.millisecond * current_read_TimeoutMillis
+            parent.writeTimeout = current_write_TimeoutMillis
+            parent.readTimeout = current_read_TimeoutMillis
         }
 
         var debug_counts: Array<Int32> = [acksAcked, remain, notAcked, ioErrors];
@@ -2824,5 +2795,47 @@ class DurationUtils {
         } else {
             return controlIdle.getOrThrow();
         }
+    }
+}
+
+public interface HostnameResolver {
+        func resolve(hostname : String) : String;
+}
+
+public class NatServerResolverImpl <: HostnameResolver {
+    private let client : FTPClient;
+
+    NatServerResolverImpl(client : FTPClient) {
+        this.client = client;
+    }
+
+    public func resolve(hostname : String) : String {
+       
+        var newHostname : String= hostname;
+        let host : SocketAddress = SocketAddress.resolve(newHostname,0).getOrThrow();
+
+        if (isSiteLocalAddress(host)) {
+        let  remote :  SocketAddress = this.client.remoteAddress;
+            if (!isSiteLocalAddress(remote)) {
+                newHostname = remote.hostAddress;
+            }
+        }
+        return newHostname;
+    }
+
+    public func isSiteLocalAddress( host : SocketAddress) : Bool {
+        var host_address : String =host.hostAddress;
+        if(host.kind==SocketAddressKind.IPv4){
+            var host_address_number : Int32=Int32.parse(host_address);
+            return ((((host_address_number >> 24) & 0x08) & 0xFF) == 10) || (((((host_address_number >> 24)& 0x08) & 0xFF) == 172) && ((((host_address_number>> 16) & 0x10) & 0xF0) == 16)) || (((((host_address_number >> 24) & 0x08) & 0xFF) == 192) && ((((host_address_number >> 16) & 0x10) & 0xFF) == 168));
+            //源程序中为无符号右移
+            //(((address >>> 24) & 0xFF) == 10) || ((((address >>> 24) & 0xFF) == 172) && (((address >>> 16) & 0xF0) == 16)) || ((((address >>> 24) & 0xFF) == 192) && (((address >>> 16) & 0xFF) == 168));
+        }
+
+        if(host.kind==SocketAddressKind.IPv6){
+            return ((host_address[0] & 0xff) == 0xfe && (host_address[1] & 0xc0) == 0xc0);
+        }
+
+       return false;
     }
 }
