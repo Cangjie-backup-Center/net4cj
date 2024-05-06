@@ -55,20 +55,11 @@ public class OS2FTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             let attrib :? String= group(2);
             let dirString :? String= group(3);
             let name :? String= group(6).getOrThrow();
-            var datestr : String = " ";
-            if(group(4).isSome() && group(5).isSome()){
-                datestr=group(4).getOrThrow() + " " + group(5).getOrThrow();
-            }else if(group(4).isSome() && group(5).isNone()){
-                datestr=group(4).getOrThrow() + " " ;
-            }else if(group(4).isNone() && group(5).isSome()){
-                datestr=" "+ group(5).getOrThrow();
-            }
-
-            
+            var datestr : String = (group(4)??"")+" "+(group(5)??"")
 
             try {
                 f.setTimestamp(super.parseTimestamp(datestr));
-            } catch (e : TimeParseException) {
+            } catch (_ : TimeParseException) {
                 // intentionally do nothing
             }
 
@@ -83,18 +74,14 @@ public class OS2FTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             
 
             // set the name
-            if(name.isSome()){
-                f.setName(name.getOrThrow().trimAscii());
-            }else{
-                f.setName(String.empty);
-            }
+            f.setName((name??"").trimAscii())
             
 
             // set the size
-            if(size.isSome()){
-                f.setSize(Int64.parse(size.getOrThrow().trimAscii()));
-            }else{
-                f.setSize(0);
+            try{
+                f.setSize(Int64.parse(size.getOrThrow().trimAscii()))
+            }catch(_:Exception){
+                f.setSize(0)
             }
     
             return f;

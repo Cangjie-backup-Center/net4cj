@@ -8,9 +8,9 @@ public class UnixFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
 
     static let DEFAULT_DATE_FORMAT = "MMM d yyyy" // Nov 9 2001
 
-    static let DEFAULT_RECENT_DATE_FORMAT = "MMM d HH:mm" // Nov 9 20:06
+    static let DEFAULT_RECENT_DATE_FORMAT = "MMM d H:m" // Nov 9 20:06
 
-    static let NUMERIC_DATE_FORMAT = "yyyy-MM-dd HH:mm" // 2001-11-09 20:06
+    static let NUMERIC_DATE_FORMAT = "yyyy-M-d H:m" // 2001-11-09 20:06
 
     // Suffixes used in Japanese listings after the numeric values
     private static let JA_MONTH = "\u{6708}"
@@ -150,7 +150,7 @@ public class UnixFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             let usr = group(16).getOrThrow()
             let grp = group(17).getOrThrow()
             let filesize = group(18).getOrThrow()
-            let datestr = Regex("\\s+").matcher(group(19).getOrThrow()).replace(" ")  + " " + group(20).getOrThrow()
+            let datestr = group(19).getOrThrow() + " " + group(20).getOrThrow()
             var name = group(21).getOrThrow()
             if (trimLeadingSpaces) {
                 name = Regex("^\\s+").matcher(name).replace("")

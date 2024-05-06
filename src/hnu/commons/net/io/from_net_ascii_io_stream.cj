@@ -4,7 +4,11 @@ from std import io.InputStream
 from std import io.OutputStream
 from std import os.getEnv
 
-let LINE_SEPARATOR = getEnv("line.separator") ?? "\n"
+@When[os == "windows"]
+const LINE_SEPARATOR = "\r\n"
+
+@When[os != "windows"]
+const LINE_SEPARATOR = "\n"
 
 let NO_CONVERESION: Bool = "\r\n" == LINE_SEPARATOR
 

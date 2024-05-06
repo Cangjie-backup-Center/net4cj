@@ -249,13 +249,7 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             let file = FTPFile()
             file.setRawListing(entry)
             file.setType(FTPFile.UNKNOWN_TYPE)
-            file.setName(
-                entry.split("\\s+")[if (migrated) {
-                        1
-                    } else {
-                        5
-                    }]
-            )
+            file.setName(Regex("\\s+").matcher(entry).split()[if (migrated) {1} else {5}])
             return file
         }
 
@@ -456,5 +450,9 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
      */
     func setType(t: Int64): Unit {
         isType = t
+    }
+
+    func getType(){
+        return isType
     }
 }

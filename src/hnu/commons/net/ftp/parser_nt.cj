@@ -5,12 +5,12 @@ from std import convert.Parsable
 public class NTFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     private static let DEFAULT_DATE_FORMAT = "MM-dd-yy hh:mma"; // 11-09-01 12:30PM
 
-    private static let DEFAULT_DATE_FORMAT2 = "MM-dd-yy kk:mm"; // 11-09-01 18:30
+    private static let DEFAULT_DATE_FORMAT2 = "MM-dd-yy HH:mm"; // 11-09-01 18:30
 
     /**
      * this is the regular expression used by this parser.
      */
-    private static let REGEX = "(\\S+)\\s+(\\S+)\\s+" + //MM-dd-yy whitespace hh:mma|kk:mm; swallow trailing spaces
+    private static let REGEX = "(\\d\\S+)\\s+(\\S+)\\s+" + //MM-dd-yy whitespace hh:mma|kk:mm; swallow trailing spaces
     "(?:(<DIR>)|([0-9]+))\\s+" + // <DIR> or ddddd; swallow trailing spaces
     "(\\S.*)" // First non-space followed by rest of line (name)
 

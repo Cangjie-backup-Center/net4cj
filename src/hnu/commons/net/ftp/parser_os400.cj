@@ -1,5 +1,11 @@
 package hnu.commons.net.ftp
 
+@When[os == "windows"]
+const PATH_SEPARATOR = "\\"
+
+@When[os != "windows"]
+const PATH_SEPARATOR = "/"
+
 public class OS400FTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
 
     private static let DEFAULT_DATE_FORMAT : String= "yy/MM/dd HH:mm:ss"; // 01/11/09 12:30:24
@@ -65,17 +71,12 @@ public class OS400FTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             let filesize :? String= group(2);
             var datestr : String= "";
             if (!isNullOrEmpty(group(3)) || !isNullOrEmpty(group(4))) {
-                if(!isNullOrEmpty(group(3))){
-                   datestr = group(3).getOrThrow() + " ";
-                }else{
-                    datestr =" " + group(4).getOrThrow();
-                }
+                datestr = (group(3)??"") + " " + (group(4)??"")
             }
             let typeStr :? String= group(5);
             var name :? String= group(6);
 
             var mustScanForPathSeparator : Bool= true;
-
             try {
                 file.setTimestamp(super.parseTimestamp(datestr));
             } catch (e : TimeParseException ) {
@@ -123,42 +124,29 @@ public class OS400FTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
                     // a given path into pieces. But actually it had to
                     // use the separator of the FTP server, which is a forward
                     // slash in case of an AS/400.
-                    name = name.getOrThrow().replace("/", "\\");
+                    name = name.getOrThrow().replace("/", PATH_SEPARATOR);
                 }   
             }
             
-            file.setType(_type);
-
-            if(usr.isSome()){
-                file.setUser(usr.getOrThrow());
-            }else{
-                file.setUser(String.empty);
-            }
+            file.setType(_type)
+            file.setUser(usr??"")
             
-
             try {
-                if(filesize.isSome()){
-                    file.setSize(Int64.parse(filesize.getOrThrow()))
-                }else{
-                    file.setSize(0);
-                }
-            } catch (e : IllegalArgumentException) {
+                file.setSize(Int64.parse(filesize.getOrThrow()))
+            } catch (e : Exception) {
                 // intentionally do nothing
             }
 
-            if(name.isSome()){
-                if (name.getOrThrow().endsWith("/")) {
-                    name = name.getOrThrow()[0..(name.getOrThrow().size-1)];
-                }
-                if (mustScanForPathSeparator) {
-                    if (name.getOrThrow().lastIndexOf("/").isSome()) {
-                        var pos : Int64=name.getOrThrow().lastIndexOf("/").getOrThrow();
-                        name = name.getOrThrow()[pos+1..name.getOrThrow().size];
+            var nameVal = name??""
+            if(nameVal.endsWith("/")) {
+                nameVal = nameVal[0.. nameVal.size - 1]
+            }
+            if (mustScanForPathSeparator) {
+                    if (let Some(pos) <- nameVal.lastIndexOf("/")) {
+                        nameVal = nameVal[pos + 1..]
                     }
                 }
-            }else{
-                file.setName(String.empty);
-            }
+            file.setName(nameVal)
             return file;
         }
         return None;

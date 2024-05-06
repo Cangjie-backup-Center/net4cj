@@ -384,16 +384,16 @@ public open class FTPClient <: FTP & Configurable {
             } catch (e: IllegalArgumentException) {
                 throw MalformedServerReplyException("Could not parse passive host information.\nServer Reply: ${reply}")
             }
-            // TODO Replacing PASV mode reply address
-            if(isIpAddressFromPasvResponse()){
-                if(passiveNatWorkaroundStrategy.isSome()){
+            
+            if (isIpAddressFromPasvResponse()) {
+                if (passiveNatWorkaroundStrategy.isSome()) {
                     let newPassiveHost = passiveNatWorkaroundStrategy.getOrThrow().resolve(pasvHost)
                     if (pasvHost != newPassiveHost) {
                         fireReplyReceived(0, "[Replacing PASV mode reply address " + this.passiveHost + " with " + newPassiveHost + "]\n")
                         pasvHost = newPassiveHost
                     }
                 }
-            }else{
+            } else {
                 pasvHost = _socket_.getOrThrow().remoteAddress.hostAddress
             }
 

@@ -84,8 +84,6 @@ public class NetwareFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             try {
                 if(datestr.isSome()){
                     f.setTimestamp(super.parseTimestamp(datestr.getOrThrow()));
-                }else{
-                    f.setTimestamp(super.parseTimestamp(String.empty));
                 }
             } catch (e: TimeParseException) {
                 // intentionally do nothing
@@ -99,29 +97,17 @@ public class NetwareFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
                 }
             }
 
-            if(user.isSome()){
-                f.setUser(user.getOrThrow());
-            }else{
-                f.setUser(String.empty);
-            }
-            
-
+            f.setUser(user??"")
             // set the name
-            if(name.isSome()){
-                f.setName(name.getOrThrow().trimAscii());
-            }else{
-                f.setName(String.empty);
-            }
-            
-           
-            // set the size
-            if(size.isSome()){
-                f.setSize(Int64.parse(size.getOrThrow().trimAscii()));
-            }else{
-                f.setSize(0);
-            }
-            
+            f.setName((name??"").trimAscii())
 
+            // set the size
+            try{
+                f.setSize(Int64.parse(size.getOrThrow().trimAscii()))
+            }catch(_:Exception){
+                f.setSize(0)
+            }
+            
             // Now set the permissions (or at least a subset thereof - full permissions would probably require
             // subclassing FTPFile and adding extra metainformation there)
             if(attrib.isSome()){

@@ -41,7 +41,7 @@ public interface FTPFileEntryParser {
      * @return A string representing the next ftp entry or null if none found.
      * @throws IOException thrown on any IO Error reading from the reader.
      */
-    func readNextEntry(reader: StringReader<StreamingSocket>): ?String
+    func readNextEntry(reader: StringReader<InputStream>): ?String
 }
 
 public abstract class FTPFileEntryParserImpl <: FTPFileEntryParser {
@@ -69,25 +69,11 @@ public abstract class FTPFileEntryParserImpl <: FTPFileEntryParser {
      * @return A string representing the next ftp entry or null if none found.
      * @throws IOException thrown on any IO Error reading from the reader.
      */
-    public open override func readNextEntry(reader: StringReader<StreamingSocket>): ?String {
+    public open override func readNextEntry(reader: StringReader<InputStream>): ?String {
         return match (reader.readln()) {
             case Some(line) => line.trimRight("\r")
             case None => None
         }
-    }
-}
-
-public class DefaultFTPFileEntryParser <: FTPFileEntryParserImpl {
-    /**
-     * Parses a line of an FTP server file listing and converts it into a usable format in the form of an <code> FTPFile </code> instance. If the file listing
-     * line doesn't describe a file, <code> null </code> should be returned, otherwise a <code> FTPFile </code> instance representing the files in the directory
-     * is returned.
-     *
-     * @param listEntry A line of text from the file listing
-     * @return An FTPFile instance corresponding to the supplied entry
-     */
-    public override func parseFTPEntry(listEntry: String): ?FTPFile {
-        return FTPFile(listEntry)
     }
 }
 
@@ -191,6 +177,9 @@ public abstract class RegexFTPFileEntryParserImpl <: FTPFileEntryParserImpl {
      * @return the content of the <code>group'th</code> group of the internal match or null if this method is called without a match having been made.
      */
     public func group(group: Int64): ?String {
+        if (getGroupCnt() < group) {
+            return None
+        }
         return result?.matchStr(group)
     }
 

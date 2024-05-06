@@ -42,7 +42,8 @@ public class FTPTimestampParserImpl <: FTPTimestampParser & Configurable {
         return parseTimestamp(timestampStr, DateTime.now(timeZone: serverTimeZone))
     }
 
-    public func parseTimestamp(timestampStr: String, serverTime: DateTime): DateTime { // TODO java 代码中这一部分做了更多的操作，不确定目前这样写是否能应对一些特殊情况
+    public func parseTimestamp(timestamp: String, serverTime: DateTime): DateTime { // TODO java 代码中这一部分做了更多的操作，不确定目前这样写是否能应对一些特殊情况
+        let timestampStr = Regex("\\s+").matcher(timestamp).replaceAll(" ")
         let now = serverTime.inTimeZone(serverTimeZone)
         if (let Some(recentFormatStr) <- recentDateFormatString) { // 尝试使用近期格式解析
             try {
@@ -64,8 +65,17 @@ public class FTPTimestampParserImpl <: FTPTimestampParser & Configurable {
         }
         let str = "${timestampStr} ${serverTimeZone}"
         let format = "${defaultDateFormatString} z"
-        // 近期格式解析失败，使用默认格式
-        return DateTime.parse(str, format)
+        try {
+            // 近期格式解析失败，使用默认格式
+            return DateTime.parse(str, format)
+        } catch (e: TimeParseException) {
+            // yy 解析4位数的年会抛异常
+            if (!format.contains("yyyy") && format.contains("yy")) {
+                return DateTime.parse(str, format.replace("yy", "yyyy"))
+            } else {
+                throw e
+            }
+        }
     }
 
     public func getDefaultDateFormatStr() {

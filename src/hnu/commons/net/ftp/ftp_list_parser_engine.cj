@@ -132,12 +132,12 @@ public class FTPListParseEngine {
      * @param charsetName The encoding to use.
      *
      */
-    private func read(inputStream: StreamingSocket): Unit {
-        try (reader = StringReader<StreamingSocket>(inputStream)) {
+    private func read(inputStream: InputStream): Unit {
+        let reader = StringReader<InputStream>(inputStream)
             while (let Some(line) <- this.parser.readNextEntry(reader)) {
                 this.entries.append(line)
             }
-        }
+        
     }
 
     /**
@@ -149,7 +149,7 @@ public class FTPListParseEngine {
      *
      * @throws IOException thrown on any failure to read from the sever.
      */
-    public func readServerList(inputStream: StreamingSocket): Unit {
+    public func readServerList(inputStream: InputStream): Unit {
         this.entries = LinkedList<String>()
         read(inputStream)
         this.parser.preParse(this.entries)

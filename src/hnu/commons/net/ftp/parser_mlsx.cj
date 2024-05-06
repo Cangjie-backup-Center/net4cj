@@ -68,7 +68,7 @@ public class MLSxEntryParser <: FTPFileEntryParserImpl {
      */
     public static func parseGMTDateTime(timestamp: String): ?DateTime {
         let dateFormat: String= if (timestamp.contains(".")) {
-            "yyyyMMddHHmmss.SSS"
+            "yyyyMMddHHmmss.S"
         } else {
             "yyyyMMddHHmmss"
         }
