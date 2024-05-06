@@ -397,7 +397,8 @@ class NTFTPEntryParserTest {
     @TestCase
     public func testParseFieldsOnDirectory() {
         var dir = testParseEntry("12-05-96  05:03PM       <DIR>          absoft2")
-        @Assert("1996-12-05T17:03:00Z", dir.getTimestamp().getOrThrow().toString())
+
+        @Assert(DateTime.of(year: 1996, month: 12, dayOfMonth: 5, hour: 17, minute: 3), dir.getTimestamp().getOrThrow())
         @Assert(dir.isDirectory())
         @Assert("absoft2", dir.getName())
         @Assert(0, dir.getSize())
@@ -411,7 +412,7 @@ class NTFTPEntryParserTest {
     @TestCase
     public func testParseFieldsOnFile() {
         var f = testParseEntry("05-22-97  12:08AM                  5000000000 AUTOEXEC.BAK")
-        @Assert("1997-05-22T00:08:00Z", f.getTimestamp().getOrThrow().toString())
+        @Assert(DateTime.of(year: 1997, month: 5, dayOfMonth: 22, hour: 0, minute: 8), f.getTimestamp().getOrThrow())
         @Assert(f.isFile())
         @Assert("AUTOEXEC.BAK", f.getName())
         @Assert(5000000000, f.getSize())
@@ -429,11 +430,11 @@ class NTFTPEntryParserTest {
         let file = testParseEntry("05-22-97  12:08AM                  5000000000 10 years and under")
         @Assert("10 years and under", file.getName())
         @Assert(5000000000, file.getSize())
-        @Assert("1997-05-22T00:08:00Z", file.getTimestamp().getOrThrow().toString())
+        @Assert(DateTime.of(year: 1997, month: 5, dayOfMonth: 22, hour: 0, minute: 8), file.getTimestamp().getOrThrow())
 
         let dir = testParseEntry("12-03-96  06:38PM       <DIR>           10 years and under")
         @Assert("10 years and under", dir.getName())
-        @Assert("1996-12-03T18:38:00Z", dir.getTimestamp().getOrThrow().toString())
+        @Assert(DateTime.of(year: 1996, month: 12, dayOfMonth: 3, hour: 18, minute: 38), dir.getTimestamp().getOrThrow())
     }
 }
 
@@ -617,7 +618,9 @@ class MLSxEntryParserTest {
 
         @Assert(f.isFile())
         @Assert(f.getTimestamp().isSome())
-        var t = DateTime.of(year: 2013, month: 6, dayOfMonth: 11, hour: 17, minute: 1, second: 31, nanosecond: 999000000
+        var t = DateTime.of(year: 2013, month: 6, dayOfMonth: 11, 
+            hour: 17, minute: 1, second: 31, nanosecond: 999000000,
+            timeZone: TimeZone.load("GMT")
         )
         @Assert(t, f.getTimestamp().getOrThrow())
 
@@ -972,7 +975,7 @@ class OS2FTPEntryParserTest {
         @Assert(0, dir.getSize())
         @Assert("PC", dir.getName())
         @Assert(dir.getTimestamp().isSome())
-        @Assert("1997-11-28T09:42:00Z", dir.getTimestamp().getOrThrow().toString())
+        @Assert(DateTime.of(year: 1997, month: 11, dayOfMonth: 28, hour: 9, minute: 42), dir.getTimestamp().getOrThrow())
     }
 
     @TestCase
@@ -984,7 +987,7 @@ class OS2FTPEntryParserTest {
         @Assert(5000000000, file.getSize())
         @Assert("POPUPLOG.OS2", file.getName())
         @Assert(file.getTimestamp().isSome())
-        @Assert("1998-11-17T16:07:00Z", file.getTimestamp().getOrThrow().toString())
+        @Assert(DateTime.of(year: 1998, month: 11, dayOfMonth: 17, hour: 16, minute: 7), file.getTimestamp().getOrThrow())
     }
 }
 
@@ -1062,7 +1065,7 @@ class OS400FTPEntryParserTest {
         @Assert(36864, f.getSize())
 
         @Assert(f.getTimestamp().isSome())
-        @Assert("2004-03-24T14:06:34Z", f.getTimestamp().getOrThrow().toString())
+        @Assert(DateTime.of(year: 2004, month: 3, dayOfMonth: 24, hour: 14, minute: 6, second: 34), f.getTimestamp().getOrThrow())
     }
 
     @TestCase
@@ -1075,7 +1078,7 @@ class OS400FTPEntryParserTest {
         @Assert("build.xml", f.getName())
         @Assert(5000000000, f.getSize())
         @Assert(f.getTimestamp().isSome())
-        @Assert("2004-03-24T14:06:29Z", f.getTimestamp().getOrThrow().toString())
+        @Assert(DateTime.of(year: 2004, month: 3, dayOfMonth: 24, hour: 14, minute: 6, second: 29), f.getTimestamp().getOrThrow())
     }
 
     @TestCase
@@ -1128,7 +1131,7 @@ class VMSFTPEntryParserTest {
         @Assert("DATA.DIR", dir.getName())
         @Assert(512, dir.getSize())
         @Assert(dir.getTimestamp().isSome())
-        @Assert("1998-06-02T07:32:04Z", dir.getTimestamp().getOrThrow().toString())
+        @Assert(DateTime.of(year: 1998, month: 6, dayOfMonth: 2, hour: 7, minute: 32, second: 4), dir.getTimestamp().getOrThrow())
         @Assert("GROUP", dir.getGroup())
         @Assert("OWNER", dir.getUser())
         checkPermisions(dir, 0o775)
@@ -1141,7 +1144,7 @@ class VMSFTPEntryParserTest {
         @Assert("DATA.DIR", dir.getName())
         @Assert(512, dir.getSize())
         @Assert(dir.getTimestamp().isSome())
-        @Assert("1998-06-02T07:32:04Z",  dir.getTimestamp().getOrThrow().toString())
+        @Assert(DateTime.of(year: 1998, month: 6, dayOfMonth: 2, hour: 7, minute: 32, second: 4),  dir.getTimestamp().getOrThrow())
         @Assert("",dir.getGroup())
         @Assert("TRANSLATED", dir.getUser())
         checkPermisions(dir, 0o705)
@@ -1157,7 +1160,7 @@ class VMSFTPEntryParserTest {
         @Assert("1-JUN.LIS", file.getName())
         @Assert(9 * 512, file.getSize())
         @Assert(file.getTimestamp().isSome())
-        @Assert("1998-06-02T07:32:04Z",  file.getTimestamp().getOrThrow().toString())
+        @Assert(DateTime.of(year: 1998, month: 6, dayOfMonth: 2, hour: 7, minute: 32, second: 4),  file.getTimestamp().getOrThrow())
         @Assert("GROUP", file.getGroup())
         @Assert("OWNER", file.getUser())
         checkPermisions(file, 0o764)
@@ -1169,7 +1172,7 @@ class VMSFTPEntryParserTest {
         @Assert("1-JUN.LIS", file.getName())
         @Assert(9 * 512, file.getSize())
         @Assert(file.getTimestamp().isSome())
-        @Assert("1998-06-02T07:32:04Z",  file.getTimestamp().getOrThrow().toString())
+        @Assert(DateTime.of(year: 1998, month: 6, dayOfMonth: 2, hour: 7, minute: 32, second: 4),  file.getTimestamp().getOrThrow())
         @Assert("",file.getGroup())
         @Assert("TRANSLATED", file.getUser())
         checkPermisions(file, 0o400)

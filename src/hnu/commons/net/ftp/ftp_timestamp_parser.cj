@@ -46,25 +46,30 @@ public class FTPTimestampParserImpl <: FTPTimestampParser & Configurable {
         let timestampStr = Regex("\\s+").matcher(timestamp).replaceAll(" ")
         let now = serverTime.inTimeZone(serverTimeZone)
         if (let Some(recentFormatStr) <- recentDateFormatString) { // 尝试使用近期格式解析
+
+            let format = "${recentFormatStr} zzzz yyyy"
             try {
                 // 使用现在的年份
-                let str = "${timestampStr} ${now.year} ${serverTimeZone}"
-                let format = "${recentFormatStr} yyyy z"
-                var parsed = DateTime.parse(str, format)
+                let parsed = DateTime.parse(
+                    "${timestampStr} ${serverTimeZone} ${now.year}",
+                    format
+                )
                 if (now < parsed) { // 时间晚于现在，说明是去年
-                    parsed = parsed.addYears(-1)
+                    return parsed.addYears(-1)
                 }
                 return parsed
             } catch (e: TimeParseException) { // 如果是2月29，今年不是润年会解析失败，尝试用去年进行解析
                 try {
-                    let str = "${timestampStr} ${now.year - 1} ${serverTimeZone}"
-                    let format = "${recentFormatStr} yyyy z"
-                    return DateTime.parse(str, format)
+                    return DateTime.parse(
+                        "${timestampStr} ${serverTimeZone} ${now.year - 1}",
+                        format
+                    )
                 } catch (_) {}
             } catch (_: IllegalArgumentException) {}
         }
+
         let str = "${timestampStr} ${serverTimeZone}"
-        let format = "${defaultDateFormatString} z"
+        let format = "${defaultDateFormatString} zzzz"
         try {
             // 近期格式解析失败，使用默认格式
             return DateTime.parse(str, format)
