@@ -33,7 +33,7 @@ class FTPFileTest {
         file.setPermission(FTPFile.USER_ACCESS, FTPFile.EXECUTE_PERMISSION, true);
         //println(file.toFormattedString())
         let formattedString = file.toFormattedString("GMT")
-        println(formattedString)
+        // println(formattedString)
 
         @Assert(formattedString.startsWith("-"))
         @Assert(formattedString[1..4],"rwx")

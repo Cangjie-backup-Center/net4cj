@@ -75,7 +75,6 @@ public class FTPHTTPClient <: FTPClient {
             case s: TcpSocket => s.connect()
             case _ => ()
         }
-        println(passiveHost)
         tunnelHandshake(passiveHost, this.getPassivePort(), socket);
         if (getRestartOffset() > 0 && !restart(getRestartOffset())) {
             socket.close();

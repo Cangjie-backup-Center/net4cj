@@ -1,0 +1,17 @@
+package hnu.commons.net.ftp
+
+@Test
+class FTPHTTPClientTest {
+@TestCase
+public func test() {
+    let client = FTPHTTPClient("192.168.3.37", 7897)
+    client.connect("192.168.3.8")
+    // client.createCommandSupport()
+    // client.addProtocolCommandListener(MyListener())
+    client.enterLocalPassiveMode()
+    client.setIpAddressFromPasvResponse(true)
+    client.setPassiveNatWorkaroundStrategy(None)
+    @Assert(client.login("Anonymous", ""))
+    client.disconnect()
+}
+}

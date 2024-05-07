@@ -27,7 +27,6 @@ class FTPClientTest {
         ftp.sendCommand("OPTS UTF8", "ON")
         println("Remote system is " + ftp.getSystemType())
         ftp.setFileType(FTP.ASCII_FILE_TYPE)
-        ftp.setAutodetectUTF8(true)
 
         ftp.storeFile("/word.txt", File.openRead(path + "/123.txt")) //123.txt文件内容为123，占3个字节
         @Assert(ftp.getSize("/word.txt"), "3")
@@ -57,7 +56,7 @@ class FTPClientTest {
         let ftp = FTPClient()
         ftp.connect(ip)
         ftp.login("anonymous", "")
-        println(ftp.printWorkingDirectory().getOrThrow())
+        ftp.printWorkingDirectory()
         @Assert(ftp.makeDirectory("/ftp"))
         @Assert(ftp.changeWorkingDirectory("/ftp"))
         @Assert(ftp.changeToParentDirectory())
@@ -72,11 +71,10 @@ class FTPClientTest {
         ftp.login("anonymous", "","")
 
         ftp.storeFile("/word.txt", File.openRead(path + "/123.txt")) 
-        println(ftp.getStatus().getOrThrow())
-        println(ftp.getStatus("/word.txt").getOrThrow())
+        ftp.getStatus()
+        ftp.getStatus("/word.txt")
         @Assert(ftp.doCommand("SIZE", "/word.txt"))
         ftp.doCommandAsStrings("SIZE", "/word.txt")
-
   
         ftp.setUseEPSVwithIPv4(true)
         @Assert(ftp.isUseEPSVwithIPv4())
@@ -90,7 +88,6 @@ class FTPClientTest {
         ftp.setRestartOffset(52)
         @Assert(ftp.getRestartOffset(), 52)
         @Assert(ftp.restart(52))
-
         @Assert(ftp.reinitialize())
         
         ftp.deleteFile("/word.txt")
@@ -115,7 +112,7 @@ class FTPClientTest {
         for (i in ftp.listNames().getOrThrow()) {
             // println(i)
         }
-        println(ftp.listHelp("LIST").getOrThrow())
+        ftp.listHelp("LIST")
 
         ftp.setListHiddenFiles(true)
         @Assert(ftp.getListHiddenFiles())
@@ -132,11 +129,11 @@ class FTPClientTest {
         ftp.connect(ip)
         ftp.login("anonymous", "")
         @Assert(ftp.makeDirectory("/ftp"))
-        for (f in ftp.mlistDir()) {        //部分ftp服务不支持MLSD命令
+        for (f in ftp.mlistDir()) {        
             // println(f.toFormattedString())
         }
         ftp.storeFile("/wordmlist.txt", File.openRead(path + "/123.txt"))
-        ftp.mlistFile("/wordmlist.txt")      //部分ftp服务不支持MLSD命令
+        ftp.mlistFile("/wordmlist.txt")     
         @Assert(ftp.mdtmFile("wordmlist.txt").getOrThrow().toFormattedString().contains(ftp.mdtmDateTime("/wordmlist.txt").getOrThrow().toString("YYYY-MM-dd HH:mm:ss")))
         ftp.deleteFile("/wordmlist.txt")
         ftp.removeDirectory("/ftp")
@@ -164,10 +161,10 @@ class FTPClientTest {
     func testremotemode() {
         let ftp1 = FTPClient()
         let ftp2 = FTPClient()
-        ftp1.createCommandSupport()
-        ftp1.addProtocolCommandListener(MyListener("ftp1"))
-        ftp2.createCommandSupport()
-        ftp2.addProtocolCommandListener(MyListener("ftp2"))
+        // ftp1.createCommandSupport()
+        // ftp1.addProtocolCommandListener(MyListener("ftp1"))
+        // ftp2.createCommandSupport()
+        // ftp2.addProtocolCommandListener(MyListener("ftp2"))
         ftp1.connect(ip)
         ftp2.connect(ip,3000)
         ftp1.login("anonymous", "")
@@ -211,7 +208,6 @@ class FTPClientTest {
         ftp1.deleteFile("/word2.txt")
         ftp1.deleteFile("/wordunique.txt")
         ftp2.deleteFile("/word.txt")
-        ftp2.deleteFile("/wordunique.txt")
         ftp2.deleteFile("/wordunique2.txt")
         @Assert(ftp1.getDataConnectionMode(), 3)
         @Assert(ftp2.getDataConnectionMode(), 1)
@@ -239,7 +235,6 @@ class FTPClientTest {
 
         let _csl = CSL(ftp, t, t)
         ftp.setCopyStreamListener(_csl)
-        
         ftp.getCopyStreamListener()
         
         ftp.disconnect()
@@ -259,8 +254,6 @@ class FTPClientTest {
         ftp.setPassiveLocalIPAddress(ipremote)
         ftp.setPassiveLocalIPAddress(SocketAddress(ipremote,21))
         @Assert(ftp.getPassiveLocalIPAddress().isSome())
-        ftp.setIpAddressFromPasvResponse(false)
-        @Assert(ftp.isIpAddressFromPasvResponse(), false)
         ftp.disconnect()
     }
 
@@ -317,6 +310,8 @@ class FTPClientTest {
     func testParsePassiveModeReply() {
         var client = FTPClient()
         client.connect(ip)
+        client.setIpAddressFromPasvResponse(true)
+        @Assert(client.isIpAddressFromPasvResponse())
         client._parsePassiveModeReply("227 Entering Passive Mode (172,16,204,138,192,22).")
         @Assert(client.getPassiveHost(),"172.16.204.138")
         client._parseExtendedPassiveModeReply("Entering Extended Passive Mode (|||6446|)")
