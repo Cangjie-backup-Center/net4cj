@@ -2475,7 +2475,7 @@ public open class FTPClient <: FTP & Configurable {
      * @param resolver strategy to replace internal IP's in passive mode or null to disable the workaround (i.e. use PASV mode reply address.)
      * @since 3.6
      */
-    public func setPassiveNatWorkaroundStrategy(resolver: HostnameResolver): Unit {
+    public func setPassiveNatWorkaroundStrategy(resolver: ?HostnameResolver): Unit {
         this.passiveNatWorkaroundStrategy = resolver
     }
 
