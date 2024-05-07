@@ -6,6 +6,7 @@ from net import tls.CertificateVerifyMode
 from net import tls.TlsSocket
 from net import tls.TlsException
 from encoding import base64.toBase64String
+from encoding import base64.fromBase64String
 
 public class FTPSClient <: FTPClient {
 
@@ -54,46 +55,26 @@ public class FTPSClient <: FTPClient {
     /** The AUTH Command value */
     private var auth = DEFAULT_PROTOCOL
 
-    /** The context object. */
-    // private SSLContext context
-
     /** The socket object. */
     private var plainSocket: ?StreamingSocket = None
 
-    /** Controls whether a new SSL session may be established by this socket. Default true. */
-    private var isCreation = true
+    // /** Controls whether a new SSL session may be established by this socket. Default true. */
+    // private var isCreation = true
 
-    /** The use client mode flag. */
-    private var isClientMode = true
+    // /** The use client mode flag. */
+    // private var isClientMode = true
 
-    /** The need client auth flag. */
-    private var isNeedClientAuth = false
+    // /** The need client auth flag. */
+    // private var isNeedClientAuth = false
 
-    /** The want client auth flag. */
-    private var isWantClientAuth = false
+    // /** The want client auth flag. */
+    // private var isWantClientAuth = false
 
     /** The client tls config. */
     private var tlsClientConfig = TlsClientConfig()
 
-    /** The cipher suites */
-    // private String[] suites
-
-    /** The protocol versions */
-    // private String[] protocols
-
-    /**
-     * The FTPS {@link TrustManager} implementation, default validate only {@link TrustManagerUtils#getValidateServerCertificateTrustManager()}.
-     */
-    // private TrustManager trustManager = TrustManagerUtils.getValidateServerCertificateTrustManager();
-
-    /** The {@link KeyManager}, default null (i.e. use system default). */
-    // private KeyManager keyManager;
-
-    /** The {@link HostnameVerifier} to use post-TLS, default null (i.e. no verification). */
-    // private HostnameVerifier hostnameVerifier;
-
-    /** Use Java 1.7+ HTTPS Endpoint Identification Algorithm. */
-    // private boolean tlsEndpointChecking;
+    /** 数据连接是否使用TLS */
+    private var dataWithTls = false
 
     /**
      * Constructor for FTPSClient, calls {@link #FTPSClient(boolean)}.
@@ -124,6 +105,7 @@ public class FTPSClient <: FTPClient {
         this.isImplicit = isImplicit
         if (isImplicit) {
             setDefaultPort(DEFAULT_FTPS_PORT)
+            dataWithTls = true
         }
     }
 
@@ -183,8 +165,6 @@ public class FTPSClient <: FTPClient {
         if (let Some(socket) <- plainSocket) {
             socket.close()
         }
-        setSocketFactory(None)
-        setServerSocketFactory(None)
     }
 
     /**
@@ -239,7 +219,6 @@ public class FTPSClient <: FTPClient {
     public func execCCC() {
         let repCode = sendCommand(CMD_CCC)
         if (FTPReply.isPositiveCompletion(repCode)) {
-            _socket_?.close()
             _socket_ = plainSocket
             _controlInput_ = CRLFLineReader(_socket_.getOrThrow())
             _controlOutput_ = StringWriter(_socket_.getOrThrow())
@@ -329,13 +308,10 @@ public class FTPSClient <: FTPClient {
         if (FTPReply.COMMAND_OK != sendCommand(CMD_PROT, prot)) {
             throw TlsException(getReplyString())
         }
-        if (DEFAULT_PROT == prot) {
-            setSocketFactory(None)
-            setServerSocketFactory(None)
+        if(prot == DEFAULT_PROT){
+            dataWithTls = false
         } else {
-            // setSocketFactory(FTPSSocketFactory(context))
-            // setServerSocketFactory(FTPSServerSocketFactory(context))
-            // initSslContext()
+            dataWithTls = true
         }
     }
 
@@ -353,6 +329,43 @@ public class FTPSClient <: FTPClient {
         }
         // N.B. Cannot use trim before substring as leading space would affect the offset.
         return reply[(idx.getOrThrow() + prefix.size)..].trimAscii()
+    }
+
+    /**
+     * Parses the given ADAT response line and base64-decodes the data.
+     *
+     * @param reply The ADAT reply to parse.
+     * @return the data in the reply, base64-decoded.
+     * @since 3.0
+     */
+    public func parseADATReply(reply: String): ?Array<Byte> {
+        if (let Some(data) <- extractPrefixedData("ADAT=", reply)) {
+            return fromBase64String(data)
+        }
+        return None
+    }
+
+    /**
+     * PBSZ command. pbsz value: 0 to (2^32)-1 decimal integer. Issues the command and parses the response to return the negotiated value.
+     *
+     * @param pbsz Protection Buffer Size.
+     * @return the negotiated value.
+     * @throws SSLException If the server reply code does not equal "200".
+     * @throws IOException  If an I/O error occurs while sending the command.
+     * @see #execPBSZ(long)
+     * @since 3.0
+     */
+    public func parsePBSZ(pbsz: Int64): Int64 {
+        execPBSZ(pbsz)
+        var minvalue = pbsz
+        let remainder = extractPrefixedData("PBSZ=", getReplyString())
+        if (let Some(remainder) <- remainder) {
+            let replysz = Int64.parse(remainder)
+            if (replysz < minvalue) {
+                minvalue = replysz
+            }
+        }
+        return minvalue
     }
 
     /**
@@ -376,10 +389,12 @@ public class FTPSClient <: FTPClient {
      */
     protected override func _openDataConnection_(command: String, arg: ?String): ?StreamingSocket {
         let socket = super._openDataConnection_(command, arg)
-        if (let Some(socket) <- socket) {
-            let s = TlsSocket.client(socket, session: None, clientConfig: tlsClientConfig)
-            s.handshake()
-            return s
+        if (dataWithTls) {
+            if (let Some(socket) <- socket) {
+                let s = TlsSocket.client(socket, session: None, clientConfig: tlsClientConfig)
+                s.handshake()
+                return s
+            }
         }
         return socket
     }
@@ -391,7 +406,6 @@ public class FTPSClient <: FTPClient {
      */
     protected func sslNegotiation(): Unit {
         plainSocket = _socket_
-        // initSslContext()
         let socket = TlsSocket.client(_socket_.getOrThrow(), session: None, clientConfig: tlsClientConfig)
         socket.handshake()
         _socket_ = socket
