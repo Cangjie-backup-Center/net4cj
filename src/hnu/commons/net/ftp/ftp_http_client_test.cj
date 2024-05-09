@@ -12,6 +12,8 @@ public func test() {
     client.setIpAddressFromPasvResponse(true)
     client.setPassiveNatWorkaroundStrategy(None)
     @Assert(client.login("Anonymous", ""))
+    client.storeFile("/word.txt",File.openRead(path + "/123.txt"))
+    @Assert(client.deleteFile("/word.txt"))
     client.disconnect()
 }
 }

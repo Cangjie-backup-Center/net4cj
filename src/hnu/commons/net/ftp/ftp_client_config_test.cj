@@ -18,7 +18,7 @@ class FTPClientConfigTest {
     }
 
     @TestCase
-    public func testFTPClientConfigStringStringStringStringStringString(): Unit {
+    public func testFTPClientConfigString2(): Unit {
         var local = TimeZone.load("Local")
         let conf = FTPClientConfig("A", "B", "C", "D", "E", local)
 
@@ -28,6 +28,25 @@ class FTPClientConfigTest {
         @Assert("D", conf.getServerLanguageCode())
         @Assert("E", conf.getShortMonthNames())
         @Assert(local, conf.getServerTimeZone())
+        let config1 = FTPClientConfig(conf)
+        let config2 = FTPClientConfig("A", conf)
+        @Assert(config1.getServerSystemKey(), config2.getServerSystemKey())
+
+    }
+
+    @TestCase
+    public func testFTPClientConfigString3(): Unit {
+        var local = TimeZone.load("Local")
+        let conf = FTPClientConfig("A", "B", "C", "D", "E", local, false ,false)
+        conf.setServerLanguageCode("English")
+        conf.setShortMonthNames("May")
+        conf.setLenientFutureDates(true)
+        conf.setUnparseableEntries(true)
+        @Assert("English", conf.getServerLanguageCode())
+        @Assert("May", conf.getShortMonthNames())
+        @Assert(conf.isLenientFutureDates())
+        @Assert(conf.getUnparseableEntries())
+
         let config1 = FTPClientConfig(conf)
         let config2 = FTPClientConfig("A", conf)
         @Assert(config1.getServerSystemKey(), config2.getServerSystemKey())
