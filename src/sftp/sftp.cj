@@ -18,12 +18,12 @@ from std import fs.OpenOption
 public class Sftp {
     /**
      * 初始化SFTP。
-     * @throws SftpException libssh2初始化失败，抛出异常
+     * @throws Libssh2Exception libssh2初始化失败，抛出异常
      */
     static init() {
         let rc = unsafe { init_libssh2() }
         if (rc != 0) {
-            throw SftpException("init libssh2 failed")
+            throw Libssh2Exception("init libssh2 failed.", rc)
         }
     }
 
@@ -61,12 +61,11 @@ public class Sftp {
 
     /**
      * 连接sftp服务器，并进行用户的登陆认证。
-     * @param host 连接的远程主机的主机名(Hostname)
+     * @param host 连接的远程主机的主机
      * @param port 连接的远程主机的端口号
      * @param username 用于登陆的用户名
      * @param password 登陆用户的密码
      * @throws Libssh2Exception 在初始化SSH会话 或 在SSH握手过程中 或 在用户认证时发生错误
-     * @throws SftpException 套接字上收到无效的SFTP协议响应，或者SFTP操作导致服务器返回错误代码
      */
     public func connect(host: String, port: UInt16, username: String, password: String): Unit {
         if (!sftpCtx.isNull()) {
@@ -80,9 +79,9 @@ public class Sftp {
             var rc = sftp_connect(sftpCtx, hostC, port)
             LibC.free(hostC)
 
-            if (let Some(e) <- checkReturnCode(rc)) {
+            if (rc != LIBSSH2_ERROR_NONE) {
                 disconnect()
-                throw e
+                throw Libssh2Exception("connect server failed.", rc)
             }
 
             let usernameC = LibC.mallocCString(username)
@@ -91,14 +90,15 @@ public class Sftp {
             LibC.free(usernameC)
             LibC.free(passwordC)
 
-            if (let Some(e) <- checkReturnCode(rc)) {
+            if (rc != LIBSSH2_ERROR_NONE) {
                 disconnect()
-                throw e
+                throw Libssh2Exception("authentication failed.", rc)
             }
 
-            if (let Some(e) <- checkReturnCode(sftp_session_init(sftpCtx))) {
+            rc = sftp_session_init(sftpCtx)
+            if (rc != LIBSSH2_ERROR_NONE) {
                 disconnect()
-                throw e
+                throw Libssh2Exception("init sftp session failed.", rc)
             }
         }
     }
@@ -127,7 +127,13 @@ public class Sftp {
             LibC.free(remoteC)
 
             if (handle.isNull()) {
-                throw checkReturnCode(libssh2_last_error(sftpCtx)).getOrThrow()
+                let rc = libssh2_last_error(sftpCtx)
+                if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                    throw Libssh2Exception("open remote file failed.", rc)
+                } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                    let error = sftp_last_error(sftpCtx)
+                    throw SftpException("open remote file failed.", error)
+                }
             }
 
             let bufferSize = 1024
@@ -143,7 +149,13 @@ public class Sftp {
                     do {
                         let nwritten = sftp_write(handle, buffer, UInt64(nread))
                         if (nwritten < 0) {
-                            throw checkReturnCode(libssh2_last_error(sftpCtx)).getOrThrow()
+                            let rc = libssh2_last_error(sftpCtx)
+                            if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                                throw Libssh2Exception("write data failed.", rc)
+                            } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                                let error = sftp_last_error(sftpCtx)
+                                throw SftpException("write data failed.", error)
+                            }
                         }
                         nread -= nwritten
                         ptr += nwritten
@@ -186,7 +198,13 @@ public class Sftp {
             let handle = sftp_open_file(sftpCtx, remoteC, LIBSSH2_FXF_READ, 0)
             LibC.free(remoteC)
             if (handle.isNull()) {
-                throw checkReturnCode(libssh2_last_error(sftpCtx)).getOrThrow()
+                let rc = libssh2_last_error(sftpCtx)
+                if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                    throw Libssh2Exception("open remote file failed.", rc)
+                } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                    let error = sftp_last_error(sftpCtx)
+                    throw SftpException("open remote file failed.", error)
+                }
             }
 
             let bufferSize = 1024
@@ -295,11 +313,16 @@ public class Sftp {
             LibC.free(pathC)
 
             if (handle.isNull()) {
-                let exception = checkReturnCode(libssh2_last_error(sftpCtx)).getOrThrow()
-                if (exception is SftpException && exception.message == "No such file") {
-                    return entries
+                let rc = libssh2_last_error(sftpCtx)
+                if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                    throw Libssh2Exception("open remote dir failed.", rc)
+                } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                    let error = sftp_last_error(sftpCtx)
+                    if (error == LIBSSH2_FX_NO_SUCH_FILE) {
+                        return entries
+                    }
+                    throw SftpException("open remote dir failed.", error)
                 }
-                throw exception
             }
 
             let bufferSize = 512
@@ -388,15 +411,18 @@ public class Sftp {
             let rc = sftp_del_file(sftpCtx, f)
             LibC.free(f)
 
-            match (checkReturnCode(rc)) {
-                case None => return true
-                case Some(e) => throw e
+            if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                throw Libssh2Exception("delete failed.", rc)
+            } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                let error = sftp_last_error(sftpCtx)
+                throw SftpException("delete failed.", error)
             }
         }
+        return true
     }
 
     /**
-     * 删除指定路径下的目录。
+     * 递归删除指定路径的目录。
      * @param path 删除目录的路径字符串
      * @return 如果删除目录成功，返回true;否则，根据错误代码抛出异常
      * @throws Libssh2Exception 删除SFTP文件或目录时发生SFTP协议错误外的错误
@@ -417,11 +443,14 @@ public class Sftp {
             let f = LibC.mallocCString(path)
             let rc = sftp_del_dir(sftpCtx, f)
             LibC.free(f)
-            match (checkReturnCode(rc)) {
-                case None => return true
-                case Some(e) => throw e
+            if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                throw Libssh2Exception("delete failed.", rc)
+            } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                let error = sftp_last_error(sftpCtx)
+                throw SftpException("delete failed.", error)
             }
         }
+        return true
     }
 
     /**
@@ -440,11 +469,14 @@ public class Sftp {
             let rc = sftp_mkdir(sftpCtx, f, SFTP_S_IRWXU | SFTP_S_IRGRP | SFTP_S_IXGRP | SFTP_S_IROTH | SFTP_S_IXOTH)
             LibC.free(f)
 
-            match (checkReturnCode(rc)) {
-                case None => return true
-                case Some(e) => throw e
+            if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                throw Libssh2Exception("make dir failed.", rc)
+            } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                let error = sftp_last_error(sftpCtx)
+                throw SftpException("make dir failed.", error)
             }
         }
+        return true
     }
 
     /**
@@ -460,18 +492,22 @@ public class Sftp {
             let attrs = sftp_malloc_attr()
             let rc = sftp_stat(sftpCtx, pathC, attrs)
             LibC.free(pathC)
-            match (checkReturnCode(rc)) {
-                case None =>
-                    let sftpAttrs = SftpAttrs.of(attrs)
-                    sftp_free_attr(attrs)
-                    return sftpAttrs.isDir()
-                case Some(exception) =>
-                    sftp_free_attr(attrs)
-                    if (exception is SftpException && exception.message == "No such file") {
-                        return false
-                    }
-                    throw exception
+
+            if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                sftp_free_attr(attrs)
+                throw Libssh2Exception("get stat failed.", rc)
+            } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                sftp_free_attr(attrs)
+                let error = sftp_last_error(sftpCtx)
+                if (error == LIBSSH2_FX_NO_SUCH_FILE) {
+                    return false
+                }
+                throw SftpException("get stat failed.", error)
             }
+
+            let sftpAttrs = SftpAttrs.of(attrs)
+            sftp_free_attr(attrs)
+            return sftpAttrs.isDir()
         }
     }
 
@@ -485,46 +521,6 @@ public class Sftp {
             free_sftp_ctx(sftpCtx)
             sftpCtx = CPointer<SFTP_CONTEXT>()
         }
-    }
-
-    /**
-     * 对返回值进行判断，来决定产生的异常类型。
-     * @param rc 需要进行判断的返回值
-     * @return 实例类型为Exception的Option类。当参数rc为LIBSSH2_ERROR_NONE，返回Option.None；
-     * 当参数rc为LIBSSH2_ERROR_SFTP_PROTOCOL，生成异常SftpException，并根据错误代码显示对应信息；
-     * 否则，生成异常Libssh2Exception，并在异常消息中显示错误代码
-     */
-    private func checkReturnCode(rc: Int32): ?Exception {
-        if (rc == LIBSSH2_ERROR_NONE) {
-            return None
-        }
-
-        if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
-            match (checkSftpError()) {
-                case None => return None
-                case Some(e) => return e
-            }
-        }
-
-        return Libssh2Exception("Unknow error with code ${rc}")
-    }
-
-    /**
-     * 根据SFTP会话的异常情况，生成对应异常，并显示相关信息。
-     * @return 实例类型为SftpException的Option类。当异常处理成功时，返回Option.None；
-     * 当异常处理失败或发生错误时，返回SftpException，并根据错误代码显示对应信息
-     */
-    private func checkSftpError(): ?SftpException {
-        let error = unsafe { sftp_last_error(sftpCtx) }
-        if (error == LIBSSH2_FX_OK) {
-            return None
-        }
-
-        if (error == LIBSSH2_FX_NO_SUCH_FILE) {
-            return SftpException("No such file")
-        }
-
-        return SftpException("Unknow error with code ${error}")
     }
 }
 
