@@ -3,6 +3,7 @@
 
 *-lock.json
 .cjpm-history
+cjpm.lock
 
 .cache
 target
