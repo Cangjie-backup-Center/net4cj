@@ -71,7 +71,7 @@ public abstract class TelnetOptionHandler {
      * @param suboptionLength - the length of data in suboption_data
      * @return response to be sent to the subnegotiation sequence. TelnetClient will add IAC SB &amp; IAC SE. null means no response
      */
-    public func answerSubnegotiation(suboptionData: Array<Int64>, suboptionLength: Int64): ?Array<Int64> {
+    public open func answerSubnegotiation(suboptionData: Array<Int64>, suboptionLength: Int64): ?Array<Int64> {
         return None
     }
 
@@ -202,7 +202,7 @@ public abstract class TelnetOptionHandler {
      *
      * @return subnegotiation sequence to be sent by TelnetClient. TelnetClient will add IAC SB &amp; IAC SE. null means no subnegotiation.
      */
-    public func startSubnegotiationLocal(): ?Array<Int64>{
+    public open func startSubnegotiationLocal(): ?Array<Int64>{
         return None
     }
 
