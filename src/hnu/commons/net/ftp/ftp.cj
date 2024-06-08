@@ -102,8 +102,8 @@ public open class FTP <: SocketClient {
     protected var _replyString: String
     protected let _replyLines: ArrayList<String>
 
-    protected var _controlInput_: ?CRLFLineReader<InputStream>
-    protected var _controlOutput_: ?StringWriter<OutputStream>
+    protected var _controlInput_: ?CRLFLineReader<StreamingSocket>
+    protected var _controlOutput_: ?StringWriter<StreamingSocket>
 
     private var _strictMultilineParsing: Bool = false
     private var _strictReplyParsing: Bool = true
@@ -268,14 +268,14 @@ public open class FTP <: SocketClient {
         _connectAction_(None)
     }
 
-    protected open func _connectAction_(socketIsReader: ?InputStream): Unit {
+    protected open func _connectAction_(socketIsReader: ?StringReader<StreamingSocket>): Unit {
         super._connectAction_()
         if (socketIsReader.isNone()) {
-            _controlInput_ = CRLFLineReader(_socket_.getOrThrow())
+            _controlInput_ = CRLFLineReader(StringReader(_socket_.getOrThrow()))
         } else {
             _controlInput_ = CRLFLineReader(socketIsReader.getOrThrow())
         }
-        _controlOutput_ = StringWriter<OutputStream>(_socket_.getOrThrow())
+        _controlOutput_ = StringWriter(_socket_.getOrThrow())
         getReply()
     }
 

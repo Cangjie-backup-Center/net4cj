@@ -7,7 +7,7 @@ import hnu.commons.net.util.NetConstants
 import hnu.commons.net.ProtocolCommandListener
 from std import collection.ArrayList
 from std import io.*
-from std import core.StringBuilder
+from std import socket.StreamingSocket
 
 /**
  * The POP3 class is not meant to be used by itself and is provided only so that you may easily implement your own POP3 client if you so desire. If you have no
@@ -51,8 +51,8 @@ public open class POP3 <: SocketClient {
 
     private var popState: Int64
 
-    var writer: ?StringWriter<OutputStream>
-    var reader: ?CRLFLineReader<InputStream>
+    var writer: ?StringWriter<StreamingSocket>
+    var reader: ?CRLFLineReader<StreamingSocket>
 
     var replyCode: ?Int64
     var lastReplyLine: ?String
@@ -76,7 +76,7 @@ public open class POP3 <: SocketClient {
      */
     protected open override func _connectAction_(): Unit {
         super._connectAction_()
-        reader = CRLFLineReader(_socket_.getOrThrow())
+        reader = CRLFLineReader(StringReader(_socket_.getOrThrow()))
         writer = StringWriter(_socket_.getOrThrow(), encoding: DEFAULT_ENCODING)
         getReply()
         setState(AUTHORIZATION_STATE)

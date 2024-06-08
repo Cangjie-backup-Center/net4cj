@@ -178,7 +178,7 @@ public open class FTPClient <: FTP & Configurable {
      * @throws IOException on error
      * @since 3.4
      */
-    protected override func _connectAction_(socketIsReader: ?InputStream): Unit {
+    protected override func _connectAction_(socketIsReader: ?StringReader<StreamingSocket>): Unit {
         super._connectAction_(socketIsReader); // sets up _input_ and _output_
         initDefaults();
         // must be after super._connectAction_(), because otherwise we get an
@@ -188,8 +188,8 @@ public open class FTPClient <: FTP & Configurable {
             let oldReplyCode: Int64 = _replyCode;
             if (hasFeature("UTF8") || hasFeature("UTF-8")) // UTF8 appears to be the default
             {
-                _controlInput_ = CRLFLineReader(_socket_.getOrThrow())
-                _controlOutput_ = StringWriter<OutputStream>(_socket_.getOrThrow())
+                _controlInput_ = CRLFLineReader(StringReader(_socket_.getOrThrow()))
+                _controlOutput_ = StringWriter(_socket_.getOrThrow())
             }
             // restore the original reply (server greeting)
             _replyLines.clear();

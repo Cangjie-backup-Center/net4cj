@@ -190,8 +190,8 @@ public class FTPSClient <: FTPClient {
     protected func execAUTH() {
         let replyCode = sendCommand(CMD_AUTH, auth)
         if (FTPReply.SECURITY_MECHANISM_IS_OK == replyCode) {
-            // replyCode = 334
-            // I carry out an ADAT command.
+        // replyCode = 334
+        // I carry out an ADAT command.
         } else if (FTPReply.SECURITY_DATA_EXCHANGE_COMPLETE != replyCode) {
             throw TlsException(getReplyString())
         }
@@ -220,7 +220,7 @@ public class FTPSClient <: FTPClient {
         let repCode = sendCommand(CMD_CCC)
         if (FTPReply.isPositiveCompletion(repCode)) {
             _socket_ = plainSocket
-            _controlInput_ = CRLFLineReader(_socket_.getOrThrow())
+            _controlInput_ = CRLFLineReader(StringReader(_socket_.getOrThrow()))
             _controlOutput_ = StringWriter(_socket_.getOrThrow())
         }
         return repCode
@@ -308,7 +308,7 @@ public class FTPSClient <: FTPClient {
         if (FTPReply.COMMAND_OK != sendCommand(CMD_PROT, prot)) {
             throw TlsException(getReplyString())
         }
-        if(prot == DEFAULT_PROT){
+        if (prot == DEFAULT_PROT) {
             dataWithTls = false
         } else {
             dataWithTls = true
@@ -409,7 +409,7 @@ public class FTPSClient <: FTPClient {
         let socket = TlsSocket.client(_socket_.getOrThrow(), session: None, clientConfig: tlsClientConfig)
         socket.handshake()
         _socket_ = socket
-        _controlInput_ = CRLFLineReader(socket)
+        _controlInput_ = CRLFLineReader(StringReader<StreamingSocket>(socket))
         _controlOutput_ = StringWriter(socket)
     }
 }
