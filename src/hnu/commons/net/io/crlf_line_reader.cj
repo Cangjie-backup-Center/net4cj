@@ -8,67 +8,81 @@ from std import io.CURRENT_ENDIAN
 from std import sync.ReentrantMutex
 from std import collection.ArrayList
 
-// public interface Reader {
-//     /**
-//      * read a character
-//      */
-//     func read(): Option<Char>
-
-//     /**
-//      * read a line
-//      */
-//     func readln(): Option<String>
-// }
-
-public class CRLFLineReader<T> /* <: Reader */ where T <: InputStream {
-    protected let lock = ReentrantMutex()
+/**
+ * CRLFLineReader实现了一个readln方法用于按行读取，该方法仅以CRLF作为一行输入的结束符，这是IMAP所必需的，因为IMAP仅允许CRLF。
+ */
+public class CRLFLineReader<T> where T <: InputStream {
     private static let CR = '\r'
     private static let LF = '\n'
-    let source: T
 
-    public init(input: T) {
+    protected let lock = ReentrantMutex()
+    let source: StringReader<T>
+
+    /**
+     * 包装一个输入源来创建一个CRLFLineReader实例
+     * @param input StringReader输入源
+     */
+    public init(input: StringReader<T>) {
         this.source = input
     }
 
+    /**
+     * 读取一个字符
+     * @return 返回读取的字符，没有内容可读返回None
+     */
     public func read(): ?Char {
-        let b: Array<Byte> = [0]
-        let len = source.read(b)
-        if (len == 0) {
-            return None
+        synchronized(lock) {
+            return source.read()
         }
-        return Char(b[0])
     }
 
-    public func readln() {
-        let chars = ArrayList<Char>()
+    /**
+     * 读取一行内容，仅以CRLF作为一行的结束符
+     * @return 返回读取的一行字符串(不含结尾的CRLF)，没有内容可读返回None
+     */
+    public func readln(): ?String {
+        let sb = StringBuilder()
         var preWasCR = false
 
         synchronized(lock) {
             while (let Some(ch) <- read()) {
                 if (preWasCR && ch == LF) {
-                    chars.remove(chars.size - 1)
-                    return String(chars)
+                    return sb.toString()[0..sb.size - 1]
                 }
-                chars.append(ch)
+                sb.append(ch)
                 preWasCR = ch == CR
             }
         }
 
-        if (chars.isEmpty()) {
-            return None<String>
+        if (sb.size > 0) {
+            return sb.toString()
+        } else {
+            return None
         }
-        return String(chars)
     }
 }
 
+/**
+ * 扩展CRLFLineReader的Resource接口
+ */
 extend CRLFLineReader<T> <: Resource where T <: Resource {
+
+    /**
+     * 判断资源是否已关闭
+     * @return 已关闭返回true，否则返回false
+     */
     public func isClosed(): Bool {
-        return source.isClosed()
+        synchronized(lock) {
+            return source.isClosed()
+        }
     }
 
+    /**
+     * 关闭资源
+     */
     public func close(): Unit {
-        source.close()
+        synchronized(lock) {
+            source.close()
+        }
     }
 }
-
-// extend StringReader<InputStream> <: Reader {}
