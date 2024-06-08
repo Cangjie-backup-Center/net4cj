@@ -2,8 +2,7 @@ package hnu.commons.net.util
 
 from std import collection.ArrayList
 
-public interface EventListener{
-}
+public abstract class EventListener {}
 
 public open class EventObject {
     private let _source: Object
@@ -41,7 +40,6 @@ public class ListenerList <: Iterable<EventListener> {
     }
 
     public func removeListener(listener: EventListener) {
-        // TODO remove listener
-        this.listeners.removeIf({l => false})
+        this.listeners.removeIf({l => refEq(l, listener)})
     }
 }

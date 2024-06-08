@@ -17,11 +17,11 @@ public class ProtocolCommandSupport {
         }
     }
 
-    public func addProtocolCommandListener(listener: EventListener) {
+    public func addProtocolCommandListener(listener: ProtocolCommandListener) {
         this.listeners.addListener(listener)
     }
 
-    public func removeProtocolCommandListener(listener: EventListener) {
+    public func removeProtocolCommandListener(listener: ProtocolCommandListener) {
         this.listeners.removeListener(listener)
     }
 
