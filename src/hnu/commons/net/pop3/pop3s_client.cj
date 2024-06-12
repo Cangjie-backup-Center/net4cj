@@ -1,7 +1,9 @@
 package hnu.commons.net.pop3
 
 import hnu.commons.net.io.CRLFLineReader
-from net import tls.*
+from net import tls.TlsClientConfig
+from net import tls.TlsSocket
+from net import tls.CertificateVerifyMode
 
 public open class POP3SClient <: POP3Client {
     private static let DEFAULT_POP3S_PORT: UInt16 = 995

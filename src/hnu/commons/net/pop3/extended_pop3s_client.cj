@@ -3,6 +3,7 @@ package hnu.commons.net.pop3
 from encoding import base64.*
 from crypto import digest.*
 from encoding import hex.*
+from std import crypto.digest.*
 
 /**
  * The enumeration of currently-supported authentication methods.
@@ -49,34 +50,32 @@ public class ExtendedPOP3Client <: POP3SClient {
     //  * @throws InvalidKeyException      If the CRAM hash algorithm failed to use the given password.
     //  * @throws InvalidKeySpecException  If the CRAM hash algorithm failed to use the given password.
     //  */
-    // public func auth(method: AUTH_METHOD, user: String, password: String): Bool {
-    //     if (sendCommand(POP3Command.AUTH, method.getAuthName()) != POP3Reply.OK_INT) {
-    //         return false;
-    //     }
+    public func auth(method: AUTH_METHOD, user: String, password: String): Bool {
+        if (sendCommand(POP3Command.AUTH, method.getAuthName()) != POP3Reply.OK_INT) {
+            return false;
+        }
 
-    //     match (method) {
-    //     case PLAIN =>
-    //         // the server sends an empty response ("+ "), so we don't have to read it.
-    //         return sendCommand(toBase64String(("\000" + user + "\000" + password).toArray())) == POP3Reply.OK
-    //     case CRAM_MD5 =>
-    //         // get the CRAM challenge
-    //         let serverChallenge: Array<Byte> = fromBase64String(getReplyString()[2..].trimAscii()).getOrThrow()
-    //         // get the Mac instance
-    //         var algorithm: HashType  =  HashType.SHA512
-    //         var key = password.toArray()
-    //         var hmac= HMAC(key, algorithm)
-    //         // compute the result:
-    //         let hmacResult = toHexString(digest(hmac, serverChallenge)).toArray()
-    //         // join the byte arrays to form the reply
-    //         let userNameBytes = user.toArray()
-    //         var toEncode = Array<Byte>(userNameBytes.size + 1 + hmacResult.size, item: 0)
-    //         userNameBytes.copyTo(toEncode, 0 , 0 , userNameBytes.size)
-    //         toEncode[userNameBytes.size] = ' '
-    //         hmacResult.copyTo(toEncode, 0 , userNameBytes.size + 1 , hmacResult.size)
-    //         // send the reply and read the server code:
-    //         return sendCommand(toBase64String(toEncode)) == POP3Reply.OK
-    //     case _ =>
-    //         return false
-    //     }
-    // }
+        match (method) {
+        case PLAIN =>
+            // the server sends an empty response ("+ "), so we don't have to read it.
+            return sendCommand(toBase64String(("\000" + user + "\000" + password).toArray())) == POP3Reply.OK
+        case CRAM_MD5 =>
+            // get the CRAM challenge
+            let serverChallenge: Array<UInt8> = fromBase64String(getReplyString()[2..].trimAscii()).getOrThrow()
+            // get the Mac instance
+            var algorithm = HashType.SHA512
+            var key = password.toArray()
+            var hmac= HMAC(key, algorithm)
+            // compute the result:
+            let hmacResult = toHexString(hmac.finish()).toArray()
+            // join the byte arrays to form the reply
+            let userNameBytes = user.toArray()
+            var toEncode = Array<Byte>(userNameBytes.size + 1 + hmacResult.size, item: 0)
+            userNameBytes.copyTo(toEncode, 0 , 0 , userNameBytes.size)
+            toEncode[userNameBytes.size] = b' '
+            hmacResult.copyTo(toEncode, 0 , userNameBytes.size + 1 , hmacResult.size)
+            // send the reply and read the server code:
+            return sendCommand(toBase64String(toEncode)) == POP3Reply.OK
+        }
+    }
 }
