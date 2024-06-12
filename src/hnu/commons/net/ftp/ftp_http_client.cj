@@ -95,18 +95,15 @@ public class FTPHTTPClient <: FTPClient {
             case Some(s: TcpSocket) => s.connect()
             case _ => ()
         }
-        let socketIsReader: ?InputStream
-        try {
-            socketIsReader = tunnelHandshake(host, port, this._socket_.getOrThrow())
-        } catch (e: Exception) {
-            e.printStackTrace()
-            let ioe: IOException = IOException("Could not connect to " + host + " using port " + port.toString());
-            throw ioe;
+
+        if (let Some(socketIsReader) <- tunnelHandshake(host, port, this._socket_.getOrThrow())) {
+            super._connectAction_(socketIsReader)
+        } else {
+            throw IOException("Could not connect to " + host + " using port " + port.toString())
         }
-        super._connectAction_(socketIsReader);
     }
 
-    private func tunnelHandshake(host: String, port: UInt16, socket: StreamingSocket): ?InputStream {
+    private func tunnelHandshake(host: String, port: UInt16, socket: StreamingSocket): ?StringReader<StreamingSocket> {
         let connectString: String = "CONNECT " + host + ":" + port.toString() + " HTTP/1.1";
         let hostString: String = "Host: " + host + ":" + port.toString();
 
@@ -124,22 +121,16 @@ public class FTPHTTPClient <: FTPClient {
         socket.flush()
 
         let response: ArrayList<String> = ArrayList<String>();
-        let input = BufferedInputStream<StreamingSocket>(socket)
+        let input = StringReader(socket)
 
         while (true) {
-            let sb = StringBuilder()
-            let buf: Array<UInt8> = [0]
-            while (input.read(buf) > 0) {
-                if (buf[0] == b'\n') {
+            if (let Some(line) <- input.readln()) {
+                let ln = line.trimAsciiRight()
+                if (ln.isEmpty()) {
                     break
                 }
-                sb.append(Char(buf[0]))
+                response.append(ln)
             }
-            let line = sb.toString().trimAsciiRight()
-            if (line.isEmpty()) {
-                break
-            }
-            response.append(line)
         }
 
         let size: Int64 = response.size;

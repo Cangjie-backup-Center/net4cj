@@ -35,12 +35,12 @@ public abstract class TelnetOptionHandler {
     /**
      * true if the option is active on the local side
      */
-    private var doFlag: Bool
+    private var doFlag: Bool = false
 
     /**
      * true if the option is active on the remote side
      */
-    private var willFlag: Bool
+    private var willFlag: Bool = false
 
     /**
      * Constructor for the TelnetOptionHandler. Allows defining desired initial setting for local/remote activation of this option and behavior in case a

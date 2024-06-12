@@ -307,58 +307,58 @@ public open class POP3Client <: POP3 {
         return false
     }
 
-    /**
-     * Retrieve a message from the POP3 server. A retrieve message attempt can only succeed if the client is in the
-     * {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE }
-     * <p>
-     * You must not issue any commands to the POP3 server (i.e., call any other methods) until you finish reading the message from the returned BufferedReader
-     * instance. The POP3 protocol uses the same stream for issuing commands as it does for returning results. Therefore, the returned BufferedReader actually
-     * reads directly from the POP3 connection. After the end of message has been reached, new commands can be executed and their replies read. If you do not
-     * follow these requirements, your program will not work properly.
-     *
-     * @param messageId The number of the message to fetch.
-     * @return A DotTerminatedMessageReader instance from which the entire message can be read. This can safely be cast to a {@link java.io.BufferedReader
-     *         BufferedReader} in order to use the {@link java.io.BufferedReader#readLine() BufferedReader#readLine()} method. Returns null if the retrieval
-     *         attempt fails (e.g., if the specified message number does not exist).
-     * @throws IOException If a network I/O error occurs in the process of sending the retrieve message command.
-     */
-    public Reader retrieveMessage(messageId: Int64) throws IOException {
-        if (getState() != TRANSACTION_STATE) {
-            return None
-        }
-        if (sendCommand(POP3Command.RETR, messageId.toString()) != POP3Reply.OK) {
-            return None
-        }
+    // /**
+    //  * Retrieve a message from the POP3 server. A retrieve message attempt can only succeed if the client is in the
+    //  * {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE }
+    //  * <p>
+    //  * You must not issue any commands to the POP3 server (i.e., call any other methods) until you finish reading the message from the returned BufferedReader
+    //  * instance. The POP3 protocol uses the same stream for issuing commands as it does for returning results. Therefore, the returned BufferedReader actually
+    //  * reads directly from the POP3 connection. After the end of message has been reached, new commands can be executed and their replies read. If you do not
+    //  * follow these requirements, your program will not work properly.
+    //  *
+    //  * @param messageId The number of the message to fetch.
+    //  * @return A DotTerminatedMessageReader instance from which the entire message can be read. This can safely be cast to a {@link java.io.BufferedReader
+    //  *         BufferedReader} in order to use the {@link java.io.BufferedReader#readLine() BufferedReader#readLine()} method. Returns null if the retrieval
+    //  *         attempt fails (e.g., if the specified message number does not exist).
+    //  * @throws IOException If a network I/O error occurs in the process of sending the retrieve message command.
+    //  */
+    // public Reader retrieveMessage(messageId: Int64) throws IOException {
+    //     if (getState() != TRANSACTION_STATE) {
+    //         return None
+    //     }
+    //     if (sendCommand(POP3Command.RETR, messageId.toString()) != POP3Reply.OK) {
+    //         return None
+    //     }
 
-        return DotTerminatedMessageReader(reader)
-    }
+    //     return DotTerminatedMessageReader(reader)
+    // }
 
-    /**
-     * Retrieve only the specified top number of lines of a message from the POP3 server. A retrieve top lines attempt can only succeed if the client is in the
-     * {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE }
-     * <p>
-     * You must not issue any commands to the POP3 server (i.e., call any other methods) until you finish reading the message from the returned BufferedReader
-     * instance. The POP3 protocol uses the same stream for issuing commands as it does for returning results. Therefore, the returned BufferedReader
-     * actually reads directly from the POP3 connection. After the end of message has been reached, new commands can be executed and their replies read.
-     * If you do not follow these requirements, your program will not work properly.
-     *
-     * @param messageId The number of the message to fetch.
-     * @param numLines  The top number of lines to fetch. This must be &gt;= 0.
-     * @return A DotTerminatedMessageReader instance from which the specified top number of lines of the message can be read. This can safely be cast to a
-     *         {@link java.io.BufferedReader BufferedReader} in order to use the {@link java.io.BufferedReader#readLine() BufferedReader#readLine()} method.
-     *         Returns null if the retrieval attempt fails (e.g., if the specified message number does not exist).
-     * @throws IOException If a network I/O error occurs in the process of sending the top command.
-     */
-    public Reader retrieveMessageTop(messageId: Int64, numLines: Int64) throws IOException {
-        if (numLines < 0 || getState() != TRANSACTION_STATE) {
-            return None
-        }
-        if (sendCommand(POP3Command.TOP, messageId.toString() + " " + numLines.toString()) != POP3Reply.OK) {
-            return None
-        }
+    // /**
+    //  * Retrieve only the specified top number of lines of a message from the POP3 server. A retrieve top lines attempt can only succeed if the client is in the
+    //  * {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE }
+    //  * <p>
+    //  * You must not issue any commands to the POP3 server (i.e., call any other methods) until you finish reading the message from the returned BufferedReader
+    //  * instance. The POP3 protocol uses the same stream for issuing commands as it does for returning results. Therefore, the returned BufferedReader
+    //  * actually reads directly from the POP3 connection. After the end of message has been reached, new commands can be executed and their replies read.
+    //  * If you do not follow these requirements, your program will not work properly.
+    //  *
+    //  * @param messageId The number of the message to fetch.
+    //  * @param numLines  The top number of lines to fetch. This must be &gt;= 0.
+    //  * @return A DotTerminatedMessageReader instance from which the specified top number of lines of the message can be read. This can safely be cast to a
+    //  *         {@link java.io.BufferedReader BufferedReader} in order to use the {@link java.io.BufferedReader#readLine() BufferedReader#readLine()} method.
+    //  *         Returns null if the retrieval attempt fails (e.g., if the specified message number does not exist).
+    //  * @throws IOException If a network I/O error occurs in the process of sending the top command.
+    //  */
+    // public Reader retrieveMessageTop(messageId: Int64, numLines: Int64) throws IOException {
+    //     if (numLines < 0 || getState() != TRANSACTION_STATE) {
+    //         return None
+    //     }
+    //     if (sendCommand(POP3Command.TOP, messageId.toString() + " " + numLines.toString()) != POP3Reply.OK) {
+    //         return None
+    //     }
 
-        return DotTerminatedMessageReader(reader)
-    }
+    //     return DotTerminatedMessageReader(reader)
+    // }
 
     /**
      * Gets the mailbox status. A status attempt can only succeed if the client is in the {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE
