@@ -10,34 +10,20 @@ import hnu.commons.net.io.CRLFLineReader
 import hnu.commons.net.MalformedServerReplyException
 
 /**
- * The NNTP class is not meant to be used by itself and is provided only so that you may easily implement your own NNTP client if you so desire. If you have no
- * need to perform your own implementation, you should use {@link org.apache.commons.net.nntp.NNTPClient}. The NNTP class is made public to provide access to
- * various NNTP constants and to make it easier for adventurous programmers (or those with special needs) to interact with the NNTP protocol and implement their
- * own clients. A set of methods with names corresponding to the NNTP command names are provided to facilitate this interaction.
- * <p>
- * You should keep in mind that the NNTP server may choose to prematurely close a connection if the client has been idle for longer than a given time period or
- * if the server is being shutdown by the operator or some other reason. The NNTP class will detect a premature NNTP server connection closing when it receives
- * a {@link org.apache.commons.net.nntp.NNTPReply#SERVICE_DISCONTINUED NNTPReply.SERVICE_DISCONTINUED } response to a command. When that occurs, the NNTP class
- * method encountering that reply will throw an {@link org.apache.commons.net.nntp.NNTPConnectionClosedException} . <code>NNTPConectionClosedException</code> is
- * a subclass of <code> IOException </code> and therefore need not be caught separately, but if you are going to catch it separately, its catch block must
- * appear before the more general <code> IOException </code> catch block. When you encounter an
- * {@link org.apache.commons.net.nntp.NNTPConnectionClosedException} , you must disconnect the connection with {@link #disconnect disconnect() } to properly
- * clean up the system resources used by NNTP. Before disconnecting, you may check the last reply code and text with {@link #getReplyCode getReplyCode } and
- * {@link #getReplyString getReplyString }.
- * </p>
- * <p>
- * Rather than list it separately for each method, we mention here that every method communicating with the server and throwing an IOException can also throw a
- * {@link org.apache.commons.net.MalformedServerReplyException} , which is a subclass of IOException. A MalformedServerReplyException will be thrown when the
- * reply received from the server deviates enough from the protocol specification that it cannot be interpreted in a useful manner despite attempts to be as
- * lenient as possible.
- * </p>
+ * NNTP类本身并不打算直接使用，提供它只是为了方便您在需要时实现自己的NNTP客户端。如果你不需要自己的实现，
+ * 您应该使用NNTPClient。NNTP类提供各种NNTP常量，提供了一组名称与NNTP命令名称相对应的方法来便于交互。\n
+ * 如果客户端空闲时间超过给定时间段，或者服务器被操作员或其他原因关闭，则NNTP服务器可能会选择提前关闭连接。
+ * 当NNTP类接收到服务器连接对命令响应的NNTPReply.SERVICE_DISCONTINUED时，将检测到提前关闭的NNTP连接，遇到该回复的NNTP类方法将抛出NNTPConnectionClosedException。
+ * 当遇到NNTPConnectionClosedException时，必须使用disconnect（）断开连接，以正确清理NNTP使用的系统资源。在断开连接之前，您可以使用getReplyCode和getReplyString检查最后的回复代码和文本。\n
+ * 当从服务器接收到的回复与协议规范的偏离程度足以使其无法以有用的方式进行解释时，将抛出MalformedServerReplyException。
+ *
  *
  * @see NNTPClient
  * @see NNTPConnectionClosedException
- * @see org.apache.commons.net.MalformedServerReplyException
+ * @see MalformedServerReplyException
  */
 public open class NNTP <: SocketClient {
-    /** The default NNTP port. Its value is 119 according to RFC 977. */
+    /** NNTP默认端口 */
     public static let DEFAULT_PORT: UInt16 = 119
 
     var _isAllowedToPost: Bool = false
@@ -45,37 +31,28 @@ public open class NNTP <: SocketClient {
     private var replyString = ""
 
     /**
-     * Wraps {@link SocketClient#_input_} to communicate with server. Initialized by {@link #_connectAction_}. All server reads should be done through this
-     * variable.
+     * 包装StreamingSocket以与服务器通信。由｛@link#_connectAction_｝初始化。所有从服务器读取都应该通过此变量完成。
      */
-    protected var _reader_: ?CRLFLineReader<StreamingSocket> = None
+    protected var _reader_: ?StringReader<StreamingSocket> = None
 
     /**
-     * Wraps {@link SocketClient#_output_} to communicate with server. Initialized by {@link #_connectAction_}. All server reads should be done through this
-     * variable.
+     * 包装StreamingSocket以与服务器通信。由｛@link#_connectAction_｝初始化。所有向服务器写入都应该通过此变量完成。
      */
     protected var _writer_: ?StringWriter<StreamingSocket> = None
 
     /**
-     * A ProtocolCommandSupport object used to manage the registering of ProtocolCommandListeners and te firing of ProtocolCommandEvents.
-     */
-    protected var _commandSupport_: ?ProtocolCommandSupport = None
-
-    /**
-     * The default NNTP constructor. Sets the default port to <code>DEFAULT_PORT</code> and initializes internal data structures for saving NNTP reply
-     * information.
+     * 默认的NNTP构造函数。将默认端口设置为<code>DEFAULT_PORT</code>。
      */
     public NNTP() {
         _defaultPort_ = DEFAULT_PORT
     }
 
     /**
-     * Initiates control connections and gets initial reply, determining if the client is allowed to post to the server. Initializes {@link #_reader_} and
-     * {@link #_writer_} to wrap {@link SocketClient#_input_} and {@link SocketClient#_output_}.
+     * 启动控制连接并获得初始回复，确定是否允许客户端发布到服务器。包装_socket_来初始化_reader_和_writer_。
      */
     protected override func _connectAction_() {
         super._connectAction_()
-        _reader_ = CRLFLineReader(StringReader(_socket_.getOrThrow()))
+        _reader_ = StringReader(_socket_.getOrThrow())
         _writer_ = StringWriter(_socket_.getOrThrow())
         getReply()
 
@@ -83,56 +60,39 @@ public open class NNTP <: SocketClient {
     }
 
     /**
-     * A convenience method to send the NNTP ARTICLE command to the server, receive the initial reply, and return the reply code.
+     * 用于向服务器发送NNTP ARTICLE命令的便捷方法，接受响应并返回响应码。
      *
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @return 从服务器收到的响应码。
      */
     public func article() {
         return sendCommand(NNTPCommand.ARTICLE)
     }
 
     /**
-     * A convenience method to send the NNTP ARTICLE command to the server, receive the initial reply, and return the reply code.
+     * 用于向服务器发送NNTP ARTICLE命令的便捷方法，接受响应并返回响应码。
      *
-     * @param articleNumber The number of the article to request from the currently selected newsgroup.
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param articleNumber 要从当前选定的新闻组请求的文章编号。
+     * @return 从服务器收到的响应码。
      */
     public func article(articleNumber: Int64) {
         return sendCommand(NNTPCommand.ARTICLE, articleNumber.toString())
     }
 
     /**
-     * A convenience method to send the NNTP ARTICLE command to the server, receive the initial reply, and return the reply code.
+     * 用于向服务器发送NNTP ARTICLE命令的便捷方法，接受响应并返回响应码。
      *
-     * @param messageId The message identifier of the requested article, including the encapsulating &lt; and &gt; characters.
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param messageId 所请求文章的消息标识符，包括闭合的&lt;和&gt;字符。
+     * @return 从服务器收到的响应码。
      */
     public func article(messageId: String) {
         return sendCommand(NNTPCommand.ARTICLE, messageId)
     }
 
     /**
-     * A convenience method to send the AUTHINFO PASS command to the server, receive the reply, and return the reply code. If this step is required, it should
-     * immediately follow the AUTHINFO USER command (See RFC 2980)
+     * 用于向服务器发送AUTHINFO PASS命令的便捷方法，接受响应并返回响应码。此操作应该紧随AUTHINFO USER命令之后。
      *
-     * @param password a valid password.
-     * @return The reply code received from the server. The server should return a 281 or 502 for this command.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param password 有效的密码
+     * @return 从服务器收到的响应码。服务器应该为此命令返回281或502。
      */
     public func authinfoPass(password: String) {
         let passParameter = "PASS " + password
@@ -140,14 +100,10 @@ public open class NNTP <: SocketClient {
     }
 
     /**
-     * A convenience method to send the AUTHINFO USER command to the server, receive the reply, and return the reply code. (See RFC 2980)
+     * 用于向服务器发送AUTHINFO USER命令的便捷方法，接受响应并返回响应码。
      *
-     * @param user A valid user name.
-     * @return The reply code received from the server. The server should return a 381 or 281 for this command.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param user 有效的用户名
+     * @return 从服务器收到的响应码。服务器应该为此命令返回281或381。
      */
     public func authinfoUser(user: String) {
         let userParameter = "USER " + user
@@ -155,51 +111,36 @@ public open class NNTP <: SocketClient {
     }
 
     /**
-     * A convenience method to send the NNTP BODY command to the server, receive the initial reply, and return the reply code.
+     * 用于向服务器发送NNTP BODY命令的便捷方法，接受响应并返回响应码。
      *
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @return 从服务器收到的响应码。
      */
     public func body() {
         return sendCommand(NNTPCommand.BODY)
     }
 
     /**
-     * A convenience method to send the NNTP BODY command to the server, receive the initial reply, and return the reply code.
+     * 用于向服务器发送NNTP BODY命令的便捷方法，接受响应并返回响应码。
      *
-     * @param articleNumber The number of the article to request from the currently selected newsgroup.
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param articleNumber 要从当前选定的新闻组请求的文章编号。
+     * @return 从服务器收到的响应码。
      */
     public func body(articleNumber: Int64) {
         return sendCommand(NNTPCommand.BODY, articleNumber.toString())
     }
 
     /**
-     * A convenience method to send the NNTP BODY command to the server, receive the initial reply, and return the reply code.
+     * 用于向服务器发送NNTP BODY命令的便捷方法，接受响应并返回响应码。
      *
-     * @param messageId The message identifier of the requested article, including the encapsulating &lt; and &gt; characters.
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param messageId 所请求文章的消息标识符，包括闭合的&lt;和&gt;字符。
+     * @return 从服务器收到的响应码。
      */
     public func body(messageId: String) {
         return sendCommand(NNTPCommand.BODY, messageId)
     }
 
     /**
-     * Closes the connection to the NNTP server and sets to null some internal data so that the memory may be reclaimed by the garbage collector. The reply text
-     * and code information from the last command is voided so that the memory it used may be reclaimed.
-     *
-     * @throws IOException If an error occurs while disconnecting.
+     * 关闭与NNTP服务器的连接，并将某些内部数据置空，以便可以回收空间。
      */
     public override func disconnect() {
         super.disconnect()
@@ -210,25 +151,12 @@ public open class NNTP <: SocketClient {
     }
 
     /**
-     * Provide command support to super-class
-     */
-    protected override func getCommandSupport() {
-        return _commandSupport_
-    }
-
-    /**
-     * Fetches a reply from the NNTP server and returns the integer reply code. After calling this method, the actual reply text can be accessed from
-     * {@link #getReplyString getReplyString }. Only use this method if you are implementing your own NNTP client or if you need to fetch a secondary response
-     * from the NNTP server.
+     * 从NNTP服务器获取回复并返回整数响应码。调用此方法后，可以从getReplySstring访问实际的响应文本。
      *
-     * @return The integer value of the reply code of the fetched NNTP reply. in response to the command.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while receiving the server reply.
+     * @return 服务器对该命令响应的响应代码的整数值。
      */
     public func getReply(): Int64 {
-        if (let Some(line) <- _reader_.getOrThrow().readln()) {
+        if (let Some(line) <- _reader_.getOrThrow().readUntilCRLF()) {
             replyString = line
         } else {
             throw NNTPConnectionClosedException("Connection closed without indication.")
@@ -256,164 +184,126 @@ public open class NNTP <: SocketClient {
     }
 
     /**
-     * Returns the integer value of the reply code of the last NNTP reply. You will usually only use this method after you connect to the NNTP server to check
-     * that the connection was successful since <code> connect </code> is of type void.
+     * 返回最后一个NNTP回复的回复代码的整数值。通常只有在连接到NNTP服务器后使用此方法来检查连接是否成功，因为connect没有返回值。
      *
-     * @return The integer value of the reply code of the last NNTP reply.
+     * @return 最后一个NNTP回复的回复代码的整数值。
      */
     public func getReplyCode() {
         return replyCode
     }
 
     /**
-     * Returns the entire text of the last NNTP server response exactly as it was received, not including the end of line marker.
+     * 返回上一个NNTP服务器响应的完整文本（不包括行尾标记）。
      *
-     * @return The entire text from the last NNTP response as a String.
+     * @return 上一个NNTP服务器响应的完整文本。
      */
     public func getReplyString() {
         return replyString
     }
 
     /**
-     * A convenience method to send the NNTP GROUP command to the server, receive the reply, and return the reply code.
+     * 用于向服务器发送NNTP GROUP命令的便捷方法，接受响应并返回响应码。
      *
-     * @param newsgroup The name of the newsgroup to select.
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param newsgroup 要选择的新闻组名称。
+     * @return 从服务器收到的响应码。
      */
     public func group(newsgroup: String) {
         return sendCommand(NNTPCommand.GROUP, newsgroup)
     }
 
     /**
-     * A convenience method to send the NNTP HEAD command to the server, receive the initial reply, and return the reply code.
+     * 用于向服务器发送NNTP HEAD命令的便捷方法，接受响应并返回响应码。
      *
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @return 从服务器收到的响应码。
      */
     public func head() {
         return sendCommand(NNTPCommand.HEAD)
     }
 
     /**
-     * A convenience method to send the NNTP HEAD command to the server, receive the initial reply, and return the reply code.
+     * 用于向服务器发送NNTP HEAD命令的便捷方法，接受响应并返回响应码。
      *
-     * @param articleNumber The number of the article to request from the currently selected newsgroup.
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param articleNumber 要从当前选定的新闻组请求的文章编号。
+     * @return 从服务器收到的响应码。
      */
     public func head(articleNumber: Int64) {
         return sendCommand(NNTPCommand.HEAD, articleNumber.toString())
     }
 
     /**
-     * A convenience method to send the NNTP HEAD command to the server, receive the initial reply, and return the reply code.
+     * 用于向服务器发送NNTP HEAD命令的便捷方法，接受响应并返回响应码。
      *
-     * @param messageId The message identifier of the requested article, including the encapsulating &lt; and &gt; characters.
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param messageId 所请求文章的消息标识符，包括闭合的&lt;和&gt;字符。
+     * @return 从服务器收到的响应码。
      */
     public func head(messageId: String) {
         return sendCommand(NNTPCommand.HEAD, messageId)
     }
 
     /**
-     * A convenience method to send the NNTP HELP command to the server, receive the reply, and return the reply code.
+     * 用于向服务器发送NNTP HELP命令的便捷方法，接受响应并返回响应码。
      *
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @return 从服务器收到的响应码。
      */
     public func help() {
         return sendCommand(NNTPCommand.HELP)
     }
 
     /**
-     * A convenience method to send the NNTP IHAVE command to the server, receive the reply, and return the reply code.
+     * 用于向服务器发送NNTP IHAVE命令的便捷方法，接受响应并返回响应码。
      *
-     * @param messageId The article identifier, including the encapsulating &lt; and &gt; characters.
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param messageId 所请求文章的消息标识符，包括闭合的&lt;和&gt;字符。
+     * @return 从服务器收到的响应码。
      */
     public func ihave(messageId: String) {
         return sendCommand(NNTPCommand.IHAVE, messageId)
     }
 
     /**
-     * Indicates whether or not the client is allowed to post articles to the server it is currently connected to.
+     * 表示是否允许客户端将文章发布到其当前连接的服务器。
      *
-     * @return True if the client can post articles to the server, false otherwise.
+     * @return 如果客户端可以将文章发布到服务器，则为true，否则为false。
      */
     public func isAllowedToPost() {
         return _isAllowedToPost
     }
 
     /**
-     * A convenience method to send the NNTP LAST command to the server, receive the reply, and return the reply code.
+     * 用于向服务器发送NNTP LAST命令的便捷方法，接受响应并返回响应码。
      *
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @return 从服务器收到的响应码。
      */
     public func last() {
         return sendCommand(NNTPCommand.LAST)
     }
 
     /**
-     * A convenience method to send the NNTP LIST command to the server, receive the reply, and return the reply code.
+     * 用于向服务器发送NNTP LIST命令的便捷方法，接受响应并返回响应码。
      *
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @return 从服务器收到的响应码。
      */
     public func list() {
         return sendCommand(NNTPCommand.LIST)
     }
 
     /**
-     * A convenience wrapper for the extended LIST command that takes an argument, allowing us to selectively list multiple groups.
+     * 扩展LIST命令的一个包装，它接受一个参数，允许我们选择性地列出多个组。
      *
-     * @param wildmat A wildmat (pseudo-regex) pattern. See RFC 2980 for details.
-     * @return the reply code received from the server.
-     * @throws IOException if the command fails
+     * @param wildmat 一种wildmat（伪正则表达式）模式。有关详细信息，请参阅RFC 2980。
+     * @return 从服务器收到的响应码。
      */
     public func listActive(wildmat: String) {
         return sendCommand(NNTPCommand.LIST, "ACTIVE ${wildmat}")
     }
 
     /**
-     * A convenience method to send the "NEWGROUPS" command to the server, receive the reply, and return the reply code.
+     * 用于向服务器发送 "NEWGROUPS" 命令的便捷方法，接受响应并返回响应码。
      *
-     * @param date          The date after which to check for new groups. Date format is YYMMDD
-     * @param time          The time after which to check for new groups. Time format is HHMMSS using a 24-hour clock.
-     * @param GMT           True if the time is in GMT, false if local server time.
-     * @param distributions Comma-separated distribution list to check for new groups. Set to null if no distributions.
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param date          要检查的新组的日期。格式为yyMMdd。
+     * @param time          要检查的新组的时间。格式为HHmmss，24小时制。
+     * @param GMT           如果时间为GMT，则为true；如果为服务器本地时间，则为false。
+     * @param distributions 逗号分隔的distributions列表，用于检查新组。如果没有则设置为None。
+     * @return 从服务器收到的响应码。
      */
     public func newgroups(date: String, time: String, GMT: Bool, distributions: ?String) {
         let buffer = StringBuilder()
@@ -437,18 +327,13 @@ public open class NNTP <: SocketClient {
     }
 
     /**
-     * A convenience method to send the "NEWNEWS" command to the server, receive the reply, and return the reply code.
+     * 用于向服务器发送 "NEWGROUPS" 命令的便捷方法，接受响应并返回响应码。
      *
-     * @param newsgroups    A comma-separated list of newsgroups to check for new news.
-     * @param date          The date after which to check for new news. Date format is YYMMDD
-     * @param time          The time after which to check for new news. Time format is HHMMSS using a 24-hour clock.
-     * @param GMT           True if the time is in GMT, false if local server time.
-     * @param distributions Comma-separated distribution list to check for new news. Set to null if no distributions.
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param date          要检查的新新闻的日期。格式为yyMMdd。
+     * @param time          要检查的新新闻的时间。格式为HHmmss，24小时制。
+     * @param GMT           如果时间为GMT，则为true；如果为服务器本地时间，则为false。
+     * @param distributions 逗号分隔的distributions列表，用于检查新新闻。如果没有则设置为None。
+     * @return 从服务器收到的响应码。
      */
     public func newnews(newsgroups: String, date: String, time: String, GMT: Bool, distributions: ?String) {
         let buffer = StringBuilder()
@@ -474,82 +359,56 @@ public open class NNTP <: SocketClient {
     }
 
     /**
-     * A convenience method to send the NNTP NEXT command to the server, receive the reply, and return the reply code.
+     * 用于向服务器发送NNTP NEXT命令的便捷方法，接受响应并返回响应码。
      *
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @return 从服务器收到的响应码。
      */
     public func next() {
         return sendCommand(NNTPCommand.NEXT)
     }
 
     /**
-     * A convenience method to send the NNTP POST command to the server, receive the reply, and return the reply code.
+     * 用于向服务器发送NNTP POST命令的便捷方法，接受响应并返回响应码。
      *
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @return 从服务器收到的响应码。
      */
     public func post() {
         return sendCommand(NNTPCommand.POST)
     }
 
     /**
-     * A convenience method to send the NNTP QUIT command to the server, receive the reply, and return the reply code.
+     * 用于向服务器发送NNTP QUIT命令的便捷方法，接受响应并返回响应码。
      *
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @return 从服务器收到的响应码。
      */
     public func quit() {
         return sendCommand(NNTPCommand.QUIT)
     }
 
     /**
-     * Sends an NNTP command with no arguments to the server, waits for a reply and returns the numerical response code. After invocation, for more detailed
-     * information, the actual reply text can be accessed by calling {@link #getReplyString getReplyString }.
+     * 向服务器发送不带参数的NNTP命令，等待答复并返回数字响应代码。调用后，要了解更多详细信息，可以通过调用{@link#getReplyString getReplyString}来访问实际的回复文本。
      *
-     * @param command The text representation of the NNTP command to send.
-     * @return The integer value of the NNTP reply code returned by the server in response to the command. in response to the command.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param command 要发送的NNTP命令的文本表示形式。
+     * @return 服务器对该命令响应的响应代码的整数值。
      */
     public func sendCommand(command: String) {
         return sendCommand(command, None)
     }
 
     /**
-     * Sends an NNTP command to the server, waits for a reply and returns the numerical response code. After invocation, for more detailed information, the
-     * actual reply text can be accessed by calling {@link #getReplyString getReplyString }.
+     * 向服务器发送NNTP命令，等待答复并返回数字响应代码。调用后，要了解更多详细信息，可以通过调用{@link#getReplyString getReplyString}来访问实际的回复文本。
      *
-     * @param command The text representation of the NNTP command to send.
-     * @param args    The arguments to the NNTP command. If this parameter is set to null, then the command is sent with no argument.
-     * @return The integer value of the NNTP reply code returned by the server in response to the command.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param command 要发送的NNTP命令的文本表示形式。
+     * @param args    NNTP命令的参数，如果为None表示没有参数。
+     * @return 服务器对该命令响应的响应代码的整数值。
      */
     public func sendCommand(command: String, args: ?String) {
-        let __commandBuffer = StringBuilder()
-        __commandBuffer.append(command)
-
-        if (let Some(args) <- args) {
-            __commandBuffer.append(' ')
-            __commandBuffer.append(args)
+        let message = if (let Some(args) <- args) {
+            "${command} ${args}${SocketClient.NETASCII_EOL}"
+        } else {
+            "${command}${SocketClient.NETASCII_EOL}"
         }
-        __commandBuffer.append(SocketClient.NETASCII_EOL)
 
-        let message = __commandBuffer.toString()
         _writer_.getOrThrow().write(message)
         _writer_.getOrThrow().flush()
         fireCommandSent(command, message)
@@ -557,74 +416,50 @@ public open class NNTP <: SocketClient {
     }
 
     /**
-     * A convenience method to send the NNTP STAT command to the server, receive the initial reply, and return the reply code.
+     * 用于向服务器发送NNTP STAT命令的便捷方法，接受响应并返回响应码。
      *
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @return 从服务器收到的响应码。
      */
     public func stat() {
         return sendCommand(NNTPCommand.STAT)
     }
 
     /**
-     * A convenience method to send the NNTP STAT command to the server, receive the initial reply, and return the reply code.
+     * 用于向服务器发送NNTP STAT命令的便捷方法，接受响应并返回响应码。
      *
-     * @param articleNumber The number of the article to request from the currently selected newsgroup.
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param articleNumber 要从当前选定的新闻组请求的文章编号。
+     * @return 从服务器收到的响应码。
      */
     public func stat(articleNumber: Int64) {
         return sendCommand(NNTPCommand.STAT, articleNumber.toString())
     }
 
     /**
-     * A convenience method to send the NNTP STAT command to the server, receive the initial reply, and return the reply code.
+     * 用于向服务器发送NNTP STAT命令的便捷方法，接受响应并返回响应码。
      *
-     * @param messageId The message identifier of the requested article, including the encapsulating &lt; and &gt; characters.
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param messageId  所请求文章的消息标识符，包括闭合的&lt;和&gt;字符。
+     * @return 从服务器收到的响应码。
      */
     public func stat(messageId: String) {
         return sendCommand(NNTPCommand.STAT, messageId)
     }
 
     /**
-     * A convenience method to send the NNTP XHDR command to the server, receive the reply, and return the reply code.
+     * 用于向服务器发送NNTP XHDR命令的便捷方法，接受响应并返回响应码。
      *
-     * @param header           a String naming a header line (e.g., "subject"). See RFC-1036 for a list of valid header lines.
-     * @param selectedArticles a String representation of the range of article headers required. This may be an article number, or a range of article numbers in
-     *                         the form "XXXX-YYYY", where XXXX and YYYY are valid article numbers in the current group. It also may be of the form "XXX-",
-     *                         meaning "return XXX and all following articles" In this revision, the last format is not possible (yet).
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param header           信息头字符串，有关有效信息头，请参阅RFC-1036。
+     * @param selectedArticles 所请求的文章范围的字符串形式。可以是一个文章编号，或者是"XXXX-YYYY"形式的字符串，其中XXXX和YYYY为当前组中合法的编号。
+     * @return 从服务器收到的响应码。
      */
     public func xhdr(header: String, selectedArticles: String) {
         return sendCommand(NNTPCommand.XHDR, "${header} ${selectedArticles}")
     }
 
     /**
-     * A convenience method to send the NNTP XOVER command to the server, receive the reply, and return the reply code.
+     * 用于向服务器发送NNTP XOVER命令的便捷方法，接受响应并返回响应码。
      *
-     * @param selectedArticles a String representation of the range of article headers required. This may be an article number, or a range of article numbers in
-     *                         the form "XXXX-YYYY", where XXXX and YYYY are valid article numbers in the current group. It also may be of the form "XXX-",
-     *                         meaning "return XXX and all following articles" In this revision, the last format is not possible (yet).
-     * @return The reply code received from the server.
-     * @throws NNTPConnectionClosedException If the NNTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                       causing the server to send NNTP reply code 400. This exception may be caught either as an IOException or
-     *                                       independently as itself.
-     * @throws IOException                   If an I/O error occurs while either sending the command or receiving the server reply.
+     * @param selectedArticles 所请求的文章范围的字符串形式。可以是一个文章编号，或者是"XXXX-YYYY"形式的字符串，其中XXXX和YYYY为当前组中合法的编号。
+     * @return 从服务器收到的响应码。
      */
     public func xover(selectedArticles: String) {
         return sendCommand(NNTPCommand.XOVER, selectedArticles)

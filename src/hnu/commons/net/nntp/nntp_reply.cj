@@ -1,8 +1,7 @@
 package hnu.commons.net.nntp
 
 /**
- * NNTPReply stores a set of constants for NNTP reply codes. To interpret the meaning of the codes, familiarity with RFC 977 is assumed. The mnemonic constant
- * names are transcriptions from the code descriptions of RFC 977.
+ * NNTPReply类记录了NNTP响应码的一组常量，含义参考RFC 977.
  */
 public class NNTPReply {
 
@@ -104,8 +103,6 @@ public class NNTPReply {
 
     /**
      * NNTP reply code {@value}.
-     *
-     * @since 2.2 - corrected value to 480
      */
     public static let AUTHENTICATION_REQUIRED = 480;
 
@@ -125,57 +122,51 @@ public class NNTPReply {
     public static let PROGRAM_FAULT = 503;
 
     /**
-     * Tests if a reply code is an informational response. All codes beginning with a 1 are positive informational responses. Informational responses are
-     * used to provide human-readable information such as help text.
+     * 测试响应码是否为信息性响应。所有以1开头的代码都是积极的信息响应。信息性响应用于提供人类可读的信息，例如帮助文本。
      *
-     * @param reply The reply code to test.
-     * @return True if a reply code is an informational response, false if not.
+     * @param reply 要测试的响应码
+     * @return 如果响应码是一个信息性响应，则为true，如果不是，则为false。
      */
     public static func isInformational(reply: Int64) {
-        return reply >= 100 && reply < 200;
+        return reply >= 100 && reply < 200
     }
 
     /**
-     * Tests if a reply code is a negative permanent response. All codes beginning with a 5 are negative permanent responses. The NNTP server will send a
-     * negative permanent response when it does not implement a command, a command is incorrectly formatted, or a serious program error occurs.
+     * 测试响应码是否为否定的永久响应。所有以5开头的代码都是否定的永久响应。当NNTP服务器没有实现命令、命令格式不正确或发生严重的程序错误时，会产生否定的永久响应。
      *
-     * @param reply The reply code to test.
-     * @return True if a reply code is a negative permanent response, false if not.
+     * @param reply 要测试的响应码
+     * @return 如果响应码是一个否定的永久响应，则为true，如果不是，则为false。
      */
     public static func isNegativePermanent(reply: Int64) {
         return reply >= 500 && reply < 600;
     }
 
     /**
-     * Tests if a reply code is a negative transient response. All codes beginning with a 4 are negative transient responses. The NNTP server will send a
-     * negative transient response on the failure of a correctly formatted command that could not be performed for some reason. For example, retrieving an
-     * article that does not exist will result in a negative transient response.
+     * 测试响应码是否为否定的瞬态响应。所有以4开头的代码都是否定的瞬态响应。当NNTP服务器由于某种原因无法执行格式正确的命令，将发送否定的瞬态响应。\n
+     * 例如，检索不存在的项目将导致否定的瞬态响应。
      *
-     * @param reply The reply code to test.
-     * @return True if a reply code is a negative transient response, false if not.
+     * @param reply 要测试的响应码
+     * @return 如果响应码是一个否定的瞬态响应，则为true，如果不是，则为false。
      */
     public static func isNegativeTransient(reply: Int64) {
         return reply >= 400 && reply < 500;
     }
 
     /**
-     * Tests if a reply code is a positive completion response. All codes beginning with a 2 are positive completion responses. The NNTP server will send a
-     * positive completion response on the final successful completion of a command.
+     * 测试响应码是否为肯定的完成响应。所有以2开头的代码都是肯定的完成响应。NNTP服务器将在命令最终成功完成时发送肯定的完成响应。
      *
-     * @param reply The reply code to test.
-     * @return True if a reply code is a positive completion response, false if not.
+     * @param reply 要测试的响应码
+     * @return 如果响应码是一个肯定的完成响应，则为true，如果不是，则为false。
      */
     public static func isPositiveCompletion(reply: Int64) {
         return reply >= 200 && reply < 300;
     }
 
     /**
-     * Tests if a reply code is a positive intermediate response. All codes beginning with a 3 are positive intermediate responses. The NNTP server will
-     * send a positive intermediate response on the successful completion of one part of a multipart command or sequence of commands. For example, after a
-     * successful POST command, a positive intermediate response will be sent to indicate that the server is ready to receive the article to be posted.
+     * 测试响应码是否为肯定的中间响应。所有以3开头的代码都是肯定的中间响应。NNTP服务器将在成功完成多部分命令或命令序列的一部分时发送肯定的中间响应。例如，在成功的POST命令之后，将发送一个肯定的中间响应，以指示服务器已准备好接收要发布的文章。
      *
-     * @param reply The reply code to test.
-     * @return True if a reply code is a positive intermediate response, false if not.
+     * @param reply 要测试的响应码
+     * @return 如果响应码是一个肯定的中间响应，则为true，如果不是，则为false。
      */
     public static func isPositiveIntermediate(reply: Int64) {
         return reply >= 300 && reply < 400;

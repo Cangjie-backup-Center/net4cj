@@ -12,9 +12,9 @@ public interface Threadable {
 
     func messageThreadReferences(): Array<String>
 
-    func setChild(child: Threadable): Unit
+    func setChild(child: ?Threadable): Unit
 
-    func setNext(next: Threadable): Unit
+    func setNext(next: ?Threadable): Unit
 
     func simplifiedSubject(): String
 

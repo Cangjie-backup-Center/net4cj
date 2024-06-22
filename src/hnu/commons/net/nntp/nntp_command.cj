@@ -1,7 +1,7 @@
 package hnu.commons.net.nntp
 
 /**
- * NNTPCommand stores a set of constants for NNTP command. To interpret the meaning of the codes, familiarity with RFC 977 is assumed.
+ * NNTPCommand类记录了NNTP命令常量。含义参考RFC 977。
  */
 public class NNTPCommand {
     public static let ARTICLE = "ARTICLE"

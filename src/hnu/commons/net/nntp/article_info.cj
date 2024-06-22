@@ -1,7 +1,7 @@
 package hnu.commons.net.nntp
 
 /**
- * Class contains details about an article. Create an instance of the class and pass it to the appropriate NNTP method. The values will be populated on return.
+ * 文章信息类。将该类实例传递给响应的NNTP方法，将会在返回时填充其值。
  */
 public class ArticleInfo {
     public var articleId: String = ""

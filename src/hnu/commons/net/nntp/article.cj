@@ -5,58 +5,57 @@ from std import console.Console
 from std import collection.ArrayList
 
 /**
- * This is a class that contains the basic state needed for message retrieval and threading.
+ * 包含消息检索和线程处理所需的基本状态的类。
  */
-public class Article <: Threadable {
+public class Article <: Threadable & ToString {
+
     /**
-     * Recursive method that traverses a pre-threaded graph (or tree) of connected Article objects and prints them out.
+     * 遍历已连接的Article对象的线程树并将其打印出来的递归方法。
      *
-     * @param article the root of the article 'tree'
-     * @since 3.4
+     * @param article 文章树的根
      */
     public static func printThread(article: Article): Unit {
         printThread(article, 0, Console.stdOut)
     }
 
     /**
-     * Recursive method that traverses a pre-threaded graph (or tree) of connected Article objects and prints them out.
+     * 遍历已连接的Article对象的线程树并将其打印出来的递归方法。
      *
-     * @param article the root of the article 'tree'
-     * @param depth   the current tree depth
+     * @param article 文章树的根
+     * @param depth   当前树的深度
      */
     public static func printThread(article: Article, depth: Int64): Unit {
         printThread(article, depth, Console.stdOut)
     }
 
     /**
-     * Recursive method that traverses a pre-threaded graph (or tree) of connected Article objects and prints them out.
+     * 遍历已连接的Article对象的线程树并将其打印出来的递归方法。
      *
-     * @param article the root of the article 'tree'
-     * @param depth   the current tree depth
-     * @param ps      the PrintStream to use
-     * @since 3.4
+     * @param article 文章树的根
+     * @param depth   当前树的深度
+     * @param ps      输出流
      */
     public static func printThread(article: Article, depth: Int64, out: OutputStream): Unit {
         for (i in 0..depth) {
             out.write(b"==>")
         }
 
-        out.write("${article.getSubject()}\t${article.getFrom()}\t${article.getArticleId()}\t".toArray())
+        out.write("${article.getSubject()}\t${article.getFrom()}\t${article.getArticleId()}\t\n".toArray())
+
         if (let Some(kid) <- article.kid) {
-            printThread(kid, depth + 1)
+            printThread(kid, depth + 1, out)
         }
 
         if (let Some(next) <- article.next) {
-            printThread(next, depth)
+            printThread(next, depth, out)
         }
     }
 
     /**
-     * Recursive method that traverses a pre-threaded graph (or tree) of connected Article objects and prints them out.
+     * 遍历已连接的Article对象的线程树并将其打印出来的递归方法。
      *
-     * @param article the root of the article 'tree'
-     * @param ps      the PrintStream to use
-     * @since 3.4
+     * @param article 文章树的根
+     * @param ps      输出流
      */
     public static func printThread(article: Article, out: OutputStream) {
         printThread(article, 0, out)
@@ -82,11 +81,13 @@ public class Article <: Threadable {
     }
 
     /**
-     * Adds a message-id to the list of messages that this message references (i.e. replies to)
-     *
-     * @param msgId the message id to add
+     * 将消息id添加到此消息的引用列表（即回复）
+     * @param msgId 要添加的消息id
      */
     public func addReference(msgId: String) {
+        if (msgId.isEmpty()) {
+            return
+        }
         if (references == None) {
             references = ArrayList<String>()
         }
@@ -95,6 +96,9 @@ public class Article <: Threadable {
         refs.appendAll(msgId.split(" "))
     }
 
+    /**
+     * 清除主题缓存
+     */
     private func flushSubjectCache() {
         simplifiedSubjectCache = ""
     }
@@ -116,9 +120,9 @@ public class Article <: Threadable {
     }
 
     /**
-     * Returns the MessageId references as an array of Strings
+     * 以字符串数组的形式返回引用的消息id
      *
-     * @return an array of message-ids
+     * @return 消息id数组
      */
     public func getReferences(): Array<String> {
         return references?.toArray() ?? []
@@ -133,7 +137,9 @@ public class Article <: Threadable {
     }
 
     public override func makeDummy(): Threadable {
-        return Article()
+        let dummy = Article()
+        dummy.setSubject("[Dummy]")
+        return dummy
     }
 
     public override func messageThreadId() {
@@ -152,8 +158,12 @@ public class Article <: Threadable {
         articleNumber = num
     }
 
-    public override func setChild(child: Threadable): Unit {
-        this.kid = child as Article
+    public override func setChild(child: ?Threadable): Unit {
+        this.kid = if (let Some(x) <- child) {
+            x as Article
+        } else {
+            None
+        }
         flushSubjectCache()
     }
 
@@ -165,8 +175,12 @@ public class Article <: Threadable {
         `from` = str
     }
 
-    public override func setNext(next: Threadable): Unit {
-        this.next = next as Article
+    public override func setNext(next: ?Threadable): Unit {
+        this.next = if (let Some(x) <- next) {
+            x as Article
+        } else {
+            None
+        }
         flushSubjectCache()
     }
 
@@ -175,17 +189,14 @@ public class Article <: Threadable {
     }
 
     public override func simplifiedSubject(): String {
-        if (simplifiedSubjectCache == "") {
+        if (simplifiedSubjectCache.isEmpty()) {
             simplifySubject()
         }
         return simplifiedSubjectCache
     }
 
-    // DEPRECATED METHODS - for API compatibility only - DO NOT USE
-
     /**
-     * Attempts to parse the subject line for some typical reply signatures, and strip them out
-     *
+     * 尝试解析主题行中的一些典型回复标志，并将其删除
      */
     private func simplifySubject(): Unit {
         var start = 0

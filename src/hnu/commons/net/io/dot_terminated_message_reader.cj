@@ -134,7 +134,7 @@ public class DotTerminatedMessageReader<T> <: Resource where T <: InputStream {
     public override func close() {
         synchronized(lock) {
             if (!eof) {
-                while (let Some(_) <- _read()) {
+                while (let Some(_) <- read()) {
                     // read to EOF
                 }
             }

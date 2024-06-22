@@ -52,7 +52,7 @@ public open class POP3 <: SocketClient {
     private var popState: Int64
 
     var writer: ?StringWriter<StreamingSocket>
-    var reader: ?CRLFLineReader<StreamingSocket>
+    var reader: ?StringReader<StreamingSocket>
 
     var replyCode: ?Int64
     var lastReplyLine: ?String
@@ -76,7 +76,7 @@ public open class POP3 <: SocketClient {
      */
     protected open override func _connectAction_(): Unit {
         super._connectAction_()
-        reader = CRLFLineReader(StringReader(_socket_.getOrThrow()))
+        reader = StringReader(_socket_.getOrThrow())
         writer = StringWriter(_socket_.getOrThrow(), encoding: DEFAULT_ENCODING)
         getReply()
         setState(AUTHORIZATION_STATE)
@@ -105,13 +105,13 @@ public open class POP3 <: SocketClient {
     public func getAdditionalReply(): Unit {
         var line: ?String
 
-        line = reader.getOrThrow().readln()
+        line = reader.getOrThrow().readUntilCRLF()
         while (line != None) {
             replyLines.append(line.getOrThrow())
             if (line.getOrThrow() == ".") {
                 break
             }
-            line = reader.getOrThrow().readln()
+            line = reader.getOrThrow().readUntilCRLF()
         }
     }
 
@@ -123,7 +123,7 @@ public open class POP3 <: SocketClient {
         let line: ?String
 
         replyLines.clear()
-        line = reader.getOrThrow().readln()
+        line = reader.getOrThrow().readUntilCRLF()
 
         if (line == None) {
             throw Exception("Connection closed without indication.")

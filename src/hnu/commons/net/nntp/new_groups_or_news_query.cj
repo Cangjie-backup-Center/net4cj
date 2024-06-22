@@ -3,20 +3,14 @@ package hnu.commons.net.nntp
 from std import time.DateTime
 
 /**
- * The NewGroupsOrNewsQuery class. This is used to issue NNTP NEWGROUPS and NEWNEWS queries, implemented by
- * {@link org.apache.commons.net.nntp.NNTPClient#listNewNewsgroups listNewNewsGroups } and {@link org.apache.commons.net.nntp.NNTPClient#listNewNews listNewNews
- * } respectively. It prevents you from having to format date, time, distribution, and newgroup arguments.
- * <p>
- * You might use the class as follows:
- * </p>
- *
+ * 用于NNTP NEWGROUPS和NEWNEWS查询的类，分别对应于listNewNewsGroups和listNewNews。避免手动格式化date、time、distribution、newgroup参数。
+ * 可以像下面这样使用：
  * <pre>
- * query = new NewsGroupsOrNewsQuery(new GregorianCalendar(97, 11, 15), false);
- * query.addDistribution("comp");
- * NewsgroupInfo[] newsgroups = client.listNewgroups(query);
+ * query = NewsGroupsOrNewsQuery(DateTime.of(year: 97,month: 11,dayOfMonth: 15), false);
+ * query.addDistribution("comp")
+ * let newsgroups = client.listNewgroups(query)
  * </pre>
- *
- * This will retrieve the list of newsgroups starting with the comp. distribution prefix created since midnight 11/15/97.
+ * 这将检索自1997年11月15日起创建的以comp前缀开头的新闻组列表。
  *
  * @see NNTPClient
  */
@@ -29,10 +23,10 @@ public class NewGroupsOrNewsQuery {
     private var newsgroups: ?StringBuilder
 
     /**
-     * Creates a new query using the given time as a reference point.
+     * 使用给定时间作为参考点创建新查询。
      *
-     * @param date The date since which new groups or news have arrived.
-     * @param gmt  True if the date should be considered as GMT, false if not.
+     * @param date The 新群组或消息到达的日期。
+     * @param gmt  如果日期应被视为GMT，则为True，否则为false。
      */
     public NewGroupsOrNewsQuery(dateTime: DateTime, gmt: Bool) {
         this.distributions = None
@@ -43,11 +37,11 @@ public class NewGroupsOrNewsQuery {
     }
 
     /**
-     * Add a distribution group to the query. The distribution part of a newsgroup is the segment of the name preceding the first dot (e.g., comp, alt, rec).
-     * Only those newsgroups matching one of the distributions or, in the case of NEWNEWS, an article in a newsgroup matching one of the distributions, will be
-     * reported as a query result. Adding distributions is purely optional.
+     * 向查询中添加一个distribution。新闻组的distribution部分时是名称第一个点前面的片段（例如comp，alt，rec）。\n
+     * 只有匹配distributions中的一个的新闻组，或者在NEWNEWS的情况下，只有匹配的新闻组文章，才会作为查询结果。\n
+     * 添加的distributions是可选的。
      *
-     * @param distribution A distribution to add to the query.
+     * @param distribution 要添加到查询中的distribution。
      */
     public func addDistribution(distribution: String) {
         if (distributions.isSome()) {
@@ -59,11 +53,10 @@ public class NewGroupsOrNewsQuery {
     }
 
     /**
-     * Add a newsgroup to the list of newsgroups being queried. Newsgroups added this way are only meaningful to the NEWNEWS command. Newsgroup names may
-     * include the <code> * </code> wildcard, as in <code>comp.lang.* </code> or <code> comp.lang.java.* </code>. Adding at least one newsgroup is mandatory for
-     * the NEWNEWS command.
+     * 添加要查询的新闻组。以这种方式添加的新闻组仅对NEWNEWS命令有意义。新闻组名称可以包括<code>*</code>通配符，如<code>comp.lang.*</code>。\n
+     * 对于NEWNEWS命令必须至少添加一个新闻组。
      *
-     * @param newsgroup The newsgroup to add to the list of groups to be checked for new news.
+     * @param newsgroup 要添加的新闻组。
      */
     public func addNewsgroup(newsgroup: String) {
         if (newsgroups.isSome()) {
@@ -75,64 +68,59 @@ public class NewGroupsOrNewsQuery {
     }
 
     /**
-     * Return the NNTP query formatted date (year, month, day in the form YYMMDD).
+     * 返回NNTP query格式化的日期（年、月、日，格式为yyMMdd）。
      *
-     * @return The NNTP query formatted date.
+     * @return NNTP query格式化的日期。
      */
     public func getDate() {
         return date
     }
 
     /**
-     * Return the comma separated list of distributions. This may be null if there are no distributions.
+     * 返回以逗号分隔的distribution列表。如果没有distribution，可能为None。
      *
-     * @return The list of distributions, which may be null if no distributions have been specified.
+     * @return distribution列表，如果未指定distribution，则该列表可能为None。
      */
     public func getDistributions(): ?String {
         return distributions?.toString()
     }
 
     /**
-     * Return the comma separated list of newsgroups. This may be null if there are no newsgroups
+     * 返回以逗号分隔的新闻组列表。如果没有新闻组，可能为None。
      *
-     * @return The list of newsgroups, which may be null if no newsgroups have been specified.
+     * @return 以逗号分隔的新闻组列表。如果没有新闻组，可能为None。
      */
     public func getNewsgroups(): ?String {
         return newsgroups?.toString()
     }
 
     /**
-     * Return the NNTP query formatted time (hour, minutes, seconds in the form HHMMSS).
+     * 返回NNTP query格式化的时间（小时、分钟、秒，格式为HHmmss）。
      *
-     * @return The NNTP query formatted time.
+     * @return NNTP query格式化的时间
      */
     public func getTime() {
         return time
     }
 
     /**
-     * Return whether or not the query date should be treated as GMT.
+     * 返回查询日期是否应视为GMT。
      *
-     * @return True if the query date is to be treated as GMT, false if not.
+     * @return 如果查询日期被视为GMT，则为True，否则为false。
      */
     public func isGMT() {
         return _isGMT
     }
 
     /**
-     * Add a newsgroup to the list of newsgroups being queried, but indicate that group should not be checked for new news. Newsgroups added this way are only
-     * meaningful to the NEWNEWS command. Newsgroup names may include the <code> * </code> wildcard, as in <code>comp.lang.* </code> or
-     * <code> comp.lang.java.* </code>.
-     * <p>
-     * The following would create a query that searched for new news in all comp.lang.java newsgroups except for comp.lang.java.advocacy.
-     * </p>
-     *
+     * 添加查询中要忽略的新闻组。以这种方式添加的新闻组仅对NEWNEWS命令有意义。新闻组名称可以包括<code>*</code>通配符，如<code>comp.lang.*</code>。\n
+     * 下面创建一个查询，用于搜索所有comp.lang新闻组中除了comp.lang.test组中的新新闻：
      * <pre>
-     * query.addNewsgroup("comp.lang.java.*");
-     * query.omitNewsgroup("comp.lang.java.advocacy");
+     * query.addNewsgroup("comp.lang.*")
+     * query.omitNewsgroup("comp.lang.test")
      * </pre>
      *
-     * @param newsgroup The newsgroup to add to the list of groups to be checked for new news, but which should be omitted from the search for new news.
+     * @param newsgroup 查询中要忽略的新闻组。
      */
     public func omitNewsgroup(newsgroup: String) {
         addNewsgroup("!" + newsgroup)

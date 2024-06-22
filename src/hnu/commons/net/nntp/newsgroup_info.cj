@@ -1,27 +1,24 @@
 package hnu.commons.net.nntp
 
 /**
- * NewsgroupInfo stores information pertaining to a newsgroup returned by the NNTP GROUP, LIST, and NEWGROUPS commands, implemented by
- * {@link org.apache.commons.net.nntp.NNTPClient#selectNewsgroup selectNewsgroup } , {@link org.apache.commons.net.nntp.NNTPClient#listNewsgroups listNewsgroups
- * } , and {@link org.apache.commons.net.nntp.NNTPClient#listNewNewsgroups listNewNewsgroups } respectively.
+ * NewsgroupInfo记录与NNTP GROUP、LIST和NEWGROUPS命令返回的新闻组有关的信息，这些命令分别由selectNewsgroup、listNewsgroups和listNewNewsgroups实现。
  *
  * @see NNTPClient
  */
 public class NewsgroupInfo {
     /**
-     * A constant indicating that the posting permission of a newsgroup is unknown. For example, the NNTP GROUP command does not return posting information, so
-     * NewsgroupInfo instances obtained from that command will have an UNKNOWN_POSTING_PERMISSION.
+     * 一个常数，表示新闻组的发布权限未知。例如，NNTP GROUP命令不返回发布信息，因此从该命令获得的NewsgroupInfo实例将具有UNKNOWN_POSTING_PERMISSION。
      */
     public static let UNKNOWN_POSTING_PERMISSION = 0
 
-    /** A constant indicating that a newsgroup is moderated. */
+    /** 一个常数，表示新闻组moderated。 */
     public static let MODERATED_POSTING_PERMISSION = 1
 
-    /** A constant indicating that a newsgroup is public and unmoderated. */
+    /** 一个常数，表示一个新闻组是公开的并且unmoderated. */
     public static let PERMITTED_POSTING_PERMISSION = 2
 
     /**
-     * A constant indicating that a newsgroup is closed for general posting.
+     * 一个常数，表示新闻组已关闭一般发布。
      */
     public static let PROHIBITED_POSTING_PERMISSION = 3
 
@@ -32,45 +29,45 @@ public class NewsgroupInfo {
     private var postingPermission = 0
 
     /**
-     * Get the estimated number of articles in the newsgroup. The accuracy of this value will depend on the server implementation.
+     * 获取新闻组中估计的文章数。此值的准确性将取决于服务器实现。
      *
-     * @return The estimated number of articles in the newsgroup.
+     * @return 新闻组中估计的文章数。
      */
     public func getArticleCount() {
         return estimatedArticleCount
     }
 
     /**
-     * Get the number of the first article in the newsgroup.
+     * 获取新闻组中第一篇文章的编号。
      *
-     * @return The number of the first article in the newsgroup.
+     * @return 新闻组中第一篇文章的编号。
      */
     public func getFirstArticle() {
         return firstArticle
     }
 
     /**
-     * Get the number of the last article in the newsgroup.
+     * 获取新闻组中最后一篇文章的编号。
      *
-     * @return The number of the last article in the newsgroup.
+     * @return 新闻组中最后一篇文章的编号。
      */
     public func getLastArticle() {
         return lastArticle
     }
 
     /**
-     * Get the newsgroup name.
+     * 获取新闻组名称。
      *
-     * @return The name of the newsgroup.
+     * @return 新闻组名称。
      */
     public func getNewsgroup() {
         return newsgroup
     }
 
     /**
-     * Get the posting permission of the newsgroup. This will be one of the <code> POSTING_PERMISSION </code> constants.
+     * 获取新闻组的发布权限。将是<code>POSTING_PERMISSION</code>常量之一。
      *
-     * @return The posting permission status of the newsgroup.
+     * @return 新闻组的发布权限状态。
      */
     public func getPostingPermission() {
         return postingPermission

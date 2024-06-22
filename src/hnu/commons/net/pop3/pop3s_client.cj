@@ -141,7 +141,7 @@ public open class POP3SClient <: POP3Client {
         let socket = TlsSocket.client(_socket_.getOrThrow(), session: None, clientConfig: tlsClientConfig)
         socket.handshake()
         _socket_ = socket
-        reader = CRLFLineReader(StringReader<StreamingSocket>(socket))
+        reader = StringReader<StreamingSocket>(socket)
         writer = StringWriter(socket)
     }
 }

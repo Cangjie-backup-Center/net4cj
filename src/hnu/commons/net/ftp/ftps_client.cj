@@ -220,7 +220,7 @@ public class FTPSClient <: FTPClient {
         let repCode = sendCommand(CMD_CCC)
         if (FTPReply.isPositiveCompletion(repCode)) {
             _socket_ = plainSocket
-            _controlInput_ = CRLFLineReader(StringReader(_socket_.getOrThrow()))
+            _controlInput_ = StringReader(_socket_.getOrThrow())
             _controlOutput_ = StringWriter(_socket_.getOrThrow())
         }
         return repCode
@@ -409,7 +409,7 @@ public class FTPSClient <: FTPClient {
         let socket = TlsSocket.client(_socket_.getOrThrow(), session: None, clientConfig: tlsClientConfig)
         socket.handshake()
         _socket_ = socket
-        _controlInput_ = CRLFLineReader(StringReader<StreamingSocket>(socket))
+        _controlInput_ = StringReader(socket)
         _controlOutput_ = StringWriter(socket)
     }
 }

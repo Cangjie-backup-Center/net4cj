@@ -102,7 +102,7 @@ public open class FTP <: SocketClient {
     protected var _replyString: String
     protected let _replyLines: ArrayList<String>
 
-    protected var _controlInput_: ?CRLFLineReader<StreamingSocket>
+    protected var _controlInput_: ?StringReader<StreamingSocket>
     protected var _controlOutput_: ?StringWriter<StreamingSocket>
 
     private var _strictMultilineParsing: Bool = false
@@ -167,7 +167,7 @@ public open class FTP <: SocketClient {
         _replyLines.clear()
 
         if (let Some(input) <- _controlInput_) {
-            if (let Some(line) <- input.readln()) {
+            if (let Some(line) <- input.readUntilCRLF()) {
                 length = line.size
 
                 var code: String
@@ -185,7 +185,7 @@ public open class FTP <: SocketClient {
                     if (sep == b'-') {
                         var line: String = ""
                         do {
-                            if (let Some(s) <- input.readln()) {
+                            if (let Some(s) <- input.readUntilCRLF()) {
                                 line = s
                             } else {
                                 throw FTPConnectionClosedException("Connection closed without indication.")
@@ -271,9 +271,9 @@ public open class FTP <: SocketClient {
     protected open func _connectAction_(socketIsReader: ?StringReader<StreamingSocket>): Unit {
         super._connectAction_()
         if (socketIsReader.isNone()) {
-            _controlInput_ = CRLFLineReader(StringReader(_socket_.getOrThrow()))
+            _controlInput_ = StringReader(_socket_.getOrThrow())
         } else {
-            _controlInput_ = CRLFLineReader(socketIsReader.getOrThrow())
+            _controlInput_ = socketIsReader.getOrThrow()
         }
         _controlOutput_ = StringWriter(_socket_.getOrThrow())
         getReply()
