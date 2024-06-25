@@ -171,7 +171,4 @@ public class NNTPReply {
     public static func isPositiveIntermediate(reply: Int64) {
         return reply >= 300 && reply < 400;
     }
-
-    private NNTPReply() {
-    }
 }

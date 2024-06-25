@@ -125,10 +125,8 @@ public class NNTPClient <: NNTP {
      * @return true表示登录成功，false表示登录失败
      */
     public func authenticate(user: String, password: String): Bool {
-        var replyCode = authinfoUser(user)
-        if (replyCode == NNTPReply.MORE_AUTH_INFO_REQUIRED) {
-            replyCode = authinfoPass(password)
-            if (replyCode == NNTPReply.AUTHENTICATION_ACCEPTED) {
+        if (authinfoUser(user) == NNTPReply.MORE_AUTH_INFO_REQUIRED) {
+            if (authinfoPass(password) == NNTPReply.AUTHENTICATION_ACCEPTED) {
                 this._isAllowedToPost = true
                 return true
             }

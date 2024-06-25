@@ -15,7 +15,7 @@ public class Threader {
      * @param threadable
      * @param idTable
      */
-    private func buildContainer(threadable: Threadable, idTable: HashMap<String, NntpThreadContainer>): Unit {
+    private static func buildContainer(threadable: Threadable, idTable: HashMap<String, NntpThreadContainer>): Unit {
         var id = threadable.messageThreadId()
         var bogusIdCount = 0
         var container: NntpThreadContainer
@@ -120,7 +120,7 @@ public class Threader {
      * @param idTable
      * @return root the NntpThreadContainer representing the root node
      */
-    private func findRootSet(idTable: HashMap<String, NntpThreadContainer>): NntpThreadContainer {
+    private static func findRootSet(idTable: HashMap<String, NntpThreadContainer>): NntpThreadContainer {
         let root = NntpThreadContainer()
 
         for ((_, container) in idTable) {
@@ -141,7 +141,7 @@ public class Threader {
      *
      * @param root
      */
-    private func gatherSubjects(root: NntpThreadContainer): Unit {
+    private static func gatherSubjects(root: NntpThreadContainer): Unit {
         let subjectTable = HashMap<String, NntpThreadContainer>()
 
         var container = root.child
@@ -240,7 +240,6 @@ public class Threader {
                 tail = c.child
                 while (tail.isSome()) {
                     tail.getOrThrow().parent = old
-
                     tail = tail.getOrThrow().next
                 }
 
@@ -291,7 +290,7 @@ public class Threader {
      *
      * @param parent
      */
-    private func pruneEmptyContainers(parent: NntpThreadContainer): Unit {
+    private static func pruneEmptyContainers(parent: NntpThreadContainer): Unit {
         var prev: ?NntpThreadContainer = None
         var container: ?NntpThreadContainer = parent.child
         var next: ?NntpThreadContainer = container.getOrThrow().next
@@ -357,7 +356,7 @@ public class Threader {
      * @param messages list of messages to thread, must not be empty
      * @return result or None if messages list is empty or root.child is None
      */
-    public func thread<E>(messages: Iterable<E>): ?E where E <: Threadable {
+    public static func thread<E>(messages: Iterable<E>): ?E where E <: Threadable {
         var idTable = HashMap<String, NntpThreadContainer>()
 
         // walk through each Threadable element
@@ -392,7 +391,10 @@ public class Threader {
         let result = root.child?.threadable ?? None
         root.flush()
 
-        return result.getOrThrow() as E
+        return match (result) {
+            case Some(r) => r as E
+            case None => None<E>
+        }
     }
 }
 
@@ -412,13 +414,12 @@ class NntpThreadContainer <: ToString {
      * @return true if child is under self's tree. Detects circular references
      */
     func findChild(target: NntpThreadContainer): Bool {
-        if (let Some(child) <- child) {
-            if (refEq(child, target)) {
+        if (child.isSome()) {
+            if (refEq(child.getOrThrow(), target)) {
                 return true
             }
-            return child.findChild(target)
+            return child.getOrThrow().findChild(target)
         }
-
         return false
     }
 
@@ -430,24 +431,15 @@ class NntpThreadContainer <: ToString {
         }
 
         parent = None
+        threadable?.setChild(child?.threadable ?? None)
 
-        if (let Some(t) <- threadable) {
-            t.setChild(child?.threadable ?? None)
-        }
+        child?.flush()
+        child = None
 
-        if (let Some(c) <- child) {
-            c.flush()
-            child = None
-        }
+        threadable?.setNext(next?.threadable ?? None)
 
-        if (let Some(t) <- threadable) {
-            t.setNext(next?.threadable ?? None)
-        }
-
-        if (let Some(n) <- next) {
-            n.flush()
-            next = None
-        }
+        next?.flush()
+        next = None
 
         threadable = None
     }

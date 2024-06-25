@@ -339,8 +339,12 @@ public abstract class SocketClient {
      * @param localAddress The local address to use.
      */
     public open func connect(address: String, port: UInt16, localAddress!: Option<SocketAddress>): Unit {
-        _hostname_ = address
-        _connect(SocketAddress(address, port), localAddress: localAddress)
+        if (let Some(sa) <- SocketAddress.resolve(address, port)) {
+            _hostname_ = address
+            _connect(sa, localAddress: localAddress)
+        } else {
+            throw SocketException("resolve address faild.")
+        }
     }
 
     /**
