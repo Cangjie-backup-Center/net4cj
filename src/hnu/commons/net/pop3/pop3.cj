@@ -10,43 +10,29 @@ from std import io.*
 from std import socket.StreamingSocket
 
 /**
- * The POP3 class is not meant to be used by itself and is provided only so that you may easily implement your own POP3 client if you so desire. If you have no
- * need to perform your own implementation, you should use {@link org.apache.commons.net.pop3.POP3Client}.
- * <p>
- * Rather than list it separately for each method, we mention here that every method communicating with the server and throwing an IOException can also throw a
- * {@link org.apache.commons.net.MalformedServerReplyException} , which is a subclass of IOException. A MalformedServerReplyException will be thrown when the
- * reply received from the server deviates enough from the protocol specification that it cannot be interpreted in a useful manner despite attempts to be as
- * lenient as possible.
- *
- *
- * @see POP3Client
- * @see org.apache.commons.net.MalformedServerReplyException
+ * POP3类本身并不打算使用，提供它只是为了方便您在需要时实现自己的POP3客户端。如果您不需要执行自己的实现，那么应该使用 pop3.POP3Client。
  */
 
 public open class POP3 <: SocketClient {
-    /** The default POP3 port. Set to 110 according to RFC 1288. */
+    /** 默认POP3端口：根据RFC 1288设置为110。 */
     public static let DEFAULT_PORT: UInt16 = 110
     /**
-     * A constant representing the state where the client is not yet connected to a POP3 server.
+     * 表示客户端尚未连接到POP3服务器的状态。
      */
     public static let DISCONNECTED_STATE: Int64 = -1
-    /** A constant representing the POP3 authorization state. */
+    /** 表示POP3授权状态。 */
     public static let AUTHORIZATION_STATE: Int64 = 0
-    /** A constant representing the POP3 transaction state. */
+    /** 表示POP3事务状态。 */
     public static let TRANSACTION_STATE: Int64 = 1
-    /** A constant representing the POP3 update state. */
+    /** 表示POP3更新状态。*/
     public static let UPDATE_STATE: Int64 = 2
 
+    // 表示对命令的中间响应的应答。
     static let OK: String = "+OK"
-    // The reply indicating intermediate response to a command.
     static let OK_INT: String = "+ "
     static let ERROR: String = "-ERR"
 
-    // We have to ensure that the protocol communication is in ASCII,
-    // but we use ISO-8859-1 just in case 8-bit characters cross
-    // the wire.
-
-    // static final Charset DEFAULT_ENCODING = StandardCharsets.ISO_8859_1;
+    // 使用仓颉默认的字符集 UTF8
     static let DEFAULT_ENCODING: StringEncoding = UTF8
 
     private var popState: Int64
@@ -59,7 +45,7 @@ public open class POP3 <: SocketClient {
     var replyLines: ArrayList<String>
 
     /**
-     * The default POP3Client constructor. Initializes the state to <code>DISCONNECTED_STATE</code>.
+     * 默认的POP3Client构造函数。将状态初始化为DISCONNECTED_state。
      */
     public init() {
         _defaultPort_ = DEFAULT_PORT
@@ -72,7 +58,7 @@ public open class POP3 <: SocketClient {
     }
 
     /**
-     * Performs connection initialization and sets state to <code> AUTHORIZATION_STATE </code>.
+     * 执行连接初始化并将状态设置为 AUTHORIZATION_state 。
      */
     protected open override func _connectAction_(): Unit {
         super._connectAction_()
@@ -83,10 +69,8 @@ public open class POP3 <: SocketClient {
     }
 
     /**
-     * Disconnects the client from the server, and sets the state to <code> DISCONNECTED_STATE </code>. The reply text information from the last issued command
-     * is voided to allow garbage collection of the memory used to store that information.
-     *
-     * @throws IOException If there is an error in disconnecting.
+     * 断开客户端与服务器的连接，并将状态设置为 DISCONNECTED_state。
+     * 最后发出的命令中的回复文本信息无效，以允许对用于存储该信息的内存进行垃圾回收。
      */
     public override func disconnect():Unit {
         super.disconnect()
@@ -98,9 +82,7 @@ public open class POP3 <: SocketClient {
     }
 
     /**
-     * Retrieves the additional lines of a multi-line server reply.
-     *
-     * @throws IOException on error
+     * 检索多行服务器答复的附加行。
      */
     public func getAdditionalReply(): Unit {
         var line: ?String
@@ -116,9 +98,8 @@ public open class POP3 <: SocketClient {
     }
 
     /**
-     * Provide command support to super-class
+     * 为超级类提供命令支持
      */
-
     private func getReply(): Unit {
         let line: ?String
 
@@ -146,12 +127,10 @@ public open class POP3 <: SocketClient {
     }
 
     /**
-     * Returns the reply to the last command sent to the server. The value is a single string containing all the reply lines including newlines. If the reply is
-     * a single line, but its format ndicates it should be a multiline reply, then you must call {@link #getAdditionalReply getAdditionalReply() } to fetch the
-     * rest of the reply, and then call <code>getReplyString</code> again. You only have to worry about this if you are implementing your own client using the
-     * {@link #sendCommand sendCommand } methods.
-     *
-     * @return The last server response.
+     * 返回对上次发送到服务器的命令的答复。该值是包含所有回复行（包括换行符）的单个字符串。
+     * 如果答案是一行，但其格式指示它应该是多行回复，则必须调用getAdditionalReply来获取剩余的应答，然后再次调用getReplyString。
+     * 如果使用sendCommand方法实现自己的客户端，则只需担心这一点
+     * @return 最后一个服务器响应
      */
     public func getReplyString(): String {
         let buffer = StringBuilder(256)
@@ -165,94 +144,79 @@ public open class POP3 <: SocketClient {
     }
 
     /**
-     * Returns an array of lines received as a reply to the last command sent to the server. The lines have end of lines truncated. If the reply is a single
-     * line, but its format ndicates it should be a multiline reply, then you must call {@link #getAdditionalReply getAdditionalReply() } to fetch the rest of
-     * the reply, and then call <code>getReplyStrings</code> again. You only have to worry about this if you are implementing your own client using the
-     * {@link #sendCommand sendCommand } methods.
-     *
-     * @return The last server response.
+     * 返回作为对发送到服务器的最后一个命令的答复而接收的行数组。这些行的行尾被截断。
+     * 如果回复是单行，但其格式指示它应该是多行回复，则必须调用 getAdditionalReply 来获取回复的其余部分，然后再次调用 getReplyStrings 。
+     * 如果使用 sendCommand 方法实现自己的客户端，那么您只需要担心这一点。
+     * @return 最后一个服务器响应
      */
     public func getReplyStrings(): Array<String> {
         return replyLines.toArray()
     }
 
     /**
-     * Returns the current POP3 client state.
-     *
-     * @return The current POP3 client state.
+     * 返回当前POP3客户端状态。
+     * @return 当前POP3客户端状态
      */
     public func getState(): Int64 {
         return popState
     }
 
     /**
-     * Removes a ProtocolCommandListener.
+     * 将不带参数的命令发送到服务器并返回回复代码。
      *
-     * Delegates this incorrectly named method - removeProtocolCommandistener (note the missing "L")- to the correct method
-     * {@link SocketClient#removeProtocolCommandListener}
-     *
-     * @param listener The ProtocolCommandListener to remove
-     */
-    public func removeProtocolCommandistener(listener: ProtocolCommandListener): Unit {
-        removeProtocolCommandListener(listener)
-    }
-
-    /**
-     * Sends a command with no arguments to the server and returns the reply code.
-     *
-     * @param command The POP3 command to send (one of the POP3Command constants).
-     * @return The server reply code (either {@code POP3Reply.OK}, {@code POP3Reply.ERROR} or {@code POP3Reply.OK_INT}).
-     * @throws IOException on error
+     * @param command 要发送的POP3命令（POP3命令常量之一）。
+     * @return 服务器回复代码（POP3Reply.OK、POP3ReplY.ERROR 或 POP3Reply.OK_INT）。
+     * @throws IOException
      */
     public func sendCommand(command: Int64): Int64 {
         return sendCommand(POP3Command.commands[command], None)
     }
 
     /**
-     * Sends a command an arguments to the server and returns the reply code.
+     * 向服务器发送命令和参数，并返回回复代码。
      *
-     * @param command The POP3 command to send (one of the POP3Command constants).
-     * @param args    The command arguments.
-     * @return The server reply code (either {@code POP3Reply.OK}, {@code POP3Reply.ERROR} or {@code POP3Reply.OK_INT}).
-     * @throws IOException on error
+     * @param command 要发送的POP3命令。
+     * @param args   命令参数
+     * @return 服务器回复代码（POP3Reply.OK、POP3ReplY.ERROR 或 POP3Reply.OK_INT）。
+     * @throws IOException 
      */
     public func sendCommand(command: Int64, args: ?String): Int64 {
         return sendCommand(POP3Command.commands[command], args.getOrThrow())
     }
 
     /**
-     * Sends a command with no arguments to the server and returns the reply code.
+     * 将不带参数的命令发送到服务器并返回回复代码。
      *
-     * @param command The POP3 command to send.
-     * @return The server reply code (either {@code POP3Reply.OK}, {@code POP3Reply.ERROR} or {@code POP3Reply.OK_INT}).
-     * @throws IOException on error
+     * @param command 要发送的POP3命令。
+     * @return 服务器回复代码（POP3Reply.OK、POP3ReplY.ERROR 或 POP3Reply.OK_INT）。
+     * @throws IOException 
      */
     public func sendCommand(command: String): Int64 {
         return sendCommand(command, None)
     }
 
     /**
-     * Sends a command an arguments to the server and returns the reply code.
+     * 向服务器发送命令和参数，并返回回复代码。
      *
-     * @param command The POP3 command to send.
-     * @param args    The command arguments.
-     * @return The server reply code (either {@code POP3Reply.OK}, {@code POP3Reply.ERROR} or {@code POP3Reply.OK_INT}).
-     * @throws IOException on error
+     * @param command 要发送的POP3命令。
+     * @param args    命令参数
+     * @return 服务器回复代码（POP3Reply.OK、POP3ReplY.ERROR 或 POP3Reply.OK_INT）。
+     * @throws IOException 
      */
     public func sendCommand(command: String, args: ?String): Int64 {
         if (writer.isNone()) {
             throw IllegalStateException("Socket is not connected")
         }
-        let __commandBuffer = StringBuilder()
-        __commandBuffer.append(command)
+        let _commandBuffer = StringBuilder()
+        _commandBuffer.append(command)
 
-        if (!args.getOrThrow().isEmpty()) {
-            __commandBuffer.append(' ')
-            __commandBuffer.append(args.getOrThrow())
+        if (args.isSome()) {
+            _commandBuffer.append(' ')
+            _commandBuffer.append(args.getOrThrow())
         }
-        __commandBuffer.append(SocketClient.NETASCII_EOL)
+        _commandBuffer.append(SocketClient.NETASCII_EOL)
 
-        let message: String = __commandBuffer.toString()
+        let message: String = _commandBuffer.toString()
         writer.getOrThrow().write(message)
         writer.getOrThrow().flush()
 
@@ -263,9 +227,9 @@ public open class POP3 <: SocketClient {
     }
 
     /**
-     * Sets the internal POP3 state.
+     * 设置内部POP3状态。
      *
-     * @param state the new state. This must be one of the <code>_STATE</code> constants.
+     * @param state 新的状态: _STATE常量之一。
      */
     public func setState(state: Int64):Unit {
         popState = state

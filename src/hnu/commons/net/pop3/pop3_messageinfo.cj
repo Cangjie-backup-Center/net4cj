@@ -1,48 +1,43 @@
 package hnu.commons.net.pop3
 
 /**
- * POP3MessageInfo is used to return information about messages stored on a POP3 server. Its fields are used to mean slightly different things depending on the
- * information being returned.
- * <p>
- * In response to a status command, <code> number </code> contains the number of messages in the mailbox, <code> size </code> contains the size of the mailbox
- * in bytes, and <code> identifier </code> is null.
- * <p>
- * In response to a message listings, <code> number </code> contains the message number, <code> size </code> contains the size of the message in bytes, and
- * <code> identifier </code> is null.
- * <p>
- * In response to unique identifier listings, <code> number </code> contains the message number, <code> size </code> is undefined, and <code> identifier </code>
- * contains the message's unique identifier.
+ * POP3MessageInfo用于返回有关存储在POP3服务器上的邮件的信息。根据返回的信息，它的字段用于表示略有不同的内容。
+ * 
+ * 作为对状态命令的响应，number 包含邮箱中的邮件数，size 以字节为单位包含邮箱大小，且identifier为None
+ * 
+ * 对于消息列表的响应，number 包含消息编号，size 以字节为单位包含消息大小，且identifier为None
+ * 
+ * 在响应唯一标识符列表时，number 包含消息编号，size 未定义，而identifier则包含消息的唯一标识符
  */
 
 public class POP3MessageInfo {
     public var number: Int64
     public var size: Int64
-    public var identifier: String
+    public var identifier: ?String
 
     /**
-     * Creates a POP3MessageInfo instance with <code>number</code> and <code> size </code> set to 0, and <code>identifier</code> set to null.
+     * 创建一个POP3MessageInfo实例，其中number和size设置为0，identifier设为None
      */
     public init() {
         this(0, None, 0)
     }
 
     /**
-     * Creates a POP3MessageInfo instance with <code>number</code> set to <code> num </code>, <code> size </code> set to <code> octets </code>, and
-     * <code>identifier</code> set to null.
+     * 创建一个POP3MessageInfo实例，其中number和size设置为传入的num、octets
+     * identifier设为None
      *
-     * @param num    the number
-     * @param octets the size
+     * @param num    数量
+     * @param octets 大小
      */
     public init(num: Int64, octets: Int64) {
         this(num, None, octets)
     }
 
     /**
-     * Creates a POP3MessageInfo instance with <code>number</code> set to <code> num </code>, <code> size </code> undefined, and <code>identifier</code> set to
-     * <code>uid</code>.
+     * 创建一个POP3MessageInfo实例，其中number和 identifier设置为传入的num、uid，而size为-1
      *
-     * @param num the number
-     * @param uid the UID
+     * @param num  数量
+     * @param uid  为UID
      */
     public init(num: Int64, uid: ?String) {
         this(num, uid, -1)
@@ -51,13 +46,10 @@ public class POP3MessageInfo {
     private init(num: Int64, uid: ?String, size: Int64) {
         this.number = num
         this.size = size
-        this.identifier = uid.getOrThrow()
+        this.identifier = uid
     }
 
-    /**
-     * @since 3.6
-     */
     public func toString(): String {
-        return "Number: " + number.toString() + ". Size: " + size.toString() + ". Id: " + identifier
+        return "Number: " + number.toString() + ". Size: " + size.toString() + ". Id: " + identifier.getOrThrow()
     }
 }
