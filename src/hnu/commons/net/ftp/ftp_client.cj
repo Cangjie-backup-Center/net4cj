@@ -9,7 +9,7 @@ import hnu.commons.net.io.ToNetAsciiInputStream
 import hnu.commons.net.io.ToNetAsciiOutputStream
 import hnu.commons.net.io.CopyStreamListener
 import hnu.commons.net.io.CopyStreamEvent
-from std import convert.Parsable;
+from std import convert.Parsable
 from std import socket.StreamingSocket
 from std import socket.ServerSocket
 from std import socket.TcpServerSocket
@@ -30,104 +30,183 @@ from std import time.*
 from std import math.*
 from std import socket.SocketTimeoutException
 
+/**
+ * FTPClient 封装了从 FTP 服务器存储和获取文件所需的所有功能。这个类处理了与 FTP 服务器交互的所有低级细节，并提供方便的更高级别接口。\n
+ * 在执行任何操作之前，您必须首先使用｛@link hnu.coommons.net.SocketClient#connect() connect｝方法连接到服务器，最后在完全完成与服务器的交互后使用｛@link hnu.commmons.net.SocketClient#disconnect() disconnect} 方法。
+ * 然后，您需要检查 FTP 回复代码，看看连接是否成功。\n
+ * \n
+ * FTPClient 中所有 FTP 命令方法，要么返回布尔值，要么返回其他值。\n
+ * 布尔方法在 FTP 服务器给出成功完成回复时返回 true ，在给出发生错误或失败的回复时返回 false 。\n
+ * 其他方法会返回包含 FTP 命令的更高级别的数据，如果服务器给出发生错误或失败的回复，则返回None。如果您想访问成功或失败的确切 FTP 回复代码，则必须在成功或失败后调用{@link FTP#getReplyCode getReplyCode()}方法。\n
+ * \n
+ * 默认设置为： FTP.ASCII_FILE_TYPE , FTP.NON_PRINT_TEXT_FORMAT , FTP.STREAM_TRANSFER_MODE , FTP.FILE_STRUCTURE 。\n
+ * 唯一直接支持的文件类型是 FTP.ASCII_FILE_TYPE 和 FTP.BINARY_FILE_TYPE 。
+ * 要传输EBCDIC和其他不受支持的文件类型，您可以创建自己的过滤器 InputStreams 和 OutputStreams ，将它们封装在 FTPClient 方法返回的流或需要的流周围，以实现特定的数据转换或处理逻辑。
+ * FTPClient 使用｛@link hnu.coommons.net.io#ToNetASCIIOutputStream() NetASCII｝过滤流来提供对ASCII文件的透明处理。\n
+ * \n
+ * 唯一支持的格式、传输模式和文件结构分别为 FTP.NON_PRINT_TEXT_FORMAT , FTP.STREAM_TRANSFER_MODE , FTP.FILE_STRUCTURE 。\n
+ * \n
+ * FTPClient 在每次需要服务器连接到客户端数据端口的传输前，会自动发出新的 PORT（或 EPRT）命令。这样做确保了在 Windows 、Unix 和 Macintosh 平台上的行为一致和无问题。
+ * 此举也减轻了程序员需要手动发出 PORT（或 EPRT）命令以及处理不同平台相关问题的负担。\n
+ * \n
+ * 为了安全起见，所有连接到客户端的数据连接都会进行验证，以确保其来源于预期的主机和端口。
+ * 如果数据连接由意外的一方发起，FTPClient会关闭套接字并抛出 IOException 异常。
+ * 您可以通过调用 {@link#setRemoteVerificationEnabled() setRemoteVerificationEnabled()} 方法来禁用这种行为。\n
+ * \n
+ * FTP服务器可能会选择在客户端空闲一定时间后（通常是900秒）提前关闭连接。
+ * 当FTPClient收到 {@link FTPReply#SERVICE_NOT_AVAILABLE} 响应时，表示服务器提前关闭了连接。
+ * 这时，FTPClient 方法将抛出 FTPConnectionClosedException 异常，当捕获到 FTPConnectionClosedException 时，应该使用 disconnect() 方法来正确清理 FTPClient 使用的系统资源。\n
+ * \n
+ * 所有与服务器通信且可能抛出 IOException 的方法，在遇到特定条件时还可以抛出 MalformedServerReplyException 。
+ * 当服务器响应的格式或内容出现错误、无法解析，或者与协议规范存在显著偏差时，FTPClient 尝试通过宽松的解析方式处理，但仍无法得到有用的内容时，会抛出 MalformedServerReplyException 异常。
+ */
 public open class FTPClient <: FTP & Configurable {
 
-    //一个常数，表示FTP会话希望所有传输都发生在客户端（本地）和服务器之间，并且服务器应连接到客户端的数据端口以启动数据传输。
-    //这是创建FTPClient实例时的默认数据连接模式。
+    /**
+     * 常量，表示 FTP 会话希望所有传输都发生在客户端（本地）和服务器之间，并且服务器应连接到客户端指定的数据端口以启动数据传输。\n
+     * 为主动模式。
+     */
     public static let ACTIVE_LOCAL_DATA_CONNECTION_MODE: Int64 = 0
 
-    //一个常量，指示FTP会话希望所有传输都发生在两个远程服务器之间
-    //并且客户端连接的服务器应连接到另一个服务器的数据端口以启动数据传输。
+    /**
+     * 常量，表示 FTP 会话希望所有传输都发生在两个远程服务器之间，并且客户端连接的服务器应连接到另一个服务器指定的数据端口以启动数据传输。\n
+     * 为主动模式。
+     */
     public static let ACTIVE_REMOTE_DATA_CONNECTION_MODE: Int64 = 1
 
-    //指示FTP会话期望所有传输发生在客户端（本地）和服务器之间并且服务器处于被动模式的常数，
-    //要求客户端连接到服务器的数据端口以启动传输。
+    /**
+     * 常量，表示 FTP 会话期望所有传输发生在客户端（本地）和服务器之间，要求客户端连接到服务器指定的数据端口以启动传输。\n
+     * 为被动模式。
+     */
     public static let PASSIVE_LOCAL_DATA_CONNECTION_MODE: Int64 = 2
 
     /**
-     * A constant indicating the FTP session is expecting all transfers to occur between two remote servers and that the server the client is connected to is in
-     * passive mode, requiring the other server to connect to the first server's data port to initiate a data transfer.
+     * 常量，表示FTP会话希望所有传输都发生在两个远程服务器之间，要求另一个服务器与客户端所连的服务器上指定数据端口连接以启动数据传输。\n
+     * 为被动模式。
      */
     public static let PASSIVE_REMOTE_DATA_CONNECTION_MODE: Int64 = 3
 
+    /**正则表达式，用于匹配被动模式下服务器响应*/
     private static let PARMS_PAT = Regex("(\\d{1,3},\\d{1,3},\\d{1,3},\\d{1,3}),(\\d{1,3}),(\\d{1,3})")
 
+    /**客户端使用的数据连接模式。默认为 {@link #ACTIVE_LOCAL_DATA_CONNECTION_MODE} 。*/
     private var dataConnectionMode: Int64 = ACTIVE_LOCAL_DATA_CONNECTION_MODE
+
+    /**数据连接超时时间*/
     private var dataTimeout: ?Duration = None
+
+    /**被动模式主机名*/
     private var passiveHost = ""
+
+    /**被动模式端口号*/
     private var passivePort: UInt16 = 0
+
+    /**主动模式最小端口号*/
     private var activeMinPort: UInt16 = 0
+
+    /**主动模式最大端口号*/
     private var activeMaxPort: UInt16 = 0
 
+    /**随机数生成器*/
     private let random: Random = Random()
 
+    /**缓冲区大小，用于缓冲数据流*/
     private var bufferSize = 0 // buffersize for buffered data streams
 
+    /**
+     * 主动模式外部主机号
+     * @see #setActiveExternalIPAddress()
+     */
     private var activeExternalHost: ?String = None
-    /** overrides __activeExternalHost in EPRT/PORT commands. */
-    private var reportActiveExternalHost: ?String = None
-    /** The address to bind to on passive connections, if necessary. */
-    private var passiveLocalHost: ?String = None
-
-    private var fileType: Int64 = FTP.ASCII_FILE_TYPE
-
-    private var fileFormat: Int64 = FTP.NON_PRINT_TEXT_FORMAT
-    private var fileStructure: Int64 = FTP.FILE_STRUCTURE
-    private var fileTransferMode: Int64 = FTP.STREAM_TRANSFER_MODE
-
-    private var remoteVerificationEnabled: Bool = false
-
-    private var restartOffset: Int64 = 0
-
-    private var parserFactory: FTPFileEntryParserFactory = DefaultFTPFileEntryParserFactory()
-
-    private var sendDataSocketBufferSize: Int64 = 0
-
-    private var receiveDataSocketBufferSize: Int64 = 0
-
-    private var listHiddenFiles: Bool = false
-
-    private var useEPSVwithIPv4: Bool = false // whether to attempt EPSV with an IPv4 connection
-
-    // __systemName is a cached value that should not be referenced directly
-    // except when assigned in getSystemName and __initDefaults.
-    private var systemName: String = ""
-
-    // __entryParser is a cached value that should not be referenced directly
-    // except when assigned in listFiles(String, String) and __initDefaults.
-    private var entryParser: ?FTPFileEntryParser = None
-
-    // Key used to create the parser; necessary to ensure that the parser type is not ignored
-    private var entryParserKey: String = ""
-
-    private var configuration: ?FTPClientConfig = None
-
-    // Listener used by store/retrieve methods to handle keepalive
-    private var copyStreamListener: ?CopyStreamListener = None
-
-    // How long to wait before sending another control keep-alive message
-    private var controlKeepAliveTimeout: Duration = Duration.Zero;
-
-    // How long to wait for keepalive message replies before continuing
-    // Most FTP servers don't seem to support concurrent control and data connection usage
-    private var controlKeepAliveReplyTimeout: Duration = Duration.second * 1;
-
-    // Debug counts for NOOP acks
-    private var cslDebug: Array<Int64> = []
 
     /**
-     * Enable or disable replacement of internal IP in passive mode. Default enabled using {code NatServerResolverImpl}.
+     * 在EPRT/PORT命令中报告的外部主机地址
+     * @see #getReportHostAddress()
      */
+    private var reportActiveExternalHost: ?String = None
+
+    /**
+     * 被动模式下绑定的本地地址（如果需要）。
+     * @see #setPassiveLocalIPAddress()
+     */
+    private var passiveLocalHost: ?String = None
+
+    /**文件类型，默认为ASCII文件。*/
+    private var fileType: Int64 = FTP.ASCII_FILE_TYPE
+
+    /**文本格式，默认为非打印文本格式。*/
+    private var fileFormat: Int64 = FTP.NON_PRINT_TEXT_FORMAT
+
+    /**文件结构，默认为字节序列文件。*/
+    private var fileStructure: Int64 = FTP.FILE_STRUCTURE
+
+    /**文件传输模式，默认为字节流传输模式。*/
+    private var fileTransferMode: Int64 = FTP.STREAM_TRANSFER_MODE
+
+    /**如果为 true ，将启用远程验证。默认为 false 。*/
+    private var remoteVerificationEnabled: Bool = false
+
+    /**重启偏移量，默认为0。*/
+    private var restartOffset: Int64 = 0
+
+    /**FTP文件条目解析器工厂方法。*/
+    private var parserFactory: FTPFileEntryParserFactory = DefaultFTPFileEntryParserFactory()
+
+    /**发送数据套接字缓冲区大小。*/
+    private var sendDataSocketBufferSize: Int64 = 0
+
+    /**接收数据套接字缓冲区大小。*/
+    private var receiveDataSocketBufferSize: Int64 = 0
+
+    /**如果为 true ，将列出隐藏文件。默认为 false 。*/
+    private var listHiddenFiles: Bool = false
+
+    /**如果为 true ，将在 IPv4 连接中尝试使用 EPSV 命令。默认为 false 。*/
+    private var useEPSVwithIPv4: Bool = false // whether to attempt EPSV with an IPv4 connection
+
+    /**服务器所使用的系统类型。为一个缓存值，不应该直接引用，除非在 {@link #getSystemType()} 中分配。*/
+    private var systemName: String = ""
+
+    /**使用的条目解析器。为一个缓存值，不应该直接引用，除非在 {@link #listFiles()}中分配。*/
+    private var entryParser: ?FTPFileEntryParser = None
+
+    /**创建条目解析器使用的关键字或标识符。*/
+    private var entryParserKey: String = ""
+
+    /**客户端使用的 FTP 客户端配置。*/
+    private var configuration: ?FTPClientConfig = None
+
+    /** store/retrieve 方法使用的监听器，用于处理保持连接活动（keepalive）。*/
+    private var copyStreamListener: ?CopyStreamListener = None
+
+    /**在发送下一个控制保持活动消息之前需要等待的时间。*/
+    private var controlKeepAliveTimeout: Duration = Duration.Zero;
+
+    /**可以用于等待保持活动消息回复的时间。*/
+    private var controlKeepAliveReplyTimeout: Duration = Duration.second * 1;
+
+    /**用于调试 NOOP 命令确认情况的数组。*/
+    private var cslDebug: Array<Int64> = []
+
+    /**启用或禁用被动模式下替换内部IP地址的策略。*/
     private var passiveNatWorkaroundStrategy: ?HostnameResolver = None
 
-    /** Controls the automatic server encoding detection (only UTF-8 supported). */
+    /**如果为 true ，将启动自动服务器编码检测功能（仅支持 UTF-8 ）。*/
     private var autodetectEncoding: Bool = false
 
+    /**如果为true ，将从 PASV 响应中解析服务器的 IP 地址。*/
     private var ipAddressFromPasvResponse: Bool = false
 
-    /** Map of FEAT responses. If null, has not been initialized. */
+    /**FEAT 响应的映射。如果为 None ，则尚未初始化。*/
     private var featuresMap: ?HashMap<String, Set<String>> = None
 
+    /**
+     * 解析 CWD 回复中的路径名。
+     *
+     * @param reply 服务器回复字符串
+     *
+     * @return 不带包围引号的路径名，或者在语法无效时（即缺少包围引号或嵌入引号未加倍）返回回复代码和空格后的所有字符串
+     */
     static func parsePathname(reply: String): String {
         let param: String = reply[(REPLY_CODE_LEN + 1)..reply.size];
         if (param.startsWith("\"")) {
@@ -160,23 +239,31 @@ public open class FTPClient <: FTP & Configurable {
         return param;
     }
 
+    /**构造一个默认的 FTPClient 对象。*/
     public init() {
         // passiveNatWorkaroundStrategy=NatServerResolverImpl(this)
     }
 
-    //to test code only
-    func getEntryParser():?FTPFileEntryParser {
+    /**
+     * 获取使用的条目解析器。仅供测试使用。
+     *
+     * @return 客户端使用的条目解析器
+     */
+    func getEntryParser(): ?FTPFileEntryParser {
         return entryParser
     }
 
+    /**
+     * 与 FTP 服务器创建控制连接。
+     */
     protected open override func _connectAction_(): Unit {
         _connectAction_(None)
     }
 
     /**
-     * @param socketIsReader the reader to reuse (if non-null)
-     * @throws IOException on error
-     * @since 3.4
+     * 与 FTP 服务器创建控制连接。
+     *
+     * @param socketIsReader 重用的读取器（如果非空）
      */
     protected override func _connectAction_(socketIsReader: ?StringReader<StreamingSocket>): Unit {
         super._connectAction_(socketIsReader); // sets up _input_ and _output_
@@ -200,16 +287,17 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Establishes a data connection with the FTP server, returning a Socket for the connection if successful. If a restart offset has been set with
-     * {@link #setRestartOffset(long)}, a REST command is issued to the server with the offset as an argument before establishing the data connection. Active
-     * mode connections also cause a local PORT command to be issued.
+     * 与FTP服务器建立数据连接，如果成功则返回一个用于连接的 Socket 。\n
+     * 如果在{@link #setRestartOffset()}中设置了重启偏移量，则在建立数据连接之前向服务器发送带有偏移量参数的 REST 命令。\n
+     * 主动模式还会发出本地 PORT 命令。
      *
-     * @param command The text representation of the FTP command to send.
-     * @param arg     The arguments to the FTP command. If this parameter is set to null, then the command is sent with no argument.
-     * @return A Socket corresponding to the established data connection. Null is returned if an FTP protocol error is reported at any point during the
-     *         establishment and initialization of the connection.
-     * @throws IOException If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
-     * @since 3.1
+     * @param command 要发送的 FTP 命令的文本表示形式
+     * @param arg FTP 命令的参数。如果此参数设置为 None ，则命令不带参数发送
+     * @return 对应于建立的数据连接的Socket。如果在建立和初始化连接的过程中报告了FTP协议错误，则返回 None
+     *
+     * @throws FTPConnectionClosedException 如果FTP服务器由于客户端空闲或其他原因导致发送FTP回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生I/O错误
      */
     protected open func _openDataConnection_(command: String, arg: ?String): ?StreamingSocket {
         var socket: ?StreamingSocket = None
@@ -331,6 +419,13 @@ public open class FTPClient <: FTP & Configurable {
         return socket
     }
 
+    /**
+     * 解析 EPSV 回复信息。
+     *
+     * @param reply_src 需要解析的回复信息
+     *
+     * @throws  MalformedServerReplyException 解析回复信息时发生错误
+     */
     protected func _parseExtendedPassiveModeReply(reply_src: String): Unit {
         var reply: String = reply_src[(reply_src.indexOf("(").getOrThrow() + 1)..reply_src.indexOf(")").getOrThrow()].
             trimAscii();
@@ -360,9 +455,11 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * @since 3.1
-     * @param reply the reply to parse
-     * @throws MalformedServerReplyException if the server reply does not match (n,n,n,n),(n),(n)
+     * 解析 PORT 回复信息。
+     *
+     * @param reply 需要解析的回复信息
+     *
+     * @throws MalformedServerReplyException 解析回复信息时发生错误
      */
     protected func _parsePassiveModeReply(reply: String) {
         let m = PARMS_PAT.matcher(reply)
@@ -384,12 +481,15 @@ public open class FTPClient <: FTP & Configurable {
             } catch (e: IllegalArgumentException) {
                 throw MalformedServerReplyException("Could not parse passive host information.\nServer Reply: ${reply}")
             }
-            
+
             if (isIpAddressFromPasvResponse()) {
                 if (passiveNatWorkaroundStrategy.isSome()) {
                     let newPassiveHost = passiveNatWorkaroundStrategy.getOrThrow().resolve(pasvHost)
                     if (pasvHost != newPassiveHost) {
-                        fireReplyReceived(0, "[Replacing PASV mode reply address " + this.passiveHost + " with " + newPassiveHost + "]\n")
+                        fireReplyReceived(
+                            0,
+                            "[Replacing PASV mode reply address " + this.passiveHost + " with " + newPassiveHost + "]\n"
+                        )
                         pasvHost = newPassiveHost
                     }
                 }
@@ -405,12 +505,15 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * @param command the command to get
-     * @param remote  the remote file name
-     * @param local   The local OutputStream to which to write the file.
-     * @return true if successful
-     * @throws IOException on error
-     * @since 3.1
+     * 从远程服务器获取文件并将其写入本地输出流。
+     *
+     * @param command 要执行的获取文件的命令
+     * @param remote  远程文件名
+     * @param local   要将文件写入的本地输出流
+     *
+     * @return 如果操作成功，则返回 true
+     *
+     * @throws IOException 发生错误时抛出
      */
     protected func _retrieveFile(command: String, remote: String, local: OutputStream): Bool {
         let socket: ?StreamingSocket = _openDataConnection_(command, remote);
@@ -453,11 +556,14 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * @param command the command to send
-     * @param remote  the remote file name
-     * @return the stream from which to read the file
-     * @throws IOException on error
-     * @since 3.1
+     * 从远程服务器获取文件流。
+     *
+     * @param command 要发送的命令
+     * @param remote 远程文件名
+     *
+     * @return 用于读取文件的输入流
+     *
+     * @throws IOException 发生错误时抛出
      */
     protected func _retrieveFileStream(command: String, remote: String): ?InputStream {
         return if (let Some(socket: StreamingSocket) <- _openDataConnection_(command, remote)) {
@@ -479,12 +585,17 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * @since 3.1
-     * @param command the command to send
-     * @param remote  the remote file name
-     * @param local   The local InputStream from which to read the data to be written/appended to the remote file.
-     * @return true if successful
-     * @throws IOException on error
+     * 将本地输入流的数据写入远程文件。
+     *
+     * @param command 要发送的命令
+     * @param remote 远程文件名
+     * @param local 要从中读取数据以写入/追加到远程文件的本地输入流
+     *
+     * @return 如果操作成功，返回true
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     protected func _storeFile(command: String, remote: ?String, local: InputStream): Bool {
         let socket: ?StreamingSocket = _openDataConnection_(command, remote);
@@ -533,11 +644,14 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * @param command the command to send
-     * @param remote  the remote file name
-     * @return the output stream to write to
-     * @throws IOException on error
-     * @since 3.1
+     * 存储文件流。
+     *
+     * @param command 要发送的命令
+     * @param remote 远程文件名
+     *
+     * @return 用于写入的输出流
+     *
+     * @throws IOException 发生错误时抛出
      */
     protected func _storeFileStream(command: String, remote: ?String): ?OutputStream {
         return if (let Some(socket: StreamingSocket) <- _openDataConnection_(command, remote)) {
@@ -559,164 +673,132 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Abort a transfer in progress.
+     * 中止正在进行的传输。
      *
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @return 如果操作成功则返回 true ，否则返回 false
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func abort(): Bool {
         return FTPReply.isPositiveCompletion(abor());
     }
 
     /**
-     * Reserve a number of bytes on the server for the next file transfer.
+     * 在服务器上为下一个文件传输预留一定数量的字节数。
      *
-     * @param bytes The number of bytes which the server should allocate.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param bytes 服务器应该分配的字节数(Int64)。
+     *
+     * @return 如果操作成功则返回 true ，否则返回 false
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func allocate(bytes: Int64): Bool {
         return FTPReply.isPositiveCompletion(allo(bytes));
     }
 
     /**
-     * Reserve space on the server for the next file transfer.
+     * 在服务器上为下一个文件传输预留空间。
      *
-     * @param bytes      The number of bytes which the server should allocate.
-     * @param recordSize The size of a file record.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param bytes 服务器应该分配的字节数(Int64)。
+     * @param recordSize 文件记录的大小。
+     *
+     * @return 如果成功完成命令则返回true，否则返回false
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func allocate(bytes: Int64, recordSize: Int64): Bool {
         return FTPReply.isPositiveCompletion(allo(bytes, recordSize));
     }
 
     /**
-     * Appends to a file on the server with the given name, taking input from the given InputStream. This method does NOT close the given InputStream. If the
-     * current file type is ASCII, line separators in the file are transparently converted to the NETASCII format (i.e., you should not attempt to create a
-     * special InputStream to do this).
+     * 从给定的 InputStream 中获取输入，追加到给定名称的服务器文件上。\n
+     * 此方法不关闭给定的 InputStream 。如果当前文件类型是 ASCII ，文件中的行分隔符将透明地转换为 NETASCII 格式。
      *
-     * @param remote The name of the remote file.
-     * @param local  The local InputStream from which to read the data to be appended to the remote file.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException                  If the FTP server prematurely closes the connection as a result of the client being idle or some
-     *                                                       other reason causing the server to send FTP reply code 421. This exception may be caught either as
-     *                                                       an IOException or independently as itself.
-     * @throws org.apache.commons.net.io.CopyStreamException If an I/O error occurs while actually transferring the file. The CopyStreamException allows you to
-     *                                                       determine the number of bytes transferred and the IOException causing the error. This exception may
-     *                                                       be caught either as an IOException or independently as itself.
-     * @throws IOException                                   If an I/O error occurs while either sending a command to the server or receiving a reply from the
-     *                                                       server.
+     * @param remote 远程文件的名称
+     * @param local  从中读取要附加到远程文件的数据的本地 InputStream
+     *
+     * @return 如果操作成功，则返回 true ，否则返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func appendFile(remote: String, local: InputStream): Bool {
         return storeFile(FTPCmd.APPE, remote, local);
     }
 
     /**
-     * Returns an OutputStream through which data can be written to append to a file on the server with the given name. If the current file type is ASCII, the
-     * returned OutputStream will convert line separators in the file to the NETASCII format (i.e., you should not attempt to create a special OutputStream to
-     * do this). You must close the OutputStream when you finish writing to it. The OutputStream itself will take care of closing the parent data connection
-     * socket upon being closed.
-     * <p>
-     * <b>To finalize the file transfer you must call {@link #completePendingCommand completePendingCommand } and check its return value to verify success.</b>
-     * If this is not done, subsequent commands may behave unexpectedly.
+     * 返回一个 OutputStream，用于向服务器上指定的文件写入数据。
+     * 如果文件类型为ASCII，则返回的 OutputStream 会将文件中的行分隔符转换为 NETASCII 格式。
+     * 在执行任何后续命令之前，请调用 {@link #completePendingCommand() completePendingCommand} 方法，并检查其返回值以确认文件传输是否已完成。\n
+     * 写入完成后，请务必关闭 OutputStream。关闭时，OutputStream 将负责关闭父数据连接套接字。
      *
-     * @param remote The name of the remote file.
-     * @return An OutputStream through which the remote file can be appended. If the data connection cannot be opened (e.g., the file does not exist), null is
-     *         returned (in which case you may check the reply code to determine the exact reason for failure).
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     *
+     * @param remote 远程文件的名称
+     *
+     * @return 一个可以通过它追加远程文件的 OutputStream 。如果无法打开数据连接（例如，文件不存在），则返回 None。在这种情况下，您可以检查回复代码以确定失败的确切原因。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func appendFileStream(remote: String): ?OutputStream {
         return storeFileStream(FTPCmd.APPE, remote);
     }
 
     /**
-     * Change to the parent directory of the current working directory.
+     * 切换到当前工作目录的父目录。
      *
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func changeToParentDirectory(): Bool {
         return FTPReply.isPositiveCompletion(cdup());
     }
 
     /**
-     * Change the current working directory of the FTP session.
+     * 更改 FTP 会话的当前工作目录。
      *
-     * @param pathname The new current working directory.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param pathname 新的工作目录
+     *
+     * @return 如果操作成功，返回 true ；否则，返回false。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接。
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func changeWorkingDirectory(pathname: String): Bool {
         return FTPReply.isPositiveCompletion(cwd(pathname));
     }
 
     /**
-     * There are a few FTPClient methods that do not complete the entire sequence of FTP commands to complete a transaction. These commands require some action
-     * by the programmer after the reception of a positive intermediate command. After the programmer's code completes its actions, it must call this method to
-     * receive the completion reply from the server and verify the success of the entire transaction.
-     * <p>
-     * For example,
+     * 在 FTPClient 中，一个事务可能包含多个 FTP 命令。
+     * 调用对应方法实现时可能只完成了一部分命令，之后需要接收某些中间响应后，由程序员继续执行额外的操作步骤。\n
+     * 完成这些额外的操作后，您需要调用此方法来接收服务器的最终响应，并验证整个事务是否成功完成。
      *
-     * <pre>
-     * InputStream input;
-     * OutputStream output;
-     * input  = new FileInputStream("foobaz.txt");
-     * output = ftp.storeFileStream("foobar.txt")
-     * if (!FTPReply.isPositiveIntermediate(ftp.getReplyCode())) {
-     *     input.close();
-     *     output.close();
-     *     ftp.logout();
-     *     ftp.disconnect();
-     *     System.err.println("File transfer failed.");
-     *     System.exit(1);
-     * }
-     * Util.copyStream(input, output);
-     * input.close();
-     * output.close();
-     * // Must call completePendingCommand() to finish command.
-     * if (!ftp.completePendingCommand()) {
-     *     ftp.logout();
-     *     ftp.disconnect();
-     *     System.err.println("File transfer failed.");
-     *     System.exit(1);
-     * }
-     * </pre>
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
      *
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func completePendingCommand(): Bool {
         return FTPReply.isPositiveCompletion(getReply());
     }
 
     /**
-     * Implementation of the {@link Configurable Configurable} interface. In the case of this class, configuring merely makes the config object available for
-     * the factory methods that construct parsers.
+     * 对客户端配置进行设置。提供的配置将传递给用于构造解析器的工厂方法。
      *
-     * @param config {@link FTPClientConfig FTPClientConfig} object used to provide non-standard configurations to the parser.
-     * @since 1.4
+     * @param config {@link FTPClientConfig FTPClientConfig} 对象，用于向解析器提供非标准配置
      */
     public override func configure(config: ?FTPClientConfig): Unit {
         this.configuration = config
@@ -752,7 +834,6 @@ public open class FTPClient <: FTP & Configurable {
                 //         systemType = newType
                 //     }
                 // }
-
                 if (!configuration.isNone()) { // system type must have been empty above
                     entryParser = parserFactory.createFileEntryParser(
                         FTPClientConfig(systemType, configuration.getOrThrow()))
@@ -765,18 +846,24 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Deletes a file on the FTP server.
+     * 删除 FTP 服务器上的文件。
      *
-     * @param pathname The pathname of the file to be deleted.
-     * @return True if successfully completed, false if not.
+     * @param pathname 要删除的文件的路径名
+     *
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func deleteFile(pathname: String): Bool {
         return FTPReply.isPositiveCompletion(dele(pathname))
     }
 
     /**
-     * Closes the connection to the FTP server and restores connection parameters to the default values.
+     * 关闭与 FTP 服务器的连接并将连接参数恢复为默认值。
      *
+     * @throws IOException 如果在断开连接时发生错误
      */
     public open override func disconnect(): Unit {
         super.disconnect()
@@ -784,33 +871,34 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Issue a command and wait for the reply.
-     * <p>
-     * Should only be used with commands that return replies on the command channel - do not use for LIST, NLST, MLSD etc.
+     * 向服务器发送命令并等待回复。
+     * 应只与在命令通道上会立即返回响应消息的命令一起使用，不要用于 LIST 、 NLST 、 MLSD 等命令。
      *
-     * @param command The command to invoke
-     * @param params  The parameters string, may be {@code null}
-     * @return True if successfully completed, false if not, in which case call {@link #getReplyCode()} or {@link #getReplyString()} to get the reason.
+     * @param command 要发送的命令
+     * @param params  参数字符串，可以为 None
      *
-     * @throws IOException If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
-     * @since 3.0
+     * @return 如果操作成功，返回 true ；如果未完成，则返回false，此时可以调用{@link #getReplyCode()}或{@link #getReplyString()}获取原因。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func doCommand(command: String, params: String): Bool {
         return FTPReply.isPositiveCompletion(sendCommand(command, params));
     }
 
     /**
-     * Issue a command and wait for the reply, returning it as an array of strings.
-     * <p>
-     * Should only be used with commands that return replies on the command channel - do not use for LIST, NLST, MLSD etc.
+     * 向服务器发送命令并等待回复，将回复作为字符串数组返回。
+     * 应只与在命令通道上会立即返回响应消息的命令一起使用，不要用于 LIST 、 NLST 、 MLSD 等命令。
      *
-     * @param command The command to invoke
-     * @param params  The parameters string, may be {@code null}
-     * @return The array of replies, or {@code null} if the command failed, in which case call {@link #getReplyCode()} or {@link #getReplyString()} to get the
-     *         reason.
+     * @param command 要调用的命令
+     * @param params  参数字符串，可以为 None
      *
-     * @throws IOException If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
-     * @since 3.0
+     * @return 回复的字符串数组。如果命令失败，则返回 None ，在这种情况下，调用{@link #getReplyCode()}或{@link #getReplyString()}以获取原因。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func doCommandAsStrings(command: String, params: String): ?Array<String> {
         let success = FTPReply.isPositiveCompletion(sendCommand(command, params));
@@ -821,9 +909,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Sets the current data connection mode to <code>ACTIVE_LOCAL_DATA_CONNECTION_MODE</code>. No communication with the FTP server is conducted, but this
-     * causes all future data transfers to require the FTP server to connect to the client's data port. Additionally, to accommodate differences between socket
-     * implementations on different platforms, this method causes the client to issue a PORT command before every data transfer.
+     * 将当前数据连接模式设置为 {@link #ACTIVE_LOCAL_DATA_CONNECTION_MODE ACTIVE_LOCAL_DATA_CONNECTION_MODE} 模式。\n
+     * 此方法不与 FTP 服务器进行通信，但会导致所有未来的数据传输都需要 FTP 服务器连接到客户端的数据端口，并在每次数据传输前客户端会发出 PORT 命令。
      */
     public func enterLocalActiveMode(): Unit {
         dataConnectionMode = ACTIVE_LOCAL_DATA_CONNECTION_MODE
@@ -832,12 +919,12 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Sets the current data connection mode to <code> PASSIVE_LOCAL_DATA_CONNECTION_MODE </code>. Use this method only for data transfers between the client
-     * and server. This method causes a PASV (or EPSV) command to be issued to the server before the opening of every data connection, telling the server to
-     * open a data port to which the client will connect to conduct data transfers. The FTPClient will stay in <code> PASSIVE_LOCAL_DATA_CONNECTION_MODE </code>
-     * until the mode is changed by calling some other method such as {@link #enterLocalActiveMode enterLocalActiveMode() }
-     * <p>
-     * <b>N.B.</b> currently calling any connect method will reset the mode to ACTIVE_LOCAL_DATA_CONNECTION_MODE.
+     * 将当前数据连接模式设置为 {@link #PASSIVE_LOCAL_DATA_CONNECTION_MODE PASSIVE_LOCAL_DATA_CONNECTION_MODE} 模式。\n
+     *
+     * 此方法仅适用于在客户端和服务器之间进行数据传输的情况，会在打开每个数据连接之前向服务器发出 PASV （或 EPSV ）命令，告诉服务器打开一个数据端口用于和客户端连接以进行数据传输。\n
+     * FTPClient 之后将保持在 PASSIVE_LOCAL_DATA_CONNECTION_MODE 的状态，直到通过调用其他方法（如{@link #enterLocalActiveMode enterLocalActiveMode()}）更改模式。
+     *
+     * @notic 当前调用任何连接方法都会将模式重置为 ACTIVE_LOCAL_DATA_CONNECTION_MODE
      */
     public func enterLocalPassiveMode(): Unit {
         dataConnectionMode = PASSIVE_LOCAL_DATA_CONNECTION_MODE
@@ -848,18 +935,17 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Sets the current data connection mode to <code> ACTIVE_REMOTE_DATA_CONNECTION </code>. Use this method only for server to server data transfers. This
-     * method issues a PORT command to the server, indicating the other server and port to which it should connect for data transfers. You must call this method
-     * before EVERY server to server transfer attempt. The FTPClient will NOT automatically continue to issue PORT commands. You also must remember to call
-     * {@link #enterLocalActiveMode enterLocalActiveMode() } if you wish to return to the normal data connection mode.
+     * 将当前数据连接模式设置为 {@link #ACTIVE_REMOTE_DATA_CONNECTION ACTIVE_REMOTE_DATA_CONNECTION} 模式。\n
+     * 此方法适用于服务器之间的数据传输，它向服务器发出 PORT 命令，指示它应该连接到哪个服务器和端口以进行数据传输。在每次服务器到服务器的传输尝试之前，都必须调用此方法。 FTPClient 不会自动继续发出 PORT 命令。\n
+     * 如果您希望返回到正常的数据连接模式，必须调用 {@link #enterLocalActiveMode() enterLocalActiveMode()} 方法。
      *
-     * @param host The passive mode server accepting connections for data transfers.
-     * @param port The passive mode server's data port.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param address 接受数据传输的被动模式服务器套接字地址
+     *
+     * @return 如果操作成功，返回 true ；否则，返回 false
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func enterRemoteActiveMode(address: SocketAddress): Bool {
         if (FTPReply.isPositiveCompletion(port(address))) {
@@ -872,16 +958,15 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Sets the current data connection mode to <code> PASSIVE_REMOTE_DATA_CONNECTION_MODE </code>. Use this method only for server to server data transfers.
-     * This method issues a PASV command to the server, telling it to open a data port to which the active server will connect to conduct data transfers. You
-     * must call this method before EVERY server to server transfer attempt. The FTPClient will NOT automatically continue to issue PASV commands. You also must
-     * remember to call {@link #enterLocalActiveMode enterLocalActiveMode() } if you wish to return to the normal data connection mode.
+     * 将当前数据连接模式设置为 {@link #PASSIVE_REMOTE_DATA_CONNECTION_MODE PASSIVE_REMOTE_DATA_CONNECTION_MODE} 模式。
+     * 此方法适用于服务器之间的数据传输，它会向服务器发出 PASV 命令，告诉它打开一个数据端口，主动服务器将连接到该端口以进行数据传输。在每次服务器到服务器的传输尝试之前，都必须调用此方法。 FTPClient 不会自动继续发出 PASV 命令。
+     * 如果您希望返回到正常的数据连接模式，必须调用 {@link #enterLocalActiveMode() enterLocalActiveMode()}方法。
      *
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func enterRemotePassiveMode(): Bool {
         if (pasv() != FTPReply.ENTERING_PASSIVE_MODE) {
@@ -894,8 +979,9 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Queries the server for supported features. The server may reply with a list of server-supported extensions. For example, a typical client-server
-     * interaction might be (from RFC 2389):
+     * 查询服务器支持的功能。
+     * 服务器可能会回复一个服务器支持的扩展列表。
+     * 例如，典型的客户端-服务器交互可能如下（来自RFC 2389）：\n
      *
      * <pre>
         C&gt; feat
@@ -907,24 +993,28 @@ public open class FTPClient <: FTP & Configurable {
         S&gt; 211 END
      * </pre>
      *
-     * @see <a href="http://www.faqs.org/rfcs/rfc2389.html">http://www.faqs.org/rfcs/rfc2389.html</a>
-     * @return True if successfully completed, false if not.
-     * @throws IOException on error
-     * @since 2.2
+     * 了解更多信息可以参阅(http://www.faqs.org/rfcs/rfc2389.html)
+     *
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func features(): Bool {
         return FTPReply.isPositiveCompletion(feat());
     }
 
     /**
-     * Queries the server for a supported feature, and returns its value (if any). Caches the parsed response to avoid resending the command repeatedly.
+     * 查询服务器支持的功能，并返回其值（如果有）。缓存解析后的响应结果以避免重复发送命令。
      *
-     * @param feature the feature to check
+     * @param feature 要检查的功能
      *
-     * @return if the feature is present, returns the feature value or the empty string if the feature exists but has no value. Returns {@code null} if the
-     *         feature is not found or the command failed. Check {@link #getReplyCode()} or {@link #getReplyString()} if so.
-     * @throws IOException on error
-     * @since 3.0
+     * @return 如果功能存在，则返回功能对应一条字符串；如果功能存在但没有值，则返回空字符串。如果找不到功能或命令失败，则返回 None ，此时可以检查 {@link #getReplyCode()} 或 {@link #getReplyString()} 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接。
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func featureValue(feature: String): ?String {
         let values = featureValues(feature)
@@ -934,16 +1024,16 @@ public open class FTPClient <: FTP & Configurable {
         }
         return None
     }
-
     /**
-     * Queries the server for a supported feature, and returns its values (if any). Caches the parsed response to avoid resending the command repeatedly.
+     * 查询服务器支持的功能，并返回其值（如果有）。缓存解析后的响应结果以避免重复发送命令。
      *
-     * @param feature the feature to check
+     * @param feature 要检查的功能
      *
-     * @return if the feature is present, returns the feature values (empty array if none) Returns {@code null} if the feature is not found or the command
-     *         failed. Check {@link #getReplyCode()} or {@link #getReplyString()} if so.
-     * @throws IOException on error
-     * @since 3.0
+     * @return 如果功能存在，则返回功能对应的字符串数组；如果没有，则为空数组。如果找不到功能或命令失败，则返回 None 。此时可以检查 {@link #getReplyCode()} 或 {@link #getReplyString()} 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接。
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func featureValues(feature: String): ?Array<String> {
         if (!initFeatureMap()) {
@@ -957,9 +1047,9 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Gets the client port for active mode.
+     * 获取主动模式下的客户端端口。
      *
-     * @return The client port for active mode.
+     * @return 主动模式下的客户端端口
      */
     func getActivePort(): UInt16 {
         if (activeMinPort > 0 && activeMaxPort >= activeMinPort) {
@@ -973,6 +1063,13 @@ public open class FTPClient <: FTP & Configurable {
         return 0;
     }
 
+    /**
+     * 获取给定输入流对应的 BufferedInputStream 实例。
+     *
+     * @param inputStream 原始输入流
+     *
+     * @return 对应 BufferedInputStream 实例
+     */
     private func getBufferedInputStream<T>(inputStream: T): BufferedInputStream<T> where T <: InputStream {
         if (bufferSize > 0) {
             return BufferedInputStream(inputStream, bufferSize)
@@ -980,6 +1077,13 @@ public open class FTPClient <: FTP & Configurable {
         return BufferedInputStream(inputStream)
     }
 
+    /**
+     * 获取给定输出流对应的 BufferedOutputStream 实例。
+     *
+     * @param outputStream 原始输出流
+     *
+     * @return 对应 BufferedOutputStream 实例
+     */
     private func getBufferedOutputStream<T>(outputStream: T): BufferedOutputStream<T> where T <: OutputStream {
         if (bufferSize > 0) {
             return BufferedOutputStream(outputStream, bufferSize)
@@ -988,73 +1092,67 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Retrieve the current internal buffer size for buffered data streams.
+     * 获取用于缓冲数据流的内部缓冲区大小。
      *
-     * @return The current buffer size.
+     * @return 缓冲区大小
      */
     public func getBufferSize(): Int64 {
         return bufferSize
     }
 
     /**
-     * Gets how long to wait for control keep-alive message replies.
+     * 获取等待时间，用于等待保持活动消息的回复。
      *
-     * @return wait time.
+     * @return 等待时间
      */
     public func getControlKeepAliveReplyTimeoutDuration(): Duration {
         return controlKeepAliveReplyTimeout
     }
 
     /**
-     * Gets the time to wait between sending control connection keepalive messages when processing file upload or download.
-     * <p>
-     * See the class Javadoc section "Control channel keep-alive feature"
-     * </p>
+     * 获取等待时间，为发送下一个控制保持活动消息之前的等待的时间。
      *
-     * @return the duration between keepalive messages.
+     * @return 等待时间
      */
     public func getControlKeepAliveTimeoutDuration(): Duration {
         return controlKeepAliveTimeout
     }
 
     /**
-     * Obtain the currently active listener.
+     * 获取当前活跃的监听器。
      *
-     * @return the listener, may be {@code null}
-     * @since 3.0
+     * @return 监听器
+     *
+     * @throws NoneValueException 不存在活跃状态下的监听器
      */
     public func getCopyStreamListener(): CopyStreamListener {
         return copyStreamListener.getOrThrow()
     }
 
     /**
-     * Returns the current data connection mode (one of the <code> _DATA_CONNECTION_MODE </code> constants).
+     * 返回当前的数据传输模式（_DATA_CONNECTION_MODE常量之一）。
      *
-     * @return The current data connection mode (one of the <code> _DATA_CONNECTION_MODE </code> constants).
+     * @return 当前的数据传输模式（_DATA_CONNECTION_MODE常量之一）
      */
     public func getDataConnectionMode() {
         return dataConnectionMode
     }
 
     /**
-     * Gets the timeout to use when reading from the data connection. This timeout will be set immediately after opening the data connection, provided that the
-     * value is &ge; 0.
-     * <p>
-     * <b>Note:</b> the timeout will also be applied when calling accept() whilst establishing an active local data connection.
-     * </p>
+     * 获取数据连接上的超时时间。
      *
-     * @return The default timeout used when opening a data connection socket. The value 0 means an infinite timeout.
-     * @since 3.9.0
+     * @notice 在建立活跃的本地数据连接时调用{@link #accept()} 时，也可以设置超时时间。
+     *
+     * @return 打开数据连接套接字时使用的默认超时时间
      */
     public func getDataTimeout() {
         return dataTimeout;
     }
 
     /**
-     * Gets the host address for active mode; allows the local address to be overridden.
-     *
-     * @return __activeExternalHost if non-null, else getLocalAddress()
-     * @see #setActiveExternalIPAddress(String)
+     * 获取主动模式下的使用主机地址。
+     * @return 外部主机号。如果没有设置，则使用本地地址。
+     * @see #setActiveExternalIPAddress()
      */
     func getHostAddress() {
         if (activeExternalHost.isSome()) {
@@ -1065,8 +1163,11 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * @param pathname the initial pathname
-     * @return the adjusted string with "-a" added if necessary
+     * 根据条件生成一个用于列表操作的参数字符串。
+     *
+     * @param pathname 初始路径名
+     *
+     * @return 如果需要列出隐藏文件，返回在给定路径字符串中添加 "-a" 调整后的字符串；否则，直接返回原路经。
      */
     protected func getListArguments(pathname: ?String): ?String {
         if (getListHiddenFiles()) {
@@ -1079,22 +1180,27 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
+     * 当前客户端是否列出隐藏文件。
+     *
+     * @return 如果需要列出隐藏文件，返回 true ;否则，返回 false 。
+     *
      * @see #setListHiddenFiles(boolean)
-     * @return the current state
-     * @since 2.0
      */
     public func getListHiddenFiles(): Bool {
         return this.listHiddenFiles
     }
 
     /**
-     * Issue the FTP MDTM command (not supported by all servers) to retrieve the last modification time of a file. The modification string should be in the ISO
-     * 3077 form "yyyyMMDDhhmmss(.xxx)?". The timestamp represented should also be in GMT, but not all FTP servers honor this.
+     * 发出 FTP MDTM 命令（并非所有服务器都支持）以检索文件的最后修改时间。\n
+     * 修改字符串应为 ISO 3077 形式 "yyyyMMDDhhmmss(.xxx)?"。表示的时间戳也应为 GMT，但并非所有 FTP 服务器都会遵循此规则。
      *
-     * @param pathname The file path to query.
-     * @return A string representing the last file modification time in <code>yyyyMMDDhhmmss</code> format.
-     * @throws IOException if an I/O error occurs.
-     * @since 2.0
+     * @param pathname 要查询的文件路径
+     *
+     * @return 表示文件最后修改时间的字符串，格式为 yyyyMMDDhhmmss
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func getModificationTime(pathname: String): ?String {
         if (FTPReply.isPositiveCompletion(mdtm(pathname))) {
@@ -1105,53 +1211,50 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Returns the hostname or IP address (in the form of a string) returned by the server when entering passive mode. If not in passive mode, returns null.
-     * This method only returns a valid value AFTER a data connection has been opened after a call to {@link #enterLocalPassiveMode enterLocalPassiveMode()}.
-     * This is because FTPClient sends a PASV command to the server only just before opening a data connection, and not when you call
-     * {@link #enterLocalPassiveMode enterLocalPassiveMode()}.
+     * 获取服务器在被动模式下返回的主机名或IP地址（以字符串形式）。如果不处于被动模式，则返回空字符串。\n
+     * 只有在成功调用 {@link #enterLocalPassiveMode enterLocalPassiveMode()} 并建立数据连接后，此方法才会返回有效值。
+     * FTPClient在调用 enterLocalPassiveMode() 方法时，并不会立即发送 PASV 命令以与服务器建立连接。
      *
-     * @return The passive host name if in passive mode, otherwise null.
+     * @return 如果处于被动模式，则返回被动主机名，否则为空字符串。
      */
     public func getPassiveHost() {
         return passiveHost;
     }
 
     /**
-     * Sets the local IP address in passive mode. Useful when there are multiple network cards.
+     * 获取被动模式下的本地IP地址。当有多个网卡时比较实用。
      *
-     * @return The local IP address in passive mode.
+     * @return 被动模式下的本地IP地址
      */
     public func getPassiveLocalIPAddress() {
         return this.passiveLocalHost;
     }
 
     /**
-     * If in passive mode, returns the data port of the passive host. This method only returns a valid value AFTER a data connection has been opened after a
-     * call to {@link #enterLocalPassiveMode enterLocalPassiveMode()}. This is because FTPClient sends a PASV command to the server only just before opening a
-     * data connection, and not when you call {@link #enterLocalPassiveMode enterLocalPassiveMode()}.
+     * 获取被动模式下的本地数据端口。
+     * 只有在成功调用 {@link #enterLocalPassiveMode enterLocalPassiveMode()} 并建立数据连接后，此方法才会返回有效值。
+     * FTPClient在调用 enterLocalPassiveMode() 方法时，并不会立即发送 PASV 命令以与服务器建立连接。
      *
-     * @return The data port of the passive server. If not in passive mode, undefined.
+     * @return 被动服务器的数据端口。如果不处于被动模式，则为0。
      */
     public func getPassivePort() {
         return passivePort;
     }
 
     /**
-     * Retrieve the value to be used for the data socket SO_RCVBUF option.
+     * 获取用于接受信息的数据套接字的缓冲区大小。
      *
-     * @return The current buffer size.
-     * @since 3.3
+     * @return 当前缓冲区大小
      */
     public func getReceiveDataSocketBufferSize() {
         return receiveDataSocketBufferSize;
     }
 
     /**
-     * Gets the reported host address for active mode EPRT/PORT commands; allows override of {@link #getHostAddress()}.
+     * 获取主动模式下使用EPRT/PORT命令时报告的主机地址。\n
+     * 允许覆盖 {@link #getHostAddress()} 。适用于那些位于防火墙 NAT 后的 FTP 客户端，这些客户端可能需要指定一个外部地址来确保数据传输正常。
      *
-     * Useful for FTP Client behind Firewall NAT.
-     *
-     * @return __reportActiveExternalHost if non-null, else getHostAddress();
+     * @return 如果 reportActiveExternalHost 非空，则返回 reportActiveExternalHost ，否则为 getHostAddress() 方法的值;
      */
     func getReportHostAddress() {
         if (reportActiveExternalHost.isSome()) {
@@ -1161,34 +1264,33 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Fetches the restart offset.
+     * 获取重启偏移量。
      *
-     * @return offset The offset into the remote file at which to start the next file transfer.
+     * @return 下一个文件传输的位置相对于远程文件的偏移量
      */
     public func getRestartOffset() {
         return restartOffset;
     }
 
     /**
-     * Retrieve the value to be used for the data socket SO_SNDBUF option.
+     * 获取用于发送数据的数据套接字的缓冲区大小。
      *
-     * @return The current buffer size.
+     * @return 当前缓冲区大小
      */
     public func getSendDataSocketBufferSize() {
         return sendDataSocketBufferSize;
     }
 
     /**
-     * Issue the FTP SIZE command to the server for a given pathname. This should produce the size of the file.
+     * 向服务器发送FTP SIZE命令以获取给定路径名的文件大小。此方法将返回服务器给出的文件大小信息。
      *
-     * @param pathname the file name
+     * @param pathname 文件名
      *
-     * @return The size information returned by the server; {@code null} if there was an error
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
-     * @since 3.7
+     * @return 服务器返回的大小信息，如果出错，则返回 None
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func getSize(pathname: String): ?String {
         if (FTPReply.isPositiveCompletion(size(pathname))) {
@@ -1198,13 +1300,13 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Issue the FTP STAT command to the server.
+     * 向服务器发送FTP STAT命令。此方法将返回服务器给出的状态信息。
      *
-     * @return The status information returned by the server.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @return 服务器返回的状态信息
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func getStatus(): ?String {
         if (FTPReply.isPositiveCompletion(stat())) {
@@ -1214,15 +1316,15 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Issue the FTP STAT command to the server for a given pathname. This should produce a listing of the file or directory.
+     * 向服务器发送包含给定路径名的文件或目录的FTP STAT命令。此方法将返回服务器给出的文件或目录状态信息。
      *
-     * @param pathname the file name
+     * @param pathname 文件名
      *
-     * @return The status information returned by the server.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @return 服务器返回的状态信息
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func getStatus(pathname: String): ?String {
         if (FTPReply.isPositiveCompletion(stat(pathname))) {
@@ -1232,18 +1334,14 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Fetches the system type from the server and returns the string. This value is cached for the duration of the connection after the first call to this
-     * method. In other words, only the first time that you invoke this method will it issue a SYST command to the FTP server. FTPClient will remember the value
-     * and return the cached value until a call to disconnect.
-     * <p>
-     * If the SYST command fails, and the system property {@link #FTP_SYSTEM_TYPE_DEFAULT} is defined, then this is used instead.
+     * 从服务器获取系统类型并返回对应字符串。\n
+     * 只有在第一次调用此方法时才会向 FTP 服务器发出 SYST 命令，之后 FTPClient 将记住返回的系统类型，并在断开连接之前返回缓存的值。
      *
-     * @return The system type obtained from the server. Never null.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server (and the
-     *                                      default system type property is not defined)
+     * @return 从服务器获取的系统类型。永不为空。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func getSystemType(): String {
         // if (syst() == FTPReply.NAME_SYSTEM_TYPE)
@@ -1262,14 +1360,15 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Queries the server for a supported feature. Caches the parsed response to avoid resending the command repeatedly.
+     * 查询服务器是否支持某个特性。解析后的响应会缓存起来，避免重复发送命令。
      *
-     * @param feature the name of the feature; it is converted to upper case.
-     * @return {@code true} if the feature is present, {@code false} if the feature is not present or the {@link #feat()} command failed. Check
-     *         {@link #getReplyCode()} or {@link #getReplyString()} if it is necessary to distinguish these cases.
+     * @param feature 特性的名称，在方法中字母会全被转换为大写。
      *
-     * @throws IOException on error
-     * @since 3.0
+     * @return 如果特性存在，则返回 true ；如果特性不存在或 {@link #feat()} 命令失败，则返回 false 。如果需要区分返回 false 的两种情况，请检查 {@link #getReplyCode()} 或 {@link #getReplyString()} 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func hasFeature(feature: String): Bool {
         if (!initFeatureMap()) {
@@ -1279,17 +1378,16 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Queries the server for a supported feature with particular value, for example "AUTH SSL" or "AUTH TLS". Caches the parsed response to avoid resending the
-     * command repeatedly.
+     * 查询服务器是否支持具有特定值的特性。解析后的响应会缓存起来，避免重复发送命令。
      *
-     * @param feature the name of the feature; it is converted to upper case.
-     * @param value   the value to find.
+     * @param feature 特性的名称，在方法中字母会全被转换为大写
+     * @param value   要查找的值
      *
-     * @return {@code true} if the feature is present, {@code false} if the feature is not present or the {@link #feat()} command failed. Check
-     *         {@link #getReplyCode()} or {@link #getReplyString()} if it is necessary to distinguish these cases.
+     * @return 如果特性存在，则返回 true ；如果特性不存在或 {@link #feat()} 命令失败，则返回 false 。如果需要区分返回 false 的两种情况，请检查 {@link #getReplyCode()} 或 {@link #getReplyString()} 。
      *
-     * @throws IOException on error
-     * @since 3.0
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func hasFeature(feature: String, value: String): Bool {
         if (!initFeatureMap()) {
@@ -1302,6 +1400,9 @@ public open class FTPClient <: FTP & Configurable {
         return false
     }
 
+    /**
+     * 初始化操作。
+     */
     private func initDefaults(): Unit {
         dataConnectionMode = ACTIVE_LOCAL_DATA_CONNECTION_MODE
         passiveHost = ""
@@ -1322,7 +1423,13 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /*
-     * Create the feature map if not already created.
+     * 创建关于特征的MAP集合。
+     *
+     * @return 如果创建失败，返回 false 。否则，返回 true 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     private func initFeatureMap(): Bool {
         if (featuresMap.isNone()) {
@@ -1364,24 +1471,17 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Using the default autodetect mechanism, initialize an FTPListParseEngine object containing a raw file information for the current working directory on
-     * the server This information is obtained through the LIST command. This object is then capable of being iterated to return a sequence of FTPFile objects
-     * with information filled in by the <code> FTPFileEntryParser </code> used.
-     * <p>
-     * This method differs from using the listFiles() methods in that expensive FTPFile objects are not created until needed which may be an advantage on large
-     * lists.
+     * 使用默认的自动检测机制，初始化一个包含服务器上当前工作目录的原始文件信息的 {@link FTPListParseEngine} 对象。\n
+     * 文件信息是通过 LIST 命令获得的。然后，能够从创建的 {@link FTPListParseEngine} 对象中获取 FTPFile 对象序列。
+     * 此方法与使用 {@link #listFiles()} 方法的不同之处在于 FTPFile 对象直到需要时才会被创建。
      *
-     * @return A FTPListParseEngine object that holds the raw information and is capable of providing parsed FTPFile objects, one for each file containing
-     *         information contained in the given path in the format determined by the <code> parser </code> parameter. Null will be returned if a data
-     *         connection cannot be opened. If the current working directory contains no files, an empty array will be the return.
+     * @return 一个FTPListParseEngine对象，其中包含原始信息，并能够提供解析后的FTPFile对象。
      *
-     * @throws FTPConnectionClosedException                                    If the FTP server prematurely closes the connection as a result of the client
-     *                                                                         being idle or some other reason causing the server to send FTP reply code 421.
-     *                                                                         This exception may be caught either as an IOException or independently as itself.
-     * @throws IOException                                                     If an I/O error occurs while either sending a command to the server or receiving
-     *                                                                         a reply from the server.
-     * @throws org.apache.commons.net.ftp.parser.ParserInitializationException Thrown if the autodetect mechanism cannot resolve the type of system we are
-     *                                                                         connected with.
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
+     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析连接的系统类型
+     *
      * @see FTPListParseEngine
      */
     public func initiateListParsing(): FTPListParseEngine {
@@ -1389,12 +1489,21 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * private method through which all listFiles() and initiateListParsing methods pass once a parser is determined.
+     * 使用默认的自动检测机制，初始化一个包含服务器上当前工作目录的原始文件信息的FTPListParseEngine对象。\n
+     * 文件信息是通过 LIST 命令获得的。然后，能够从创建的 {@link FTPListParseEngine} 对象中获取 FTPFile 对象序列。
+     * 此方法与使用 {@link #listFiles()} 方法的不同之处在于 FTPFile 对象直到需要时才会被创建。
+     * 应该避免使用通配符表达式（glob expressions），不同的 FTP 服务器对于通配符表达式的返回格式可能有所不同，可能会导致此方法失败。
      *
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param parser 创建 FTPListParseEngine 对象时使用的 FTPFileEntryParser ，用于解析每个服务器文件列表
+     * @param pathname 起始目录
+     *
+     * @return 一个FTPListParseEngine对象，其中包含原始信息，并能够提供解析后的 FTPFile 对象
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
+     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析连接的系统类型
+     *
      * @see FTPListParseEngine
      */
     private func initiateListParsing(parser: FTPFileEntryParser, pathname: ?String): FTPListParseEngine {
@@ -1416,42 +1525,20 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Using the default autodetect mechanism, initialize an FTPListParseEngine object containing a raw file information for the supplied directory. This
-     * information is obtained through the LIST command. This object is then capable of being iterated to return a sequence of FTPFile objects with information
-     * filled in by the <code> FTPFileEntryParser </code> used.
-     * <p>
-     * The server may or may not expand glob expressions. You should avoid using glob expressions because the return format for glob listings differs from
-     * server to server and will likely cause this method to fail.
-     * <p>
-     * This method differs from using the listFiles() methods in that expensive FTPFile objects are not created until needed which may be an advantage on large
-     * lists.
+     * 使用默认的自动检测机制，初始化一个包含服务器上当前工作目录的原始文件信息的FTPListParseEngine对象。\n
+     * 文件信息是通过 LIST 命令获得的。然后，能够从创建的 {@link FTPListParseEngine} 对象中获取 FTPFile 对象序列。
+     * 此方法与使用 {@link #listFiles()} 方法的不同之处在于 FTPFile 对象直到需要时才会被创建。
+     * 应该避免使用通配符表达式（glob expressions），不同的 FTP 服务器对于通配符表达式的返回格式可能有所不同，可能会导致此方法失败。
      *
-     * <pre>
-     * FTPClient f = FTPClient();
-     * f.connect(server);
-     * f.login(username, password);
-     * FTPListParseEngine engine = f.initiateListParsing(directory);
+     * @param pathname 起始目录
      *
-     * while (engine.hasNext()) {
-     *     FTPFile[] files = engine.getNext(25); // "page size" you want
-     *     // do whatever you want with these files, display them, etc.
-     *     // expensive FTPFile objects not created until needed.
-     * }
-     * </pre>
+     * @return 一个FTPListParseEngine对象，其中包含原始信息，并能够提供解析后的 FTPFile 对象
      *
-     * @param pathname the starting directory
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
+     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析连接的系统类型
      *
-     * @return A FTPListParseEngine object that holds the raw information and is capable of providing parsed FTPFile objects, one for each file containing
-     *         information contained in the given path in the format determined by the <code> parser </code> parameter. Null will be returned if a data
-     *         connection cannot be opened. If the current working directory contains no files, an empty array will be the return.
-     *
-     * @throws FTPConnectionClosedException                                    If the FTP server prematurely closes the connection as a result of the client
-     *                                                                         being idle or some other reason causing the server to send FTP reply code 421.
-     *                                                                         This exception may be caught either as an IOException or independently as itself.
-     * @throws IOException                                                     If an I/O error occurs while either sending a command to the server or receiving
-     *                                                                         a reply from the server.
-     * @throws org.apache.commons.net.ftp.parser.ParserInitializationException Thrown if the autodetect mechanism cannot resolve the type of system we are
-     *                                                                         connected with.
      * @see FTPListParseEngine
      */
     public func initiateListParsing(pathname: ?String): FTPListParseEngine {
@@ -1459,37 +1546,21 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Using the supplied parser key, initialize an FTPListParseEngine object containing a raw file information for the supplied directory. This information is
-     * obtained through the LIST command. This object is then capable of being iterated to return a sequence of FTPFile objects with information filled in by
-     * the <code> FTPFileEntryParser </code> used.
-     * <p>
-     * The server may or may not expand glob expressions. You should avoid using glob expressions because the return format for glob listings differs from
-     * server to server and will likely cause this method to fail.
-     * <p>
-     * This method differs from using the listFiles() methods in that expensive FTPFile objects are not created until needed which may be an advantage on large
-     * lists.
+     * 使用默认的自动检测机制，初始化一个包含服务器上当前工作目录的原始文件信息的FTPListParseEngine对象。\n
+     * 文件信息是通过 LIST 命令获得的。然后，能够从创建的 {@link FTPListParseEngine} 对象中获取 FTPFile 对象序列。
+     * 此方法与使用 {@link #listFiles()} 方法的不同之处在于 FTPFile 对象直到需要时才会被创建。
+     * 应该避免使用通配符表达式（glob expressions），不同的 FTP 服务器对于通配符表达式的返回格式可能有所不同，可能会导致此方法失败。
      *
-     * @param parserKey A string representing a designated code or fully-qualified class name of an <code> FTPFileEntryParser </code> that should be used to
-     *                  parse each server file listing. May be {@code null}, in which case the code checks first the system property {@link #FTP_SYSTEM_TYPE},
-     *                  and if that is not defined the SYST command is used to provide the value. To allow for arbitrary system types, the return from the SYST
-     *                  command is used to look up an alias for the type in the {@link #SYSTEM_TYPE_PROPERTIES} properties file if it is available.
-     * @param pathname  the starting directory
+     * @param parserKey 字符串或完全限定类名（可为 None ），用于表示创建 FTPListParseEngine 对象时使用的 FTPFileEntryParser 。在为None的情况下，代码首先检查服务器配置中属性 {@link #serverSystemKey} ，如果未定义，则使用 SYST 命令提供值。
+     * @param pathname 起始目录
      *
-     * @return A FTPListParseEngine object that holds the raw information and is capable of providing parsed FTPFile objects, one for each file containing
-     *         information contained in the given path in the format determined by the <code> parser </code> parameter. Null will be returned if a data
-     *         connection cannot be opened. If the current working directory contains no files, an empty array will be the return.
+     * @return 一个FTPListParseEngine对象，其中包含原始信息，并能够提供解析后的 FTPFile 对象
      *
-     * @throws FTPConnectionClosedException                                    If the FTP server prematurely closes the connection as a result of the client
-     *                                                                         being idle or some other reason causing the server to send FTP reply code 421.
-     *                                                                         This exception may be caught either as an IOException or independently as itself.
-     * @throws IOException                                                     If an I/O error occurs while either sending a command to the server or receiving
-     *                                                                         a reply from the server.
-     * @throws org.apache.commons.net.ftp.parser.ParserInitializationException Thrown if the parserKey parameter cannot be resolved by the selected parser
-     *                                                                         factory. In the DefaultFTPEntryParserFactory, this will happen when parserKey is
-     *                                                                         neither the fully qualified class name of a class implementing the interface
-     *                                                                         org.apache.commons.net.ftp.FTPFileEntryParser nor a string containing one of the
-     *                                                                         recognized keys mapping to such a parser or if class loader security issues
-     *                                                                         prevent its being loaded.
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
+     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析连接的系统类型
+     *
      * @see FTPListParseEngine
      */
     public func initiateListParsing(parserKey: ?String, pathname: ?String): FTPListParseEngine {
@@ -1498,21 +1569,28 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Initiate list parsing for MLSD listings in the current working directory.
+     * 初始化当前工作目录中对 MLSD 列表的解析。
      *
-     * @return the engine
-     * @throws IOException on error
+     * @return 返回 FTPListParseEngine 对象，用于处理从服务器解析文件条目列表的整个过程。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func initiateMListParsing(): FTPListParseEngine {
         return initiateMListParsing(None)
     }
 
     /**
-     * Initiate list parsing for MLSD listings.
+     * 初始化当前工作目录中对 MLSD 列表的解析。
      *
-     * @param pathname the path from where to MLSD.
-     * @return the engine.
-     * @throws IOException on error
+     * @param pathname MLSD 命令相关的目录
+     *
+     * @return 返回 FTPListParseEngine 对象，用于处理从服务器解析文件条目列表的整个过程。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func initiateMListParsing(pathname: ?String): FTPListParseEngine {
         let socket = _openDataConnection_(FTPCmd.MLSD, pathname)
@@ -1531,68 +1609,141 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Returns, whether the IP address from the server's response should be used. Until 3.9.0, this has always been the case. Beginning with 3.9.0, that IP
-     * address will be silently ignored, and replaced with the remote IP address of the control connection, unless this configuration option is given, which
-     * restores the old behavior. To enable this by default, use the system property {@link FTPClient#FTP_IP_ADDRESS_FROM_PASV_RESPONSE}.
+     * 从服务器响应中解析的 IP 地址是否被使用。
      *
-     * @return True, if the IP address from the server's response will be used (pre-3.9 compatible behavior), or false (ignore that IP address).
+     * @return 如果从 PASV 响应中解析服务器的 IP 地址，返回 true ；否则，返回 false 。
      *
-     * @see FTPClient#FTP_IP_ADDRESS_FROM_PASV_RESPONSE
-     * @see #setIpAddressFromPasvResponse(boolean)
+     * @see #ipAddressFromPasvResponse
+     * @see #setIpAddressFromPasvResponse()
      */
     public func isIpAddressFromPasvResponse(): Bool {
         return ipAddressFromPasvResponse
     }
 
     /**
-     * Return whether or not verification of the remote host participating in data connections is enabled. The default behavior is for verification to be
-     * enabled.
+     * 是否对参与数据连接的远程主机进行验证。
      *
-     * @return True if verification is enabled, false if not.
+     * @return 如果启用远程验证，返回 true ；否则，返回 false 。
      */
     public func isRemoteVerificationEnabled(): Bool {
         return remoteVerificationEnabled
     }
 
     /**
-     * Whether to attempt using EPSV with IPv4. Default (if not set) is {@code false}
+     * 是否在 IPv4 连接中尝试使用 EPSV 命令。默认值（如果未设置）为 false 。
      *
-     * @return true if EPSV shall be attempted with IPv4.
+     * @return 如果在 IPv4 连接中使用 EPSV 命令，返回 true 。否则，返回 false 。
      */
     public func isUseEPSVwithIPv4(): Bool {
         return useEPSVwithIPv4
     }
-
+    /**
+     * 使用默认的系统自动检测机制，获取当前工作目录中包含的目录列表。\n
+     * 通过 LIST 命令获取信息。返回的数组内容由使用的 FTPFileEntryParser 确定。
+     *
+     * @return 当前目录中包含的目录列表，格式由自动检测机制确定。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
+     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析我们连接的系统类型
+     *
+     * @see FTPFileEntryParserFactory
+     * @see FTPFileEntryParser
+     *
+     * @notic 本方法使用 LIST 命令通常不会返回非常精确的时间戳。对于最近的文件，响应通常只包含小时和分钟（不包括秒）。对于较旧的文件，输出可能只包含日期。如果服务器支持， MLSD 命令返回带有秒精度的时间戳，并且可能包括毫秒。请参阅 {@link #mlistDir()}
+     */
     public func listDirectories(): Array<FTPFile> {
         return listDirectories(None)
     }
 
+    /**
+     * 使用默认的系统自动检测机制，获取指定目录中包含的目录列表。\n
+     * 通过 LIST 命令获取信息。返回的数组内容由使用的 FTPFileEntryParser 确定。
+     *
+     * @param parent 起始目录
+     *
+     * @return 指定目录中包含的目录列表，格式由自动检测机制确定。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
+     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析我们连接的系统类型
+     *
+     * @see FTPFileEntryParserFactory
+     * @see FTPFileEntryParser
+     *
+     * @notic 本方法使用 LIST 命令通常不会返回非常精确的时间戳。对于最近的文件，响应通常只包含小时和分钟（不包括秒）。对于较旧的文件，输出可能只包含日期。如果服务器支持， MLSD 命令返回带有秒精度的时间戳，并且可能包括毫秒。请参阅 {@link #mlistDir()}
+     */
     public func listDirectories(parent: ?String): Array<FTPFile> {
         return listFiles(parent, FTPFileFilters.DIRECTORIES) |> map<?FTPFile, FTPFile> {f => f.getOrThrow()} |>
             collectArray
     }
 
+    /**
+     * 使用默认的系统自动检测机制，获取当前工作目录中文件信息列表。\n
+     * 通过 LIST 命令获取信息。返回的数组内容由使用的 FTPFileEntryParser 确定。
+     *
+     * @return 当前目录中包含的文件信息列表，格式由自动检测机制确定。（如果任何单独的文件列表解析失败，此数组可能包含空成员。调用者应在引用之前检查每个条目是否为空。）
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
+     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析我们连接的系统类型
+     *
+     * @see FTPFileEntryParserFactory
+     * @see FTPFileEntryParser
+     *
+     * @notic 本方法使用 LIST 命令通常不会返回非常精确的时间戳。对于最近的文件，响应通常只包含小时和分钟（不包括秒）。对于较旧的文件，输出可能只包含日期。如果服务器支持， MLSD 命令返回带有秒精度的时间戳，并且可能包括毫秒。请参阅 {@link #mlistDir()}
+     */
     public func listFiles(): Array<FTPFile> {
         return listFiles(None)
     }
 
+    /**
+     * 使用默认的系统自动检测机制，获取当前工作目录或单个文件的文件信息列表。
+     * 通过 LIST 命令获取信息。返回的数组内容由使用的 FTPFileEntryParser 确定。
+     *
+     * @param pathname 要列出的文件或目录。\n由于服务器可能不支持扩展通配符表达式，因此不建议在此处使用它们，这可能导致方法失败。另外，一些服务器将以'-'开头的路径视为选项。为避免这种解释，请使用绝对路径名或在路径名前加上'./'（类Unix风格的服务器）。 一些服务器可能支持"--"表示选项结束，在这种情况下，“-- -xyz”应该有效。
+     *
+     * @return 根据自动检测机制确定的给定路径中包含的文件信息列表
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
+     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析我们连接的系统类型
+     *
+     * @see FTPFileEntryParserFactory
+     * @see FTPFileEntryParser
+     *
+     * @notic 本方法使用 LIST 命令通常不会返回非常精确的时间戳。对于最近的文件，响应通常只包含小时和分钟（不包括秒）。对于较旧的文件，输出可能只包含日期。如果服务器支持， MLSD 命令返回带有秒精度的时间戳，并且可能包括毫秒。请参阅 {@link #mlistDir()}
+     */
     public func listFiles(pathname: ?String): Array<FTPFile> {
         return initiateListParsing(None, pathname).getFiles()
     }
 
+    /**
+     * 提供了一个过滤器的 {@link #listFiles()} 版本。
+     *
+     * @param pathname 初始路径，可以为 None
+     * @param filter   过滤器，不能为 None
+     *
+     * @return FTPFile条目数组
+     * @see listFiles()
+     */
     public func listFiles(pathname: ?String, filter: (?FTPFile) -> Bool): Array<?FTPFile> {
         return initiateListParsing(None, pathname).getFiles(filter)
     }
 
     /**
-     * Fetches the help information for a given command from the server and returns the full string.
+     * 从服务器获取给定命令的帮助信息并返回完整字符串。
      *
-     * @param command The command on which to ask for help.
-     * @return The command help string obtained from the server. null if the information could not be obtained.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param command 询问的命令
+     *
+     * @return 从服务器获取的给定命令的帮助字符串。如果无法获取信息，则返回 None 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func listHelp(command: String): ?String {
         return if (FTPReply.isPositiveCompletion(help(command))) {
@@ -1603,36 +1754,30 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Obtain a list of file names in the current working directory This information is obtained through the NLST command. If the current directory contains no
-     * files, a zero length array is returned only if the FTP server returned a positive completion code, otherwise, null is returned (the FTP server returned a
-     * 550 error No files found.). If the directory is not empty, an array of file names in the directory is returned.
+     * 通过 NLST 命令获取当前工作目录中的文件名列表。如果目录不为空，则返回目录中的文件名数组。若目录为空，仅当 FTP 服务器返回正面完成代码时才返回零长度数组，否则返回 None（ 如：FTP 服务器返回 550 错误时表示未找到文件）。
      *
-     * @return The list of file names contained in the current working directory. null if the list could not be obtained. If there are no file names in the
-     *         directory, a zero-length array is returned.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @return 当前工作目录中包含的文件名列表。如果无法获取列表，则返回 None 。如果目录中没有文件，则返回零长度数组。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接。
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func listNames(): ?Array<String> {
         return listNames(None)
     }
 
     /**
-     * Obtain a list of file names in a directory (or just the name of a given file, which is not particularly useful). This information is obtained through the
-     * NLST command. If the given pathname is a directory and contains no files, a zero length array is returned only if the FTP server returned a positive
-     * completion code, otherwise null is returned (the FTP server returned a 550 error No files found.). If the directory is not empty, an array of file names
-     * in the directory is returned. If the pathname corresponds to a file, only that file will be listed. The server may or may not expand glob expressions.
+     * 通过 NLST 命令获取当前工作目录中的文件名列表。如果目录不为空，则返回目录中的文件名数组。若目录为空，仅当 FTP 服务器返回正面完成代码时才返回零长度数组，否则返回 None（ 如：FTP 服务器返回 550 错误时表示未找到文件）。
      *
-     * @param pathname The file or directory to list. Warning: the server may treat a leading '-' as an option introducer. If so, try using an absolute path, or
-     *                 prefix the path with ./ (unix style servers). Some servers may support "--" as meaning end of options, in which case "-- -xyz" should
-     *                 work.
-     * @return The list of file names contained in the given path. null if the list could not be obtained. If there are no file names in the directory, a
-     *         zero-length array is returned.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param pathname 要被列出的文件或目录。
+     *
+     * @return 当前工作目录中包含的文件名列表。如果无法获取列表，则返回 None 。如果目录中没有文件，则返回零长度数组。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接。
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
+     *
+     * @notic 如果您的文件或目录名以减号 '-' 开头，服务器可能会将其误解为命令行选项的一部分，而不是路径名的一部分。此时，请尝试使用绝对路径，或在路径前加上./（ Unix 风格的服务器）。某些服务器可能支持 "--" 作为选项结束，在这种情况下可以使用 "-- -xyz" ，会被解释为结束选项并接受 "-xyz" 作为路径或参数的一部分。
      */
     public func listNames(pathname: ?String): ?Array<String> {
         let results = ArrayList<String>()
@@ -1658,15 +1803,16 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Login to the FTP server using the provided user and password.
+     * 使用提供的用户名和密码登录FTP服务器。
      *
-     * @param user The user name to login under.
-     * @param password The password to use.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param user 要登录的用户名
+     * @param password 要使用的密码
+     *
+     * @return 如果操作成功，返回 true；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func login(User: String, password: String): Bool {
         user(User)
@@ -1685,17 +1831,17 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Login to the FTP server using the provided username, password, and account. If no account is required by the server, only the username and password, the
-     * account information is not used.
+     * 使用提供的用户名、密码和帐户登录 FTP 服务器。如果服务器不需要帐户信息，则只使用用户名和密码，不使用帐户信息。
      *
-     * @param user The user name to login under.
-     * @param password The password to use.
-     * @param account  The account to use.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param user 要登录的用户名
+     * @param password 要使用的密码
+     * @param account 要使用的帐户
+     *
+     * @return 如果操作成功，则返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func login(User: String, password: String, account: String): Bool {
         user(User)
@@ -1722,42 +1868,45 @@ public open class FTPClient <: FTP & Configurable {
 
         return FTPReply.isPositiveCompletion(acct(account))
     }
+
     /**
-     * Logout of the FTP server by sending the QUIT command.
+     * 向服务器发送 QUIT 命令，实现登出 FTP 服务器。
      *
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func logout(): Bool {
         return FTPReply.isPositiveCompletion(quit())
     }
 
     /**
-     * Creates a new subdirectory on the FTP server in the current directory (if a relative pathname is given) or where specified (if an absolute pathname is
-     * given).
+     * 在当前目录（如果给定的是相对路径名）或指定位置（如果给定的是绝对路径名）上创建一个新的子目录。
      *
-     * @param pathname The pathname of the directory to create.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param pathname 要创建的目录的路径名
+     *
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func makeDirectory(pathname: String): Bool {
         return FTPReply.isPositiveCompletion(mkd(pathname))
     }
 
     /**
-     * Issue the FTP MDTM command (not supported by all servers) to retrieve the last modification time of a file. The modification string should be in the ISO
-     * 3077 form "yyyyMMDDhhmmss(.xxx)?". The timestamp represented should also be in GMT, but not all FTP servers honor this.
+     * 使用 FTP MDTM 命令（并非所有服务器都支持）获取文件的最后修改时间。
      *
-     * @param pathname The file path to query.
-     * @return A Calendar representing the last file modification time, may be {@code null}. The Calendar timestamp will be null if a parse error occurs.
-     * @throws IOException if an I/O error occurs.
-     * @since 3.8.0
+     * @param pathname 要查询的文件路径
+     *
+     * @return 表示最后文件修改时间的 DateTime 对象，可能为 None 。如果发生解析错误，返回对象为 None 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func mdtmDateTime(pathname: String): ?DateTime {
         let modificationTime: ?String = getModificationTime(pathname)
@@ -1768,13 +1917,15 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Issue the FTP MDTM command (not supported by all servers) to retrieve the last modification time of a file. The modification string should be in the ISO
-     * 3077 form "yyyyMMDDhhmmss(.xxx)?". The timestamp represented should also be in GMT, but not all FTP servers honor this.
+     * 使用 FTP MDTM 命令（并非所有服务器都支持）获取文件的最后修改时间。
      *
-     * @param pathname The file path to query.
-     * @return A FTPFile representing the last file modification time, may be {@code null}. The FTPFile timestamp will be null if a parse error occurs.
-     * @throws IOException if an I/O error occurs.
-     * @since 3.4
+     * @param pathname 要查询的文件路径。
+     *
+     * @return 表示最后文件修改时间的 FTPFile 对象，可能为 None 。如果发生解析错误， FTPFile 的时间戳将为 None 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func mdtmFile(pathname: String): ?FTPFile {
         let modificationTime: ?String = getModificationTime(pathname);
@@ -1788,7 +1939,7 @@ public open class FTPClient <: FTP & Configurable {
         return None
     }
 
-    /**
+    /*
      * Issue the FTP MDTM command (not supported by all servers) to retrieve the last modification time of a file. The modification string should be in the ISO
      * 3077 form "yyyyMMDDhhmmss(.xxx)?". The timestamp represented should also be in GMT, but not all FTP servers honor this.
      *
@@ -1806,11 +1957,11 @@ public open class FTPClient <: FTP & Configurable {
     // }
 
     /**
-     * Merge two copystream listeners, either or both of which may be null.
+     * 将本类使用的监听器与 store/retrieve 方法使用的监听器合并，其中一个或全部都可以为 None 。
      *
-     * @param local the listener used by this class, may be null
-     * @return a merged listener or a single listener or null
-     * @since 3.0
+     * @param local 本类使用的监听器，可以为 None
+     *
+     * @return 合并后的监听器，合并前的监听器之一或 None
      */
     private func mergeListeners(local: ?CopyStreamListener): ?CopyStreamListener {
         if (local.isNone()) {
@@ -1827,48 +1978,59 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Generate a directory listing for the current directory using the MLSD command.
+     * 发出 MLSD 命令，生成当前目录的目录列表。
      *
-     * @return the array of file entries
-     * @throws IOException on error
-     * @since 3.0
+     * @return 文件条目数组
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func mlistDir(): Array<FTPFile> {
         return mlistDir(None)
     }
 
     /**
-     * Generate a directory listing using the MLSD command.
+     * 发出 MLSD 命令，生成指定目录的目录列表。
      *
-     * @param pathname the directory name, may be {@code null}
-     * @return the array of file entries
-     * @throws IOException on error
-     * @since 3.0
+     * @param pathname 目录名称，可以为 None
+     *
+     * @return 文件条目数组
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func mlistDir(pathname: ?String): Array<FTPFile> {
         return initiateMListParsing(pathname).getFiles()
     }
 
     /**
-     * Generate a directory listing using the MLSD command.
+     * 发出 MLSD 命令，生成指定目录的目录列表，并使用过滤器过滤。
      *
-     * @param pathname the directory name, may be {@code null}
-     * @param filter   the filter to apply to the responses
-     * @return the array of file entries
-     * @throws IOException on error
-     * @since 3.0
+     * @param pathname 目录名称，可以为 None
+     * @param filter   使用的过滤器
+     *
+     * @return 文件条目数组
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func mlistDir(pathname: ?String, filter: (?FTPFile) -> Bool): Array<FTPFile> {
         return initiateMListParsing(pathname).getFiles(filter) |> map {f: ?FTPFile => f.getOrThrow()} |> collectArray
     }
 
     /**
-     * Gets file details using the MLST command
+     * 发出MLST命令，获取文件详细信息。
      *
-     * @param pathname the file or directory to list, may be {@code null}
-     * @return the file details, may be {@code null}
-     * @throws IOException on error
-     * @since 3.0
+     * @param pathname 要列出的文件或目录，可以为 None
+     *
+     * @return 文件详细信息，可以为 None
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func mlistFile(pathname: String): ?FTPFile {
         let success: Bool = FTPReply.isPositiveCompletion(sendCommand(FTPCmd.MLST, pathname))
@@ -1893,13 +2055,13 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Returns the pathname of the current working directory.
+     * 返回当前工作目录的路径名。
      *
-     * @return The pathname of the current working directory. If it cannot be obtained, returns null.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @return 当前工作目录的路径名。如果无法获取，则返回 None 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func printWorkingDirectory(): ?String {
         if (pwd() != FTPReply.PATHNAME_CREATED) {
@@ -1910,14 +2072,13 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Reinitialize the FTP session. Not all FTP servers support this command, which issues the FTP REIN command.
+     * 发出 FTP REIN 命令，重新初始化 FTP 会话。并非所有 FTP 服务器都支持此命令。
      *
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
-     * @since 3.4 (made public)
+     * @return 如果操作成功，则返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func reinitialize(): Bool {
         rein()
@@ -1933,17 +2094,19 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     // For server to server transfers
+
     /**
-     * Initiate a server to server file transfer. This method tells the server to which the client is connected to append to a given file on the other server.
-     * The other server must have had a <code> remoteRetrieve </code> issued to it by another FTPClient.
+     * 启动一个服务器到服务器的文件传输。\n
+     * 此方法告知客户端所连接的服务器一个文件名，该文件名位于另一台服务器上，将在它上面进行追加文件。
+     * 另一台服务器必须已经通过另一个 FTPClient 发出了 {@link #remoteRetrieve()} 命令。
      *
-     * @param fileName The name of the file to be appended to, or if the file does not exist, the name to call the file being stored.
+     * @param fileName 要追加到的文件的名称，如果文件不存在，则为要存储的文件的名称。
      *
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func remoteAppend(fileName: String): Bool {
         if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode ==
@@ -1954,14 +2117,16 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Initiate a server to server file transfer. This method tells the server to which the client is connected to retrieve a given file from the other server.
+     * 启动一个服务器到服务器的文件传输。\n
+     * 此方法告知客户端所连接的服务器一个文件名，该文件名位于另一台服务器上，利用这个文件名进行检索。
      *
-     * @param fileName The name of the file to retrieve.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param fileName 要检索的文件的名称
+     *
+     * @return 如果操作成功，则返回 true ;否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func remoteRetrieve(fileName: String): Bool {
         if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode ==
@@ -1972,15 +2137,17 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Initiate a server to server file transfer. This method tells the server to which the client is connected to store a file on the other server using the
-     * given file name. The other server must have had a <code> remoteRetrieve </code> issued to it by another FTPClient.
+     * 启动一个服务器到服务器的文件传输。\n
+     * 此方法告知客户端所连接的服务器一个文件名，在另一台服务器上将使用给定的文件名存储文件。
+     * 另一个服务器必须已经通过另一个 FTPClient 发出了 {@link #remoteRetrieve()} 命令。
      *
-     * @param fileName The name to call the file that is to be stored.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param fileName 将要存储的文件的名称
+     *
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func remoteStore(fileName: String): Bool {
         if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode ==
@@ -1991,15 +2158,15 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Initiate a server to server file transfer. This method tells the server to which the client is connected to store a file on the other server using a
-     * unique file name. The other server must have had a <code> remoteRetrieve </code> issued to it by another FTPClient. Many FTP servers require that a base
-     * file name be given from which the unique file name can be derived. For those servers use the other version of <code> remoteStoreUnique</code>
+     * 启动一个服务器到服务器的文件传输。\n
+     * 此方法使得客户端所连接的服务器用一个唯一文件名在另一台服务器上存储文件。
+     * 另一个服务器必须已经通过另一个 FTPClient 发出了 {@link #remoteRetrieve()} 命令。
      *
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func remoteStoreUnique(): Bool {
         if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode ==
@@ -2010,15 +2177,17 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Initiate a server to server file transfer. This method tells the server to which the client is connected to store a file on the other server using a
-     * unique file name based on the given file name. The other server must have had a <code> remoteRetrieve </code> issued to it by another FTPClient.
+     * 启动一个服务器到服务器的文件传输。\n
+     * 此方法使得客户端所连接的服务器用一个唯一文件名在另一台服务器上存储文件。该唯一文件名由给定文件名派生出来。
+     * 另一个服务器必须已经通过另一个 FTPClient 发出了 {@link #remoteRetrieve()} 命令。
      *
-     * @param fileName The name on which to base the file name of the file that is to be stored.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param fileName 用于派生要存储的文件的文件名的基本名称
+     *
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func remoteStoreUnique(fileName: String): Bool {
         if (dataConnectionMode == ACTIVE_REMOTE_DATA_CONNECTION_MODE || dataConnectionMode ==
@@ -2029,29 +2198,31 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Removes a directory on the FTP server (if empty).
+     * 删除 FTP 服务器上的目录（如果为空）。
      *
-     * @param pathname The pathname of the directory to remove.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param pathname 要删除的目录的路径名
+     *
+     * @return 如果操作成功，则返回 true ；否则，返回false。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func removeDirectory(pathname: String): Bool {
         return FTPReply.isPositiveCompletion(rmd(pathname))
     }
 
     /**
-     * Renames a remote file.
+     * 重命名远程文件。
      *
-     * @param from The name of the remote file to rename.
-     * @param to   The new name of the remote file.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param from 要重命名的远程文件的名称
+     * @param to   远程文件的新名称
+     *
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func rename(From: String, To: String): Bool {
         if (!FTPReply.isPositiveIntermediate(rnfr(From))) {
@@ -2062,17 +2233,16 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Restart a <code>STREAM_TRANSFER_MODE</code> file transfer starting from the given offset. This will only work on FTP servers supporting the REST comand
-     * for the stream transfer mode. However, most FTP servers support this. Any subsequent file transfer will start reading or writing the remote file from the
-     * indicated offset.
+     * 以给定的偏移量开始重新启动 STREAM_TRANSFER_MODE 文件传输。仅适用于支持 REST 命令的 FTP 服务器的流传输模式。\n
+     * 大多数 FTP 服务器都支持这个功能，任何后续的文件传输将从指示的偏移量开始读取或写入远程文件。
      *
-     * @param offset The offset into the remote file at which to start the next file transfer.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
-     * @since 3.1 (changed from private to protected)
+     * @param offset 开始下一个文件传输的远程文件中的偏移量
+     *
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     protected func restart(offset: Int64): Bool {
         restartOffset = 0
@@ -2080,93 +2250,83 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Retrieves a named file from the server and writes it to the given OutputStream. This method does NOT close the given OutputStream. If the current file
-     * type is ASCII, line separators in the file are converted to the local representation.
-     * <p>
-     * Note: if you have used {@link #setRestartOffset(long)}, the file data will start from the selected offset.
+     * 从服务器检索指定文件并将其写入给定的 OutputStream 。\n
+     * 此方法不会关闭给定的 OutputStream 。如果当前文件类型为 ASCII ，文件中的行分隔符将转换为本地表示。
+     * 另外，如果使用了 {@link #setRestartOffset()} ，文件数据将从选定的偏移量开始。
      *
-     * @param remote The name of the remote file.
-     * @param local  The local OutputStream to which to write the file.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException                  If the FTP server prematurely closes the connection as a result of the client being idle or some
-     *                                                       other reason causing the server to send FTP reply code 421. This exception may be caught either as
-     *                                                       an IOException or independently as itself.
-     * @throws org.apache.commons.net.io.CopyStreamException If an I/O error occurs while actually transferring the file. The CopyStreamException allows you to
-     *                                                       determine the number of bytes transferred and the IOException causing the error. This exception may
-     *                                                       be caught either as an IOException or independently as itself.
-     * @throws IOException                                   If an I/O error occurs while either sending a command to the server or receiving a reply from the
-     *                                                       server.
+     * @param remote 远程文件的名称
+     * @param local  要将文件写入的本地 OutputStream
+     *
+     * @return 如果操作成功，返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func retrieveFile(remote: String, local: OutputStream): Bool {
         return _retrieveFile(FTPCmd.RETR, remote, local)
     }
 
     /**
-     * Returns an InputStream from which a named file from the server can be read. If the current file type is ASCII, the returned InputStream will convert line
-     * separators in the file to the local representation. You must close the InputStream when you finish reading from it. The InputStream itself will take care
-     * of closing the parent data connection socket upon being closed.
-     * <p>
-     * <b>To finalize the file transfer you must call {@link #completePendingCommand completePendingCommand } and check its return value to verify success.</b>
-     * If this is not done, subsequent commands may behave unexpectedly.
-     * <p>
-     * Note: if you have used {@link #setRestartOffset(long)}, the file data will start from the selected offset.
+     * 返回一个 InputStream ，从中可以从服务器读取文件。\n
+     * 如果当前文件类型为 ASCII ，返回的 InputStream 将把文件中的行分隔符转换为本地表示。完成文件传输后，您必须关闭 InputStream 。当关闭 InputStream 时，它将自动关闭父数据连接套接字。\n
+     * 完成文件传输后，您必须调用 {@link #completePendingCommand() completePendingCommand } 并检查其返回值以验证成功。如果不这样做，后续命令可能表现异常。\n
+     * 如果您使用了 {@link #setRestartOffset()} ，文件数据将从选定的偏移量开始。
      *
-     * @param remote The name of the remote file.
-     * @return An InputStream from which the remote file can be read. If the data connection cannot be opened (e.g., the file does not exist), null is returned
-     *         (in which case you may check the reply code to determine the exact reason for failure).
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param remote 远程文件的名称
+     *
+     * @return 可以从中读取远程文件的InputStream。如果无法打开数据连接（例如，文件不存在），则返回None（在这种情况下，您可以检查回复代码以确定失败的确切原因）。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func retrieveFileStream(remote: String): ?InputStream {
         return _retrieveFileStream(FTPCmd.RETR, remote)
     }
 
     /**
-     * Sends a NOOP command to the FTP server. This is useful for preventing server timeouts.
+     * 向FTP服务器发送一个 NOOP 命令。这有助于防止服务器超时。
      *
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @return  如果操作成功，则返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func sendNoOp(): Bool {
         return FTPReply.isPositiveCompletion(noop())
     }
 
     /**
-     * Send a site specific command.
+     * 发送特定的 SITE 命令。
      *
-     * @param arguments The site specific command and arguments.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param arguments 站点参数
+     *
+     * @return 如果操作成功，则返回 true ；否则，返回false。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func sendSiteCommand(arguments: String): Bool {
         return FTPReply.isPositiveCompletion(site(arguments))
     }
 
     /**
-     * Sets the external IP address in active mode. Useful when there are multiple network cards.
+     * 设置主动模式下外部 IP 地址。
      *
-     * @param ipAddress The external IP address of this machine.
-     * @throws UnknownHostException if the ipAddress cannot be resolved
-     * @since 2.2
+     * @param ipAddress 此机器的外部IP地址
      */
     public func setActiveExternalIPAddress(ipAddress: String): Unit {
         this.activeExternalHost = ipAddress
     }
 
     /**
-     * Sets the client side port range in active mode.
+     * 设置主动模式下客户端端口范围。
      *
-     * @param minPort The lowest available port (inclusive).
-     * @param maxPort The highest available port (inclusive).
-     * @since 2.2
+     * @param minPort 最低可用端口（包含）
+     * @param maxPort 最高可用端口（包含）
      */
     public func setActivePortRange(minPort: UInt16, maxPort: UInt16): Unit {
         this.activeMinPort = minPort
@@ -2174,37 +2334,36 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Enables or disables automatic server encoding detection (only UTF-8 supported).
-     * <p>
-     * Does not affect existing connections; must be invoked before a connection is established.
+     * 启用或禁用自动服务器编码检测（仅支持UTF-8）。\n
+     * 不会影响现有连接，必须在建立连接之前调用。
      *
-     * @param autodetect If true, automatic server encoding detection will be enabled.
+     * @param autodetect 如果为 true ，则启用自动服务器编码检测。
      */
     public func setAutodetectUTF8(autodetect: Bool): Unit {
         autodetectEncoding = autodetect
     }
 
     /**
-     * Sets the internal buffer size for buffered data streams.
+     * 设置缓冲数据流的内部缓冲区大小。
      *
-     * @param bufSize The size of the buffer. Use a non-positive value to use the default.
+     * @param bufSize 缓冲区的大小。使用非正值以使用默认值。
      */
     public func setBufferSize(bufSize: Int64): Unit {
         bufferSize = bufSize
     }
 
     /**
-     * Sets the duration to wait for control keep-alive message replies.
+     * 设置用于等待保持活动消息回复的时间。
      *
-     * @param timeout duration to wait (defaults to 1,000). Zero (or less) disables.
-     * @since 3.0
-     * @see #setControlKeepAliveTimeout(Duration)
+     * @param timeout 等待的时间（默认为1秒）。禁用使用零（或更少）。
+     *
+     * @see #setControlKeepAliveTimeout()
      */
     public func setControlKeepAliveReplyTimeout(timeout: Duration): Unit {
         controlKeepAliveReplyTimeout = timeout
     }
 
-    /**
+    /*
      * Sets the duration to wait for control keep-alive message replies.
      *
      * @deprecated Use {@link #setControlKeepAliveReplyTimeout(Duration)}.
@@ -2218,20 +2377,17 @@ public open class FTPClient <: FTP & Configurable {
      */
 
     /**
-     * Sets the duration to wait between sending control connection keepalive messages when processing file upload or download.
-     * <p>
-     * See the class Javadoc section "Control channel keep-alive feature"
-     * </p>
+     * 设置在发送下一个控制保持活动消息之前需要等待的时间。
      *
-     * @param controlIdle the duration to wait between keepalive messages. Zero (or less) disables.
-     * @since 3.9.0
-     * @see #setControlKeepAliveReplyTimeout(Duration)
+     * @param controlIdle 在发送下一个控制保持活动消息之前需要等待的时间。禁用使用零（或更少）。
+     *
+     * @see #setControlKeepAliveReplyTimeout()
      */
     public func setControlKeepAliveTimeout(controlIdle: Duration): Unit {
         controlKeepAliveTimeout = controlIdle
     }
 
-    /**
+    /*
      * Sets the duration to wait between sending control connection keepalive messages when processing file upload or download.
      * <p>
      * See the class Javadoc section "Control channel keep-alive feature"
@@ -2248,29 +2404,26 @@ public open class FTPClient <: FTP & Configurable {
      */
 
     /**
-     * Sets the listener to be used when performing store/retrieve operations. The default value (if not set) is {@code null}.
+     * 设置 store/retrieve 方法使用的监听器。默认值（如果未设置）为 None。
      *
-     * @param listener to be used, may be {@code null} to disable
-     * @since 3.0
+     * @param listener 要使用的监听器
      */
     public func setCopyStreamListener(listener: CopyStreamListener): Unit {
         copyStreamListener = listener
     }
 
     /**
-     * Sets the timeout to use when reading from the data connection. This timeout will be set immediately after opening the data connection, provided that the
-     * value is &ge; 0.
-     * <p>
-     * <b>Note:</b> the timeout will also be applied when calling accept() whilst establishing an active local data connection.
+     * 设置从数据连接中读取数据的超时时间。在打开数据连接后立即设置此超时时间，值必须大于等于0。
      *
-     * @param timeout The default timeout that is used when opening a data connection socket. The value 0 (or null) means an infinite timeout.
-     * @since 3.9.0
+     * @param timeout 在打开数据连接套接字时使用的默认超时时间。值为0（或None）表示无限超时。
+     *
+     * @notic 在建立一个活跃的本地数据连接时调用 accept() 时，超时时间也会被应用。
      */
     public func setDataTimeout(timeout: ?Duration): Unit {
         dataTimeout = timeout
     }
 
-    /**
+    /*
      * Sets the timeout in milliseconds to use when reading from the data connection. This timeout will be set immediately after opening the data connection,
      * provided that the value is &ge; 0.
      * <p>
@@ -2286,14 +2439,15 @@ public open class FTPClient <: FTP & Configurable {
      */
 
     /**
-     * Sets the file structure. The default structure is <code> FTP.FILE_STRUCTURE </code> if this method is never called or if a connect method is called.
+     * 设置文件结构。如果从未调用此方法或调用过连接方法，则默认结构为 {@link FTP#FILE_STRUCTURE} 。
      *
-     * @param structure The structure of the file (one of the FTP class <code>_STRUCTURE</code> constants).
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param structure 文件的结构（  FTP 类 _STRUCTURE 常量之一）。
+     *
+     * @return 如果操作成功，则返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func setFileStructure(structure: Int64): Bool {
         if (FTPReply.isPositiveCompletion(stru(structure))) {
@@ -2304,15 +2458,15 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Sets the transfer mode. The default transfer mode <code> FTP.STREAM_TRANSFER_MODE </code> if this method is never called or if a connect method is
-     * called.
+     * 设置传输模式。如果从未调用此方法或调用过连接方法，则默认传输模式为 {@link FTP#STREAM_TRANSFER_MODE} 。
      *
-     * @param mode The new transfer mode to use (one of the FTP class <code>_TRANSFER_MODE</code> constants).
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param mode 要使用的新传输模式（ FTP 类 _TRANSFER_MODE 常量之一）。
+     *
+     * @return 如果操作成功，则返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func setFileTransferMode(_mode: Int64): Bool {
         if (FTPReply.isPositiveCompletion(mode(_mode))) {
@@ -2323,20 +2477,19 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Sets the file type to be transferred. This should be one of <code> FTP.ASCII_FILE_TYPE </code>, <code> FTP.BINARY_FILE_TYPE</code>, etc. The file type
-     * only needs to be set when you want to change the type. After changing it, the new type stays in effect until you change it again. The default file type
-     * is <code> FTP.ASCII_FILE_TYPE </code> if this method is never called. <br>
-     * The server default is supposed to be ASCII (see RFC 959), however many ftp servers default to BINARY. <b>To ensure correct operation with all servers,
-     * always specify the appropriate file type after connecting to the server.</b> <br>
-     * <p>
-     * <b>N.B.</b> currently calling any connect method will reset the type to FTP.ASCII_FILE_TYPE.
+     * 设置传输的文件类型。应为 FTP 类 _FILE_TYPE 常量之一。\n
+     * 只有在想要更改类型时才需要设置文件类型。更改后，新类型会一直生效，直到再次更改。如果从未调用此方法，则默认文件类型为 FTP.ASCII_FILE_TYPE 。
+     * 服务器默认值应该是 ASCII（参见 RFC 959），但是许多 FTP 服务器默认为 BINARY 。为确保与所有服务器的正确操作，请在连接到服务器后指定适当的文件类型。
      *
-     * @param fileType The <code> _FILE_TYPE </code> constant indicating the type of file.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param fileType 表示文件类型的 _FILE_TYPE 常量
+     *
+     * @return 如果操作成功，则为 true；否则为 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
+     *
+     * @notic 调用任何连接方法都会将类型重置为 FTP.ASCII_FILE_TYPE 类型。
      */
     public func setFileType(fileType: Int64): Bool {
         if (FTPReply.isPositiveCompletion(`type`(fileType))) {
@@ -2348,24 +2501,23 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Sets the file type to be transferred and the format. The type should be one of <code> FTP.ASCII_FILE_TYPE </code>, <code> FTP.BINARY_FILE_TYPE </code>,
-     * etc. The file type only needs to be set when you want to change the type. After changing it, the new type stays in effect until you change it again. The
-     * default file type is <code> FTP.ASCII_FILE_TYPE </code> if this method is never called. <br>
-     * The server default is supposed to be ASCII (see RFC 959), however many ftp servers default to BINARY. <b>To ensure correct operation with all servers,
-     * always specify the appropriate file type after connecting to the server.</b> <br>
-     * The format should be one of the FTP class <code> TEXT_FORMAT </code> constants, or if the type is <code> FTP.LOCAL_FILE_TYPE </code>, the format should
-     * be the byte size for that type. The default format is <code> FTP.NON_PRINT_TEXT_FORMAT </code> if this method is never called.
-     * <p>
-     * <b>N.B.</b> currently calling any connect method will reset the type to FTP.ASCII_FILE_TYPE and the formatOrByteSize to FTP.NON_PRINT_TEXT_FORMAT.
+     * 设置传输的文件类型和格式。\n
+     * 文件类型应为 FTP 类 _FILE_TYPE常量之一。
+     * 只有在想要更改类型时才需要设置文件类型。更改后，新类型会一直生效，直到再次更改。如果从未调用此方法，则默认文件类型为 FTP.ASCII_FILE_TYPE 。
+     * 服务器默认值应该是 ASCII（参见 RFC 959），但是许多 FTP 服务器默认为 BINARY 。为确保与所有服务器的正确操作，请在连接到服务器后指定适当的文件类型。\n
+     * 格式应该是 FTP 类的 _TEXT_FORMAT 常量之一，或者如果文件类型是 FTP.LOCAL_FILE_TYPE ，则格式应该是该类型的字节大小。
+     * 如果从未调用此方法，则默认格式为 FTP.NON_PRINT_TEXT_FORMAT 。
      *
-     * @param fileType         The <code> _FILE_TYPE </code> constant indicating the type of file.
-     * @param formatOrByteSize The format of the file (one of the <code>_FORMAT</code> constants). In the case of <code>LOCAL_FILE_TYPE</code>, the byte size.
+     * @param fileType         表示文件类型的 _FILE_TYPE 常量
+     * @param formatOrByteSize 文件的格式（ _TEXT_FORMAT 常量之一）。对于 LOCAL_FILE_TYPE，为是字节大小。
      *
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @return 如果操作成功，则返回 true；否则，返回 false。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
+     *
+     * @notice  当前调用任何连接方法都会将文件类型重置为 FTP.ASCII_FILE_TYPE 并将文件格式重置为 FTP.NON_PRINT_TEXT_FORMAT 。
      */
     public func setFileType(fileType: Int64, formatOrByteSize: Int64): Bool {
         if (FTPReply.isPositiveCompletion(`type`(fileType, formatOrByteSize))) {
@@ -2377,82 +2529,71 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Sets whether the IP address from the server's response should be used. Until 3.9.0, this has always been the case. Beginning with 3.9.0, that IP address
-     * will be silently ignored, and replaced with the remote IP address of the control connection, unless this configuration option is given, which restores
-     * the old behavior. To enable this by default, use the system property {@link FTPClient#FTP_IP_ADDRESS_FROM_PASV_RESPONSE}.
+     * 设置是否从 PASV 响应中解析服务器的 IP 地址。
      *
-     * @param usingIpAddressFromPasvResponse True, if the IP address from the server's response should be used (pre-3.9.0 compatible behavior), or false (ignore
-     *                                       that IP address).
-     * @see FTPClient#FTP_IP_ADDRESS_FROM_PASV_RESPONSE
-     * @see #isIpAddressFromPasvResponse
-     * @since 3.9.0
+     * @param usingIpAddressFromPasvResponse 如果为true，则使用服务器响应中的 IP 地址，如果为 false ，则忽略该 IP 地址。
      */
     public func setIpAddressFromPasvResponse(usingIpAddressFromPasvResponse: Bool): Unit {
         this.ipAddressFromPasvResponse = usingIpAddressFromPasvResponse
     }
 
     /**
-     * You can set this to true if you would like to get hidden files when {@link #listFiles} too. A <code>LIST -a</code> will be issued to the ftp server. It
-     * depends on your ftp server if you need to call this method, also don't expect to get rid of hidden files if you call this method with "false".
+     * 在使用{@link #listFiles()}时是否获取隐藏文件。
      *
-     * @param listHiddenFiles true if hidden files should be listed
-     * @since 2.0
+     * @param listHiddenFiles 如果为true，则列出隐藏文件。否则，不获取隐藏文件。
      */
     public func setListHiddenFiles(listHiddenFiles: Bool): Unit {
         this.listHiddenFiles = listHiddenFiles
     }
 
     /**
-     * Issue the FTP MFMT command (not supported by all servers) which sets the last modified time of a file.
+     * 发出 FTP MFMT 命令（并非所有服务器都支持）以设置文件的最后修改时间。\n
+     * FTP服务器通过其对 FEAT 命令的响应来指示是否支持此功能，该响应可以通过 {@link #features()} 获取。更多信息参阅（http://tools.ietf.org/html/draft-somers-ftp-mfxx-04）
      *
-     * The timestamp should be in the form <code>yyyyMMDDhhmmss</code>. It should also be in GMT, but not all servers honor this.
+     * @param pathname 需要更改最后修改时间的文件路径
+     * @param timeval 要设置的时间戳，格式为 yyyyMMDDhhmmss
      *
-     * An FTP server would indicate its support of this feature by including "MFMT" in its response to the FEAT command, which may be retrieved by
-     * FTPClient.features()
+     * @return 如果成功设置，则返回 true ；否则，返回 false 。
      *
-     * @param pathname The file path for which last modified time is to be changed.
-     * @param timeval  The timestamp to set to, in <code>yyyyMMDDhhmmss</code> format.
-     * @return true if successfully set, false if not
-     * @throws IOException if an I/O error occurs.
-     * @since 2.2
-     * @see <a href="http://tools.ietf.org/html/draft-somers-ftp-mfxx-04">http://tools.ietf.org/html/draft-somers-ftp-mfxx-04</a>
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func setModificationTime(pathname: String, timeval: String): Bool {
         return FTPReply.isPositiveCompletion(mfmt(pathname, timeval))
     }
 
     /**
-     * set the factory used for parser creation to the supplied factory object.
+     * 设置创建 FTPFileEntryParsers 的工厂对象。
      *
-     * @param parserFactory factory object used to create FTPFileEntryParsers
+     * @param parserFactory 用于创建 FTPFileEntryParsers 的工厂对象
      *
-     * @see org.apache.commons.net.ftp.parser.FTPFileEntryParserFactory
-     * @see org.apache.commons.net.ftp.parser.DefaultFTPFileEntryParserFactory
+     * @see hnu.commons.net.ftp.FTPFileEntryParserFactory
+     * @see hnu.commons.net.ftp.DefaultFTPFileEntryParserFactory
      */
     public func setParserFactory(parserFactory: FTPFileEntryParserFactory): Unit {
         this.parserFactory = parserFactory
     }
 
     /**
-     * Sets the local IP address to use in passive mode. Useful when there are multiple network cards.
+     * 设置被动模式下使用的本地 IP 地址。
      *
-     * @param inetAddress The local IP address of this machine.
+     * @param inetAddress 本机使用的数据套接字地址
      */
     public func setPassiveLocalIPAddress(inetAddress: SocketAddress): Unit {
         this.passiveLocalHost = inetAddress.hostAddress
     }
 
     /**
-     * Sets the local IP address to use in passive mode. Useful when there are multiple network cards.
+     * 设置被动模式下使用的本地 IP 地址。
      *
-     * @param ipAddress The local IP address of this machine.
-     * @throws UnknownHostException if the ipAddress cannot be resolved
+     * @param inetAddress 本机使用的本地 IP 地址
      */
     public func setPassiveLocalIPAddress(ipAddress: String): Unit {
         this.passiveLocalHost = ipAddress
     }
 
-    /**
+    /*
      * Enables or disables passive mode NAT workaround. If enabled, a site-local PASV mode reply address will be replaced with the remote host address to which
      * the PASV mode request was sent (unless that is also a site local address). This gets around the problem that some NAT boxes may change the reply.
      * <p>
@@ -2468,43 +2609,38 @@ public open class FTPClient <: FTP & Configurable {
      */
 
     /**
-     * Sets the workaround strategy to replace the PASV mode reply addresses. This gets around the problem that some NAT boxes may change the reply.
+     * 设置解决策略以替换 PASV 模式回复地址。这解决了一些 NAT 设备可能会更改回复内容的问题。
+     * 默认实现是{@link hnu.commons.net.ftp.NatServerResolverImpl} ，即替换站点本地回复。
      *
-     * The default implementation is {@code NatServerResolverImpl}, i.e. site-local replies are replaced.
-     *
-     * @param resolver strategy to replace internal IP's in passive mode or null to disable the workaround (i.e. use PASV mode reply address.)
-     * @since 3.6
+     * @param resolver 用于替换被动模式下内部IP的策略，或者为 None 表示禁用解决方法（即使用PASV模式回复地址。）
      */
     public func setPassiveNatWorkaroundStrategy(resolver: ?HostnameResolver): Unit {
         this.passiveNatWorkaroundStrategy = resolver
     }
 
     /**
-     * Sets the value to be used for the data socket SO_RCVBUF option. If the value is positive, the option will be set when the data socket has been created.
+     * 设置接收数据套接字缓冲区大小。如果值大于0，则在创建数据套接字时将会被设置。
      *
-     * @param bufSize The size of the buffer, zero or negative means the value is ignored.
-     * @since 3.3
+     * @param bufSize 缓冲区的大小，零或负数表示忽略该值。
      */
     public func setReceieveDataSocketBufferSize(bufSize: Int64): Unit {
         receiveDataSocketBufferSize = bufSize
     }
 
     /**
-     * Enable or disable verification that the remote host taking part of a data connection is the same as the host to which the control connection is attached.
-     * The default is for verification to be enabled. You may set this value at any time, whether the FTPClient is currently connected or not.
+     * 设置是否启用验证，用于判断参与数据连接的远程主机是否与控制连接所连接的主机相同。默认情况下，验证是禁止的。
      *
-     * @param enable True to enable verification, false to disable verification.
+     * @param enable 如果为 true ，表示启用验证；如果为 false ，表示禁用验证。
      */
     public func setRemoteVerificationEnabled(enable: Bool): Unit {
         remoteVerificationEnabled = enable
     }
 
     /**
-     * Sets the external IP address to report in EPRT/PORT commands in active mode. Useful when there are multiple network cards.
+     * 设置主动模式下在 EPRT/PORT 命令中的使用的外部 IP 地址。
      *
-     * @param ipAddress The external IP address of this machine.
-     * @throws UnknownHostException if the ipAddress cannot be resolved
-     * @since 3.1
+     * @param ipAddress 此机器的外部IP地址
+     *
      * @see #getReportHostAddress()
      */
     public func setReportActiveExternalIPAddress(ipAddress: String): Unit {
@@ -2512,15 +2648,10 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Sets the restart offset for file transfers.
-     * <p>
-     * The restart command is not sent to the server immediately. It is sent when a data connection is created as part of a subsequent command. The restart
-     * marker is reset to zero after use.
-     * </p>
-     * <p>
-     * <b>Note: This method should only be invoked immediately prior to the transfer to which it applies.</b>
+     * 设置文件传输的重启偏移量。\n
+     * 此方法应在传输之前调用。重启命令不会立即发送到服务器,它会在创建数据连接时作为后续命令的一部分发送。重启后重置为零。
      *
-     * @param offset The offset into the remote file at which to start the next file transfer. This must be a value greater than or equal to zero.
+     * @param offset 远程文件中开始下一个文件传输的偏移量。这必须是一个大于或等于零的值，否则不会设置成功。
      */
     public func setRestartOffset(offset: Int64): Unit {
         if (offset >= 0) {
@@ -2529,200 +2660,224 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * Sets the value to be used for the data socket SO_SNDBUF option. If the value is positive, the option will be set when the data socket has been created.
+     * 设置发送数据套接字缓冲区大小。
      *
-     * @param bufSize The size of the buffer, zero or negative means the value is ignored.
-     * @since 3.3
+     * @param bufSize 缓冲区的大小，零或负值表示忽略该值。
      */
     public func setSendDataSocketBufferSize(bufSize: Int64): Unit {
         sendDataSocketBufferSize = bufSize
     }
 
     /**
-     * Sets whether to use EPSV with IPv4. Might be worth enabling in some circumstances.
+     * 设置是否在 IPv4 连接中尝试使用 EPSV 命令。在某些情况下，例如使用 IPv4 与 NAT（网络地址转换）时，启用 EPSV 可能会有利于成功建立数据连接。
      *
-     * For example, when using IPv4 with NAT it may work with some rare configurations. E.g. if FTP server has a static PASV address (external network) and the
-     * client is coming from another internal network. In that case the data connection after PASV command would fail, while EPSV would make the client succeed
-     * by taking just the port.
-     *
-     * @param selected value to set.
-     * @since 2.2
+     * @param selected 如果为 true ，表示在 IPv4 连接中尝试使用 EPSV 命令；否则，表示不使用。
      */
     public func setUseEPSVwithIPv4(selected: Bool): Unit {
         this.useEPSVwithIPv4 = selected
     }
 
+    /**
+     * 将文件存储到服务器上，使用指定的命令、给定的名称并从给定的 InputStream 获取输入。此方法不会关闭给定的 InputStream 。
+     *
+     * @param command 要执行的FTP命令
+     * @param remote  给定的远程文件名称
+     * @param local   要读取文件的本地 InputStream
+     *
+     * @return 如果操作成功，则返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
+     *
+     * @see #storeFile(String, InputStream)
+     */
     private func storeFile(command: String, remote: ?String, local: InputStream): Bool {
         return _storeFile(command, remote, local)
     }
 
     /**
-     * Stores a file on the server using the given name and taking input from the given InputStream. This method does NOT close the given InputStream. If the
-     * current file type is ASCII, line separators in the file are transparently converted to the NETASCII format (i.e., you should not attempt to create a
-     * special InputStream to do this).
+     * 在服务器上使用给定名称存储文件，并从给定的 InputStream 获取输入。此方法不会关闭给定的 InputStream 。如果当前文件类型为 ASCII ，则文件中的行分隔符将透明地转换为 NETASCII 格式。
      *
-     * @param remote The name to give the remote file.
-     * @param local  The local InputStream from which to read the file.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException                  If the FTP server prematurely closes the connection as a result of the client being idle or some
-     *                                                       other reason causing the server to send FTP reply code 421. This exception may be caught either as
-     *                                                       an IOException or independently as itself.
-     * @throws org.apache.commons.net.io.CopyStreamException If an I/O error occurs while actually transferring the file. The CopyStreamException allows you to
-     *                                                       determine the number of bytes transferred and the IOException causing the error. This exception may
-     *                                                       be caught either as an IOException or independently as itself.
-     * @throws IOException                                   If an I/O error occurs while either sending a command to the server or receiving a reply from the
-     *                                                       server.
+     * @param remote 给定远程文件的名称
+     * @param local  用于读取文件的本地 InputStream
+     *
+     * @return 如果成功完成，则为 true ；否则为 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func storeFile(remote: String, local: InputStream): Bool {
         return storeFile(FTPCmd.STOR, remote, local)
     }
 
+    /**
+     * 返回一个 OutputStream ，通过它可以将数据写入服务器上使用给定名称的文件。如果当前文件类型为 ASCII ，返回的 OutputStream 将把文件中的行分隔符转换为 NETASCII 格式。在完成写入后，必须关闭 OutputStream 。 OutputStream 本身将在关闭时负责关闭父数据连接套接字。
+     *
+     * @param command 要执行的FTP命令
+     * @param remote  给定的远程文件的名称
+     *
+     * @return 如果成功打开数据连接，则返回一个 OutputStream ，通过它可以将数据写入服务器上使用给定名称的文件；如果无法打开数据连接（例如文件不存在），则返回 None 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
+     */
     private func storeFileStream(command: String, remote: ?String): ?OutputStream {
         return _storeFileStream(command, remote)
     }
 
     /**
-     * Returns an OutputStream through which data can be written to store a file on the server using the given name. If the current file type is ASCII, the
-     * returned OutputStream will convert line separators in the file to the NETASCII format (i.e., you should not attempt to create a special OutputStream to
-     * do this). You must close the OutputStream when you finish writing to it. The OutputStream itself will take care of closing the parent data connection
-     * socket upon being closed.
-     * <p>
-     * <b>To finalize the file transfer you must call {@link #completePendingCommand completePendingCommand } and check its return value to verify success.</b>
-     * If this is not done, subsequent commands may behave unexpectedly.
+     * 返回一个 OutputStream ，通过它可以将数据写入服务器上使用给定名称的文件。如果当前文件类型为 ASCII ，返回的 OutputStream 将把文件中的行分隔符转换为 NETASCII 格式。在完成写入后，必须关闭 OutputStream 。 OutputStream 本身将在关闭时负责关闭父数据连接套接字。
+     * 完成文件传输后，必须调用 {@link #completePendingCommand() completePendingCommand} 并检查其返回值以验证成功。如果未完成此操作，后续命令可能会表现出意外的行为。
      *
-     * @param remote The name to give the remote file.
-     * @return An OutputStream through which the remote file can be written. If the data connection cannot be opened (e.g., the file does not exist), null is
-     *         returned (in which case you may check the reply code to determine the exact reason for failure).
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param remote 给定的远程文件的名称
+     *
+     * @return 如果成功打开数据连接，则返回一个 OutputStream ，通过它可以将数据写入服务器上使用给定名称的文件；如果无法打开数据连接（例如文件不存在），则返回 None 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func storeFileStream(remote: String): ?OutputStream {
         return storeFileStream(FTPCmd.STOR, remote)
     }
 
     /**
-     * Stores a file on the server using a unique name assigned by the server and taking input from the given InputStream. This method does NOT close the given
-     * InputStream. If the current file type is ASCII, line separators in the file are transparently converted to the NETASCII format (i.e., you should not
-     * attempt to create a special InputStream to do this).
+     * 使用服务器分配的唯一名称在服务器上存储文件，并从给定的 InputStream 获取输入。此方法不会关闭给定的 InputStream 。如果当前文件类型为 ASCII ，文件中的行分隔符将透明地转换为 NETASCII 格式。
      *
-     * @param local The local InputStream from which to read the file.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException                  If the FTP server prematurely closes the connection as a result of the client being idle or some
-     *                                                       other reason causing the server to send FTP reply code 421. This exception may be caught either as
-     *                                                       an IOException or independently as itself.
-     * @throws org.apache.commons.net.io.CopyStreamException If an I/O error occurs while actually transferring the file. The CopyStreamException allows you to
-     *                                                       determine the number of bytes transferred and the IOException causing the error. This exception may
-     *                                                       be caught either as an IOException or independently as itself.
-     * @throws IOException                                   If an I/O error occurs while either sending a command to the server or receiving a reply from the
-     *                                                       server.
+     * @param local 要读取文件的本地 InputStream
+     *
+     * @return 如果操作成功，则为 true ；否则为 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func storeUniqueFile(local: InputStream): Bool {
         return storeFile(FTPCmd.STOU, None, local)
     }
 
     /**
-     * Stores a file on the server using a unique name derived from the given name and taking input from the given InputStream. This method does NOT close the
-     * given InputStream. If the current file type is ASCII, line separators in the file are transparently converted to the NETASCII format (i.e., you should
-     * not attempt to create a special InputStream to do this).
+     * 使用服务器分配的唯一名称在服务器上存储文件，并从给定的 InputStream 获取输入。此方法不会关闭给定的 InputStream 。如果当前文件类型为 ASCII ，文件中的行分隔符将透明地转换为 NETASCII 格式。
      *
-     * @param remote The name on which to base the unique name given to the remote file.
-     * @param local  The local InputStream from which to read the file.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException                  If the FTP server prematurely closes the connection as a result of the client being idle or some
-     *                                                       other reason causing the server to send FTP reply code 421. This exception may be caught either as
-     *                                                       an IOException or independently as itself.
-     * @throws org.apache.commons.net.io.CopyStreamException If an I/O error occurs while actually transferring the file. The CopyStreamException allows you to
-     *                                                       determine the number of bytes transferred and the IOException causing the error. This exception may
-     *                                                       be caught either as an IOException or independently as itself.
-     * @throws IOException                                   If an I/O error occurs while either sending a command to the server or receiving a reply from the
-     *                                                       server.
+     * @param remote 要用于派生唯一名称的基础名称，用于给远程文件命名
+     * @param local  要读取文件的本地 InputStream
+     *
+     * @return 如果操作成功，则为 true ；否则为 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func storeUniqueFile(remote: ?String, local: InputStream): Bool {
         return storeFile(FTPCmd.STOU, remote, local)
     }
 
     /**
-     * Returns an OutputStream through which data can be written to store a file on the server using a unique name assigned by the server. If the current file
-     * type is ASCII, the returned OutputStream will convert line separators in the file to the NETASCII format (i.e., you should not attempt to create a
-     * special OutputStream to do this). You must close the OutputStream when you finish writing to it. The OutputStream itself will take care of closing the
-     * parent data connection socket upon being closed.
-     * <p>
-     * <b>To finalize the file transfer you must call {@link #completePendingCommand completePendingCommand } and check its return value to verify success.</b>
-     * If this is not done, subsequent commands may behave unexpectedly.
+     * 返回一个 OutputStream ，通过它可以将数据写入服务器上使用服务器分配的唯一名称的文件。如果当前文件类型为 ASCII ，返回的 OutputStream 将把文件中的行分隔符转换为 NETASCII 格式。在完成写入后，必须关闭 OutputStream 。 OutputStream 本身将在关闭时负责关闭父数据连接套接字。
+     * 完成文件传输后，必须调用 {@link #completePendingCommand completePendingCommand} 并检查其返回值以验证成功。如果未完成此操作，后续命令可能会表现出意外的行为。
      *
-     * @return An OutputStream through which the remote file can be written. If the data connection cannot be opened (e.g., the file does not exist), null is
-     *         returned (in which case you may check the reply code to determine the exact reason for failure).
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @return 返回一个 OutputStream 对象，通过它可以写入远程文件。如果无法打开数据连接（例如文件不存在），则返回 None（在这种情况下，您可以检查回复代码以确定失败的确切原因）。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func storeUniqueFileStream(): ?OutputStream {
         return storeFileStream(FTPCmd.STOU, None)
     }
 
     /**
-     * Returns an OutputStream through which data can be written to store a file on the server using a unique name derived from the given name. If the current
-     * file type is ASCII, the returned OutputStream will convert line separators in the file to the NETASCII format (i.e., you should not attempt to create a
-     * special OutputStream to do this). You must close the OutputStream when you finish writing to it. The OutputStream itself will take care of closing the
-     * parent data connection socket upon being closed.
-     * <p>
-     * <b>To finalize the file transfer you must call {@link #completePendingCommand completePendingCommand } and check its return value to verify success.</b>
-     * If this is not done, subsequent commands may behave unexpectedly.
+     * 返回一个 OutputStream ，通过它可以将数据写入服务器上使用服务器分配的唯一名称的文件。如果当前文件类型为 ASCII ，返回的 OutputStream 将把文件中的行分隔符转换为 NETASCII 格式。在完成写入后，必须关闭 OutputStream 。 OutputStream 本身将在关闭时负责关闭父数据连接套接字。
+     * 完成文件传输后，必须调用 {@link #completePendingCommand() completePendingCommand} 并检查其返回值以验证成功。如果未完成此操作，后续命令可能会表现出意外的行为。
      *
-     * @param remote The name on which to base the unique name given to the remote file.
-     * @return An OutputStream through which the remote file can be written. If the data connection cannot be opened (e.g., the file does not exist), null is
-     *         returned (in which case you may check the reply code to determine the exact reason for failure).
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     *  @param remote 要用于派生唯一名称的基础名称，用于给远程文件命名。
+     *
+     * @return 返回一个 OutputStream 对象，通过它可以写入远程文件。如果无法打开数据连接（例如文件不存在），则返回 None（在这种情况下，您可以检查回复代码以确定失败的确切原因）。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func storeUniqueFileStream(remote: ?String): ?OutputStream {
         return storeFileStream(FTPCmd.STOU, remote)
     }
 
     /**
-     * Issue the FTP SMNT command.
+     * 发送 FTP SMNT 命令,将当前工作目录更换为指定的目录。
      *
-     * @param pathname The pathname to mount.
-     * @return True if successfully completed, false if not.
-     * @throws FTPConnectionClosedException If the FTP server prematurely closes the connection as a result of the client being idle or some other reason
-     *                                      causing the server to send FTP reply code 421. This exception may be caught either as an IOException or
-     *                                      independently as itself.
-     * @throws IOException                  If an I/O error occurs while either sending a command to the server or receiving a reply from the server.
+     * @param pathname 更换后目录的路径名
+     *
+     * @return 如果操作成功，则返回 true ；否则，返回 false 。
+     *
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     public func structureMount(pathname: String): Bool {
         return FTPReply.isPositiveCompletion(smnt(pathname))
     }
 }
 
+/**
+ * Configurable接口为其他类（尤其是列表解析器）添加了可配置性的功能，通过提供的 FTPClientConfig 对象来实现配置。
+ */
 public interface Configurable {
 
     /**
-     * @param config the object containing the configuration data
-     * @throws IllegalArgumentException if the elements of the <code>config</code> are somehow inadequate to configure the Configurable object.
+     * 使用提供 {@link hnu.commons.net.ftp.FTPClientConfig} 对象来配置当前的 Configurable 对象。
+     *
+     * @param config 包含配置数据的 FTPClientConfig 对象
+     *
+     * @throws IllegalArgumentException 如果传入的 FTPClientConfig 对象的元素不足以配置 Configurable 对象，则抛出此异常。
      */
     func configure(config: ?FTPClientConfig): Unit
 }
 
+/**
+ * 实现了 CopyStreamListener 接口，用于监听 FTPClient 的数据传输情况。
+ * 主要负责在文件传输（如上传或下载）过程中，对数据的接收和发送进行监听和处理。
+ */
 class CSL <: CopyStreamListener {
+
+    /**表示与该监听器关联的 FTPClient 对象*/
     private let parent: FTPClient
+
+    /**表示空闲时间阈值，单位为毫秒*/
     private let idleDuration: Duration
+
+    /**表示当前套接字读超时时间，单位为毫秒。*/
     private let currentReadTimeout: Option<Duration>
+
+    /**表示当前套接字写超时时间，单位为毫秒。*/
     private let currentWriteTimeout: Option<Duration>
 
     //当前时间与 1970 年 1 月 1 日午夜 UTC（协调世界时）之间的差异，以毫秒为单位
     // private var lastIdleTimeMillis: Int64 = Duration.since(DateTime.UnixEpoch).toMilliseconds();
+    /**表示上一次空闲时间的时间戳，初始值为当前系统时间*/
     private var lastIdleTime: Duration = DateTime.now().toUnixTimeStamp()
 
+    /**表示未收到确认的次数*/
     private var notAcked: Int64
+
+    /**表示已收到确认的次数*/
     private var acksAcked: Int64
+
+    /**表示发生 I/O 错误的次数*/
     private var ioErrors: Int64
 
     //主构造函数
+    /**
+     * 构造一个 CSL 实例。
+     *
+     * @param parent 表示与该监听器关联的 FTPClient 对象
+     * @param idleDuration 空闲时长的持续时间
+     * @param maxWaitDuration 最大等待时长的持续时间
+     *
+     * @throws NoneValueException 相关的 FTPClient 对象中 writeTimeout 或 readTimeout 为 None
+     */
     CSL(parent: FTPClient, idleDuration: Duration, maxWaitDuration: Duration) {
         this.idleDuration = idleDuration
         this.parent = parent
@@ -2736,10 +2891,22 @@ class CSL <: CopyStreamListener {
         ioErrors = 0
     }
 
+    /**
+     * 实现接口方法，处理字节传输事件。
+     *
+     * @param event 传输事件对象
+     */
     public override func bytesTransferred(event: CopyStreamEvent): Unit {
         bytesTransferred(event.getTotalBytesTransferred(), event.getBytesTransferred(), event.getStreamSize());
     }
 
+    /**
+     * 处理字节传输事件，更新空闲时间并执行相应操作。
+     *
+     * @param totalBytesTransferred 总共传输的字节数
+     * @param bytesTransferred 当前传输的字节数
+     * @param streamSize 流的大小
+     */
     public override func bytesTransferred(totalBytesTransferred: Int64, bytesTransferred: Int64, streamSize: Int64): Unit {
         let now = DateTime.now().toUnixTimeStamp()
 
@@ -2757,6 +2924,11 @@ class CSL <: CopyStreamListener {
         }
     }
 
+    /**
+     * 清理未确认的操作并恢复原始的 Socket 超时设置。
+     *
+     * @return 包含确认、剩余未确认、当前未确认和 IO 错误计数的数组
+     */
     func cleanUp(): Array<Int64> {
         let remain: Int64 = notAcked;
         try {
@@ -2775,73 +2947,61 @@ class CSL <: CopyStreamListener {
         return debug_counts; // debug counts
     }
 }
-
-// class DurationUtils {
-
-//     /**
-//      * Tests whether the given Duration is positive (&gt;0).
-//      *
-//      * @param duration the value to test
-//      * @return whether the given Duration is positive (&gt;0).
-//      */
-//     static func isPositive(duration: ?Duration): Bool {
-//         if (duration == None) {
-//             return false;
-//         } else {
-//             return (duration.getOrThrow() > Duration.Zero);
-//         }
-//     }
-
-//     static func toMillisInt(duration: Duration): Int32 {
-//         let millis: Int64 = duration.toMilliseconds();
-
-//         if (millis > 0) {
-//             return min(Int32(millis), Int32.Max);
-//         } else {
-//             return max(Int32(millis), Int32.Min);
-//         }
-//     }
-
-//     static func zeroIfNull(controlIdle: ?Duration): Duration {
-//         if (controlIdle == None) {
-//             return Duration.Zero;
-//         } else {
-//             return controlIdle.getOrThrow();
-//         }
-//     }
-// }
-
+/**
+ * 用于处理从FTP服务器接收的主机名，以便在被动模式NAT环境下进行适当的处理。
+ */
 public interface HostnameResolver {
-        func resolve(hostname : String) : String;
+    /**
+     * 解析主机名。
+     *
+     * @param hostname 要解析的主机名
+     * @return 解析后的主机名
+     */
+    func resolve(hostname: String): String
 }
 
+/**
+ * 被动模式 NAT 回避的默认策略（替换站点本地回复）。
+ */
 public class NatServerResolverImpl <: HostnameResolver {
-    private let client : FTPClient;
+    /**使用此解决方案的FTPClient实例*/
+    private let client: FTPClient
 
-    NatServerResolverImpl(client : FTPClient) {
-        this.client = client;
+    /**
+     * 构造函数，初始化NatServerResolverImpl实例。
+     *
+     * @param client 使用此解决方案的 FTPClient 实例
+     */
+    NatServerResolverImpl(client: FTPClient) {
+        this.client = client
     }
 
-    public func resolve(hostname : String) : String {
-        if(let Some(host) <- SocketAddress.resolve(hostname,0)){
-            if(isSiteLocalAddress(host) && !isSiteLocalAddress(this.client.remoteAddress)){
+    /**
+     * 解析主机名以处理被动模式NAT问题。
+     *
+     * @param hostname 要解析的主机名
+     * @return 更新后的主机名
+     */
+    public func resolve(hostname: String): String {
+        if (let Some(host) <- SocketAddress.resolve(hostname, 0)) {
+            if (isSiteLocalAddress(host) && !isSiteLocalAddress(this.client.remoteAddress)) {
                 return this.client.remoteAddress.hostAddress
             }
         }
         return hostname
     }
 
-    private func isSiteLocalAddress(host : SocketAddress) : Bool {
+    /**
+     * 用于检查给定的套接字的IP地址是否为站点本地地址。
+     *
+     * @return 如果是站点本地地址，则返回 true；否则返回 false
+     */
+    private func isSiteLocalAddress(host: SocketAddress): Bool {
         let addr = host.address
         return match (host.kind) {
-            case IPv4 =>
-                addr[0] == 10 ||
-                addr[0] == 172 && (addr[1] & 0xf0) == 16 ||
-                addr[0] == 192 && addr[1] == 168
-            case IPv6 =>
-                (addr[0] & 0xff) == 0xfe && (addr[1] & 0xc0) == 0xc0
-            case _=>
-                false
+            case IPv4 => addr[0] == 10 || addr[0] == 172 && (addr[1] & 0xf0) == 16 || addr[0] == 192 && addr[1] == 168
+            case IPv6 => (addr[0] & 0xff) == 0xfe && (addr[1] & 0xc0) == 0xc0
+            case _ => false
         }
     }
 }

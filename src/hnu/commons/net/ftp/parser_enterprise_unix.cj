@@ -3,27 +3,17 @@ package hnu.commons.net.ftp
 from std import convert.Parsable
 
 /**
- * Parser for the Connect Enterprise Unix FTP Server From Sterling Commerce. Here is a sample of the sort of output line this parser processes:
- *
- * <pre>
- * "-C--E-----FTP B QUA1I1      18128       41 Aug 12 13:56 QUADTEST"
- * </pre>
- * <p>
- * Note: EnterpriseUnixFTPEntryParser can only be instantiated through the DefaultFTPParserFactory by class name. It will not be chosen by the autodetection
- * scheme.
- * </p>
- *
+ * 解析 Sterling Commerce 的 Connect Enterprise Unix FTP 服务器的输出行。\n
+ * 处理的输出行示例如下：\n
+ * "-C--E-----FTP B QUA1I1      18128       41 Aug 12 13:56 QUADTEST"\n
+ * @notic EnterpriseUnixFTPEntryParser 只能通过 DefaultFTPParserFactory 按类名实例化，自动检测方案不会自动选择它。
  */
 public class EnterpriseUnixFTPEntryParser <: RegexFTPFileEntryParserImpl {
 
-    /**
-     * months abbreviations looked for by this parser. Also used to determine <b>which</b> month has been matched by the parser.
-     */
+    /**月份缩写集合，用于确定解析器匹配的是哪个月份。*/
     private static let MONTHS = "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
 
-    /**
-     * this is the regular expression used by this parser.
-     */
+    /**EnterpriseUnixFTPEntryParser 使用的正则表达式。*/
     private static let REGEX = "(([\\-]|[A-Z])([\\-]|[A-Z])([\\-]|[A-Z])([\\-]|[A-Z])([\\-]|[A-Z])" +
         "([\\-]|[A-Z])([\\-]|[A-Z])([\\-]|[A-Z])([\\-]|[A-Z])([\\-]|[A-Z]))" + "(\\S*)\\s*" + // 12
             "(\\S+)\\s*" + // 13
@@ -40,21 +30,15 @@ public class EnterpriseUnixFTPEntryParser <: RegexFTPFileEntryParserImpl {
             // 22 [012345]\d = minute
             "(\\S*)(\\s*.*)" // 23 name
 
-    /**
-     * The sole constructor for a EnterpriseUnixFTPEntryParser object.
-     *
-     */
+    /**构造一个默认的 EnterpriseUnixFTPEntryParser 实例。*/
     public init() {
         super(REGEX)
     }
 
     /**
-     * Parses a line of a unix FTP server file listing and converts it into a usable format in the form of an <code> FTPFile </code> instance. If the file
-     * listing line doesn't describe a file, <code> null </code> is returned, otherwise a <code> FTPFile </code> instance representing the files in the
-     * directory is returned.
-     *
-     * @param entry A line of text from the file listing
-     * @return An FTPFile instance corresponding to the supplied entry
+     * 解析 unix FTP 服务器文件列表中的一行，并将其转换为 FTPFile 实例。如果文件列表行不描述文件，则返回 None 。
+     * @param entry 文件列表中的一行文本
+     * @return 对应于提供的条目的 FTPFile 实例
      */
     public override func parseFTPEntry(entry: String): ?FTPFile {
         let file = FTPFile()

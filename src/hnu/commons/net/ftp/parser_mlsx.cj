@@ -1,47 +1,44 @@
 package hnu.commons.net.ftp
 
 /**
- * Parser class for MSLT and MLSD replies. See RFC 3659.
- * <p>
- * Format is as follows:
- * </p>
- *
- * <pre>
- * entry            = [ facts ] SP pathname
- * facts            = 1*( fact ";" )
- * fact             = factname "=" value
+ * 用于处理MSLT和MLSD响应的解析器类。参见RFC 3659。\n
+ * 响应内容格式如下：\n
+ * entry            = [ facts ] SP pathname \n
+ * facts            = 1*( fact ";" ) \n
+ * fact             = factname "=" value \n
  * factname         = "Size" / "Modify" / "Create" /
  *                    "Type" / "Unique" / "Perm" /
  *                    "Lang" / "Media-Type" / "CharSet" /
- * os-depend-fact / local-fact
- * os-depend-fact   = {IANA assigned OS name} "." token
- * local-fact       = "X." token
- * value            = *SCHAR
- *
- * Sample os-depend-fact:
+ *                    os-depend-fact / local-fact \n
+ * os-depend-fact   = {IANA分配的操作系统名称} "." token \n
+ * local-fact       = "X." token \n
+ * value            = *SCHAR \n
+ * \n
+ * 简单响应内容示例:\n
  * UNIX.group=0;UNIX.mode=0755;UNIX.owner=0;
- * </pre>
- * <p>
- * A single control response entry (MLST) is returned with a leading space; multiple (data) entries are returned without any leading spaces. The parser requires
- * that the leading space from the MLST entry is removed. MLSD entries can begin with a single space if there are no facts.
- * </p>
- *
  */
 public class MLSxEntryParser <: FTPFileEntryParserImpl {
 
-    // This class is immutable, so a single instance can be shared.
+    /**所有类共享的 MLSxEntryParser 实例。*/
     private static let INSTANCE = MLSxEntryParser()
 
+    /**定义一个数组，用于存储 UNIX 权限组的顺序。*/
     private static let UNIX_GROUPS: Array<Int64> = [ // Groups in order of mode digits
         FTPFile.USER_ACCESS, FTPFile.GROUP_ACCESS, FTPFile.WORLD_ACCESS]
 
+    /**定义一个二维数组，用于存储权限位，并且用八进制数表示。*/
     private static let UNIX_PERMS: Array<Array<Int64>> = [ // perm bits, broken down by octal int value
         /* 0 */ [], /* 1 */ [FTPFile.EXECUTE_PERMISSION], /* 2 */ [FTPFile.WRITE_PERMISSION],
-        /* 3 */ [FTPFile.EXECUTE_PERMISSION, FTPFile.WRITE_PERMISSION], /* 4 */ [FTPFile.READ_PERMISSION],
-        /* 5 */ [FTPFile.READ_PERMISSION, FTPFile.EXECUTE_PERMISSION], /* 6 */ [FTPFile.READ_PERMISSION, FTPFile.WRITE_PERMISSION],
-        /* 7 */ [FTPFile.READ_PERMISSION, FTPFile.WRITE_PERMISSION, FTPFile.EXECUTE_PERMISSION]
-    ]
+    /* 3 */ [FTPFile.EXECUTE_PERMISSION, FTPFile.WRITE_PERMISSION], /* 4 */ [FTPFile.READ_PERMISSION],
+    /* 5 */ [FTPFile.READ_PERMISSION, FTPFile.EXECUTE_PERMISSION], /* 6 */ [FTPFile.READ_PERMISSION, FTPFile.WRITE_PERMISSION],
+    /* 7 */ [FTPFile.READ_PERMISSION, FTPFile.WRITE_PERMISSION, FTPFile.EXECUTE_PERMISSION]]
 
+    /**
+     * 将文件类型转换为对应的整数常量。
+     *
+     * @param t 表示文件类型的字符串
+     * @return 文件类型对应的整数常量
+     */
     private static func typeToInt(t: String): Int64 {
         return match (t) {
             case "file" => FTPFile.FILE_TYPE
@@ -50,24 +47,35 @@ public class MLSxEntryParser <: FTPFileEntryParserImpl {
         }
     }
 
+    /**构造一个默认的 MLSxEntryParser 实例。可以使用{@link #getInstance()}代替。*/
     private init() {}
 
+    /**
+     * 获取 MLSxEntryParser 的单例实例。
+     * @return MLSxEntryParser 的单例实例
+     */
     public static func getInstance() {
         return INSTANCE
     }
 
+    /**
+     * 解析MSLT和MSLD响应内容，并将其转换为 {@link FTPFile} 实例。如果相应内容不描述文件或格式错误，则返回 None 。
+     *
+     * @param entry 表示 MSLT 和 MSLD 响应内容的字符串
+     * @return 与响应内容对应的 FTPFile 实例
+     */
     public static func parseEntry(entry: String) {
         return INSTANCE.parseFTPEntry(entry)
     }
 
     /**
-     * Parse a GMT time stamp of the form yyyyMMDDHHMMSS[.sss]
+     * 解析形如 yyyyMMddHHmmss[.S] 的 GMT 时间戳。
      *
-     * @param timestamp the date-time to parse
-     * @return a Calendar entry, may be {@code null}
+     * @param timestamp 要解析的日期时间
+     * @return 解析后得到的 DateTime 条目，可能为 None
      */
     public static func parseGMTDateTime(timestamp: String): ?DateTime {
-        let dateFormat: String= if (timestamp.contains(".")) {
+        let dateFormat: String = if (timestamp.contains(".")) {
             "yyyyMMddHHmmss.S"
         } else {
             "yyyyMMddHHmmss"
@@ -83,6 +91,12 @@ public class MLSxEntryParser <: FTPFileEntryParserImpl {
     // perm-fact = "Perm" "=" *pvals
     // pvals = "a" / "c" / "d" / "e" / "f" /
     // "l" / "m" / "p" / "r" / "w"
+    /**
+     * 解析Unix风格的文件权限，对指定FTPFile进行权限设置。
+     *
+     * @param file 需要设置权限的FTPFile实例
+     * @param valueLowerCase 表示文件权限的字符串。本类中为MSLT和MLSD响应中Perm的值，但是全部转换为小写。
+     */
     private func doUnixPerms(file: FTPFile, valueLowerCase: String): Unit {
         for (c in valueLowerCase) {
             // TODO these are mostly just guesses at present
@@ -96,6 +110,7 @@ public class MLSxEntryParser <: FTPFileEntryParserImpl {
                 case b'e' => // (dir) can change to this dir
                     file.setPermission(FTPFile.USER_ACCESS, FTPFile.READ_PERMISSION, true)
                 case b'f' => () // (file) renamable
+
                 // ?? file.setPermission(FTPFile.USER_ACCESS, FTPFile.WRITE_PERMISSION, true);
                 case b'l' => // (dir) can be listed
                     file.setPermission(FTPFile.USER_ACCESS, FTPFile.EXECUTE_PERMISSION, true)
@@ -113,6 +128,12 @@ public class MLSxEntryParser <: FTPFileEntryParserImpl {
         } // each char
     }
 
+    /**
+     * 解析MSLT和MSLD响应内容，并将其转换为可用格式，形式为 {@link FTPFile} 实例。如果相应内容不描述文件或格式错误，则返回None，否则返回描述内容对应的 {@link FTPFile} 实例。
+     *
+     * @param entry 表示MSLT和MSLD响应内容的字符串
+     * @return 与响应内容对应的 FTPFile 实例
+     */
     public override func parseFTPEntry(entry: String): ?FTPFile {
         if (entry.startsWith(" ")) { // leading space means no facts are present
             if (entry.size > 1) { // is there a path name?
@@ -137,10 +158,11 @@ public class MLSxEntryParser <: FTPFileEntryParserImpl {
         let file = FTPFile()
         file.setRawListing(entry)
         file.setName(parts[1])
-        let facts = factList.split(";",removeEmpty:true)
+        let facts = factList.split(";", removeEmpty: true)
         let hasUnixMode = parts[0].toAsciiLower().contains("unix.mode=")
         for (fact in facts) {
             let factparts = fact.split("=", -1); // Don't drop empty values
+
             // Sample missing permission
             // drwx------   2 mirror   mirror       4096 Mar 13  2010 subversion
             // modify=20100313224553;perm=;type=dir;unique=811U282598;UNIX.group=500;UNIX.mode=0700;UNIX.owner=500; subversion
@@ -183,7 +205,7 @@ public class MLSxEntryParser <: FTPFileEntryParserImpl {
                     } // digits
                 } // mode
             } // unix.
-                    else if (!hasUnixMode && "perm" == factname) { // skip if we have the UNIX.mode
+                else if (!hasUnixMode && "perm" == factname) { // skip if we have the UNIX.mode
                 doUnixPerms(file, valueLowerCase)
             } // process "perm"
         } // each fact
