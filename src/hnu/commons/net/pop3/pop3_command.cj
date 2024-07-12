@@ -1,48 +1,40 @@
 package hnu.commons.net.pop3
 
 /**
- * POP3Command stores POP3 command code constants.
+ * POP3命令存储POP3命令代码常量
  */
 
 public class POP3Command {
-    /** Send user name. */
+    /** 发送用户名 */
     public static let USER = 0
-    /** Send password. */
+    /** 发送密码 */
     public static let PASS = 1
-    /** Quit session. */
+    /** 退出会话 */
     public static let QUIT = 2
-    /** Gets status. */
+    /** 获取状态 */
     public static let STAT = 3
-    /** List message(s). */
+    /** 列出邮件 */
     public static let LIST = 4
-    /** Retrieve message(s). */
+    /** 检索邮件 */
     public static let RETR = 5
-    /** Delete message(s). */
+    /** 删除邮件 */
     public static let DELE = 6
-    /** No operation. Used as a session keepalive. */
+    /** 无操作。用作会话保持活动。 */
     public static let NOOP = 7
-    /** Reset session. */
+    /** 重置会话 */
     public static let RSET = 8
-    /** Authorization. */
+    /** 批准 */
     public static let APOP = 9
-    /** Retrieve top number lines from message. */
+    /** 从邮件中检索前几行 */
     public static let TOP = 10
-    /** List unique message identifier(s). */
+    /** 列出唯一的消息标识符 */
     public static let UIDL = 11
-    /**
-     * The capabilities command.
-     *
-     * @since 3.0
-     */
+    /** 功能命令 */
     public static let CAPA = 12
-    /**
-     * Authentication
-     *
-     * @since 3.0
-     */
+    /** 身份验证*/
     public static let AUTH = 13
 
-    private static let NEXT = AUTH + 1 // update as necessary when adding new entries
+    private static let NEXT = AUTH + 1 // 添加新条目时根据需要进行更新
 
     static let commands: Array<String> = [ "USER", "PASS", "QUIT", "STAT", "LIST", "RETR", "DELE", "NOOP", "RSET", "APOP", "TOP", "UIDL", "CAPA", "AUTH" ]
 
@@ -53,17 +45,17 @@ public class POP3Command {
     }
 
     /**
-     * Gets the POP3 protocol string command corresponding to a command code.
+     * 获取与命令代码相对应的POP3协议字符串命令
      *
-     * @param command the command code
+     * @param command 命令代码
      *
-     * @return The POP3 protocol string command corresponding to a command code.
+     * @return 与命令代码相对应的POP3协议字符串命令
      */
     public static func getCommand(command: Int64): String {
         return commands[command]
     }
 
-    /** Cannot be instantiated. */
+    /** 无法实例化 */
     private POP3Command() {
     }
 }

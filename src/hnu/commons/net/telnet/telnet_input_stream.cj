@@ -252,7 +252,7 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
      * @return the next byte of data, or -1 (EOF) if end of stread reached, or -2 (WOULD_BLOCK) if mayBlock is false and there is no data available
      */
     private func read(mayBlock: Bool): Int64 {
-        var ch: Int64
+        var ch: Int64 = 0
 
         while (true) {
 
