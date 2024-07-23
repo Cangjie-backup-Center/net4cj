@@ -197,10 +197,13 @@ public class TimeInfo {
      * @return {@code true} if the objects are the same; {@code false} otherwise.
      * @since 3.4
      */
-    public func equals(other: ?TimeInfo): Bool {
-        if (other.isNone()) {
+    public func equals(obj: ?Object): Bool {
+        if (obj.isNone() || !(obj is TimeInfo)) {
             return false;
         }
+
+        var other = obj as TimeInfo
+
         return returnTimeMillis == other.getOrThrow().returnTimeMillis;
     }
 

@@ -259,8 +259,12 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
      * @param obj the object to compare with.
      * @return {@code true} if the objects are the same; {@code false} otherwise.
      */
-    public func equal(t: TimeStamp): Bool {
-        return ntpTime == t.ntpValue();
+    public func equal(t: Object): Bool {
+        if(t is TimeStamp){
+            var other = (t as TimeStamp).getOrThrow()
+            return ntpTime == other.ntpValue();
+        }
+        return false
     }
 
     // /**

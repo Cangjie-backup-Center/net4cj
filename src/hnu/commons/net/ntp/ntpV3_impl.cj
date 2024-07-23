@@ -55,11 +55,13 @@ public class NtpV3Impl <: NtpV3Packet {
      * @return {@code true} if the objects are the same; {@code false} otherwise.
      * @since 3.4
      */
-    public func equals(obj: ?NtpV3Impl) {
-        if (obj.isNone()) {
+    public func equals(obj: ?Object): Bool {
+        if (obj.isNone() || !(obj is NtpV3Impl)) {
             return false;
         }
-        return this.buf == obj.getOrThrow().buf;
+
+        var other: ?NtpV3Impl = obj as NtpV3Impl
+        return this.buf == other.getOrThrow().buf;
     }
 
     /**
