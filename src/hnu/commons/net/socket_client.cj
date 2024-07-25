@@ -47,6 +47,12 @@ public abstract class SocketClient {
     /** The default port the client should connect to. */
     protected var _defaultPort_: UInt16
 
+    /** The socket's InputStream. */
+    protected var _input_: InputStream 
+
+    /** The socket's OutputStream. */
+    protected var _output_: OutputStream 
+
     /** The socket's SocketFactory. */
     protected var _socketFactory_: SocketFactory
 

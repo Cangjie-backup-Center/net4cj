@@ -1,90 +1,94 @@
 package hnu.commons.net.pop3
 
 import hnu.commons.net.io.CRLFLineReader
-from net import tls.*
+from net import tls.TlsClientConfig
+from net import tls.TlsSocket
+from net import tls.CertificateVerifyMode
 
 public open class POP3SClient <: POP3Client {
     private static let DEFAULT_POP3S_PORT: UInt16 = 995
 
-    /** Default secure socket protocol name, like TLS */
+    /** 默认的安全套接字协议名称，如TLS */
     private static let DEFAULT_PROTOCOL = "TLS"
 
-    /** The security mode. True - Implicit Mode / False - Explicit Mode. */
+    /** 安全模式:true - 隐式模式/ flase - 显式模式 */
     private var isImplicit: Bool
-    /** The secure socket protocol to be used, like SSL/TLS. */
+    /** 要使用的安全套接字协议，如SSL/TLS */
     private var protocol: String
-    /** The client tls config. */
+    /**客户端tls配置 */
     private var tlsClientConfig = TlsClientConfig()
 
     /** 数据连接是否使用TLS */
     private var dataWithTls = false
 
     /**
-     * Constructor for POP3SClient, using {@link #DEFAULT_PROTOCOL} i.e. TLS Sets security mode to explicit.
+     * POP3SClient的构造函数，使用 DEFAULT_PROTOCOL
      */
     public init() {
         this(DEFAULT_PROTOCOL, false)
     }
 
     /**
-     * Constructor for POP3SClient, using {@link #DEFAULT_PROTOCOL} i.e. TLS
+     * POP3SClient的构造函数，使用 DEFAULT_PROTOCOL
      *
-     * @param implicit The security mode, {@code true} for implicit, {@code false} for explicit
+     * @param implicit 安全模式: true 表示隐式，false 表示显式
      */
     public init(implicit: Bool) {
         this(DEFAULT_PROTOCOL, implicit)
     }
 
     /**
-     * Constructor for POP3SClient, using {@link #DEFAULT_PROTOCOL} i.e. TLS
+     * POP3SClient的构造函数，使用 DEFAULT_PROTOCOL
      *
-     * @param implicit The security mode, {@code true} for implicit, {@code false} for explicit
-     * @param ctx      A pre-configured SSL Context.
+     * @param implicit 安全模式: true 表示隐式，false 表示显式
+     * @param ctx      预先配置的SSL上下文
      */
     public init(implicit: Bool, ctx: TlsClientConfig) {
         this(DEFAULT_PROTOCOL, implicit, ctx)
     }
 
     /**
-     * Constructor for POP3SClient, using {@link #DEFAULT_PROTOCOL} - TLS - and isImplicit = false
+     * POP3SClient的构造函数，使用 DEFAULT_PROTOCOL, 并且显式模式
      *
-     * @param context A pre-configured SSL Context.
-     * @see #POP3SClient(boolean, SSLContext)
+     * @param context 预先配置的SSL上下文
+     * 
      */
     public init(context: TlsClientConfig) {
         this(false, context)
     }
 
     /**
-     * Constructor for POP3SClient. Sets security mode to explicit.
+     * POP3SClient的构造函数。将安全模式设置为显式
      *
-     * @param proto the protocol.
+     * @param proto 协议
      */
     public init(proto: String) {
         this(proto, false)
     }
 
     /**
-     * Constructor for POP3SClient.
+     * POP3SClient的构造函数
      *
-     * @param proto    the protocol.
-     * @param implicit The security mode, {@code true} for implicit, {@code false} for explicit
+     * @param proto    协议
+     * @param implicit 安全模式: true 表示隐式，false 表示显式
      */
     public init(proto: String, implicit: Bool) {
         this(proto, implicit, None)
     }
 
     /**
-     * Constructor for POP3SClient. Sets the default port to {@link #DEFAULT_POP3S_PORT} - 995 - if using implicit mode
+     * POP3SClient的构造函数。如果使用隐式模式，则将默认端口设置为default_POP3S_port：995
      *
-     * @param proto    the protocol.
-     * @param implicit The security mode, {@code true} for implicit, {@code false} for explicit
+     * @param proto    协议
+     * @param implicit 安全模式: true 表示隐式，false 表示显式
      * @param ctx      the context to be used
      */
     public init(proto: String, implicit: Bool, ctx: ?TlsClientConfig) {
         protocol = proto
         isImplicit = implicit
-        tlsClientConfig = ctx.getOrThrow()
+        if (ctx.isSome()) {
+            tlsClientConfig = ctx.getOrThrow()
+        }
         if (isImplicit) {
             _defaultPort_ = DEFAULT_PORT
             dataWithTls = true
@@ -100,28 +104,27 @@ public open class POP3SClient <: POP3Client {
     }
 
     /**
-     * Because there are so many connect() methods, the _connectAction_() method is provided as a means of performing some action immediately after establishing
-     * a connection, rather than reimplementing all the connect() methods.
+     * 因为有太多的connect方法，所以提供_connectAction_方法是为了在建立连接后立即执行一些操作，而不是重新实现所有的connect方法。
      *
-     * @throws IOException If it is thrown by _connectAction_().
-     * @see org.apache.commons.net.SocketClient#_connectAction_()
+     * @throws IOException 如果它是由_connectAction_（）引发的
+     * 
      */
     protected override func _connectAction_(): Unit {
-        // Implicit mode.
+        // 隐式模式
         if (isImplicit) {
             applySocketAttributes()
             performSSLNegotiation()
         }
         super._connectAction_()
-        // Explicit mode - don't do anything. The user calls execTLS()
+        // 隐式模式 - 什么都不要做。用户调用execTLS（）
     }
 
     /**
-     * The TLS command execution.
+     * TLS命令执行
      *
-     * @throws SSLException If the server reply code is not positive.
-     * @throws IOException  If an I/O error occurs while sending the command or performing the negotiation.
-     * @return TRUE if the command and negotiation succeeded.
+     * @throws SSLException 如果服务器回复代码不是POP3Reply.OK
+     * @throws IOException  如果在发送命令或执行协商时发生I/O错误
+     * @return TRUE 如果命令和协商成功
      */
     public func execTLS(): Bool {
         if (sendCommand("STLS") != POP3Reply.OK) {
@@ -133,9 +136,9 @@ public open class POP3SClient <: POP3Client {
     }
 
     /**
-     * SSL/TLS negotiation. Acquires an SSL socket of a connection and carries out handshake processing.
+     * SSL/TLS协商：获取连接的SSL套接字并执行握手处理。
      *
-     * @throws IOException If server negotiation fails.
+     * @throws IOException 如果服务器协商失败
      */
     private func performSSLNegotiation(): Unit {
         let socket = TlsSocket.client(_socket_.getOrThrow(), session: None, clientConfig: tlsClientConfig)

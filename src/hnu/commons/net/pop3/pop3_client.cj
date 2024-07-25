@@ -6,6 +6,8 @@ from crypto import digest.*
 from std import crypto.digest.*
 from encoding import hex.*
 
+import hnu.commons.net.io.DotTerminatedMessageReader
+
 public open class POP3Client <: POP3 {
 
     private static func parseStatus(line: String): ?POP3MessageInfo {
@@ -53,13 +55,13 @@ public open class POP3Client <: POP3 {
 
         return POP3MessageInfo(num, line)
     }
-
+    
     /**
-     * Send a CAPA command to the POP3 server.
+     * 向POP3服务器发送CAPA命令
      *
-     * @return True if the command was successful, false if not.
-     * @throws IOException If a network I/O error occurs in the process of sending the CAPA command.
-     * @since 3.1 (was previously in ExtendedPOP3Client)
+     * @return 如果命令成功，返回true，不成功则为false。
+     * @throws IOException 如果在发送CAPA命令的过程中发生网络I/O错误
+     * 
      */
     public func capa(): Bool {
         if (sendCommand(POP3Command.CAPA) == POP3Reply.OK) {
@@ -71,13 +73,13 @@ public open class POP3Client <: POP3 {
     }
 
     /**
-     * Delete a message from the POP3 server. The message is only marked for deletion by the server. If you decide to unmark the message, you must issue a
-     * {@link #reset reset } command. Messages marked for deletion are only deleted by the server on {@link #logout logout }.
-     * A deletion attempt can only succeed if the client is in the {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE } .
+     * 从POP3服务器删除邮件。该消息仅由服务器标记为删除。如果决定取消标记邮件，则必须发出reset 命令。
+     * 标记为删除的消息仅由服务器在 logout 时删除。
+     * 只有当客户端位于TRANSACTION/STATE中时，删除尝试才能成功。
      *
-     * @param messageId The message number to delete.
-     * @return True if the deletion attempt was successful, false if not.
-     * @throws IOException If a network I/O error occurs in the process of sending the delete command.
+     * @param messageId 要删除的邮件编号
+     * @return True 如果删除尝试成功，返回true，否则为false
+     * @throws IOException 如果在发送删除命令的过程中发生网络I/O错误
      */
     public func deleteMessage(messageId: Int64): Bool {
         if (getState() == TRANSACTION_STATE) {
@@ -87,14 +89,11 @@ public open class POP3Client <: POP3 {
     }
 
     /**
-     * List an individual message. A list attempt can only succeed if the client is in the {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE
-     * TRANSACTION_STATE } . Returns a POP3MessageInfo instance containing the number of the listed message and the size of the message in bytes. Returns null
-     * if the list attempt fails (e.g., if the specified message number does not exist).
+     * 列出一条单独的消息。只有当客户端位于TRANSACTION_STATE 中时，列表尝试才能成功。
      *
-     * @param messageId The number of the message list.
-     * @return A POP3MessageInfo instance containing the number of the listed message and the size of the message in bytes. Returns null if the list attempt
-     *         fails.
-     * @throws IOException If a network I/O error occurs in the process of sending the list command.
+     * @param messageId 消息列表的编号。
+     * @return POP3MessageInfo实例，包含所列消息的编号和以字节为单位的消息大小。如果列表尝试失败，则返回None。
+     * @throws IOException 如果在发送列表命令的过程中发生网络I/O错误
      */
     public func listMessage(messageId: Int64): ?POP3MessageInfo {
         if (getState() != TRANSACTION_STATE) {
@@ -107,15 +106,13 @@ public open class POP3Client <: POP3 {
     }
 
     /**
-     * List all messages. A list attempt can only succeed if the client is in the {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE }
-     * . Returns an array of POP3MessageInfo instances, each containing the number of a message and its size in bytes. If there are no messages, this method
-     * returns a zero length array. If the list attempt fails, it returns null.
-     *
-     * @return An array of POP3MessageInfo instances representing all messages in the order they appear in the mailbox, each containing the number of a message
-     *         and its size in bytes. If there are no messages, this method returns a zero length array. If the list attempt fails, it returns null.
-     * @throws IOException If a network I/O error occurs in the process of sending the list command.
+     * 列出所有消息。只有当客户端位于TRANSACTION_STATE中时，列表尝试才能成功
+     * 
+     * @return POP3MessageInfo实例的数组，按邮件在邮箱中的显示顺序表示所有邮件，每个实例包含一条邮件的编号以及以字节为单位的大小。
+     * 如果没有消息，此方法将返回一个长度为零的数组。如果列表尝试失败，则返回None
+     * @throws IOException 如果在发送列表命令的过程中发生网络I/O错误。
      */
-    public func listMessages(): ?Array<POP3MessageInfo> {
+    public func listMessages(): ?Array<?POP3MessageInfo> {
         if (getState() != TRANSACTION_STATE) {
             return None
         }
@@ -124,28 +121,21 @@ public open class POP3Client <: POP3 {
         }
         getAdditionalReply()
 
-        // This could be a zero length array if no messages present
-        var messages = Array<POP3MessageInfo>(replyLines.size - 2, item: POP3MessageInfo()) // skip first and last lines
-
-        let en = replyLines.iterator() // Skip first line
-        en.next()
-        // Fetch lines.
+        // 如果不存在消息，这可能是一个零长度数组
+        // 跳过第一行和最后一行
+        var messages = Array<?POP3MessageInfo>(replyLines.size - 2, item: POP3MessageInfo()) 
         for (i in 0..messages.size) {
-            messages.set(i, parseStatus(en.next().getOrThrow()).getOrThrow())
+            messages.set(i, parseStatus(replyLines[i+1]))
         }
 
         return messages
     }
 
     /**
-     * List the unique identifier for a message. A list attempt can only succeed if the client is in the
-     * {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE } . Returns a POP3MessageInfo instance containing the number of the listed
-     * message and the unique identifier for that message. Returns null if the list attempt fails (e.g., if the specified message number does not exist).
-     *
-     * @param messageId The number of the message list.
-     * @return A POP3MessageInfo instance containing the number of the listed message and the unique identifier for that message. Returns null if the list
-     *         attempt fails.
-     * @throws IOException If a network I/O error occurs in the process of sending the list unique identifier command.
+     * 列出消息的唯一标识符。只有当客户端位于TRANSACTION_STATE 才能成功. 
+     * @param messageId 消息列表的编号
+     * @return POP3MessageInfo实例，包含所列消息的编号和该消息的唯一标识符。如果列表为空，则返回None
+     * @throws IOException 如果在发送列表唯一标识符命令的过程中发生网络I/O错误
      */
     public func listUniqueIdentifier(messageId: Int64): ?POP3MessageInfo {
         if (getState() != TRANSACTION_STATE) {
@@ -158,15 +148,13 @@ public open class POP3Client <: POP3 {
     }
 
     /**
-     * List the unique identifiers for all messages. A list attempt can only succeed if the client is in the
-     * {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE } . Returns an array of POP3MessageInfo instances, each containing the number
-     * of a message and its unique identifier. If there are no messages, this method returns a zero length array. If the list attempt fails, it returns null.
+     * 列出所有消息的唯一标识符。只有当客户端位于TRANSACTION_STATE才能成功。
      *
-     * @return An array of POP3MessageInfo instances representing all messages in the order they appear in the mailbox, each containing the number of a message
-     *         and its unique identifier If there are no messages, this method returns a zero length array. If the list attempt fails, it returns null.
-     * @throws IOException If a network I/O error occurs in the process of sending the list unique identifier command.
+     * @return POP3MessageInfo实例的数组，按邮件在邮箱中的显示顺序表示所有邮件，每个实例包含一条邮件的编号及其唯一标识符。
+     * 如果没有消息，此方法将返回一个零长度的数组。如果列表尝试失败，则返回none
+     * @throws IOException 如果在发送列表唯一标识符命令的过程中发生网络I/O错误
      */
-    public func listUniqueIdentifiers(): ?Array<POP3MessageInfo> {
+    public func listUniqueIdentifiers(): ?Array<?POP3MessageInfo> {
         if (getState() != TRANSACTION_STATE) {
             return None
         }
@@ -175,29 +163,24 @@ public open class POP3Client <: POP3 {
         }
         getAdditionalReply()
 
-        // This could be a zero length array if no messages present
-        var messages = Array<POP3MessageInfo>(replyLines.size - 2, item: POP3MessageInfo()) // skip first and last lines
-
-        var en = replyLines.iterator() // skip first line
-        en.next()
-        // Fetch lines.
+        // 如果不存在消息，这可能是一个零长度数组
+        // 跳过第一行和最后一行
+        var messages = Array<?POP3MessageInfo>(replyLines.size - 2, item: POP3MessageInfo()) 
         for (i in 0..messages.size) {
-            messages.set(i, parseStatus(en.next().getOrThrow()).getOrThrow())
+            messages.set(i, parseUID(replyLines[i+1]))
         }
-
         return messages
     }
 
     /**
-     * Login to the POP3 server with the given user and password. You must first connect to the server with
-     * {@link org.apache.commons.net.SocketClient#connect connect } before attempting to log in. A login attempt is only valid if the client is in the
-     * {@link org.apache.commons.net.pop3.POP3#AUTHORIZATION_STATE AUTHORIZATION_STATE }. After logging in, the client enters the
-     * {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE }.
+     * 使用给定的用户和密码登录POP3服务器。
+     * 在尝试登录之前，您必须首先使用connect连接到服务器。只有当客户端位于AUTHORIZATION_STATE中时，登录尝试才有效。
+     * 登录后，客户端设置TRANSACTION_STATE。
      *
-     * @param user The account name being logged in to.
-     * @param password The plain text password of the account.
-     * @return True if the login attempt was successful, false if not.
-     * @throws IOException If a network I/O error occurs in the process of logging in.
+     * @param user 正在登录的帐户名。
+     * @param password 帐户的纯文本密码。
+     * @return 如果登录尝试成功，则为True，否则为false。
+     * @throws IOException 如果在登录过程中发生网络I/O错误
      */
     public func login(user: String, password: String): Bool {
         if (getState() != AUTHORIZATION_STATE) {
@@ -218,58 +201,11 @@ public open class POP3Client <: POP3 {
     }
 
     /**
-     * Login to the POP3 server with the given username and authentication information. Use this method when connecting to a server requiring authentication
-     * using the APOP command. Because the timestamp produced in the greeting banner varies from server to server, it is not possible to consistently extract
-     * the information. Therefore, after connecting to the server, you must call {@link org.apache.commons.net.pop3.POP3#getReplyString getReplyString } and
-     * parse out the timestamp information yourself.
-     * <p>
-     * You must first connect to the server with {@link org.apache.commons.net.SocketClient#connect connect } before attempting to log in. A login attempt is
-     * only valid if the client is in the {@link org.apache.commons.net.pop3.POP3#AUTHORIZATION_STATE AUTHORIZATION_STATE }. After logging in, the client
-     * enters the {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE }. After connecting, you must parse out the server specific
-     * information to use as a timestamp, and pass that information to this method. The secret is a shared secret known to you and the server. See RFC 1939 for
-     * more details regarding the APOP command.
+     * 注销POP3服务器。要完全断开与服务器的连接，必须调用disconnect。注销尝试在任何状态下都有效。
+     * 如果客户端位于TRANSACTION_STATE 中，则在成功注销时，它将进入UPDATE_STATE。
      *
-     * @param user  The account name being logged in to.
-     * @param timestamp The timestamp string to combine with the secret.
-     * @param secret    The shared secret which produces the MD5 digest when combined with the timestamp.
-     * @return True if the login attempt was successful, false if not.
-     * @throws IOException              If a network I/O error occurs in the process of logging in.
-     * @throws NoSuchAlgorithmException If the MD5 encryption algorithm cannot be instantiated by the Java runtime system.
-     */
-    public func login(user: String, _timestamp: String, secret: String): Bool {
-        var mddigest: Array<Byte>
-        var buffer = StringBuilder(256)
-        var digestBuffer = StringBuilder(128)  
-        var md5 = MD5()
-        var timestamp = _timestamp
-
-        if (getState() != AUTHORIZATION_STATE) {
-            return false
-        }
-
-        timestamp += secret
-        mddigest = digest(md5, timestamp)     
-        digestBuffer.append(toHexString(mddigest))
-
-        buffer.append(user)
-        buffer.append(' ')
-        buffer.append(digestBuffer.toString())
-
-        if (sendCommand(POP3Command.APOP, buffer.toString()) != POP3Reply.OK) {
-            return false
-        }
-
-        setState(TRANSACTION_STATE)
-        return true
-    }
-
-    /**
-     * Logout of the POP3 server. To fully disconnect from the server you must call {@link org.apache.commons.net.pop3.POP3#disconnect disconnect }. A logout
-     * attempt is valid in any state. If the client is in the {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE } , it enters the
-     * {@link org.apache.commons.net.pop3.POP3#UPDATE_STATE UPDATE_STATE } on a successful logout.
-     *
-     * @return True if the logout attempt was successful, false if not.
-     * @throws IOException If a network I/O error occurs in the process of logging out.
+     * @return 如果注销尝试成功，则为True，否则为false。
+     * @throws IOException 如果在注销过程中发生网络I/O错误。
      */
     public func logout(): Bool {
         if (getState() == TRANSACTION_STATE) {
@@ -280,11 +216,10 @@ public open class POP3Client <: POP3 {
     }
 
     /**
-     * Send a NOOP command to the POP3 server. This is useful for keeping a connection alive since most POP3 servers will time out after 10 minutes of
-     * inactivity. A noop attempt will only succeed if the client is in the {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE } .
-     *
-     * @return True if the noop attempt was successful, false if not.
-     * @throws IOException If a network I/O error occurs in the process of sending the NOOP command.
+     * 向POP3服务器发送NOOP命令。这对于保持连接有效非常有用，因为大多数POP3服务器将在10分钟后超时不活动。
+     * 只有当客户端位于TRANSACTION_STATE 中时，noop尝试才会成功。
+     * @return 如果noop尝试成功，则为True，否则为false。
+     * @throws IOException 如果在发送NOOP命令的过程中发生网络I/O错误。
      */
     public func noop(): Bool {
         if (getState() == TRANSACTION_STATE) {
@@ -294,11 +229,11 @@ public open class POP3Client <: POP3 {
     }
 
     /**
-     * Reset the POP3 session. This is useful for undoing any message deletions that may have been performed. A reset attempt can only succeed if the client is
-     * in the {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE } .
+     * 重置POP3会话。这对于撤消可能已执行的任何邮件删除非常有用。
+     * 只有当客户端位于TRANSACTION_STATE 中时，重置尝试才能成功。
      *
-     * @return True if the reset attempt was successful, false if not.
-     * @throws IOException If a network I/O error occurs in the process of sending the reset command.
+     * @return 如果重置尝试成功，则为True，否则为false。
+     * @throws IOException 如果在发送重置命令的过程中发生网络I/O错误。
      */
     public func reset(): Bool {
         if (getState() == TRANSACTION_STATE) {
@@ -307,67 +242,48 @@ public open class POP3Client <: POP3 {
         return false
     }
 
-    // /**
-    //  * Retrieve a message from the POP3 server. A retrieve message attempt can only succeed if the client is in the
-    //  * {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE }
-    //  * <p>
-    //  * You must not issue any commands to the POP3 server (i.e., call any other methods) until you finish reading the message from the returned BufferedReader
-    //  * instance. The POP3 protocol uses the same stream for issuing commands as it does for returning results. Therefore, the returned BufferedReader actually
-    //  * reads directly from the POP3 connection. After the end of message has been reached, new commands can be executed and their replies read. If you do not
-    //  * follow these requirements, your program will not work properly.
-    //  *
-    //  * @param messageId The number of the message to fetch.
-    //  * @return A DotTerminatedMessageReader instance from which the entire message can be read. This can safely be cast to a {@link java.io.BufferedReader
-    //  *         BufferedReader} in order to use the {@link java.io.BufferedReader#readLine() BufferedReader#readLine()} method. Returns null if the retrieval
-    //  *         attempt fails (e.g., if the specified message number does not exist).
-    //  * @throws IOException If a network I/O error occurs in the process of sending the retrieve message command.
-    //  */
-    // public Reader retrieveMessage(messageId: Int64) throws IOException {
-    //     if (getState() != TRANSACTION_STATE) {
-    //         return None
-    //     }
-    //     if (sendCommand(POP3Command.RETR, messageId.toString()) != POP3Reply.OK) {
-    //         return None
-    //     }
-
-    //     return DotTerminatedMessageReader(reader)
-    // }
-
-    // /**
-    //  * Retrieve only the specified top number of lines of a message from the POP3 server. A retrieve top lines attempt can only succeed if the client is in the
-    //  * {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE TRANSACTION_STATE }
-    //  * <p>
-    //  * You must not issue any commands to the POP3 server (i.e., call any other methods) until you finish reading the message from the returned BufferedReader
-    //  * instance. The POP3 protocol uses the same stream for issuing commands as it does for returning results. Therefore, the returned BufferedReader
-    //  * actually reads directly from the POP3 connection. After the end of message has been reached, new commands can be executed and their replies read.
-    //  * If you do not follow these requirements, your program will not work properly.
-    //  *
-    //  * @param messageId The number of the message to fetch.
-    //  * @param numLines  The top number of lines to fetch. This must be &gt;= 0.
-    //  * @return A DotTerminatedMessageReader instance from which the specified top number of lines of the message can be read. This can safely be cast to a
-    //  *         {@link java.io.BufferedReader BufferedReader} in order to use the {@link java.io.BufferedReader#readLine() BufferedReader#readLine()} method.
-    //  *         Returns null if the retrieval attempt fails (e.g., if the specified message number does not exist).
-    //  * @throws IOException If a network I/O error occurs in the process of sending the top command.
-    //  */
-    // public Reader retrieveMessageTop(messageId: Int64, numLines: Int64) throws IOException {
-    //     if (numLines < 0 || getState() != TRANSACTION_STATE) {
-    //         return None
-    //     }
-    //     if (sendCommand(POP3Command.TOP, messageId.toString() + " " + numLines.toString()) != POP3Reply.OK) {
-    //         return None
-    //     }
-
-    //     return DotTerminatedMessageReader(reader)
-    // }
+    /**
+     * 从POP3服务器检索邮件
+     *
+     * @param messageId 要获取的消息的编号。
+     * @return DotTerminatedMessageReader实例，可以从中读取指定的消息的前几行。如果检索尝试失败，则返回None
+     * @throws IOException 如果在发送检索消息命令的过程中发生网络I/O错误。
+     */
+    public func retrieveMessage(messageId: Int64): ?DotTerminatedMessageReader<StreamingSocket>{
+        if (getState() != TRANSACTION_STATE) {
+            return None
+        }
+        if (sendCommand(POP3Command.RETR, messageId.toString()) != POP3Reply.OK) {
+            return None
+        }
+        
+        return DotTerminatedMessageReader(StringReader(_socket_.getOrThrow()))
+    }
 
     /**
-     * Gets the mailbox status. A status attempt can only succeed if the client is in the {@link org.apache.commons.net.pop3.POP3#TRANSACTION_STATE
-     * TRANSACTION_STATE } . Returns a POP3MessageInfo instance containing the number of messages in the mailbox and the total size of the messages in bytes.
-     * Returns null if the status the attempt fails.
+     * 仅从POP3服务器检索指定的邮件的前几行。
      *
-     * @return A POP3MessageInfo instance containing the number of messages in the mailbox and the total size of the messages in bytes. Returns null if the
-     *         status the attempt fails.
-     * @throws IOException If a network I/O error occurs in the process of sending the status command.
+     * @param messageId 要获取的消息的编号。
+     * @param numLines  要获取的最大行数。
+     * @return DotTerminatedMessageReader实例，可以从中读取指定的消息的前几行。如果检索尝试失败，则返回None
+     * @throws IOException 如果在发送top命令的过程中发生网络I/O错误。
+     */
+    public func retrieveMessageTop(messageId: Int64, numLines: Int64):?DotTerminatedMessageReader<StreamingSocket>  {
+        if (numLines < 0 || getState() != TRANSACTION_STATE) {
+            return None
+        }
+        if (sendCommand(POP3Command.TOP, messageId.toString() + " " + numLines.toString()) != POP3Reply.OK) {
+            return None
+        }
+
+        return DotTerminatedMessageReader(StringReader(_socket_.getOrThrow()))
+    }
+
+    /**
+     * 获取邮箱状态。只有当客户端位于TRANSACTION_STATE中时，状态尝试才能成功。
+     *
+     * @return POP3MessageInfo实例，包含邮箱中的邮件数和以字节为单位的邮件总大小。如果尝试失败，则返回None
+     * @throws IOException 如果在发送状态命令的过程中发生网络I/O错误。
      */
     public func status(): ?POP3MessageInfo {
         if (getState() != TRANSACTION_STATE) {

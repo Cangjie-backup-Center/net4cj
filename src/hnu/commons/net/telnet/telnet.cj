@@ -6,7 +6,7 @@ from std import console.*
 from std import sync.*
 from std import time.*
 
-class Telnet <: SocketClient {
+public open class Telnet <: SocketClient {
     static let debug = false
 
     static let debugoptions =  false
@@ -62,9 +62,9 @@ class Telnet <: SocketClient {
 
     private var options: Array<Int64>
 
-    private var _input_: ?InputStream
+    protected var _input_: ?InputStream
 
-    private var _output_: ?OutputStream
+    protected var _output_: ?OutputStream
 
     protected let lock = ReentrantMutex()
     /**
@@ -145,7 +145,7 @@ class Telnet <: SocketClient {
      *
      * @throws IOException - Exception in I/O.
      */
-    protected override func _connectAction_(): Unit {
+    protected override open func _connectAction_(): Unit {
         /* (start). BUGFIX: clean the option info for each connection */
         for (ii in 0..TelnetOption.MAX_OPTION_VALUE + 1) {
             doResponse[ii] = 0
@@ -282,7 +282,7 @@ class Telnet <: SocketClient {
      * @throws InvalidTelnetOptionException - The option code is invalid.
      * @throws IOException                  on error
      **/
-    func addOptionHandler(opthand: TelnetOptionHandler): Unit {
+    public open func addOptionHandler(opthand: TelnetOptionHandler): Unit {
         let optcode = opthand.getOptionCode()
         if (!TelnetOption.isValidOption(optcode)) {
             throw InvalidTelnetOptionException("Invalid Option Code", optcode)
@@ -309,7 +309,7 @@ class Telnet <: SocketClient {
      * @throws InvalidTelnetOptionException - The option code is invalid.
      * @throws IOException                  on error
      **/
-    func deleteOptionHandler(optcode: Int64): Unit {
+    public open func deleteOptionHandler(optcode: Int64): Unit {
         if (!TelnetOption.isValidOption(optcode)) {
             throw InvalidTelnetOptionException("Invalid Option Code", optcode)
         }
@@ -563,7 +563,7 @@ class Telnet <: SocketClient {
      *
      * @param notifhand - TelnetNotificationHandler to be registered
      */
-    public func registerNotifHandler(notifhand: TelnetNotificationHandler): Unit {
+    public open func registerNotifHandler(notifhand: TelnetNotificationHandler): Unit {
         this.notifhand = notifhand
     }
 
@@ -1000,7 +1000,7 @@ class Telnet <: SocketClient {
      * Unregisters the current notification handler.
      *
      */
-    public func unregisterNotifHandler(): Unit {
+    public open func unregisterNotifHandler(): Unit {
         this.notifhand = None
     }
 }
