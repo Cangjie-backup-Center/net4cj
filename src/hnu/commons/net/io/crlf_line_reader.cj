@@ -13,22 +13,26 @@ public interface CRLFLineReader {
 }
 
 extend StringReader<T> <: CRLFLineReader {
-    public func readUntilCRLF(): ?String {
-        let sb = StringBuilder()
-        var preWasCR = false
 
-        while (let Some(ch) <- read()) {
-            if (preWasCR && ch == '\n') {
-                return sb.toString()[0..sb.size - 1]
+    /**
+     * 读取以CRLF作为行结束符的一行内容
+     * @return 返回读取的一行字符串(不含结尾的CRLF)，没有内容可读返回None
+     */
+    public func readUntilCRLF(): ?String {
+        let preWasCR = Box(false)
+
+        let line = this.readUntil {
+            ch =>
+            if (preWasCR.value && ch == '\n') {
+                return true
             }
-            sb.append(ch)
-            preWasCR = ch == '\r'
+            preWasCR.value = ch == '\r'
+            return false
         }
 
-        if (sb.size > 0) {
-            return sb.toString()
-        } else {
-            return None
+        return match (line) {
+            case None => None
+            case Some(line) => line[0..line.size - 2]
         }
     }
 }
