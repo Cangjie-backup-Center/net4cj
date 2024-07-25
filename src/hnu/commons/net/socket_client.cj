@@ -391,7 +391,7 @@ public abstract class SocketClient {
      * @param command the command name
      * @param message the complete message, including command name
      */
-    public func fireCommandSent(command: String, message: String) {
+    protected func fireCommandSent(command: String, message: String) {
         if (let Some(cs) <- getCommandSupport()) {
             if (cs.listenerCount > 0) {
                 cs.fireCommandSent(command, message)
@@ -405,7 +405,7 @@ public abstract class SocketClient {
      * @param replyCode the code extracted from the reply
      * @param reply     the full reply text
      */
-    public func fireReplyReceived(replyCode: Int64, message: String) {
+    protected open func fireReplyReceived(replyCode: Int64, message: String) {
         if (let Some(cs) <- getCommandSupport()) {
             if (cs.listenerCount > 0) {
                 cs.fireReplyReceived(replyCode, message)

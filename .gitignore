@@ -12,3 +12,5 @@ output
 unittest
 
 *.macrocall
+
+*_test_params.cj
