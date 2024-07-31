@@ -1,7 +1,6 @@
 package hnu.commons.net.whois
 
 from std import io.InputStream
-
 import hnu.commons.net.finger.FingerClient
 
 /**
@@ -12,31 +11,31 @@ public open class WhoisClient <: FingerClient {
     /** 默认主机 */
     public static let DEFAULT_HOST = "whois.internic.net"
     /** 默认端口 */
-    public static let DEFAULT_PORT_WHOIS = 43
+    public static let DEFAULT_PORT_WHOIS: UInt16 = 43
 
     /**
-     * 无参构造，设置默认端口为43
+     * 无参构造，设置默认端口为 DEFAULT_PORT_WHOIS
      * @todo
      */
     public init() {
-        this._defaultPort_ = 43
+        this._defaultPort_ = DEFAULT_PORT_WHOIS
     }
 
     /**
      * 向 WHOIS 服务器发送查询
-     * @param handle 用户名
+     * @param handle 要查找的handle
      * @return 返回查询到的信息
      */
-    public func query(handle: String) :String {
-        return this.query(false, handle);
+    public func query(handle: String): String {
+        return this.query(false, handle)
     }
 
     /**
      * 获取 WHOIS 服务器输入流
-     * @param handle 用户名
+     * @param handle 要查找的handle
      * @return 返回输入流
      */
-    public func getInputStream(handle: String) :InputStream {
-        return this.getInputStream(false, handle);
+    public func getInputStream(handle: String) {
+        return this.getInputStream(false, handle)
     }
 }

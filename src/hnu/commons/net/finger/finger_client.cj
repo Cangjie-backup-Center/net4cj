@@ -6,7 +6,7 @@ from std import io.StringWriter
 from std import io.StringReader
 from std import io.BufferedOutputStream
 from std import io.BufferedInputStream
-
+from std import io.ByteArrayStream
 import hnu.commons.net.SocketClient
 
 /**
@@ -16,18 +16,18 @@ import hnu.commons.net.SocketClient
  */
 public open class FingerClient <: SocketClient {
     /** 默认端口 */
-    public static let DEFAULT_PORT: Int64 = 79
+    public static let DEFAULT_PORT: UInt16 = 79
     /** 结束标志 */
     private static let LONG_FLAG: String = "/W "
     /** 缓冲 */
     private let buffer = Array<Byte>(1024, item: 0)
 
     /**
-     * 无参构造，设置默认端口为79
+     * 无参构造，设置默认端口为 DEFAULT_PORT
      * @todo
      */
     public FingerClient() {
-        this._defaultPort_ = 79
+        this._defaultPort_ = DEFAULT_PORT
     }
 
     /**
@@ -37,34 +37,27 @@ public open class FingerClient <: SocketClient {
      * @return 返回查询到的信息
      * @todo 关闭远程输入流
      */
-    public func query(longOutput: Bool, username: String) :String{
-        var result: StringBuilder  = StringBuilder(this.buffer.size);
-        var input = BufferedInputStream(this.getInputStream(longOutput, username))
-        var var6 :Exception
+    public func query(longOutput: Bool, username: String): String {
+        let result = ByteArrayStream(buffer.size)
 
-        try {
-            while(true) {
+        try (input = BufferedInputStream(this.getInputStream(longOutput, username))) {
+            while (true) {
                 var read: Int64 = input.read(this.buffer)
                 if (read <= 0) {
-                    return result.toString()
+                    break
                 }
-
-                result.append(this.buffer, 0, read);
+                result.write(buffer[0..read])
             }
-            return result.toString()
-        } catch (var15: Exception) {
-            var6 = var15;
-            throw var15;
-        } finally {
-            // input.close();
         }
+
+        return String.fromUtf8(result.readToEnd())
     }
 
     /**
      * 查询远程用户信息
      * @param longOutput 是否显示长信息
      */
-    public func query(longOutput: Bool): String{
+    public func query(longOutput: Bool): String {
         return this.query(longOutput, "");
     }
     /**
@@ -73,8 +66,8 @@ public open class FingerClient <: SocketClient {
      * @param username   用户名
      * @return 返回目标输入流
      */
-    public func getInputStream(longOutput: Bool, username: String): InputStream{
-        return this.getInputStream(longOutput, username, "");
+    public func getInputStream(longOutput: Bool, username: String) {
+        return this.getInputStream(longOutput, username, "")
     }
 
     /**
@@ -84,19 +77,19 @@ public open class FingerClient <: SocketClient {
      * @param encoding   编码
      * @return 返回目标输入流
      */
-    public func getInputStream(longOutput: Bool, username: String, encoding: String): InputStream{
-        var buffer: StringBuilder = StringBuilder(64)
+    public func getInputStream(longOutput: Bool, username: String, encoding: String) {
+        let socket = this._socket_.getOrThrow()
+
+        var sb: StringBuilder = StringBuilder(64)
         if (longOutput) {
-            buffer.append("/W ")
+            sb.append(LONG_FLAG)
         }
 
-        buffer.append(username)
-        buffer.append("\r\n")
-        var encodedQuery = buffer.toString().toArray()
-        var output = BufferedOutputStream(this._output_, 1024)
-        output.write(encodedQuery);
-        output.flush();
-        return this._input_
+        sb.append(username)
+        sb.append(SocketClient.NETASCII_EOL)
+
+        socket.write(sb.toString().toArray())
+        return socket
     }
 
     /**
@@ -104,8 +97,7 @@ public open class FingerClient <: SocketClient {
      * @param longOutput 是否显示长信息
      * @return 返回目标输入流
      */
-    public func getInputStream(longOutput: Bool): InputStream{
-        return this.getInputStream(longOutput, "");
+    public func getInputStream(longOutput: Bool) {
+        return this.getInputStream(longOutput, "")
     }
-
 }

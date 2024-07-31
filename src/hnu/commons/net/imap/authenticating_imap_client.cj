@@ -107,7 +107,6 @@ public class AuthenticatingIMAPClient <: IMAPSClient {
                 }
                 return result == IMAPReply.OK
         }
-        return false; // safety check
     }
 
     /**

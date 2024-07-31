@@ -1,45 +1,65 @@
 package hnu.commons.net.smtp
 
+/**
+ * SMTP 指令 (RFC 821)
+ */
 public class SMTPCommand {
-    public static let HELO = 0
-    public static let MAIL = 1
-    public static let RCPT = 2
-    public static let DATA = 3
-    public static let SEND = 4
-    public static let SOML = 5
-    public static let SAML = 6
-    public static let RSET = 7
-    public static let VRFY = 8
-    public static let EXPN = 9
-    public static let HELP = 10
-    public static let NOOP = 11
-    public static let TURN = 12
-    public static let QUIT = 13
-    public static let AUTH = 14
-    public static let EHLO = 15
-    private static let NEXT = 16
-    public static let HELLO = 0
-    public static let LOGIN = 0
-    public static let MAIL_FROM = 1
-    public static let RECIPIENT = 2
-    public static let SEND_MESSAGE_DATA = 3
-    public static let SEND_FROM = 4
-    public static let SEND_OR_MAIL_FROM = 5
-    public static let SEND_AND_MAIL_FROM = 6
-    public static let RESET = 7
-    public static let VERIFY = 8
-    public static let EXPAND = 9
-    public static let LOGOUT = 13
-    private static let COMMANDS = ["HELO", "MAIL FROM:", "RCPT TO:", "DATA", "SEND FROM:", "SOML FROM:", "SAML FROM:", "RSET", "VRFY", "EXPN", "HELP", "NOOP", "TURN", "QUIT", "AUTH", "EHLO"]
+    public static const HELO = 0
+    public static const MAIL = 1
+    public static const RCPT = 2
+    public static const DATA = 3
+    public static const SEND = 4
+    public static const SOML = 5
+    public static const SAML = 6
+    public static const RSET = 7
+    public static const VRFY = 8
+    public static const EXPN = 9
+    public static const HELP = 10
+    public static const NOOP = 11
+    public static const TURN = 12
+    public static const QUIT = 13
 
-    private SMTPCommand() {
-        if (COMMANDS.size != 16) {
-            throw Exception("Error in array definition");
+    /**
+     * authorization 指令
+     */
+    public static const AUTH = 14
+
+    /**
+     *  extended hello 指令
+     */
+    public static const EHLO = 15
+
+    private static const NEXT = EHLO + 1 //添加新条目时根据需要进行更新
+
+    /**
+     * 指令别名
+     */
+    public static const HELLO = HELO
+    public static const LOGIN = HELO
+    public static const MAIL_FROM = MAIL
+    public static const RECIPIENT = RCPT
+    public static const SEND_MESSAGE_DATA = DATA
+    public static const SEND_FROM = SEND
+    public static const SEND_OR_MAIL_FROM = SOML
+    public static const SEND_AND_MAIL_FROM = SAML
+    public static const RESET = RSET
+    public static const VERIFY = VRFY
+    public static const EXPAND = EXPN
+    public static const LOGOUT = QUIT
+
+    private static let COMMANDS = ["HELO", "MAIL FROM:", "RCPT TO:", "DATA", "SEND FROM:", "SOML FROM:", "SAML FROM:",
+    "RSET", "VRFY", "EXPN", "HELP", "NOOP", "TURN", "QUIT", "AUTH", "EHLO"]
+
+    static init() {
+        if (COMMANDS.size != NEXT) {
+            throw Exception("Error in array definition")
         }
     }
 
-    public static func getCommand(command: Int): String {
-        return COMMANDS[command]
+    private init() {
     }
 
+    public static func getCommand(command: Int64): String {
+        return COMMANDS[command]
+    }
 }

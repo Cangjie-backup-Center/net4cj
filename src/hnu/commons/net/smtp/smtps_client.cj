@@ -1,151 +1,127 @@
 package hnu.commons.net.smtp
 
+from net import tls.TlsClientConfig
+from net import tls.TlsServerConfig
+from net import tls.CertificateVerifyMode
+from net import tls.TlsSocket
+from net import tls.TlsException
+/**
+ * SMTPSClient类为SMTPClient提供TLS连接加密。\n
+ * 如果选择隐式模式（不是默认模式），TLS协商将在连接建立后立即开始。在显式模式（默认）下，当用户调用execTLS()并且服务器接受命令时，开始TLS协商。
+ *
+ * <pre>
+ * //Implicit usage:
+ *  let c = SMTPSClient(true)
+ *  c.connect("127.0.0.1", 465)
+ *
+ * //Explicit usage:
+ *  let c = IMAPSClient()
+ *  c.connect("127.0.0.1", 25)
+ *  if (c.execTLS()) { /rest of the commands here/ }
+ * </pre>
+ *
+ */
 public open class SMTPSClient <: SMTPClient {
-    private static let DEFAULT_PROTOCOL = "TLS"
+
+    /** 默认的IMAP over SSL端口。 */
+    public static let DEFAULT_IMAPS_PORT = 993u16;
+
+    /** 安全模式。true-隐式模式/false-显式模式。 */
     private let isImplicit: Bool
-    private let protocol: String
-    private var context: SSLContext
-    private var suites: Array<String>
-    private var protocols: Array<String>
-    private var trustManager: TrustManager
-    private var keyManager: KeyManager
-    private var hostnameVerifier: HostnameVerifier
-    private var tlsEndpointChecking: Bool
 
-    public SMTPSClient() {
-        this("TLS", false)
+    /** 客户端tls配置。 */
+    private var tlsClientConfig = TlsClientConfig()
+
+    /**
+     * IMAPSClient的构造函数。将安全模式设置为显式（isImplicit=false）。
+     */
+    public init() {
+        this(false)
     }
 
-    public init(implicit: Bool) {
-        this("TLS", implicit)
+    /**
+     *  IMAPSClient的构造函数。
+     *
+     * @param implicit 安全模式 (true-隐式模式/false-显式模式).
+     */
+    public init(isImplicit: Bool) {
+        this(None, isImplicit)
     }
 
-    public init(proto: String) {
-        this(proto, false)
+    /**
+     *  IMAPSClient的构造函数。
+     *
+     * @param tlsConfig TLS客户端配置
+     */
+    public init(tlsConfig: TlsClientConfig) {
+        this(tlsConfig, false)
     }
 
-    public init(proto: String, implicit: Bool) {
-        this.protocol = proto
-        this.isImplicit = implicit
-    }
-
-    public init(proto: String, implicit: Bool, encoding: String) {
-        super(encoding)
-        this.protocol = proto
-        this.isImplicit = implicit
-    }
-
-    public init(implicit: Bool, ctx: SSLContext) {
-        this.isImplicit = implicit
-        this.context = ctx
-        this.protocol = "TLS"
-    }
-
-    public init(context: SSLContext) {
-        this(false, context)
-    }
-
-    protected void _connectAction_() throws IOException {
-        if (this.isImplicit) {
-            this.applySocketAttributes();
-            this.performSSLNegotiation();
+    /**
+     *  IMAPSClient的构造函数。
+     *
+     * @param tlsConfig TLS客户端配置
+     * @param implicit 安全模式 (true-隐式模式/false-显式模式).
+     */
+    public init(tlsConfig: ?TlsClientConfig, isImplicit: Bool) {
+        if (let Some(tlsConfig) <- tlsConfig) {
+            this.tlsClientConfig = tlsConfig
         }
 
-        super._connectAction_();
+        this.isImplicit = isImplicit
+        _defaultPort_ = DEFAULT_IMAPS_PORT
     }
 
-    private void initSSLContext() throws IOException {
-        if (this.context == null) {
-            this.context = SSLContextUtils.createSSLContext(this.protocol, this.getKeyManager(), this.getTrustManager());
+    /** 
+     * 设置TLS客户端配置
+     *
+     * @param config 新的TLS客户端配置
+     */
+    public func setTlsConfig(config: TlsClientConfig) {
+        tlsClientConfig = config
+    }
+
+    /** 
+     * 设置证书认证模式
+     *
+     * @param verifyMode 新的证书认证模式
+     */
+    public func setVerifyMode(verifyMode: CertificateVerifyMode) {
+        tlsClientConfig.verifyMode = verifyMode
+    }
+
+    protected override func _connectAction_() {
+        // Implicit mode.
+        if (isImplicit) {
+            applySocketAttributes()
+            performSSLNegotiation()
         }
-
+        super._connectAction_()
+        // Explicit mode - don't do anything. The user calls execTLS()
     }
 
-    private void performSSLNegotiation() throws IOException {
-        this.initSSLContext();
-        SSLSocketFactory ssf = this.context.getSocketFactory();
-        String host = this._hostname_ != null ? this._hostname_ : this.getRemoteAddress().getHostAddress();
-        int port = this.getRemotePort();
-        SSLSocket socket = (SSLSocket)ssf.createSocket(this._socket_, host, port, true);
-        socket.setEnableSessionCreation(true);
-        socket.setUseClientMode(true);
-        if (this.tlsEndpointChecking) {
-            SSLSocketUtils.enableEndpointNameVerification(socket);
+    /**
+     * TLS协商。获取连接的SSL套接字并执行握手处理。
+     */
+    private func performSSLNegotiation() {
+        let socket = TlsSocket.client(_socket_.getOrThrow(), session: None, clientConfig: tlsClientConfig)
+        socket.handshake()
+        _socket_ = socket
+        reader = StringReader(_socket_.getOrThrow())
+        writer = StringWriter(_socket_.getOrThrow())
+    }
+
+    /**
+     * 执行TLS命令。
+     *
+     * @return 如果命令和协商成功，则为true。
+     */
+    public func execTLS() {
+        if (!SMTPReply.isPositiveCompletion(sendCommand("STARTTLS"))) {
+            return false
+            // throw new SSLException(getReplyString());
         }
-
-        if (this.protocols != null) {
-            socket.setEnabledProtocols(this.protocols);
-        }
-
-        if (this.suites != null) {
-            socket.setEnabledCipherSuites(this.suites);
-        }
-
-        socket.startHandshake();
-        this._socket_ = socket;
-        this._input_ = socket.getInputStream();
-        this._output_ = socket.getOutputStream();
-        this.reader = new CRLFLineReader(new InputStreamReader(this._input_, this.encoding));
-        this.writer = new BufferedWriter(new OutputStreamWriter(this._output_, this.encoding));
-        if (this.hostnameVerifier != null && !this.hostnameVerifier.verify(host, socket.getSession())) {
-            throw new SSLHandshakeException("Hostname doesn't match certificate");
-        }
-    }
-
-    public KeyManager getKeyManager() {
-        return this.keyManager;
-    }
-
-    public void setKeyManager(KeyManager newKeyManager) {
-        this.keyManager = newKeyManager;
-    }
-
-    public void setEnabledCipherSuites(String[] cipherSuites) {
-        this.suites = (String[])cipherSuites.clone();
-    }
-
-    public String[] getEnabledCipherSuites() {
-        return this._socket_ instanceof SSLSocket ? ((SSLSocket)this._socket_).getEnabledCipherSuites() : null;
-    }
-
-    public void setEnabledProtocols(String[] protocolVersions) {
-        this.protocols = (String[])protocolVersions.clone();
-    }
-
-    public String[] getEnabledProtocols() {
-        return this._socket_ instanceof SSLSocket ? ((SSLSocket)this._socket_).getEnabledProtocols() : null;
-    }
-
-    public boolean execTLS() throws IOException {
-        if (!SMTPReply.isPositiveCompletion(this.sendCommand("STARTTLS"))) {
-            return false;
-        } else {
-            this.performSSLNegotiation();
-            return true;
-        }
-    }
-
-    public TrustManager getTrustManager() {
-        return this.trustManager;
-    }
-
-    public void setTrustManager(TrustManager newTrustManager) {
-        this.trustManager = newTrustManager;
-    }
-
-    public HostnameVerifier getHostnameVerifier() {
-        return this.hostnameVerifier;
-    }
-
-    public void setHostnameVerifier(HostnameVerifier newHostnameVerifier) {
-        this.hostnameVerifier = newHostnameVerifier;
-    }
-
-    public boolean isEndpointCheckingEnabled() {
-        return this.tlsEndpointChecking;
-    }
-
-    public void setEndpointCheckingEnabled(boolean enable) {
-        this.tlsEndpointChecking = enable;
+        performSSLNegotiation()
+        return true
     }
 }

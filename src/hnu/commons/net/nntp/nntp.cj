@@ -13,8 +13,10 @@ import hnu.commons.net.MalformedServerReplyException
  * NNTP类本身并不打算直接使用，提供它只是为了方便您在需要时实现自己的NNTP客户端。如果你不需要自己的实现，
  * 您应该使用NNTPClient。NNTP类提供各种NNTP常量，提供了一组名称与NNTP命令名称相对应的方法来便于交互。\n
  * 如果客户端空闲时间超过给定时间段，或者服务器被操作员或其他原因关闭，则NNTP服务器可能会选择提前关闭连接。
- * 当NNTP类接收到服务器连接对命令响应的NNTPReply.SERVICE_DISCONTINUED时，将检测到提前关闭的NNTP连接，遇到该回复的NNTP类方法将抛出NNTPConnectionClosedException。
- * 当遇到NNTPConnectionClosedException时，必须使用disconnect（）断开连接，以正确清理NNTP使用的系统资源。在断开连接之前，您可以使用getReplyCode和getReplyString检查最后的回复代码和文本。\n
+ * 当NNTP类接收到服务器连接对命令响应的NNTPReply.SERVICE_DISCONTINUED时，将检测到提前关闭的NNTP连接，
+ * 遇到该回复的NNTP类方法将抛出NNTPConnectionClosedException。
+ * 当遇到NNTPConnectionClosedException时，必须使用disconnect（）断开连接，以正确清理NNTP使用的系统资源。
+ * 在断开连接之前，您可以使用getReplyCode和getReplyString检查最后的回复代码和文本。\n
  * 当从服务器接收到的回复与协议规范的偏离程度足以使其无法以有用的方式进行解释时，将抛出MalformedServerReplyException。
  *
  *

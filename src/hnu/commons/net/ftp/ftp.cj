@@ -142,8 +142,12 @@ public open class FTP <: SocketClient {
 
     public func getReplyString() {
         if (_newReplyString) {
-            _replyString = String.join(_replyLines.toArray(), delimiter: SocketClient.NETASCII_EOL) + SocketClient.
-                NETASCII_EOL
+            let sb = StringBuilder()
+            for (line in _replyLines) {
+                sb.append(line)
+                sb.append(SocketClient.NETASCII_EOL)
+            }
+            _replyString = sb.toString()
         }
 
         return _replyString
@@ -161,58 +165,56 @@ public open class FTP <: SocketClient {
     }
 
     private func getReply(reportReply: Bool): Int64 {
-        var length: Int64
-
         _newReplyString = true
         _replyLines.clear()
 
-        if (let Some(input) <- _controlInput_) {
-            if (let Some(line) <- input.readUntilCRLF()) {
-                length = line.size
+        let input = _controlInput_.getOrThrow {FTPConnectionClosedException("Connection closed without indication.")}
 
-                var code: String
-                code = line[0..REPLY_CODE_LEN]
-                if (let Some(code: Int64) <- Int64.tryParse(code)) {
-                    _replyCode = code
-                } else {
-                    throw MalformedServerReplyException("Could not parse response code.\nServer Reply: " + line)
-                }
+        var line = input.readUntilCRLF().getOrThrow {
+            FTPConnectionClosedException("Connection closed without indication.")
+        }
 
-                _replyLines.append(line)
+        let length = line.size
 
-                if (length > REPLY_CODE_LEN) {
-                    let sep = line[REPLY_CODE_LEN]
-                    if (sep == b'-') {
-                        var line: String = ""
-                        do {
-                            if (let Some(s) <- input.readUntilCRLF()) {
-                                line = s
-                            } else {
-                                throw FTPConnectionClosedException("Connection closed without indication.")
-                            }
-                            _replyLines.append(line)
-                        } while (if (strictMultilineParsing) {
-                            strictCheck(line, code)
-                        } else {
-                            lenientCheck(line)
-                        })
-                    } else if (strictReplyParsing) {
-                        if (length == REPLY_CODE_LEN + 1) { // expecting some text
-                            throw MalformedServerReplyException("Truncated server reply: '${line}'")
-                        }
-                        if (Char(sep) != ' ') {
-                            throw MalformedServerReplyException("Invalid server reply: '${line}'")
-                        }
+        if (length < REPLY_CODE_LEN) {
+            throw MalformedServerReplyException("Invalid server reply: '${line}'")
+        }
+
+        let code = line[0..REPLY_CODE_LEN]
+        if (let Some(code: Int64) <- Int64.tryParse(code)) {
+            _replyCode = code
+        } else {
+            throw MalformedServerReplyException("Could not parse response code.\nServer Reply: " + line)
+        }
+
+        _replyLines.append(line)
+
+        if (length > REPLY_CODE_LEN) {
+            let sep = line[REPLY_CODE_LEN]
+            if (sep == b'-') {
+                var line: String = ""
+                do {
+                    line = input.readUntilCRLF().getOrThrow {
+                        FTPConnectionClosedException("Connection closed without indication.")
                     }
-                } else if (strictReplyParsing) {
+                    _replyLines.append(line)
+                } while (if (strictMultilineParsing) {
+                    strictCheck(line, code)
+                } else {
+                    lenientCheck(line)
+                })
+            } else if (strictReplyParsing) {
+                if (length == REPLY_CODE_LEN + 1) { // expecting some text
+                    throw MalformedServerReplyException("Truncated server reply: '${line}'")
+                }
+                if (sep != b' ') {
                     throw MalformedServerReplyException("Invalid server reply: '${line}'")
                 }
-            } else {
-                throw FTPConnectionClosedException("Connection closed without indication.")
             }
-        } else {
-            throw FTPConnectionClosedException("Connection closed without indication.")
+        } else if (strictReplyParsing) {
+            throw MalformedServerReplyException("Invalid server reply: '${line}'")
         }
+
         if (reportReply) {
             fireReplyReceived(_replyCode, getReplyString())
         }

@@ -8,21 +8,17 @@ from net import tls.TlsException
 
 /**
  * IMAPSClient类为IMAPClient提供TLS连接加密。\n
- * 如果选择隐式模式（不是默认模式），TLS协商将在连接建立后立即开始。在显式模式（默认）下，当用户调用execTLS（）并且服务器接受命令时，SSL/TLS协商开始。
+ * 如果选择隐式模式（不是默认模式），TLS协商将在连接建立后立即开始。在显式模式（默认）下，当用户调用execTLS()并且服务器接受命令时，开始TLS协商。
  *
  * <pre>
- * {@code
  * //Implicit usage:
- *
- *               IMAPSClient c = new IMAPSClient(true);
- *               c.connect("127.0.0.1", 993);
+ *  let c = IMAPSClient(true)
+ *  c.connect("127.0.0.1", 993)
  *
  * //Explicit usage:
- *
- *               IMAPSClient c = new IMAPSClient();
- *               c.connect("127.0.0.1", 143);
- *               if (c.execTLS()) { /rest of the commands here/ }
- * }
+ *  let c = IMAPSClient()
+ *  c.connect("127.0.0.1", 143);
+ *  if (c.execTLS()) { /rest of the commands here/ }
  * </pre>
  *
  */
@@ -111,6 +107,8 @@ public open class IMAPSClient <: IMAPClient {
         let socket = TlsSocket.client(_socket_.getOrThrow(), session: None, clientConfig: tlsClientConfig)
         socket.handshake()
         _socket_ = socket
+        _reader = StringReader(_socket_.getOrThrow())
+        __writer = StringWriter(_socket_.getOrThrow())
     }
 
     /**

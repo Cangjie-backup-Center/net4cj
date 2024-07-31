@@ -7,9 +7,10 @@ from std import io.IOException
 /**
  * NNTPClient封装了在NNTP服务器发布和检索文章所需的所有功能。与从SocketClient类派生的所有类一样，
  * 在执行任何操作之前，必须先使用connect连接到服务器，最后在与服务器完成交互后使用disconnect断开连接。isAllowedToPost方法是在NNTP中定义的。\n
+ *
  * 如果客户端空闲时间超过给定时间段，或者服务器被操作员或其他原因关闭，则NNTP服务器可能会选择提前关闭连接。
- * 当NNTP类接收到服务器连接对命令响应的NNTPReply.SERVICE_DISCONTINUED时，将检测到提前关闭的NNTP连接，遇到该回复的NNTP类方法将抛出NNTPConnectionClosedException。
- * 当遇到NNTPConnectionClosedException时，必须使用disconnect（）断开连接，以正确清理NNTP使用的系统资源。在断开连接之前，您可以使用getReplyCode和getReplyString检查最后的回复代码和文本。\n
+ * 当NNTPClient类接收到服务器连接对命令响应的NNTPReply.SERVICE_DISCONTINUED时，将检测到提前关闭的NNTP连接，遇到该回复的方法将抛出NNTPConnectionClosedException。
+ * 当遇到NNTPConnectionClosedException时，必须使用disconnect()断开连接，以正确清理NNTP使用的系统资源。在断开连接之前，您可以使用getReplyCode和getReplyString检查最后的回复代码和文本。\n
  * 当从服务器接收到的回复与协议规范的偏离程度足以使其无法以有用的方式进行解释时，将抛出MalformedServerReplyException。
  *
  * @see NNTP
