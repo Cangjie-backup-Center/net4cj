@@ -1,24 +1,28 @@
 package hnu.commons.net.ntp
 
 from std import unicode.*
+from std import math.*
 
+/**
+ * NtpUtils 是一个常用的 NTP 工具类，提供了多个静态方法来处理 NTP（Network Time Protocol）相关的操作。
+ */
 public class NtpUtils {
 
     /**
-     * Returns 32-bit integer address to IPv4 address string "%d.%d.%d.%d" format.
+     * 将 32 位整数地址转换为 IPv4 地址字符串格式 "%d.%d.%d.%d"。
      *
-     * @param address the 32-bit address
-     * @return the raw IP address in a string format.
+     * @param address 32 位地址
+     * @return IPv4 地址的字符串表示形式
      */
     public static func getHostAddress(address: Int32): String {
         return "${address >> 24 & 0xFF}.${address >> 16 & 0xFF}.${address >> 8 & 0xFF}.${address >> 0 & 0xFF}"
     }
 
     /**
-     * Return human-readable name of message mode type (RFC 1305).
+     * 返回消息模式类型（RFC 1305）的字符串表示。
      *
-     * @param mode the mode type
-     * @return mode name
+     * @param mode 模式类型
+     * @return 模式名称
      */
     public static func getModeName(mode: UInt32): String {
         match (mode) {
@@ -33,35 +37,38 @@ public class NtpUtils {
             case _ => return "Unknown"
         }
     }
+
     /**
-     * Returns NTP packet reference identifier as IP address.
+     * 将 NTP 数据包的参考标识符作为 IP 地址返回。
      *
-     * @param packet NTP packet
-     * @return the packet reference id (as IP address) in "%d.%d.%d.%d" format.
+     * @param packet NTP 数据包
+     * @return 数据包参考 ID（作为 IP 地址）的字符串表示形式 "%d.%d.%d.%d"
      */
     public static func getRefAddress(packet: ?NtpV3Packet): String {
         let address: Int32
         if (packet.isNone()) {
             address = 0
         } else {
-            address = Int32(packet.getOrThrow().getReferenceId())
+            address = packet.getOrThrow().getReferenceId()
         }
         return getHostAddress(address)
     }
 
     /**
-     * Get refId as reference clock string (e.g. GPS, WWV, LCL). If string is invalid (non-ASCII character) then returns empty string "". For details refer to
-     * the <A HREF="http://www.eecis.udel.edu/~mills/ntp/html/refclock.html#list">Comprehensive List of Clock Drivers</A>.
+     * 获取参考时钟字符串（如 GPS、WWV、LCL）。如果字符串无效（非 ASCII 字符），则返回空字符串 ""。
+     * 可参考http://www.eecis.udel.edu/~mills/ntp/html/refclock.html#list
      *
-     * @param message the message to check
-     * @return reference clock string if primary NTP server
+     * @param message 要检查的消息
+     * @return 参考时钟字符串
      */
     public static func getReferenceClock(message: ?NtpV3Packet): String {
         if (message.isNone()) {
+            //println("message is none")
             return ""
         }
-        let refId: Int32 = Int32(message.getOrThrow().getReferenceId())
+        let refId: Int32 = message.getOrThrow().getReferenceId()
         if (refId == 0) {
+            //println("refid is none")
             return ""
         }
         let buf: StringBuilder = StringBuilder(4);
@@ -69,15 +76,61 @@ public class NtpUtils {
         var shiftBits: Int32 = 24
         while (shiftBits >= 0) {
             let c: Char = Char(refId >> shiftBits & 0xff)
-            if (c == '0') { // 0-terminated ASCII string
+            if (c == Char(0)) { // 0-terminated ASCII string
                 break
             }
             if (!(c.isLetter() || c.isNumber())) {
+                //println("is nor letter")
                 return ""
             }
             buf.append(c)
             shiftBits -= 8
         }
         return buf.toString()
+    }
+
+    /**
+     * 将一个 UInt32 类型的整数转换为相同16进制表示的 Int32 类型整数。
+     * @param orinumber 原 UInt32 类型整数
+     * @return 对应的 Int32 类型整数
+     */
+    public static func UInt32toInt32(orinumber: UInt32): Int32 {
+        var returnnumber: Int32
+        if (orinumber >> 31 == 1) {
+            returnnumber = -Int32(Int32.Max - Int32(orinumber & 0x7fffffff) + 1)
+        } else {
+            returnnumber = Int32(orinumber)
+        }
+        return returnnumber
+    }
+
+    /**
+     * 将一个 UInt64 类型的整数转换为相同16进制表示的 Int64 类型整数。
+     * @param orinumber 原 UInt64 类型整数
+     * @return 对应的 Int64 类型整数
+     */
+    public static func UInt64toInt64(orinumber: UInt64): Int64 {
+        var returnnumber: Int64
+        if (orinumber >> 63 == 1) {
+            returnnumber = -Int64(Int64.Max - Int64(orinumber & 0x7fffffffffffffff) + 1)
+        } else {
+            returnnumber = Int64(orinumber)
+        }
+        return returnnumber
+    }
+
+    /**
+     * 将一个 UInt8 类型的整数转换为相同16进制表示的 Int8 类型整数。
+     * @param orinumber 原 UInt8 类型整数
+     * @return 对应的 Int8 类型整数
+     */
+    public static func UInt8toInt8(orinumber: UInt8): Int8 {
+        var returnnumber: Int8
+        if (orinumber >> 7 == 1) {
+            returnnumber = -Int8(Int8.Max - Int8(orinumber & 0x7f) + 1)
+        } else {
+            returnnumber = Int8(orinumber)
+        }
+        return returnnumber
     }
 }

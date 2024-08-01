@@ -4,70 +4,97 @@ from std import sync.*
 from std import collection.ArrayList
 from encoding import hex.*
 from std import format.*
+from std import overflow.*
+from std import math.*
 
+/**
+ * NtpV3Packet 的实现类，包含将其他类型对象与 NtpV3Impl 相互转换的方法。
+ */
 public class NtpV3Impl <: NtpV3Packet {
     let m: MultiConditionMonitor = MultiConditionMonitor()
 
+    /** NTP 数据包中模式字段的起始位置。*/
     private static let MODE_INDEX: Int64 = 0;
+    /**模式字段在 MODE_INDEX 位置的位移量。*/
     private static let MODE_SHIFT: Int32 = 0;
 
+    /**NTP 数据包中版本号字段的起始位置。*/
     private static let VERSION_INDEX: Int64 = 0;
+    /**版本号字段在 VERSION_INDEX 位置的位移量。*/
     private static let VERSION_SHIFT: UInt32 = 3;
 
+    /**NTP 数据包中跳跃指示符字段的起始位置。*/
     private static let LI_INDEX: Int64 = 0;
+    /**跳跃指示符字段在 LI_INDEX 位置的位移量。*/
     private static let LI_SHIFT: UInt32 = 6;
 
+    /**NTP 数据包中层级字段的位置。*/
     private static let STRATUM_INDEX: Int64 = 1;
+    /**NTP 数据包中轮询间隔字段的位置。*/
     private static let POLL_INDEX: Int64 = 2;
+    /** NTP 数据包中精度字段的位置。*/
     private static let PRECISION_INDEX: Int64 = 3;
 
+    /**NTP 数据包中根延迟字段的位置。*/
     private static let ROOT_DELAY_INDEX: Int64 = 4;
+    /**NTP 数据包中根离散度字段的位置。*/
     private static let ROOT_DISPERSION_INDEX: Int64 = 8;
+    /**NTP 数据包中参考 ID 字段的位置。*/
     private static let REFERENCE_ID_INDEX: Int64 = 12;
 
+    /**NTP 数据包中参考时间戳字段的位置。*/
     private static let REFERENCE_TIMESTAMP_INDEX: Int64 = 16;
+    /**NTP 数据包中发起时间戳字段的位置。*/
     private static let ORIGINATE_TIMESTAMP_INDEX: Int64 = 24;
+    /**NTP 数据包中接收时间戳字段的位置。*/
     private static let RECEIVE_TIMESTAMP_INDEX: Int64 = 32;
+    /**NTP 数据包中传输时间戳字段的位置。*/
     private static let TRANSMIT_TIMESTAMP_INDEX: Int64 = 40;
 
     //要发送的数据
-    public var buf = Array<UInt8>()
+    /** 缓冲区，用于保存 NTP 数据包的数据*/
+    public var buf = Array<UInt8>(48, item: 0)
 
     // //源代码中private volatile DatagramPacket dp;
+    /**NTP 客户端使用的套接字。*/
     private var dp: ?UdpSocket = None;
 
-    //要连接的远程端口
+    /**要连接的远程端口。*/
     public var remote: ?SocketAddress = None
 
-    /** Creates a new instance of NtpV3Impl */
+    /**构造一个默认的 NtpV3Impl 对象。*/
     public init() {
     }
 
+    /**构造一个默认的 NtpV3Impl 对象，并使用给定 UdpSocket 设置对象中 NTP 客户端使用的套接字。*/
     public init(useSocket: UdpSocket) {
         dp = useSocket
     }
 
+    //测试的时候看一下是必须为同一个数组还是只要值相同就可以 
     /**
-     * Compares this object against the specified object. The result is {@code true} if and only if the argument is not <code>null</code> and is a
-     * <code>NtpV3Impl</code> object that contains the same values as this object.
+     * 比较此对象与指定对象是否相等。当比较的对象为和此对象含有相同缓冲区信息的 NtpV3Impl 时返回 true ;否则返回 false 。
      *
-     * @param obj the object to compare with.
-     * @return {@code true} if the objects are the same; {@code false} otherwise.
-     * @since 3.4
+     * @param obj 要比较的对象。
+     * @return 如果对象相同，则返回 {@code true}；否则返回 {@code false}。
      */
     public func equals(obj: ?Object): Bool {
-        if (obj.isNone() || !(obj is NtpV3Impl)) {
+        if (obj.isNone()) {
             return false;
         }
+        var other: Object = obj.getOrThrow()
+        if (!(other is NtpV3Impl)) {
+            return false
+        }
 
-        var other: ?NtpV3Impl = obj as NtpV3Impl
-        return this.buf == other.getOrThrow().buf;
+        var otherntp = other as NtpV3Impl
+        return this.buf == otherntp.getOrThrow().buf;
     }
 
     /**
-     * Returns the datagram packet with the NTP details already filled in.
+     * 返回 NTP 客户端使用的套接字。
      *
-     * @return a datagram packet.
+     * @return NTP 客户端使用的套接字
      */
     public override func getUdpSocket(): UdpSocket {
         synchronized(m) {
@@ -79,106 +106,109 @@ public class NtpV3Impl <: NtpV3Packet {
     }
 
     /**
-     * @return 4 bytes as 32-bit int
+     * 获取从指定索引开始的4个字节，以32位有符号整数返回。
+     *
+     * @param index 起始索引
+     * @return 32位有符号整数
      */
-    private func getInt(index: Int64): UInt32 {
+    private func getInt32(index: Int64): Int32 {
         var i = UInt32(buf[index]) << 24 | UInt32(buf[index + 1]) << 16 | UInt32(buf[index + 2]) << 8 | UInt32(buf[index +
                     3]);
-        return i;
+
+        return NtpUtils.UInt32toInt32(i);
     }
 
     /**
-     * Returns leap indicator as defined in RFC-1305 which is a two-bit code: 0=no warning 1=last minute has 61 seconds 2=last minute has 59 seconds 3=alarm
-     * condition (clock not synchronized)
+     * 返回消息的跳跃指示符，如 RFC-1305 中的定义。
+     * 跳跃指示符是一个两位编码：0=无警告，1=最后一分钟有61秒，2=最后一分钟有59秒，3=警报条件（时钟不同步）。
      *
-     * @return leap indicator as defined in RFC-1305.
+     * @return 消息的跳跃指示符。
      */
     public override func getLeapIndicator(): UInt32 {
         return UInt32(buf[LI_INDEX]) >> LI_SHIFT & 0x3;
     }
 
     /**
-     * Get Long value represented by bits starting at specified index.
+     * 获取从指定索引开始的位表示的64位有符号整数。
      *
-     * @return 8 bytes as 64-bit long
+     * @param index 开始索引
+     * @return 64位有符号整数
      */
-    private func getLong(index: Int64): UInt64 {
+    private func getInt64(index: Int64): Int64 {
         var i = UInt64(buf[index]) << 56 | UInt64(buf[index + 1]) << 48 | UInt64(buf[index + 2]) << 40 |
             UInt64(buf[index + 3]) << 32 | UInt64(buf[index + 4]) << 24 | UInt64(buf[index + 5]) << 16 |
             UInt64(buf[index + 6]) << 8 | UInt64(buf[index + 7]);
-        return i;
+        return NtpUtils.UInt64toInt64(i);
     }
 
     /**
-     * Returns mode as defined in RFC-1305 which is a 3-bit integer whose value is indicated by the MODE_xxx parameters.
+     * 返回RFC-1305中定义的模式，该模式是一个3位整数，其值由MODE_xxx参数指示。
      *
-     * @return mode as defined in RFC-1305.
+     * @return RFC-1305中定义的模式。
      */
     public override func getMode() {
         return UInt32(buf[MODE_INDEX]) >> MODE_SHIFT & 0x7;
     }
 
     /**
-     * Return human-readable name of message mode type as described in RFC 1305.
+     * 返回消息模式类型对应的字符串，如RFC 1305所述。
      *
-     * @return mode name as string.
+     * @return 模式名称字符串。
      */
     public override func getModeName(): String {
         return NtpUtils.getModeName(getMode());
     }
 
     /**
-     * Returns the {@code originate} time as defined in RFC-1305.
+     * 返回RFC-1305中定义的 originate 时间。
      *
-     * @return the {@code originate} time. Never returns null.
+     * @return 发起时间
      */
     public override func getOriginateTimeStamp(): TimeStamp {
         return getTimestamp(ORIGINATE_TIMESTAMP_INDEX);
     }
 
     /**
-     * Returns poll interval as defined in RFC-1305, which is an eight-bit signed integer indicating the maximum interval between successive messages, in
-     * seconds to the nearest power of two (e.g. value of six indicates an interval of 64 seconds). The values that can appear in this field range from
-     * NTP_MINPOLL to NTP_MAXPOLL inclusive.
+     * 返回RFC-1305中定义的轮询间隔。\n
+     * 这是一个八位有符号整数，表示连续消息之间的最大间隔，以最接近的2的幂秒为单位（例如，值为6表示64秒的间隔）。此字段的值的范围从 NTP_MINPOLL 到 NTP_MAXPOLL（包括边界）。
      *
-     * @return poll interval as defined in RFC-1305.
+     * @return RFC-1305中定义的轮询间隔。
      */
     public override func getPoll(): Int32 {
-        return Int32(buf[POLL_INDEX]);
+        return Int32(NtpUtils.UInt8toInt8(buf[POLL_INDEX]))
     }
 
     /**
-     * Returns precision as defined in RFC-1305 encoded as an 8-bit signed integer (seconds to the nearest power of two). Values normally range from -6 to -20.
+     * 返回RFC-1305中定义的精度，编码为8位有符号整数（以最接近的2的幂秒为单位）。值通常范围从-6到-20。
      *
-     * @return precision as defined in RFC-1305.
+     * @return RFC-1305中定义的精度。
      */
     public override func getPrecision(): Int32 {
-        return Int32(buf[PRECISION_INDEX]);
+        return Int32(NtpUtils.UInt8toInt8(buf[PRECISION_INDEX]))
     }
 
     /**
-     * Returns {@code receive} timestamp as defined in RFC-1305.
+     * 返回RFC-1305中定义的 receive 时间戳。
      *
-     * @return the {@code receive} time. Never returns null.
+     * @return receive 时间
      */
     public override func getReceiveTimeStamp(): TimeStamp {
         return getTimestamp(RECEIVE_TIMESTAMP_INDEX);
     }
 
     /**
-     * Returns the reference id as defined in RFC-1305, which is a 32-bit integer whose value is dependent on several criteria.
+     * 返回RFC-1305中定义的参考ID，这是一个32位整数。
      *
-     * @return the reference id as defined in RFC-1305.
+     * @return RFC-1305中定义的参考ID
      */
-    public override func getReferenceId(): UInt32 {
-        return getInt(REFERENCE_ID_INDEX);
+    public override func getReferenceId(): Int32 {
+        return getInt32(REFERENCE_ID_INDEX);
     }
 
     /**
-     * Returns the reference id string. String cannot be null but value is dependent on the version of the NTP spec supported and stratum level. Value can be an
-     * empty string, clock type string, IP address, or a hex string.
+     * 返回引用标识字符串。字符串的值取决于支持的NTP规范版本和层级。可能的值包括空字符串、时钟类型字符串、IP地址或十六进制字符串。
      *
-     * @return the reference id string.
+     * @return 引用标识字符串。
      */
     public override func getReferenceIdString(): String {
         let version = getVersion();
@@ -202,29 +232,27 @@ public class NtpV3Impl <: NtpV3Packet {
     }
 
     /**
-     * Returns the reference time as defined in RFC-1305.
+     * 返回RFC-1305中定义的引用时间。
      *
-     * @return the reference time as <code>TimeStamp</code> object. Never returns null.
+     * @return 引用时间
      */
     public override func getReferenceTimeStamp(): TimeStamp {
         return getTimestamp(REFERENCE_TIMESTAMP_INDEX);
     }
 
     /**
-     * Return root delay as defined in RFC-1305, which is the total roundtrip delay to the primary reference source, in seconds. Values can take positive and
-     * negative values, depending on clock precision and skew.
+     * 返回根延迟，根据RFC-1305定义，即与主参考源的总往返延迟，单位为秒。值可以是正值也可以是负值，取决于时钟精度和偏差。
      *
-     * @return root delay as defined in RFC-1305.
+     * @return 根延迟
      */
-    public override func getRootDelay(): UInt32 {
-        return getInt(ROOT_DELAY_INDEX);
+    public override func getRootDelay(): Int32 {
+        return getInt32(ROOT_DELAY_INDEX);
     }
 
     /**
-     * Return root delay as defined in RFC-1305 in milliseconds, which is the total roundtrip delay to the primary reference source, in seconds. Values can take
-     * positive and negative values, depending on clock precision and skew.
+     * 返回根延迟，根据RFC-1305定义，即与主参考源的总往返延迟，单位为毫秒。值可以是正值也可以是负值，取决于时钟精度和偏差。
      *
-     * @return root delay in milliseconds
+     * @return 毫秒为单位的根延迟
      */
     public override func getRootDelayInMillisFloat64(): Float64 {
         var l: Float64 = Float64(getRootDelay());
@@ -232,130 +260,144 @@ public class NtpV3Impl <: NtpV3Packet {
     }
 
     /**
-     * Returns root dispersion as defined in RFC-1305.
+     * 返回根离散度，根据RFC-1305定义。
      *
-     * @return root dispersion.
+     * @return 根离散度
      */
-    public override func getRootDispersion(): UInt32 {
-        return getInt(ROOT_DISPERSION_INDEX);
+    public override func getRootDispersion(): Int32 {
+        return getInt32(ROOT_DISPERSION_INDEX);
     }
 
     /**
-     * Returns root dispersion (as defined in RFC-1305) in milliseconds.
+     * 返回根离散度（根据RFC-1305定义），单位为毫秒。
      *
-     * @return root dispersion in milliseconds
+     * @return 毫秒为单位的根离散度
      */
     public override func getRootDispersionInMillis(): Int64 {
-        var l: UInt32 = getRootDispersion();
-        return Int64(l * 1000) / 65536;
+        var l: Int64 = Int64(getRootDispersion())
+        return l.wrappingMul(1000) / 65536
     }
 
     /**
-     * Returns root dispersion (as defined in RFC-1305) in milliseconds as double precision value.
+     * 返回根离散度（根据RFC-1305定义），单位为毫秒。
      *
-     * @return root dispersion in milliseconds
+     * @return 毫秒为单位的根离散度
      */
-    public override func getRootDispersionInMillisDouble(): Float64 {
+    public override func getRootDispersionInMillisFloat64(): Float64 {
         var l: Float64 = Float64(getRootDispersion());
         return l / 65.536;
     }
 
     /**
-     * Returns Stratum as defined in RFC-1305, which indicates the stratum level of the local clock, with values defined as follows: 0=unspecified, 1=primary
-     * ref clock, and all others a secondary reference (via NTP).
+     * 返回层级，根据 RFC-1305 定义，指示本地时钟的层级。值定义如下：0=未指定，1=主参考时钟，其他所有值均为辅助参考。
      *
-     * @return Stratum level as defined in RFC-1305.
+     * @return 根据 RFC-1305 定义的层级
      */
     public override func getStratum(): UInt32 {
         return UInt32(buf[STRATUM_INDEX]);
     }
 
     /**
-     * Get NTP Timestamp at specified starting index.
+     * 获取指定索引处的NTP时间戳。
      *
-     * @param index index into data array
-     * @return TimeStamp object for 64 bits starting at index
+     * @param index 数据数组中的索引
+     * @return 从索引开始的64位时间戳对象
      */
     private func getTimestamp(index: Int64): TimeStamp {
-        return TimeStamp(Int64(getLong(index)));
+        return TimeStamp(getInt64(index));
     }
 
     /**
-     * Returns the {@code transmit} timestamp as defined in RFC-1305.
+     * 返回RFC-1305中定义的传输时间戳。
      *
-     * @return the {@code transmit} timestamp as defined in RFC-1305. Never returns a null object.
+     * @return RFC-1305中定义的传输时间戳
      */
     public override func getTransmitTimeStamp(): TimeStamp {
         return getTimestamp(TRANSMIT_TIMESTAMP_INDEX);
     }
 
     /**
-     * Return type of time packet. The values (e.g. NTP, TIME, ICMP, ...) correspond to the protocol used to obtain the timing information.
+     * 返回时间包的类型。值（例如NTP、TIME、ICMP等）对应于用于获取时间信息的协议。
      *
-     * @return packet type string identifier which in this case is "NTP".
+     * @return 包类型字符串标识符，此处为"NTP"。
      */
     public override func getType(): String {
         return "NTP";
     }
 
     /**
-     * Returns NTP version number as defined in RFC-1305.
+     * 返回 NTP 版本号。
      *
-     * @return NTP version number.
+     * @return NTP 版本号
      */
     public override func getVersion(): UInt32 {
         return UInt32(buf[VERSION_INDEX]) >> VERSION_SHIFT & 0x7;
     }
 
     /**
-     * Computes a hash code for this object. The result is the exclusive OR of the values of this object stored as a byte array.
+     * 计算此对象的哈希码。
      *
-     * @return a hash code value for this object.
-     * @since 3.4
+     * @return 此对象的哈希码值
      */
     public override func hashCode(): Int64 {
         if (buf.isEmpty()) {
             return 0;
         }
-        var result: Int64 = 1;
+        var result: Int32 = 1;
         for (i in buf) {
-            result = 31 * result + Int64(i)
+            result = result.wrappingMul(31).wrappingAdd(Int32(NtpUtils.UInt8toInt8(i)))
         }
-        return result;
-    }
-
-    private func idAsHex(): String {
-        return getReferenceId().format("X"); //将数字转换为十六进制的字面量
+        return Int64(result)
     }
 
     /**
-     * Returns Reference id as dotted IP address.
+     * 返回参考标识的十六进制字符串。
      *
-     * @return refId as IP address string.
+     * @return 参考标识字符串
      */
-    private func idAsIPAddress(): String {
-        return "${UInt32(buf[REFERENCE_ID_INDEX])}.${UInt32(buf[REFERENCE_ID_INDEX + 1])}.${UInt32(buf[REFERENCE_ID_INDEX + 2])}. ${UInt32(buf[REFERENCE_ID_INDEX + 3])}"
+    private func idAsHex(): String {
+        var id: Int32 = getReferenceId()
+        if (id >= 0) {
+            return id.format("x")
+        } else {
+            return (UInt32(id & 0x7fffffff) + 0x80000000).format("x")
+        }
     }
 
+    /**
+     * 返回以点分 IP 地址表示的参考标识。
+     *
+     * @return 作为 IP 地址字符串的refId
+     */
+    private func idAsIPAddress(): String {
+        return "${UInt32(buf[REFERENCE_ID_INDEX])}.${UInt32(buf[REFERENCE_ID_INDEX + 1])}.${UInt32(buf[REFERENCE_ID_INDEX + 2])}.${UInt32(buf[REFERENCE_ID_INDEX + 3])}"
+    }
+
+    /**
+     * 返回参考标识字符串。
+     *
+     * @return 参考标识字符串。
+     */
     private func idAsString(): String {
         let id: StringBuilder = StringBuilder()
         for (i in 0..=3) {
             var c: Char = Char(buf[REFERENCE_ID_INDEX + i])
-            if (c == '0') { // 0-terminated string
+            if (c == Char(0)) { // 0-terminated string
                 break;
             }
             id.append(c);
+            //println(c);
         }
         return id.toString();
     }
 
-    /**
-     * Set the contents of this object from source datagram packet.
-     *
-     * @param srcDp source DatagramPacket to copy contents from, never null.
-     * @throws IllegalArgumentException if srcDp is null or byte length is less than minimum length of 48 bytes
-     */
     //设置和端口相关的成员变量，值更改了本类中相关成员，并未对实际打开的端口造成影响
+    /**
+     * 根据 NTP 客户端使用的套接字对此对象进行设置。
+     *
+     * @param srcDp NTP 客户端使用的套接字
+     * @throws IllegalArgumentException 如果srcDp为 None 或字节长度小于48字节的最小长度
+     */
     public override func setSocketref(srcDp: ?UdpSocket): Unit {
         if (srcDp.isNone() || srcDp.getOrThrow().sendBufferSize < buf.size) {
             throw IllegalArgumentException();
@@ -380,125 +422,123 @@ public class NtpV3Impl <: NtpV3Packet {
     }
 
     /**
-     * Set integer value at index position.
+     * 在索引位置设置整数值。
      *
-     * @param idx   index position
-     * @param value 32-bit int value
+     * @param idx   索引位置
+     * @param value 32位整数值
      */
-    private func setInt(idx: Int64, value: Int64): Unit {
+    private func setInt(idx: Int64, value: Int32): Unit {
+        var tempvalue:Int32=value
         for (i in 3..=0 : -1) {
-            buf[idx + i] = UInt8(value & 0xff)
-            value >> 8 // shift right one-byte
+            buf[idx + i] = UInt8(tempvalue & 0xff)
+            tempvalue=tempvalue >> 8 & 0x00ffffff // shift right one-byte
         }
     }
 
     /**
-     * Set leap indicator as defined in RFC-1305.
+     * 设置RFC-1305中定义的跳秒指示符。
      *
-     * @param li leap indicator.
+     * @param li 跳秒指示符。
      */
     public override func setLeapIndicator(li: Int32): Unit {
         buf[LI_INDEX] = UInt8((buf[LI_INDEX] & 0x3F | UInt8((li & 0x3) << LI_SHIFT)))
     }
 
     /**
-     * Set mode as defined in RFC-1305.
+     * 设置RFC-1305中定义的模式。
      *
-     * @param mode the mode to set
+     * @param mode 要设置的模式
      */
     public override func setMode(mode: Int32): Unit {
         buf[MODE_INDEX] = UInt8(Int32(buf[MODE_INDEX]) & 0xF8 | (mode & 0x7))
     }
 
     /**
-     * Set originate timestamp given NTP TimeStamp object. If <code>ts</code> is null then zero time is used.
+     * 使用给定的NTP TimeStamp对象设置发起时间戳。如果 ts 为 None ，则使用零时间。
      *
-     * @param ts NTP timestamp
+     * @param ts NTP时间戳
      */
-    public override func setOriginateTimeStamp(ts: TimeStamp): Unit {
+    public override func setOriginateTimeStamp(ts: ?TimeStamp): Unit {
         setTimestamp(Int64(ORIGINATE_TIMESTAMP_INDEX), ts)
     }
 
     /**
-     * Set poll interval as defined in RFC-1305.
+     * 设置RFC-1305中定义的轮询间隔。
      *
-     * @param poll poll interval.
+     * @param poll 轮询间隔
      */
     public override func setPoll(poll: Int32): Unit {
         buf[POLL_INDEX] = UInt8(poll & 0xFF)
     }
 
     /**
-     * Set precision as defined in RFC-1305.
+     * 设置RFC-1305中定义的精度。
      *
-     * @param precision the precision to set
-     * @since 3.4
+     * @param precision 要设置的精度
      */
     public override func setPrecision(precision: Int32): Unit {
         buf[PRECISION_INDEX] = UInt8(precision & 0xFF)
     }
 
     /**
-     * Set receive timestamp given NTP TimeStamp object. If <code>ts</code> is null then zero time is used.
+     * 使用给定的 NTP TimeStamp 对象设置接收时间戳。如果 ts 为 None ，则使用零时间。
      *
-     * @param ts timestamp
+     * @param ts 时间戳
      */
-    public override func setReceiveTimeStamp(ts: TimeStamp): Unit {
+    public override func setReceiveTimeStamp(ts: ?TimeStamp): Unit {
         setTimestamp(Int64(RECEIVE_TIMESTAMP_INDEX), ts)
     }
 
     /**
-     * Set reference clock identifier field with 32-bit unsigned integer value. See RFC-1305 for description.
+     * 使用32位无符号整数值设置引用时钟标识字段。参见RFC-1305的描述。
      *
-     * @param refId reference clock identifier.
+     * @param refId 引用时钟标识。
      */
-    public override func setReferenceId(refId: Int64): Unit {
-        setInt(REFERENCE_ID_INDEX, refId);
+    public override func setReferenceId(refId: UInt32): Unit {
+        setInt(REFERENCE_ID_INDEX, NtpUtils.UInt32toInt32(refId));
     }
 
     /**
-     * Set Reference time with NTP timestamp. If <code>ts</code> is null then zero time is used.
+     * 使用NTP时间戳设置参考时间。如果 ts 为 None ，则使用零时间。
      *
-     * @param ts NTP timestamp
+     * @param ts NTP 时间戳
      */
-    public override func setReferenceTime(ts: TimeStamp): Unit {
+    public override func setReferenceTime(ts: ?TimeStamp): Unit {
         setTimestamp(Int64(REFERENCE_TIMESTAMP_INDEX), ts)
     }
 
     /**
-     * Set root delay as defined in RFC-1305.
+     * 设置RFC-1305中定义的根延迟。
      *
-     * @param delay root delay
-     * @since 3.4
+     * @param delay 根延迟
      */
-    public override func setRootDelay(delay: Int64): Unit {
+    public override func setRootDelay(delay: Int32): Unit {
         setInt(ROOT_DELAY_INDEX, delay);
     }
 
     /**
-     * Set root dispersion as defined in RFC-1305.
+     * 设置RFC-1305中定义的根离散度。
      *
-     * @param dispersion root dispersion
-     * @since 3.4
+     * @param dispersion 根离散度
      */
-    public override func setRootDispersion(dispersion: Int64): Unit {
+    public override func setRootDispersion(dispersion: Int32): Unit {
         setInt(ROOT_DISPERSION_INDEX, dispersion);
     }
 
     /**
-     * Set stratum level as defined in RFC-1305.
+     * 设置RFC-1305中定义的层级。
      *
-     * @param stratum stratum level.
+     * @param stratum 层级
      */
     public override func setStratum(stratum: Int64): Unit {
         buf[STRATUM_INDEX] = UInt8(stratum & 0xFF)
     }
 
     /**
-     * Sets the NTP timestamp at the given array index.
+     * 在给定的数组索引处设置 NTP 时间戳。
      *
-     * @param index index into the byte array.
-     * @param t     TimeStamp.
+     * @param index 索引到字节数组。
+     * @param t     TimeStamp
      */
     private func setTimestamp(index: Int64, t: ?TimeStamp): Unit {
         var ntpTime: Int64
@@ -511,35 +551,34 @@ public class NtpV3Impl <: NtpV3Packet {
         // one byte at a time shifting 8-bits for each position.
         for (i in 7..=0 : -1) {
             buf[index + i] = UInt8(ntpTime & 0xFF)
-            ntpTime >> 8; // shift to next byte
+            ntpTime=ntpTime >> 8 ; // shift to next byte
         }
         // buf[index] |= 0x80; // only set if 1900 baseline....
     }
 
     /**
-     * Set transmit time with NTP timestamp. If <code>ts</code> is null then zero time is used.
+     * 使用NTP时间戳设置传输时间。如果 ts 为 None ，则使用零时间。
      *
-     * @param ts NTP timestamp
+     * @param ts NTP时间戳
      */
-    public override func setTransmitTime(ts: TimeStamp): Unit {
+    public override func setTransmitTime(ts: ?TimeStamp): Unit {
         setTimestamp(Int64(TRANSMIT_TIMESTAMP_INDEX), ts);
     }
-
     /**
-     * Set NTP version as defined in RFC-1305.
+     * 设置RFC-1305中定义的NTP版本。
      *
-     * @param version NTP version.
+     * @param version NTP版本
      */
     public override func setVersion(version: UInt32): Unit {
         buf[VERSION_INDEX] = UInt8(UInt32(buf[VERSION_INDEX]) & 0xC7 | ((version & 0x7) << VERSION_SHIFT))
     }
 
     /**
-     * Returns details of NTP packet as a string.
+     * 返回NTP数据的详细信息字符串。
      *
-     * @return details of NTP packet as a string.
+     * @return NTP数据的详细信息字符串
      */
     public func toString(): String {
-        return "[version:${getVersion()}, mode:${getMode()}, poll:${getPoll()}, precision:${getPrecision()}, delay:${getRootDelay()}, dispersion(ms):${getRootDispersionInMillisDouble()}, id:${getReferenceIdString()}, xmitTime:${getTransmitTimeStamp().toDateString()}]"
+        return "[version:${getVersion()}, mode:${getMode()}, poll:${getPoll()}, precision:${getPrecision()}, delay:${getRootDelay()}, dispersion(ms):${getRootDispersionInMillisFloat64()}, id:${getReferenceIdString()}, xmitTime:${getTransmitTimeStamp().toDateString()}]"
     }
 }

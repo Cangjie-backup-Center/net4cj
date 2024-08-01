@@ -4,80 +4,75 @@ from serialization import serialization.*
 from std import convert.*
 from std import time.DateTime
 from std import time.Duration
+from std import math.round
 /**
- * TimeStamp class represents the Network Time Protocol (NTP) timestamp as defined in RFC-1305 and SNTP (RFC-2030). It is represented as a 64-bit unsigned
- * fixed-point number in seconds relative to 0-hour on 1-January-1900. The 32-bit low-order bits are the fractional seconds whose precision is about 200
- * picoseconds. Assumes overflow date when date passes MAX_LONG and reverts back to 0 is 2036 and not 1900. Test for most significant bit: if MSB=0 then 2036
- * basis is used otherwise 1900 if MSB=1.
- * <p>
- * Methods exist to convert NTP timestamps to and from the equivalent Java date representation, which is the number of milliseconds since the standard base time
- * known as "the epoch", namely January 1, 1970, 00:00:00 GMT.
- * </p>
- *
- * @see java.util.Date
+ * TimeStamp 类表示网络时间协议（NTP）时间戳，按照 RFC-1305 和简单网络时间协议（SNTP，RFC-2030）定义。
+ * 它包含一个64位无符号定点数，表示相对于1900年1月1日0时0分0秒的时间，单位为秒。
+ * 高阶的32位用来表示整数秒部分，低阶的32位用来表示小数部分。小数部分中，精确度大约为200皮秒。
+ * 当日期超过 MAX_LONG 并且回归到0时，假定溢出日期为2036年而非1900年。
+ * 根据最高有效位（MSB）选定时间基准：如果 MSB=0，则使用2036年作为基准；如果 MSB=1，则使用1900年作为基准。
  */
 public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
+    //用于验证序列化对象的版本
     private static let serialVersionUID: Int64 = 8139806907588338737
 
     /**
-     * Baseline NTP time if bit-0=0 is 7-Feb-2036 @ 06:28:16 UTC
+     * 如果 bit-0 = 0，则基准NTP时间是2036年2月7日 @ 06:28:16 UTC。
      */
     protected static let msb0baseTime: Int64 = 2085978496000
 
     /**
-     * Baseline NTP time if bit-0=1 is 1-Jan-1900 @ 01:00:00 UTC
+     * 如果 bit-0 = 1，则基准NTP时间是1900年1月1日 @ 01:00:00 UTC。
      */
     protected static let msb1baseTime: Int64 = -2208988800000
 
     /**
-     * Default NTP date string format. E.g. Fri, Sep 12 2003 21:06:23.860. See <code>java.text.SimpleDateFormat</code> for code descriptions.
+     * 默认的 NTP 日期字符串格式。例如：Fri, Sep 12 2003 21:06:23.860。
      */
-    public static let NTP_DATE_FORMAT: String = "EEE, MMM dd yyyy HH:mm:ss.SSS"
+    public static let NTP_DATE_FORMAT: String = "www, MMM dd YYYY HH:mm:ss.S"
 
-    /**
-     * NTP timestamp value: 64-bit unsigned fixed-point number as defined in RFC-1305 with high-order 32 bits the seconds field and the low-order 32-bits the
-     * fractional field.
-     */
+    /**NTP 时间戳的值。*/
     private let ntpTime: Int64
 
+    /**用于处理时间戳到日期和时间字符串的格式化，针对本地时区。*/
     private var simpleFormatter: ?DateTime = None
 
+    /**用于处理时间戳到日期和时间字符串的格式化，针对 UTC 时区。*/
     private var utcFormatter: ?DateTime = None
 
-    /**
-     * Constructs a newly allocated NTP timestamp object that represents the Java Date argument.
-     *
-     * @param d - the Date to be represented by the Timestamp object.
-     */
+    // /**
+    //  * Constructs a newly allocated NTP timestamp object that represents the Java Date argument.
+    //  *
+    //  * @param d - the Date to be represented by the Timestamp object.
+    //  */
     // public init(final Date d) {
     //     ntpTime = d == null ? 0 : toNtpTime(d.getTime());
     // }
 
     /**
-     * Constructs a newly allocated NTP timestamp object that represents the native 64-bit long argument.
+     * 创建一个 TimeStamp 对象，使用给定64位长整型参数对时间戳进行赋值。
      *
-     * @param ntpTime the timestamp
+     * @param ntpTime 要用来初始化 NTP 时间戳对象的时间戳值
      */
     public init(ntpTime: Int64) {
         this.ntpTime = ntpTime
     }
 
     /**
-     * Constructs a newly allocated NTP timestamp object that represents the value represented by the string in hexdecimal form (e.g. "c1a089bd.fc904f6d").
+     * 创建一个 TimeStamp 对象，从给定的十六进制形式的字符串（例如 "c1a089bd.fc904f6d"）获取时间戳的值。
      *
-     * @param hexStamp the hex timestamp
-     *
-     * @throws NumberFormatException - if the string does not contain a parsable timestamp.
+     * @param hexStamp 十六进制字符串表示的NTP时间戳
+     * @throws NumberFormatException 给定的字符串为 None ，不包含可解析的时间戳
      */
-    public init(hexStamp: String) {
+    public init(hexStamp: ?String) {
         ntpTime = decodeNtpHexString(hexStamp)
     }
 
     /**
-     * Left-pad 8-character hex string with 0's
+     * 将给定 Int64 类型的整数转换为8字符十六进制字符串，并用0填充高位。
      *
-     * @param buf - StringBuilder which is appended with leading 0's.
-     * @param l   - a long.
+     * @param buf  附加前导0的 StringBuilder
+     * @param l  给定 Int64 类型的整数
      */
     private static func appendHexString(buf: StringBuilder, l: Int64): Unit {
         let s: String = l.format("X")
@@ -88,68 +83,51 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
     }
 
     /**
-     * Convert NTP timestamp hexstring (e.g. "c1a089bd.fc904f6d") to the NTP 64-bit unsigned fixed-point number.
+     * 将 NTP 时间戳十六进制字符串（例如“c1a089bd.fc904f6d”）转换为 NTP 64 位无符号定点数。
      *
-     * @param hexString the string to convert
+     * @param hexString 要转换的字符串
      *
-     * @return NTP 64-bit timestamp value.
-     * @throws NumberFormatException - if the string does not contain a parsable timestamp.
+     * @return NTP 64位时间戳值。
+     * @throws NumberFormatException 给定的字符串为 None ，不包含可解析的时间戳
      */
     protected static func decodeNtpHexString(hexString: ?String): Int64 {
         if (hexString.isNone()) {
             throw NumberFormatException("hexString is empty")
-        }
-        var splString: Array<String> = hexString.getOrThrow().split(".")
-        if (splString.size == 1) {
-            if (hexString.getOrThrow().isEmpty()) {
-                return 0;
+        } else if (hexString.getOrThrow().isEmpty()) {
+            return 0;
+        } else {
+            var splString: Array<String> = hexString.getOrThrow().split(".")
+            if (splString.size == 1) {
+                return Int64.parse("0x" + hexString.getOrThrow()) << 32 // no decimal
             }
-
-            //测试的时候需要查看一下 十六进制能不能正确转换为Int64
-            return Int64.parse(hexString.getOrThrow()) << 32 // no decimal
+            return Int64.parse("0x" + splString[0]) << 32 | Int64.parse("0x" + splString[1]);
         }
-
-        return Int64.parse(splString[0]) << 32 | Int64.parse(splString[1]);
     }
 
     /**
-     * Constructs a NTP timestamp object and initializes it so that it represents the time at which it was allocated, measured to the nearest millisecond.
+     * 构造一个 NTP TimeStamp 对象，并初始化为分配时的本地时区时间，精确到最近的毫秒。
      *
-     * @return NTP timestamp object set to the current time.
-     * @see System#currentTimeMillis()
+     * @return 使用当前时间设置的 NTP TimeStamp 对象
      */
     public static func getCurrentTime(): TimeStamp {
         return getNtpTime(DateTime.now().toUnixTimeStamp().toMilliseconds())
     }
 
-    // initialization of static time bases
-    /*
-     * static { TimeZone utcZone = TimeZone.getTimeZone("UTC"); Calendar calendar = Calendar.getInstance(utcZone); calendar.set(1900, Calendar.JANUARY, 1, 0, 0,
-     * 0); calendar.set(Calendar.MILLISECOND, 0); msb1baseTime = calendar.getTime().getTime(); calendar.set(2036, Calendar.FEBRUARY, 7, 6, 28, 16);
-     * calendar.set(Calendar.MILLISECOND, 0); msb0baseTime = calendar.getTime().getTime(); }
-     */
-
     /**
-     * Helper method to convert Java time to NTP timestamp object. Note that Java time (milliseconds) by definition has less precision than NTP time
-     * (picoseconds) so converting Ntptime to Javatime and back to Ntptime loses precision. For example, Tue, Dec 17 2002 09:07:24.810 is represented by a
-     * single Java-based time value of f22cd1fc8a, but its NTP equivalent are all values from c1a9ae1c.cf5c28f5 to c1a9ae1c.cf9db22c.
+     * 将给定时间转换为 NTP TimeStamp 对象。
      *
-     * @param dateMillis the milliseconds since January 1, 1970, 00:00:00 GMT.
-     * @return NTP timestamp object at the specified date.
+     * @param dateMillis 自 1970年1月1日00:00:00 GMT 以来的毫秒数
+     * @return 指定日期的 NTP TimeStamp 对象
      */
     public static func getNtpTime(dateMillis: Int64): TimeStamp {
         return TimeStamp(toNtpTime(dateMillis))
     }
 
     /**
-     * Converts 64-bit NTP timestamp to Java standard time.
+     * 将64位 NTP 时间戳转换为自 1970年1月1日00:00:00 GMT 以来的毫秒数。
      *
-     * Note that java time (milliseconds) by definition has less precision than NTP time (picoseconds) so converting NTP timestamp to java time and back to NTP
-     * timestamp loses precision. For example, Tue, Dec 17 2002 09:07:24.810 EST is represented by a single Java-based time value of f22cd1fc8a, but its NTP
-     * equivalent are all values ranging from c1a9ae1c.cf5c28f5 to c1a9ae1c.cf9db22c.
-     *
-     * @param ntpTimeValue the input time
-     * @return the number of milliseconds since January 1, 1970, 00:00:00 GMT represented by this NTP timestamp value.
+     * @param ntpTimeValue 输入的64位无符号定点数
+     * @return 此NTP时间戳值表示的自 1970年1月1日00:00:00 GMT 以来的毫秒数
      */
     public func getTime(ntpTimeValue: Int64): Int64 {
         var seconds: Int64 = ntpTimeValue >> 32 & 0xffffffff // high-order 32-bits
@@ -158,14 +136,8 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
         // Use round-off on fractional part to preserve going to lower precision
         //不知道强制转换时有无四舍五入，原函数中四舍五入了
         // fraction = Math.round(1000D * fraction / 0x100000000L);
-        fraction = Int64(Float64(1000 * fraction) / Float64(0x100000000))
+        fraction = Int64(round(Float64(1000 * fraction) / Float64(0x100000000)))
 
-        /*
-         * If the most significant bit (MSB) on the seconds field is set we use a different time base. The following text is a quote from RFC-2030 (SNTP v4):
-         *
-         * If bit 0 is set, the UTC time is in the range 1968-2036 and UTC time is reckoned from 0h 0m 0s UTC on 1 January 1900. If bit 0 is not set, the time
-         * is in the range 2036-2104 and UTC time is reckoned from 6h 28m 16s UTC on 7 February 2036.
-         */
         let msb = seconds & 0x80000000
         if (msb == 0) {
             // use base: 7-Feb-2036 @ 06:28:16 UTC
@@ -176,21 +148,21 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
     }
 
     /**
-     * Parses the string argument as a NTP hexidecimal timestamp representation string (e.g. "c1a089bd.fc904f6d").
+     * 将字符串参数解析为 NTP 十六进制时间戳表示形式（例如 "c1a089bd.fc904f6d"），并创建对应 TimeStamp 对象。
      *
-     * @param s - hexstring.
-     * @return the Timestamp represented by the argument in hexidecimal.
-     * @throws NumberFormatException - if the string does not contain a parsable timestamp.
+     * @param s 十六进制字符串
+     * @return 给定字符串对应的 TimeStamp 对象
+     * @throws NumberFormatException 给定的字符串为 None ，不包含可解析的时间戳
      */
-    public static func parseNtpString(s: String): TimeStamp {
+    public static func parseNtpString(s: ?String): TimeStamp {
         return TimeStamp(decodeNtpHexString(s))
     }
 
     /**
-     * Converts Java time to 64-bit NTP time representation.
+     * 将给定时间（毫秒数）转换为64位 NTP 时间表示形式。
      *
-     * @param millis Java time
-     * @return NTP timestamp representation of Java time value.
+     * @param millis 自 1970年1月1日00:00:00 GMT 以来的毫秒数
+     * @return 对应的 NTP 时间戳表示的值
      */
     protected static func toNtpTime(millis: Int64): Int64 {
         let useBase1: Bool = millis < msb0baseTime // time < Feb-2036
@@ -206,19 +178,18 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
         var fraction: Int64 = baseTimeMillis % 1000 * 0x100000000 / 1000
 
         if (useBase1) {
-            seconds = seconds | 0x80000000 // set high-order bit if msb1baseTime 1900 used
+            seconds |= 0x80000000 // set high-order bit if msb1baseTime 1900 used
         }
 
         return seconds << 32 | fraction
     }
 
     /**
-     * Converts 64-bit NTP timestamp value to a <code>String</code>. The NTP timestamp value is represented as hex string with seconds separated by fractional
-     * seconds by a decimal point; e.g. c1a089bd.fc904f6d == Tue, Dec 10 2002 10:41:49.986
+     * 将64位 NTP 时间戳值转换为字符串表示形式。\n
+     * NTP时间戳值以十六进制字符串表示，其中秒和小数秒部分由小数点分隔；例如，c1a089bd.fc904f6d == Tue, Dec 10 2002 10:41:49.986
      *
-     * @param ntpTime the 64 bit timestamp
-     *
-     * @return NTP timestamp 64-bit long value as hex string with seconds separated by fractional seconds.
+     * @param ntpTime 64位时间戳
+     * @return 表示NTP时间戳64位无符号定点数的十六进制字符串，秒和小数秒部分由小数点分隔
      */
     public func toString(ntpTime: Int64): String {
         let buf: StringBuilder = StringBuilder();
@@ -233,12 +204,12 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
     }
 
     /**
-     * Compares two Timestamps numerically.
+     * 比较两个时间戳的大小。
      *
-     * @param anotherTimeStamp - the <code>TimeStamp</code> to be compared.
-     * @return the value <code>0</code> if the argument TimeStamp is equal to this TimeStamp; a value less than <code>0</code> if this TimeStamp is numerically
-     *         less than the TimeStamp argument; and a value greater than <code>0</code> if this TimeStamp is numerically greater than the TimeStamp argument
-     *         (signed comparison).
+     * @param anotherTimeStamp 用于比较的另一个时间戳 {@link TimeStamp} 对象。
+     * @return 如果参数 TimeStamp 等于此 TimeStamp，则返回值为 Ordering.GT;\n
+     *         如果此 TimeStamp 在数值上小于 TimeStamp 参数，则返回值为 Ordering.LT;\n
+     *         如果此 TimeStamp 在数值上大于 TimeStamp 参数，则返回值为 Ordering.GT 。
      */
     public override func compare(anotherTimeStamp: TimeStamp): Ordering {
         let thisVal = this.ntpTime;
@@ -253,14 +224,14 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
     }
 
     /**
-     * Compares this object against the specified object. The result is {@code true} if and only if the argument is not <code>null</code> and is a
-     * <code>Long</code> object that contains the same <code>long</code> value as this object.
+     * 比较此对象与指定对象是否相等。\n
+     * 如果参数为含有与此对象相同时间戳值的 TimeStamp 对象，则返回 true 。
      *
-     * @param obj the object to compare with.
-     * @return {@code true} if the objects are the same; {@code false} otherwise.
+     * @param obj 要与之比较的对象。
+     * @return 如果对象相同，则返回 true ；否则返回 false 。
      */
     public func equal(t: Object): Bool {
-        if(t is TimeStamp){
+        if (t is TimeStamp) {
             var other = (t as TimeStamp).getOrThrow()
             return ntpTime == other.ntpValue();
         }
@@ -277,83 +248,75 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
     // }
 
     /**
-     * Returns low-order 32-bits representing the fractional seconds.
+     * 返回表示此 NTP 时间戳的低位 32 位，即表示小数秒部分。
      *
-     * @return fractional seconds represented by this NTP timestamp.
+     * @return 此 NTP 时间戳表示的小数秒部分
      */
     public func getFraction(): Int64 {
         return ntpTime & 0xffffffff;
     }
 
     /**
-     * Returns high-order 32-bits representing the seconds of this NTP timestamp.
+     * 返回表示此 NTP 时间戳的高位 32 位，即表示秒数部分。
      *
-     * @return seconds represented by this NTP timestamp.
+     * @return 此 NTP 时间戳表示的秒数部分。
      */
     public func getSeconds(): Int64 {
         return ntpTime >> 32 & 0xffffffff;
     }
 
     /**
-     * Converts NTP timestamp to Java standard time.
+     * 将 NTP 时间戳转换为自 1970年1月1日00:00:00 GMT 以来的毫秒数。
      *
-     * @return the number of milliseconds since January 1, 1970, 00:00:00 GMT represented by this NTP timestamp value.
+     * @return 此 NTP 时间戳值表示的自 1970年1月1日 00:00:00 GMT 以来的毫秒数
      */
     public func getTime(): Int64 {
         return getTime(ntpTime);
     }
 
     /**
-     * Computes a hash code for this Timestamp. The result is the exclusive OR of the two halves of the primitive <code>long</code> value represented by this
-     * <code>TimeStamp</code> object. That is, the hash code is the value of the expression: <blockquote>
-     *
-     * <pre>
-     * {@code
-     * (int) (this.ntpValue() ^ (this.ntpValue() >>> 32))
-     * }
-     * </pre>
-     *
-     * </blockquote>
-     *
-     * @return a hash code value for this object.
+     * 计算此 Timestamp 的哈希码。\n
+     * 结果是由此 TimeStamp 对象表示的64位无符号定点数值的前后两个部分的异或值。
+     * @return 此对象的哈希码值
      */
-    public func hashCode(): Int64 {
-        return ntpTime ^ (ntpTime >> 32 & 0xffffffff)
+    public func hashCode(): Int32 {
+        var tempnum: Int64 = (ntpTime & 0xffffffff) ^ (ntpTime >> 32 & 0xffffffff)
+        var hashnum: Int32
+        if ((tempnum & 0x80000000) == 0) {
+            hashnum = Int32(tempnum)
+        } else {
+            var temp: Int64 = 0x100000000 - tempnum
+            hashnum = -Int32(temp)
+        }
+        return hashnum
     }
 
     /**
-     * Returns the value of this Timestamp as a long value.
+     * 将此 Timestamp 的值作为 Int64 类型的整数值返回。
      *
-     * @return the 64-bit long value represented by this object.
+     * @return 此对象表示的 Int64 类型的整数值
      */
     public func ntpValue(): Int64 {
         return ntpTime;
     }
 
     /**
-     * Converts this <code>TimeStamp</code> object to a <code>String</code> of the form: <blockquote>
-     *
-     * <pre>
-     * EEE, MMM dd yyyy HH:mm:ss.SSS
-     * </pre>
-     *
-     * </blockquote> See java.text.SimpleDataFormat for code descriptions.
-     *
-     * @return a string representation of this date.
+     * 将此 TimeStamp 对象的值转换为格式化的字符串，格式为 NTP_DATE_FORMAT 的值"EEE, MMM dd yyyy HH:mm:ss.SSS"
+     * @return 此日期在本地时区的字符串表示形式
      */
     public func toDateString(): String {
         if (simpleFormatter.isNone()) {
             var intervaltime: Duration = Duration.millisecond * getTime()
-            simpleFormatter = DateTime.fromUnixTimeStamp(intervaltime)
+            simpleFormatter = DateTime.fromUnixTimeStamp(intervaltime).inLocal()
         }
         return simpleFormatter.getOrThrow().toString(NTP_DATE_FORMAT)
     }
 
     /**
-     * Converts this <code>TimeStamp</code> object to a <code>String</code>. The NTP timestamp 64-bit long value is represented as hex string with seconds
-     * separated by fractional seconds by a decimal point; e.g. c1a089bd.fc904f6d == Tue, Dec 10 2002 10:41:49.986
+     * 将此 TimeStamp 对象的值转换为字符串表示形式。\n
+     * NTP时间戳值以十六进制字符串表示，其中秒和小数秒部分由小数点分隔；例如，c1a089bd.fc904f6d == Tue, Dec 10 2002 10:41:49.986
      *
-     * @return NTP timestamp 64-bit long value as hex string with seconds separated by fractional seconds.
+     * @return 表示NTP时间戳64位无符号定点数的十六进制字符串，秒和小数秒部分由小数点分隔
      */
     public func toString(): String {
         return toString(ntpTime);
@@ -364,27 +327,26 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
      */
 
     /**
-     * Converts this <code>TimeStamp</code> object to a <code>String</code> of the form: <blockquote>
-     *
-     * <pre>
+     * 将此将此 TimeStamp 对象的值转换为格式化的字符串，格式为：\n
      * EEE, MMM dd yyyy HH:mm:ss.SSS UTC
-     * </pre>
      *
-     * </blockquote> See java.text.SimpleDataFormat for code descriptions.
-     *
-     * @return a string representation of this date in UTC.
+     * @return 此日期在 UTC 时区的字符串表示形式
      */
     public func toUTCString(): String {
         if (utcFormatter.isNone()) {
             var intervaltime: Duration = Duration.millisecond * getTime()
             utcFormatter = DateTime.fromUnixTimeStamp(intervaltime).inUTC()
         }
-        return utcFormatter.getOrThrow().toString(NTP_DATE_FORMAT + " 'UTC'")
+        return utcFormatter.getOrThrow().toString(NTP_DATE_FORMAT + " UTC")
     }
 
     // private func readObject(in:DataModel) : Unit{
     //     throw new UnsupportedOperationException("Serialization is not supported");
     // }
+    /**
+     * 将 DataModel 反序列化为 TimeStamp 对象。TimeStamp 不支持反序列化操作。
+     * @throws UnsupportedOperationException TimeStamp 不支持反序列化操作
+     */
     public static func deserialize(modelin: DataModel): TimeStamp {
         throw UnsupportedOperationException("Deserialization is not supported");
     }
@@ -392,28 +354,64 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
     // private void writeObject(final java.io.ObjectOutputStream out) {
     //         throw new UnsupportedOperationException("Serialization is not supported");
     //     }
+    /**
+     * 将自身序列化为 DataModel。TimeStamp 不支持序列化操作。
+     * @throws UnsupportedOperationException TimeStamp 不支持反序列化操作
+     */
     public func serialize(): DataModel {
         throw UnsupportedOperationException("Serialization is not supported");
     }
 
+    /**
+     * 比较 TimeStamp 对象是否不相等。
+     * @param that 比较的另外一个 TimeStamp 对象
+     * @return 不相等返回 true，相等返回 false
+     */
     public operator func !=(that: TimeStamp): Bool {
         return this.ntpTime != that.ntpTime
     }
 
+    /**
+     * 比较 TimeStamp 对象是否相等。
+     * @param that 比较的另外一个 TimeStamp 对象
+     * @return 相等返回 true，不相等返回 false
+     */
     public operator func ==(that: TimeStamp): Bool {
         return this.ntpTime == that.ntpTime
     }
 
+    /**
+     * 比较 TimeStamp 对象的大小。
+     * @param that 比较的另外一个 TimeStamp 对象
+     * @return 原 TimeStamp 对象小于 that TimeStamp 对象返回 true ，否则返回 false
+     */
     public operator func <(that: TimeStamp): Bool {
         return this.ntpTime < that.ntpTime
     }
 
+    /**
+     * 比较 TimeStamp 对象的大小。
+     * @param that 比较的另外一个 TimeStamp 对象
+     * @return 原 TimeStamp 对象小于等于 that TimeStamp 对象返回 true ，否则返回 false
+     */
     public operator func <=(that: TimeStamp): Bool {
         return this.ntpTime <= that.ntpTime
     }
+
+    /**
+     * 比较 TimeStamp 对象的大小。
+     * @param that 比较的另外一个 TimeStamp 对象
+     * @return 原 TimeStamp 对象大于 that TimeStamp 对象返回 true ，否则返回 false
+     */
     public operator func >(that: TimeStamp): Bool {
         return this.ntpTime > that.ntpTime
     }
+
+    /**
+     * 比较 TimeStamp 对象的大小。
+     * @param that 比较的另外一个 TimeStamp 对象
+     * @return 原 TimeStamp 对象大于等于 that TimeStamp 对象返回 true ，否则返回 false
+     */
     public operator func >=(that: TimeStamp): Bool {
         return this.ntpTime >= that.ntpTime
     }
