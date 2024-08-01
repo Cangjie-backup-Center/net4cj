@@ -134,7 +134,6 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
         var fraction: Int64 = ntpTimeValue & 0xffffffff // low-order 32-bits
 
         // Use round-off on fractional part to preserve going to lower precision
-        //不知道强制转换时有无四舍五入，原函数中四舍五入了
         // fraction = Math.round(1000D * fraction / 0x100000000L);
         fraction = Int64(round(Float64(1000 * fraction) / Float64(0x100000000)))
 

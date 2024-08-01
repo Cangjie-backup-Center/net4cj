@@ -55,7 +55,6 @@ public class NtpV3Impl <: NtpV3Packet {
     /** 缓冲区，用于保存 NTP 数据包的数据*/
     public var buf = Array<UInt8>(48, item: 0)
 
-    // //源代码中private volatile DatagramPacket dp;
     /**NTP 客户端使用的套接字。*/
     private var dp: ?UdpSocket = None;
 
@@ -71,7 +70,6 @@ public class NtpV3Impl <: NtpV3Packet {
         dp = useSocket
     }
 
-    //测试的时候看一下是必须为同一个数组还是只要值相同就可以 
     /**
      * 比较此对象与指定对象是否相等。当比较的对象为和此对象含有相同缓冲区信息的 NtpV3Impl 时返回 true ;否则返回 false 。
      *
