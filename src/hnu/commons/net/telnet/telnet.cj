@@ -28,31 +28,28 @@ public open class Telnet <: SocketClient {
     static let REQUESTED_WILL_MASK = 0x04
     static let REQUESTED_DO_MASK = 0x08
 
-    /* public */
     static let DEFAULT_PORT: UInt16 = 23
 
-    /* TERMINAL-TYPE option (start) */
     /**
-     * Terminal type option
+     * 终端类型选项
      */
     protected static let TERMINAL_TYPE = 24
     /**
-     * Send (for subnegotiation)
+     * 发送（用于子协商）
      */
     protected static let TERMINAL_TYPE_SEND = 1
     /**
-     * Is (for subnegotiation)
+     * 是否（用于子协商）
      */
     protected static let TERMINAL_TYPE_IS = 0
 
     /**
-     * Is sequence (for subnegotiation)
+     * Is序列（用于子协商）
      */
     static let COMMAND_IS = [ UInt8( TERMINAL_TYPE ), UInt8( TERMINAL_TYPE_IS )]
 
-    /* Code Section added for supporting AYT (start) */
     /**
-     * AYT sequence
+     * AYT序列
      */
     static let COMMAND_AYT = [ UInt8( TelnetCommand.IAC ), UInt8( TelnetCommand.AYT )]
 
@@ -68,44 +65,37 @@ public open class Telnet <: SocketClient {
 
     protected let lock = ReentrantMutex()
     /**
-     * Terminal type
+     * 终端类型
      */
     private var terminalType: String
-    /* TERMINAL-TYPE option (end) */
 
-    /* open TelnetOptionHandler functionality (end) */
-
-    /* open TelnetOptionHandler functionality (start) */
     /**
-     * Array of option handlers
+     * 选项处理数组
      */
     private var optionHandlers: Array<?TelnetOptionHandler>
 
     /**
-     * monitor to wait for AYT
+     * 监视器等待AYT
      */
     private var aytMonitor = Monitor()
 
     /**
-     * flag for AYT
+     * AYT标志
      */
-    // volatile
     private var aytFlag = true
-    /* Code Section added for supporting AYT (end) */
 
     /**
-     * The stream on which to spy
+     * 监视流
      */
-     // volatile
     private var spyStream: ?OutputStream
 
     /**
-     * The notification handler
+     * 通知处理程序
      */
     private var notifhand: ?TelnetNotificationHandler
 
     /**
-     * Empty Constructor
+     * 空构造函数
      */
     public init() {
         _defaultPort_ = DEFAULT_PORT
@@ -120,11 +110,10 @@ public open class Telnet <: SocketClient {
         _output_ = None
     }
 
-    /* TERMINAL-TYPE option (start) */
     /**
-     * This constructor lets you specify the terminal type.
+     * 允许指定终端类型。
      *
-     * @param termtype - terminal type to be negotiated (ej. VT100)
+     * @param termtype - 待协商的终端类型（ej.VT100）
      */
     public init(termtype: String) {
         _defaultPort_ = DEFAULT_PORT
@@ -138,15 +127,14 @@ public open class Telnet <: SocketClient {
         _input_ = None
         _output_ = None
     }
-    /* TERMINAL-TYPE option (end) */
 
     /**
-     * Called upon connection.
+     * 调用连接。
      *
-     * @throws IOException - Exception in I/O.
+     * @throws IOException 
      */
     protected override open func _connectAction_(): Unit {
-        /* (start). BUGFIX: clean the option info for each connection */
+        /* 清除每个连接的选项信息 */
         for (ii in 0..TelnetOption.MAX_OPTION_VALUE + 1) {
             doResponse[ii] = 0
             willResponse[ii] = 0
@@ -156,13 +144,12 @@ public open class Telnet <: SocketClient {
                 optionHandlers[ii].getOrThrow().setWill(false)
             }
         }
-        /* (end). BUGFIX: clean the option info for each connection */
 
         super._connectAction_()
-        _input_ = BufferedInputStream(_socket_.getOrThrow())
-        _output_ = BufferedOutputStream(_socket_.getOrThrow())
+        _input_ = _socket_.getOrThrow()
+        _output_ = _socket_.getOrThrow()
 
-        /* open TelnetOptionHandler functionality (start) */
+        /* 打开TelnetOptionHandler功能 */
         for (ii in 0..TelnetOption.MAX_OPTION_VALUE + 1) {
             if (optionHandlers[ii].isSome()) {
                 if (optionHandlers[ii].getOrThrow().getInitLocal()) {
@@ -174,28 +161,25 @@ public open class Telnet <: SocketClient {
                 }
             }
         }
-        /* open TelnetOptionHandler functionality (end) */
     }
 
-    /* Code Section added for supporting spystreams (start) */
     /**
-     * Registers an OutputStream for spying what's going on in the Telnet session.
+     * 注册OutputStream以监视Telnet会话中发生的事情。
      *
-     * @param spystream - OutputStream on which session activity will be echoed.
+     * @param spystream - 会话活动将在OutputStream上得到响应。
      */
     func _registerSpyStream(spystream: OutputStream): Unit {
         spyStream = spystream
     }
 
-    /* Code Section added for supporting AYT (start) */
     /**
-     * Sends an {@code Are You There (AYT)} sequence and waits for the result.
+     * 发送 AYT 序列并等待结果。
      *
-     * @param timeout - Time to wait for a response.
-     * @throws IOException              - Exception in I/O.
-     * @throws IllegalArgumentException - Illegal argument
-     * @throws InterruptedException     - Interrupted during wait.
-     * @return true if AYT received a response, false otherwise
+     * @param timeout - 等待回应的时间。
+     * @throws IOException              
+     * @throws IllegalArgumentException 
+     * @throws InterruptedException     
+     * @return 如果 AYT 收到响应则为 true，否则为 false
      **/
     func _sendAYT(_timeout: Duration): Bool {
         var retValue = false
@@ -215,14 +199,12 @@ public open class Telnet <: SocketClient {
 
         return retValue;
     }
-    /* Code Section added for supporting AYT (end) */
 
     /**
-     * Sends a command, automatically adds IAC prefix and flushes the output.
+     * 发送命令，自动添加 IAC 前缀并刷新输出。
      *
-     * @param cmd - command data to be sent
-     * @throws IOException - Exception in I/O.
-     * @since 3.0
+     * @param cmd - 要发送的命令数据
+     * @throws IOException 
      */
     func _sendCommand(cmd: Byte): Unit {
         synchronized(lock){
@@ -232,12 +214,11 @@ public open class Telnet <: SocketClient {
         }
     }
 
-    /* open TelnetOptionHandler functionality (start) */
     /**
-     * Manages subnegotiation for Terminal Type.
+     * 管理终端类型的子协商。
      *
-     * @param subn - subnegotiation data to be sent
-     * @throws IOException - Exception in I/O.
+     * @param subn - 要发送的子协商数据
+     * @throws IOException - I/O 异常。
      **/
     func _sendSubnegotiation(subn: Array<Int64>): Unit {
         synchronized(lock){
@@ -249,38 +230,34 @@ public open class Telnet <: SocketClient {
             }
             if (!subn.isEmpty()) {
                 _output_.getOrThrow().write(COMMAND_SB);
-                // Note _output_ is buffered, so might as well simplify by writing single bytes
+                // 注意 _output_ 是缓冲的，因此也可以通过写入单个字节来简化
                 for (element in subn) {
                     let b = UInt8(element)
-                    if (b == UInt8(TelnetCommand.IAC)) { // cast is necessary because IAC is outside the signed byte range
-                        _output_.getOrThrow().write(b) // double any IAC bytes
+                    if (b == UInt8(TelnetCommand.IAC)) { // 由于 IAC 超出了有符号字节范围，因此需要进行强制转换
+                        _output_.getOrThrow().write(b) // 任何 IAC 字节数加倍
                     }
                     _output_.getOrThrow().write(b)
                 }
                 _output_.getOrThrow().write(COMMAND_SE)
 
-                /* Code Section added for sending the negotiation ASAP (start) */
                 _output_.getOrThrow().flush()
-                /* Code Section added for sending the negotiation ASAP (end) */
             }
         }
     }
-    /* open TelnetOptionHandler functionality (end) */
 
     /**
-     * Stops spying this Telnet.
-     *
+     * 停止监视此 Telnet。
      */
     func _stopSpyStream(): Unit{
         spyStream = None
     }
 
     /**
-     * Registers a new TelnetOptionHandler for this telnet to use.
+     * 注册一个新的 TelnetOptionHandler 以供该 telnet 使用。
      *
-     * @param opthand - option handler to be registered.
-     * @throws InvalidTelnetOptionException - The option code is invalid.
-     * @throws IOException                  on error
+     * @param opthand - 要注册的选项处理程序。
+     * @throws InvalidTelnetOptionException - 选项代码无效。
+     * @throws IOException                  
      **/
     public open func addOptionHandler(opthand: TelnetOptionHandler): Unit {
         let optcode = opthand.getOptionCode()
@@ -303,11 +280,11 @@ public open class Telnet <: SocketClient {
     }
 
     /**
-     * Unregisters a TelnetOptionHandler.
+     * 取消注册 TelnetOptionHandler。
      *
-     * @param optcode - Code of the option to be unregistered.
-     * @throws InvalidTelnetOptionException - The option code is invalid.
-     * @throws IOException                  on error
+     * @param optcode - 要注册的选项处理程序。
+     * @throws InvalidTelnetOptionException - 选项代码无效。
+     * @throws IOException                  
      **/
     public open func deleteOptionHandler(optcode: Int64): Unit {
         if (!TelnetOption.isValidOption(optcode)) {
@@ -327,11 +304,9 @@ public open class Telnet <: SocketClient {
             requestDont(optcode)
         }
     }
-    /* open TelnetOptionHandler functionality (end) */
 
-    /* Code Section added for supporting AYT (start) */
     /**
-     * Processes the response of an AYT
+     * 处理 AYT 的响应
      */
     func processAYTResponse(): Unit {
         synchronized(lock){
@@ -343,12 +318,11 @@ public open class Telnet <: SocketClient {
             }
         }
     }
-    /* Code Section added for supporting AYT (end) */
 
     /**
-     * Processes a COMMAND.
+     * 处理一个命令。
      *
-     * @param command - option code to be set.
+     * @param command - 要设置的选项代码。
      **/
     func processCommand(command: Int64): Unit {
         if (debugoptions) {
@@ -361,10 +335,10 @@ public open class Telnet <: SocketClient {
     }
 
     /**
-     * Processes a {@code DO} request.
+     * 处理 DO 请求。
      *
-     * @param option - option code to be set.
-     * @throws IOException - Exception in I/O.
+     * @param option - 要设置的选项代码。
+     * @throws IOException 
      **/
     func processDo(option: Int64): Unit {
         if (debugoptions) {
@@ -377,14 +351,11 @@ public open class Telnet <: SocketClient {
 
         var acceptNewState = false
 
-        /* open TelnetOptionHandler functionality (start) */
         if (optionHandlers[option].isSome()) {
             acceptNewState = optionHandlers[option].getOrThrow().getAcceptLocal()
         } else if (option == TERMINAL_TYPE && !terminalType.isEmpty()) {
             acceptNewState = true;
         }
-        /* TERMINAL-TYPE option (end) */
-        /* open TelnetOptionHandler functionality (start) */
 
         if (willResponse[option] > 0) {
             willResponse[option] = willResponse[option] - 1
@@ -404,7 +375,6 @@ public open class Telnet <: SocketClient {
                     sendWont(option)
                 }
             } else {
-                // Other end has acknowledged option.
 
             }
         }
@@ -413,10 +383,10 @@ public open class Telnet <: SocketClient {
     }
 
     /**
-     * Processes a {@code DONT} request.
+     * 处理 DONT 请求。
      *
-     * @param option - option code to be set.
-     * @throws IOException - Exception in I/O.
+     * @param option - 要设置的选项代码。
+     * @throws IOException 
      **/
     func processDont(option: Int64): Unit {
         if (debugoptions) {
@@ -434,32 +404,27 @@ public open class Telnet <: SocketClient {
 
         if (willResponse[option] == 0 && requestedWill(option)) {
 
-            /* FIX for a BUG in the negotiation (start) */
             if (stateIsWill(option) || requestedWill(option)) {
                 sendWont(option);
             }
-
             setWantWont(option);
-            /* FIX for a BUG in the negotiation (end) */
         }
 
         setWont(option);
     }
 
-    /* TERMINAL-TYPE option (start) */
     /**
-     * Processes a suboption negotiation.
+     * 处理子选项协商。
      *
-     * @param suboption       - subnegotiation data received
-     * @param suboptionLength - length of data received
-     * @throws IOException - Exception in I/O.
+     * @param suboption       - 收到子协商数据
+     * @param suboptionLength - 接收数据的长度
+     * @throws IOException 
      **/
     func processSuboption(suboption: Array<Int64>, suboptionLength: Int64): Unit {
         if (debug) {
             Console.stdErr.writeln("PROCESS SUBOPTION.")
         }
 
-        /* open TelnetOptionHandler functionality (start) */
         if (suboptionLength > 0) {
             if (optionHandlers[suboption[0]].isSome()) {
                 let responseSuboption = optionHandlers[suboption[0]].getOrThrow().answerSubnegotiation(suboption, suboptionLength)
@@ -475,14 +440,13 @@ public open class Telnet <: SocketClient {
                 }
             }
         }
-        /* open TelnetOptionHandler functionality (end) */
     }
 
     /**
-     * Processes a {@code WILL} request.
+     * 处理 WILL 请求。
      *
-     * @param option - option code to be set.
-     * @throws IOException - Exception in I/O.
+     * @param option - 要设置的选项代码。
+     * @throws IOException 
      **/
     func processWill(option: Int64): Unit {
         if (debugoptions) {
@@ -495,11 +459,9 @@ public open class Telnet <: SocketClient {
 
         var acceptNewState = false
 
-        /* open TelnetOptionHandler functionality (start) */
         if (optionHandlers[option].isSome()) {
             acceptNewState = optionHandlers[option].getOrThrow().getAcceptRemote()
         }
-        /* open TelnetOptionHandler functionality (end) */
 
         if (doResponse[option] > 0) {
             doResponse[option] = doResponse[option] - 1
@@ -523,10 +485,10 @@ public open class Telnet <: SocketClient {
     }
 
     /**
-     * Processes a {@code WONT} request.
+     * 处理 WONT 请求。
      *
-     * @param option - option code to be set.
-     * @throws IOException - Exception in I/O.
+     * @param option - 要设置的选项代码。
+     * @throws IOException 
      **/
     func processWont(option: Int64): Unit {
         if (debugoptions) {
@@ -546,32 +508,29 @@ public open class Telnet <: SocketClient {
 
         if (doResponse[option] == 0 && requestedDo(option)) {
 
-            /* FIX for a BUG in the negotiation (start) */
             if (stateIsDo(option) || requestedDo(option)) {
                 sendDont(option);
             }
-
             setWantDont(option);
-            /* FIX for a BUG in the negotiation (end) */
         }
 
         setDont(option);
     }
 
     /**
-     * Registers a notification handler to which will be sent notifications of received telnet option negotiation commands.
+     * 注册一个通知处理程序，将收到的 telnet 选项协商命令的通知发送到该通知处理程序。
      *
-     * @param notifhand - TelnetNotificationHandler to be registered
+     * @param notifhand - 需要注册的 TelnetNotificationHandler
      */
     public open func registerNotifHandler(notifhand: TelnetNotificationHandler): Unit {
         this.notifhand = notifhand
     }
 
     /**
-     * Requests a DO.
+     * 请求 DO。
      *
-     * @param option - Option code.
-     * @throws IOException - Exception in I/O.
+     * @param option - 选项代码。
+     * @throws IOException 
      **/
     func requestDo(option: Int64): Unit {
         synchronized(lock){
@@ -585,10 +544,10 @@ public open class Telnet <: SocketClient {
     }
 
     /**
-     * Requests a {@code DONT}.
+     * 请求 DONT。
      *
-     * @param option - Option code.
-     * @throws IOException - Exception in I/O.
+     * @param option - 选项代码。
+     * @throws IOException 
      **/
     func requestDont(option: Int64): Unit {
         synchronized(lock){
@@ -602,54 +561,54 @@ public open class Telnet <: SocketClient {
     }
 
     /**
-     * Looks for the state of the option.
+     * 查找选项的状态。
      *
-     * @return returns true if a {@code DO} has been requested.
+     * @return 如果已请求 DO，则返回 true。
      *
-     * @param option - option code to be looked up.
+     * @param option - 要查找的选项代码。
      */
     func requestedDo(option: Int64): Bool {
         return (options[option] & REQUESTED_DO_MASK) != 0;
     }
 
     /**
-     * Looks for the state of the option.
+     * 查找选项的状态。
      *
-     * @return returns true if a {@code DONT} has been requested
+     * @return 如果已请求 DONT，则返回 true
      *
-     * @param option - option code to be looked up.
+     * @param option - 要查找的选项代码。
      */
     func requestedDont(option: Int64): Bool {
         return !requestedDo(option);
     }
 
     /**
-     * Looks for the state of the option.
+     * 查找选项的状态。
      *
-     * @return returns true if a {@code WILL} has been requested
+     * @return 如果已请求 WILL，则返回 true
      *
-     * @param option - option code to be looked up.
+     * @param option - 要查找的选项代码。
      */
     func requestedWill(option: Int64): Bool {
         return (options[option] & REQUESTED_WILL_MASK) != 0;
     }
 
     /**
-     * Looks for the state of the option.
+     * 查找选项的状态。
      *
-     * @return returns true if a {@code WONT} has been requested
+     * @return 如果已请求 WONT，则返回 true
      *
-     * @param option - option code to be looked up.
+     * @param option - 要查找的选项代码。
      */
     func requestedWont(option: Int64): Bool {
         return !requestedWill(option);
     }
 
     /**
-     * Requests a {@code WILL}.
+     * 请求 WILL。
      *
-     * @param option - Option code.
-     * @throws IOException - Exception in I/O.
+     * @param option - 选项代码
+     * @throws IOException 
      **/
     func requestWill(option: Int64): Unit {
         synchronized(lock){       
@@ -662,13 +621,11 @@ public open class Telnet <: SocketClient {
         }
     }
 
-    /* TERMINAL-TYPE option (end) */
-
     /**
-     * Requests a {@code WONT}.
+     * 请求 WONT。
      *
-     * @param option - Option code.
-     * @throws IOException - Exception in I/O.
+     * @param option - 选项代码。
+     * @throws IOException 
      **/
     func requestWont(option: Int64): Unit {
         synchronized(lock){
@@ -682,26 +639,23 @@ public open class Telnet <: SocketClient {
     }
 
     /**
-     * Sends a byte.
+     * 发送一个字节
      *
-     * @param b - byte to send
-     * @throws IOException - Exception in I/O.
+     * @param b - 要发送的字节
+     * @throws IOException
      **/
     func sendByte(b: UInt8): Unit {
         synchronized(lock){
             _output_.getOrThrow().write(b)
-
-            /* Code Section added for supporting spystreams (start) */
             spyWrite(b)
-            /* Code Section added for supporting spystreams (end) */
         }
     }
 
     /**
-     * Sends a {@code DO}.
+     * 发送 DO。
      *
-     * @param option - Option code.
-     * @throws IOException - Exception in I/O.
+     * @param option - 选项代码。
+     * @throws IOException 
      **/
     func sendDo(option: Int64): Unit {
         synchronized(lock){
@@ -711,17 +665,15 @@ public open class Telnet <: SocketClient {
             _output_.getOrThrow().write(COMMAND_DO)
             _output_.getOrThrow().write(UInt8(option))
 
-            /* Code Section added for sending the negotiation ASAP (start) */
             _output_.getOrThrow().flush()
-            /* Code Section added for sending the negotiation ASAP (end) */
         }
     }
 
     /**
-     * Sends a {@code DONT}.
+     * 发送 DONT。
      *
-     * @param option - Option code.
-     * @throws IOException - Exception in I/O.
+     * @param option - 选项代码
+     * @throws IOException
      **/
     func sendDont(option: Int64): Unit {
         synchronized(lock){
@@ -731,16 +683,14 @@ public open class Telnet <: SocketClient {
             _output_.getOrThrow().write(COMMAND_DONT);
             _output_.getOrThrow().write(UInt8(option));
 
-            /* Code Section added for sending the negotiation ASAP (start) */
             _output_.getOrThrow().flush();
-            /* Code Section added for sending the negotiation ASAP (end) */
         }
     }
 
     /**
-     * Sends terminal type information.
+     * 发送终端类型信息。
      *
-     * @throws IOException - Exception in I/O.
+     * @throws IOException 
      */
     func sendTerminalType(): Unit {
         synchronized(lock){
@@ -758,10 +708,10 @@ public open class Telnet <: SocketClient {
     }
 
     /**
-     * Sends a {@code WILL}.
+     * 发送 WILL
      *
-     * @param option - Option code.
-     * @throws IOException - Exception in I/O.
+     * @param option - 选项代码
+     * @throws IOException 
      **/
     func sendWill(option: Int64): Unit {
         synchronized(lock){
@@ -771,17 +721,15 @@ public open class Telnet <: SocketClient {
             _output_.getOrThrow().write(COMMAND_WILL)
             _output_.getOrThrow().write(UInt8(option))
 
-            /* Code Section added for sending the negotiation ASAP (start) */
             _output_.getOrThrow().flush()
-            /* Code Section added for sending the negotiation ASAP (end) */
         }
     }
 
     /**
-     * Sends a {@code WONT}.
+     * 发送 WONT。
      *
-     * @param option - Option code.
-     * @throws IOException - Exception in I/O.
+     * @param option - 选项代码
+     * @throws IOException 
      **/
     func sendWont(option: Int64): Unit {
         synchronized(lock){
@@ -791,22 +739,19 @@ public open class Telnet <: SocketClient {
             _output_.getOrThrow().write(COMMAND_WONT)
             _output_.getOrThrow().write(UInt8(option))
 
-            /* Code Section added for sending the negotiation ASAP (start) */
             _output_.getOrThrow().flush()
-            /* Code Section added for sending the negotiation ASAP (end) */
         }
     }
 
     /**
-     * Sets the state of the option.
+     * 设置选项的状态。
      *
-     * @param option - option code to be set.
+     * @param option - 要设置的选项代码。
      * @throws IOException
      */
     func setDo(option: Int64): Unit {
         options[option] |= DO_MASK
 
-        /* open TelnetOptionHandler functionality (start) */
         if (requestedDo(option) && optionHandlers[option].isSome()) {
             optionHandlers[option].getOrThrow().setDo(true)
 
@@ -816,70 +761,66 @@ public open class Telnet <: SocketClient {
                 _sendSubnegotiation(subneg.getOrThrow())
             }
         }
-        /* open TelnetOptionHandler functionality (end) */
     }
 
     /**
-     * Sets the state of the option.
+     * 设置选项的状态。
      *
-     * @param option - option code to be set.
+     * @param option - 要设置的选项代码。
      */
     func setDont(option: Int64): Unit {
         options[option] &= !DO_MASK
 
-        /* open TelnetOptionHandler functionality (start) */
         if (optionHandlers[option].isSome()) {
             optionHandlers[option].getOrThrow().setDo(false)
         }
-        /* open TelnetOptionHandler functionality (end) */
     }
 
     /**
-     * Sets the state of the option.
+     * 设置选项的状态。
      *
-     * @param option - option code to be set.
+     * @param option - 要设置的选项代码。
      */
     func setWantDo(option: Int64): Unit {
         options[option] |= REQUESTED_DO_MASK
     }
 
     /**
-     * Sets the state of the option.
+     * 设置选项的状态。
      *
-     * @param option - option code to be set.
+     * @param option - 要设置的选项代码。
      */
     func setWantDont(option: Int64): Unit {
         options[option] &= !REQUESTED_DO_MASK
     }
 
     /**
-     * Sets the state of the option.
+     * 设置选项的状态。
      *
-     * @param option - option code to be set.
+     * @param option - 要设置的选项代码。
      */
     func setWantWill(option: Int64): Unit {
         options[option] |= REQUESTED_WILL_MASK
     }
 
     /**
-     * Sets the state of the option.
+     * 设置选项的状态。
      *
-     * @param option - option code to be set.
+     * @param option - 要设置的选项代码。
      */
     func setWantWont(option: Int64): Unit {
         options[option] &= !REQUESTED_WILL_MASK
     }
 
     /**
-     * Sets the state of the option.
+     * 设置选项的状态。
      *
-     * @param option - option code to be set.
+     * @param option - 要设置的选项代码。
      * @throws IOException
      */
     func setWill(option: Int64): Unit {
         options[option] |= WILL_MASK
 
-        /* open TelnetOptionHandler functionality (start) */
         if (requestedWill(option) && optionHandlers[option].isSome()) {
             optionHandlers[option].getOrThrow().setWill(true)
 
@@ -889,41 +830,36 @@ public open class Telnet <: SocketClient {
                 _sendSubnegotiation(subneg.getOrThrow())
             }
         }
-        /* open TelnetOptionHandler functionality (end) */
     }
 
-    /* open TelnetOptionHandler functionality (start) */
-
     /**
-     * Sets the state of the option.
+     * 设置选项的状态。
      *
-     * @param option - option code to be set.
+     * @param option - 要设置的选项代码。
      */
     func setWont(option: Int64): Unit {
         options[option] &= !WILL_MASK
 
-        /* open TelnetOptionHandler functionality (start) */
         if (optionHandlers[option].isSome()) {
             optionHandlers[option].getOrThrow().setWill(false)
         }
-        /* open TelnetOptionHandler functionality (end) */
     }
 
     /**
-     * Sends a read char on the spy stream.
+     * 在监听流上发送一个被读取字符。
      *
-     * @param ch - character read from the session
+     * @param ch - 从会话中读取的字符
      */
     func spyRead(ch: UInt8): Unit {
         var spy = spyStream
         if (spy.isSome()) {
             try {
-                if (ch != b'\r') // never write '\r' on its own
+                if (ch != b'\r') 
                 {
                     if (ch == b'\n') {
-                        spy.getOrThrow().write(b'\r') // add '\r' before '\n'
+                        spy.getOrThrow().write(b'\r') 
                     }
-                    spy.getOrThrow().write(ch) // write original character
+                    spy.getOrThrow().write(ch) 
                     spy.getOrThrow().flush()
                 }
             } catch (e: IOException) {
@@ -933,9 +869,9 @@ public open class Telnet <: SocketClient {
     }
 
     /**
-     * Sends a written char on the spy stream.
+     * 在监听流上发送一个被写入字符。
      *
-     * @param ch - character written to the session
+     * @param ch - 写入会话的字符
      */
    func spyWrite(ch: UInt8): Unit {
         if (!(stateIsDo(TelnetOption.ECHO) && requestedDo(TelnetOption.ECHO))) {
@@ -950,25 +886,24 @@ public open class Telnet <: SocketClient {
             }
         }
     }
-    /* Code Section added for supporting spystreams (end) */
 
     /**
-     * Looks for the state of the option.
+     * 查找选项的状态。
      *
-     * @return returns true if a {@code DO} has been acknowledged.
+     * @return 如果 DO 已被确认，则返回 true。
      *
-     * @param option - option code to be looked up.
+     * @param option - 要查找的选项代码。
      */
     func stateIsDo(option: Int64): Bool {
         return (options[option] & DO_MASK) != 0
     }
 
     /**
-     * Looks for the state of the option.
+     * 查找选项的状态。
      *
-     * @return returns true if a {@code DONT} has been acknowledged
+     * @return 如果 DONT 已被确认，则返回 true
      *
-     * @param option - option code to be looked up.
+     * @param option - 要查找的选项代码。
      */
     func stateIsDont(option: Int64): Bool {
         return !stateIsDo(option)
@@ -979,26 +914,25 @@ public open class Telnet <: SocketClient {
      *
      * @return returns true if a {@code WILL} has been acknowledged
      *
-     * @param option - option code to be looked up.
+     * @param option - 要查找的选项代码。
      */
     func stateIsWill(option: Int64): Bool {
         return (options[option] & WILL_MASK) != 0
     }
 
     /**
-     * Looks for the state of the option.
+     * 查找选项的状态。
      *
-     * @return returns true if a {@code WONT} has been acknowledged
+     * @return 如果已确认 WONT，则返回 true
      *
-     * @param option - option code to be looked up.
+     * @param option - 要查找的选项代码。
      */
     func stateIsWont(option: Int64): Bool {
         return !stateIsWill(option)
     }
 
     /**
-     * Unregisters the current notification handler.
-     *
+     * 取消注册当前通知处理程序。
      */
     public open func unregisterNotifHandler(): Unit {
         this.notifhand = None

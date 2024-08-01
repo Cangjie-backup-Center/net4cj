@@ -1,18 +1,10 @@
 package hnu.commons.net.telnet
 
 /**
- * Listener interface used for notification that incoming data is available to be read.
- *
- * @see TelnetClient
- * @since 3.0
+ * 监听器接口用于通知可以读取传入数据。
  */
 public interface TelnetInputListener {
 
-    /**
-     * Callback method invoked when new incoming data is available on a {@link TelnetClient}'s {@link TelnetClient#getInputStream input stream}.
-     *
-     * @see TelnetClient#registerInputListener
-     */
     func telnetInputAvailable(){
         
     }

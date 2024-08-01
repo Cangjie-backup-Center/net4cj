@@ -4,14 +4,8 @@ from std import io.*
 import hnu.commons.net.util.EventListener
 
 /**
- * The TelnetClient class implements the simple network virtual terminal (NVT) for the Telnet protocol according to RFC 854. It does not implement any of the
- * extra Telnet options because it is meant to be used within a Java program providing automated access to Telnet accessible resources.
- * <p>
- * The class can be used by first connecting to a server using the SocketClient {@link org.apache.commons.net.SocketClient#connect connect} method. Then an
- * InputStream and OutputStream for sending and receiving data over the Telnet connection can be obtained by using the {@link #getInputStream getInputStream() }
- * and {@link #getOutputStream getOutputStream() } methods. When you finish using the streams, you must call {@link #disconnect disconnect } rather than simply
- * closing the streams.
- * </p>
+ * 该类可以通过首先使用SocketClient方法连接到服务器来使用。
+ * 然后获得用于通过Telnet连接发送和接收数据的InputStream和OutputStream。当你使用完流后，你必须调用disconnect关闭。
  */
 public class TelnetClient <: Telnet {
     private static let DEFAULT_MAX_SUBNEGOTIATION_LENGTH = 512;
@@ -23,49 +17,47 @@ public class TelnetClient <: Telnet {
     private var inputListener: ?TelnetInputListener = None
 
     /**
-     * Default TelnetClient constructor, sets terminal-type {@code VT100}.
+     * 默认TelnetClient构造函数，设置终端类型 VT100 。
      */
     public init() {
         this("VT100", DEFAULT_MAX_SUBNEGOTIATION_LENGTH)
     }
 
     /**
-     * Construct an instance with the specified max subnegotiation length and the default terminal-type {@code VT100}
+     * 构造一个具有指定最大子协商长度和默认终端类型的实例
      *
-     * @param maxSubnegotiationLength the size of the subnegotiation buffer
+     * @param maxSubnegotiationLength 子协商缓冲区的大小
      */
     public init(maxSubnegotiationLength: Int64) {
         this("VT100", maxSubnegotiationLength)
     }
 
     /**
-     * Construct an instance with the specified terminal type.
+     * 使用指定的终端类型构造实例。
      *
-     * @param termtype the terminal type to use, e.g. {@code VT100}
+     * @param termtype 要使用的终端类型
      */
     public init(termtype: String) {
         this(termtype, DEFAULT_MAX_SUBNEGOTIATION_LENGTH);
     }
 
     /**
-     * Construct an instance with the specified terminal type and max subnegotiation length
+     * 使用指定的终端类型和最大子协商长度构造实例
      *
-     * @param termtype                the terminal type to use, e.g. {@code VT100}
-     * @param maxSubnegotiationLength the size of the subnegotiation buffer
+     * @param termtype                要使用的终端类型
+     * @param maxSubnegotiationLength 子协商缓冲区的大小
      */
     public init(termtype: String, maxSubnegotiationLength: Int64) {
-        /* TERMINAL-TYPE option (start) */
         super(termtype);
-        /* TERMINAL-TYPE option (end) */
         this.input = None
         this.output = None
         this.maxSubnegotiationLength = maxSubnegotiationLength
     }
 
     /**
-     * Handles special connection requirements.
+     * 处理特殊连接要求。
      *
-     * @throws IOException If an error occurs during connection setup.
+     * @throws IOException 如果在连接设置过程中发生错误
      */
     protected override func _connectAction_(): Unit {
         super._connectAction_()
@@ -73,28 +65,23 @@ public class TelnetClient <: Telnet {
         if (readerThread) {
             tmp.start()
         }
-        // __input CANNOT refer to the TelnetInputStream. We run into
-        // blocking problems when some classes use TelnetInputStream, so
-        // we wrap it with a BufferedInputStream which we know is safe.
-        // This blocking behavior requires further investigation, but right
-        // now it looks like classes like InputStreamReader are not implemented
-        // in a safe manner.
+        // __输入不能引用TelnetInputStream。
+        //当某些类使用TelnetInputStream时，会遇到阻塞问题，因此用安全的BufferedInputStream来包装它。
         input = BufferedInputStream(tmp)
         output = TelnetOutputStream(this)
     }
 
     /**
-     * Registers a new TelnetOptionHandler for this telnet client to use.
+     * 为此telnet客户端注册一个新的TelnetOptionHandler以供使用。
      *
-     * @param opthand - option handler to be registered.
+     * @param opthand - 要注册的选项处理程序。
      *
-     * @throws InvalidTelnetOptionException on error
-     * @throws IOException                  on error
+     * @throws InvalidTelnetOptionException 
+     * @throws IOException                 
      */
     public override func addOptionHandler(opthand: TelnetOptionHandler): Unit {
         super.addOptionHandler(opthand)
     }
-    /* open TelnetOptionHandler functionality (end) */
 
     func closeOutputStream(): Unit {
         if (_output_.isNone()) {
@@ -108,20 +95,19 @@ public class TelnetClient <: Telnet {
     }
 
     /**
-     * Unregisters a TelnetOptionHandler.
+     * 注销TelnetOptionHandler。
      *
-     * @param optcode - Code of the option to be unregistered.
+     * @param optcode - 要注销的选项代码
      *
-     * @throws InvalidTelnetOptionException on error
-     * @throws IOException                  on error
+     * @throws InvalidTelnetOptionException 
+     * @throws IOException                  
      */
     public override func deleteOptionHandler(optcode: Int64): Unit {
         super.deleteOptionHandler(optcode)
     }
 
     /**
-     * Disconnects the telnet session, closing the input and output streams as well as the socket. If you have references to the input and output streams of the
-     * telnet connection, you should not close them yourself, but rather call disconnect to properly close the connection.
+     * 断开telnet会话，关闭输入和输出流以及套接字。调用disconnect以正确关闭连接。
      */
     public override func disconnect() {
         try {
@@ -131,7 +117,7 @@ public class TelnetClient <: Telnet {
             if (output.isSome()) {
                 (output.getOrThrow() as Resource)?.close()
             }
-        } finally { // NET-594
+        } finally { 
             output = None
             input = None
             super.disconnect()
@@ -146,66 +132,56 @@ public class TelnetClient <: Telnet {
     }
 
     /**
-     * Returns the telnet connection input stream. You should not close the stream when you finish with it. Rather, you should call {@link #disconnect
-     * disconnect }.
+     * 返回telnet连接输入流。
      *
-     * @return The telnet connection input stream.
+     * @return telnet连接输入流。
      */
     public func getInputStream(): ?InputStream {
         return input
     }
 
     /**
-     * Returns the state of the option on the local side.
+     * 返回本地端选项的状态
      *
-     * @param option - Option to be checked.
+     * @param option - 选项待检查
      *
-     * @return The state of the option on the local side.
+     * @return 当地选项的状态
      */
     public func getLocalOptionState(option: Int64): Bool {
-        /* BUG (option active when not already acknowledged) (start) */
+        /* BUG (选项在尚未确认时处于活动状态) */
         return stateIsWill(option) && requestedWill(option)
-        /* BUG (option active when not already acknowledged) (end) */
     }
 
-    /* Code Section added for supporting AYT (start) */
-
     /**
-     * Returns the telnet connection output stream. You should not close the stream when you finish with it. Rather, you should call {@link #disconnect
-     * disconnect }.
+     * 返回telnet连接输出流
      *
-     * @return The telnet connection output stream.
+     * @return telnet连接输出流
      */
     public func getOutputStream(): ?OutputStream {
         return output
     }
 
     /**
-     * Gets the status of the reader thread.
+     * 获取读取器线程的状态。
      *
-     * @return true if the reader thread is enabled, false otherwise
+     * @return 如果启用了读取器线程，则为true，否则为false
      */
     public func getReaderThread(): Bool {
         return readerThread
     }
 
     /**
-     * Returns the state of the option on the remote side.
+     * 返回远程端选项的状态
      *
-     * @param option - Option to be checked.
+     * @param option - 选项待检查。
      *
-     * @return The state of the option on the remote side.
+     * @return 远程侧选项的状态。
      */
     public func getRemoteOptionState(option: Int64): Bool {
-        /* BUG (option active when not already acknowledged) (start) */
         return stateIsDo(option) && requestedDo(option)
-        /* BUG (option active when not already acknowledged) (end) */
     }
-    /* open TelnetOptionHandler functionality (end) */
 
-    /* open TelnetOptionHandler functionality (start) */
-
-    // Notify input listener
+    // 通知输入监听器
     func notifyInputListener() {
         var listener: ?TelnetInputListener
         synchronized (lock) {
@@ -217,21 +193,12 @@ public class TelnetClient <: Telnet {
     }
 
     /**
-     * Register a listener to be notified when new incoming data is available to be read on the {@link #getInputStream input stream}. Only one listener is
-     * supported at a time.
+     * 注册一个监听器，以便在输入流上有新的传入数据可供读取时收到通知。一次只支持一个侦听器。
      *
-     * <p>
-     * More precisely, notifications are issued whenever the number of bytes available for immediate reading (i.e., the value returned by
-     * {@link InputStream#available}) transitions from zero to non-zero. Note that (in general) multiple reads may be required to empty the buffer and reset
-     * this notification, because incoming bytes are being added to the internal buffer asynchronously.
-     * </p>
+     * 更确切地说，每当可用于立即读取的字节数从零转换为非零。请注意，可能需要多次读取才能清空缓冲区并重置
+     * 仅当为连接启用了setReaderThread读取器线程时，才支持通知。
      *
-     * <p>
-     * Notifications are only supported when a {@link #setReaderThread reader thread} is enabled for the connection.
-     * </p>
-     *
-     * @param listener listener to be registered; replaces any previous
-     * @since 3.0
+     * @param listener 注册监听器；替换之前的任何内容
      */
     public func registerInputListener(listener: TelnetInputListener) {
         synchronized(lock){
@@ -240,71 +207,60 @@ public class TelnetClient <: Telnet {
     }
 
     /**
-     * Registers a notification handler to which will be sent notifications of received telnet option negotiation commands.
+     * 注册一个通知处理程序，将向其发送接收到的telnet选项协商命令的通知。
      *
-     * @param notifhand - TelnetNotificationHandler to be registered
+     * @param notifhand - 要注册的TelnetNotificationHandler
      */
     public override func registerNotifHandler(notifhand: TelnetNotificationHandler) {
         super.registerNotifHandler(notifhand)
     }
 
-    /* Code Section added for supporting spystreams (start) */
+    /* 添加代码部分以支持spystreams */
     /**
-     * Registers an OutputStream for spying what's going on in the TelnetClient session.
+     * 注册一个OutputStream，用于监视TelnetClient会话中发生的事情。
      *
-     * @param spystream - OutputStream on which session activity will be echoed.
+     * @param spystream - OutputStream，会话活动将在其上得到响应。
      */
     public func registerSpyStream(spystream: OutputStream) {
         super._registerSpyStream(spystream)
     }
 
     /**
-     * Sends an {@code Are You There (AYT)} sequence and waits for the result.
+     * 发送 Are You There（AYT）}序列并等待结果。
      *
-     * @param timeout - Time to wait for a response.
+     * @param timeout - 是时候等待回应了。
      *
-     * @return true if AYT received a response, false otherwise.
+     * @return 如果AYT收到响应，则为true，否则为false。
      *
-     * @throws InterruptedException     on error
-     * @throws IllegalArgumentException on error
-     * @throws IOException              on error
-     * @since 3.10.0
+     * @throws InterruptedException     
+     * @throws IllegalArgumentException 
+     * @throws IOException            
      */
     public func sendAYT(timeout: Duration): Bool {
         return _sendAYT(timeout)
     }
 
-    /* Code Section added for supporting AYT (start) */
-
     /**
-     * Sends a command byte to the remote peer, adding the IAC prefix.
+     * 向远程对等端发送命令字节，并添加IAC前缀。
      *
-     * <p>
-     * This method does not wait for any response. Messages sent by the remote end can be handled by registering an approrpriate {@link TelnetOptionHandler}.
-     * </p>
+     * 此方法不等待任何响应。远程端发送的消息可以通过注册适当的用户TelnetOptionHandler来处理。
      *
-     * @param command the code for the command
-     * @throws IOException              if an I/O error occurs while writing the message
-     * @throws IllegalArgumentException on error
-     * @since 3.0
+     * @param command 命令的代码
+     * @throws IOException              如果在写入消息时发生I/O错误
+     * @throws IllegalArgumentException 
      */
     public func sendCommand(command: UInt8) {
         _sendCommand(command)
     }
 
     /**
-     * Sends a protocol-specific subnegotiation message to the remote peer. {@link TelnetClient} will add the IAC SB &amp; IAC SE framing bytes; the first byte
-     * in {@code message} should be the appropriate telnet option code.
+     * 向远程对等体发送特定于协议的子协商消息。TelnetClient将添加IAC SB&amp；IAC SE帧字节；message中的第一个字节应该是适当的telnet选项代码。
      *
-     * <p>
-     * This method does not wait for any response. Subnegotiation messages sent by the remote end can be handled by registering an approrpriate
-     * {@link TelnetOptionHandler}.
-     * </p>
+     * 此方法不等待任何响应。远程端发送的子协商消息可以通过注册适当的用户来处理 TelnetOptionHandler。
      *
-     * @param message option code followed by subnegotiation payload
-     * @throws IllegalArgumentException if {@code message} has length zero
-     * @throws IOException              if an I/O error occurs while writing the message
-     * @since 3.0
+     * @param message 选项代码后跟子协商有效载荷
+     * @throws IllegalArgumentException 如果code message的长度为零
+     * @throws IOException              如果在写入消息时发生I/O错误
      */
     public func sendSubnegotiation(message: Array<Int64>) {
         if (message.size < 1) {
@@ -314,42 +270,31 @@ public class TelnetClient <: Telnet {
     }
 
     /**
-     * Sets the status of the reader thread.
+     * 设置读取器线程的状态。
      *
-     * <p>
-     * When enabled, a seaparate internal reader thread is created for new connections to read incoming data as it arrives. This results in immediate handling
-     * of option negotiation, notifications, etc. (at least until the fixed-size internal buffer fills up). Otherwise, no thread is created an all negotiation
-     * and option handling is deferred until a read() is performed on the {@link #getInputStream input stream}.
-     * </p>
+     * 启用后，将为新连接创建一个内部读取器线程，以便在传入数据到达时读取传入数据。
+     * 这导致立即处理选项协商、通知等（至少在固定大小的内部缓冲区填满之前）。
+     * 否则，不会创建任何线程，所有协商和选项处理都会被推迟，直到对读取输入流。
+     * 必须启用读取器线程才能支持 TelnetInputListener。
+     * 当调用此方法时，读取器线程状态将应用于所有后续连接；当前连接（如果有的话）不受影响。
      *
-     * <p>
-     * The reader thread must be enabled for {@link TelnetInputListener} support.
-     * </p>
-     *
-     * <p>
-     * When this method is invoked, the reader thread status will apply to all subsequent connections; the current connection (if any) is not affected.
-     * </p>
-     *
-     * @param flag true to enable the reader thread, false to disable
-     * @see #registerInputListener
+     * @param flag true表示启用读取器线程，false表示禁用
      */
     public func setReaderThread(flag: Bool) {
         readerThread = flag
     }
 
     /**
-     * Stops spying this TelnetClient.
+     * 停止监视此TelnetClient。
      *
      */
     public func stopSpyStream() {
         super._stopSpyStream()
     }
-    /* Code Section added for supporting spystreams (end) */
 
     /**
-     * Unregisters the current {@link TelnetInputListener}, if any.
+     * 注销当前的 TelnetInputListener（如果有）。
      *
-     * @since 3.0
      */
     public func unregisterInputListener() {
         synchronized(lock){
@@ -358,7 +303,7 @@ public class TelnetClient <: Telnet {
     }
 
     /**
-     * Unregisters the current notification handler.
+     * 注销当前通知处理程序。
      *
      */
     public override func unregisterNotifHandler() {

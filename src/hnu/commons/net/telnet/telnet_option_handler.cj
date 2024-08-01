@@ -1,56 +1,53 @@
 package hnu.commons.net.telnet
 
 /**
- * The TelnetOptionHandler class is the base class to be used for implementing handlers for telnet options.
- * <p>
- * TelnetOptionHandler implements basic option handling functionality and defines abstract methods that must be implemented to define subnegotiation behavior.
- * </p>
+ * TelnetOptionHandler 类是用于实现 telnet 选项处理程序的基类。
+ * TelnetOptionHandler 实现了基本的选项处理功能，并定义了必须实现的抽象方法来定义子协商行为。
  */
 public abstract class TelnetOptionHandler {
     /**
-     * Option code
+     * 选项代码
      */
     private var optionCode = -1
 
     /**
-     * true if the option should be activated on the local side
+     * 如果该选项应在本地激活，则为 true。
      */
     private var initialLocal: Bool
 
     /**
-     * true if the option should be activated on the remote side
+     * 如果该选项应在远程端激活，则为 true
      */
     private var initialRemote: Bool
 
     /**
-     * true if the option should be accepted on the local side
+     * 如果该选项应在本地接受，则为 true
      */
     private var acceptLocal: Bool
 
     /**
-     * true if the option should be accepted on the remote side
+     * 如果该选项应在远程端接受，则为 true
      */
     private var acceptRemote: Bool
 
     /**
-     * true if the option is active on the local side
+     * 如果该选项在本地有效，则为 true
      */
     private var doFlag: Bool = false
 
     /**
-     * true if the option is active on the remote side
+     * 如果该选项在远程端处于活动状态，则为 true
      */
     private var willFlag: Bool = false
 
     /**
-     * Constructor for the TelnetOptionHandler. Allows defining desired initial setting for local/remote activation of this option and behavior in case a
-     * local/remote activation request for this option is received.
+     * 构造函数：允许定义此选项的本地/远程激活所需的初始设置，以及在收到此选项的本地/远程激活请求时的行为。
      *
-     * @param optcode      - Option code.
-     * @param initlocal    - if set to true, a {@code WILL} is sent upon connection.
-     * @param initremote   - if set to true, a {@code DO} is sent upon connection.
-     * @param acceptlocal  - if set to true, any {@code DO} request is accepted.
-     * @param acceptremote - if set to true, any {@code WILL} request is accepted.
+     * @param optcode      - 选项代码
+     * @param initlocal    - 如果设置为 true，则连接时会发送 WILL。
+     * @param initremote   - 如果设置为 true，则连接时会发送 DO。
+     * @param acceptlocal  - 如果设置为 true，则接受任何 DO 请求。
+     * @param acceptremote - 如果设置为 true，则接受任何 WILL 请求。
      */
     public init(optcode: Int64, initlocal: Bool, initremote: Bool, acceptlocal: Bool, acceptremote: Bool) {
         optionCode = optcode
@@ -61,160 +58,151 @@ public abstract class TelnetOptionHandler {
     }
 
     /**
-     * Method called upon reception of a subnegotiation for this option coming from the other end.
-     * <p>
-     * This implementation returns null, and must be overridden by the actual TelnetOptionHandler to specify which response must be sent for the subnegotiation
-     * request.
-     * </p>
+     * 在接收到来自另一端的此选项的子协商时调用的方法。
+     * 此实现返回 None，并且必须由实际的 TelnetOptionHandler 覆盖以指定必须为子协商请求发送哪个响应。
      *
-     * @param suboptionData   - the sequence received, without IAC SB &amp; IAC SE
-     * @param suboptionLength - the length of data in suboption_data
-     * @return response to be sent to the subnegotiation sequence. TelnetClient will add IAC SB &amp; IAC SE. null means no response
+     * @param suboptionData   - 收到的序列，不含 IAC SB 和 IAC SE
+     * @param suboptionLength - suboption_data 中数据的长度
+     * @return 发送给子协商序列的响应。TelnetClient 将添加 IAC SB 和 IAC SE。null 表示无响应
      */
     public open func answerSubnegotiation(suboptionData: Array<Int64>, suboptionLength: Int64): ?Array<Int64> {
         return None
     }
 
     /**
-     * Gets a boolean indicating whether to accept a DO request coming from the other end.
+     * 获取一个布尔值，指示是否接受来自另一端的 DO 请求。
      *
-     * @return true if a {@code DO} request shall be accepted.
+     * @return 如果接受 DO 请求，则返回 true。
      */
     public func getAcceptLocal(): Bool {
         return acceptLocal
     }
 
     /**
-     * Gets a boolean indicating whether to accept a WILL request coming from the other end.
+     * 获取一个布尔值，指示是否接受来自另一端的 WILL 请求。
      *
-     * @return true if a {@code WILL} request shall be accepted.
+     * @return 如果 WILL 请求被接受，则返回 true。
      */
     public func getAcceptRemote(): Bool {
         return acceptRemote
     }
 
     /**
-     * Gets a boolean indicating whether a {@code DO} request sent to the other side has been acknowledged.
+     * 获取一个布尔值，指示发送到另一端的 DO 请求是否已被确认。
      *
-     * @return true if a {@code DO} sent to the other side has been acknowledged.
+     * @return 如果发送给另一端的 DO 已经被确认，则为 true。
      */
     func getDo(): Bool {
         return doFlag
     }
 
     /**
-     * Gets a boolean indicating whether to send a WILL request to the other end upon connection.
+     * 获取一个布尔值，指示在连接时是否向另一端发送 WILL 请求。
      *
-     * @return true if a {@code WILL} request shall be sent upon connection.
+     * @return 如果在连接时发送 WILL 请求，则为 true。
      */
     public func getInitLocal(): Bool {
         return initialLocal
     }
 
     /**
-     * Gets a boolean indicating whether to send a DO request to the other end upon connection.
+     * 获取一个布尔值，指示是否在连接时向另一端发送 DO 请求。
      *
-     * @return true if a {@code DO} request shall be sent upon connection.
+     * @return 如果在连接时要发送 DO 请求，则为 true。
      */
     public func getInitRemote(): Bool {
         return initialRemote
     }
 
     /**
-     * Gets the option code for this option.
+     * 获取此选项的选项代码。
      *
-     * @return Option code.
+     * @return 选项代码
      */
     public func getOptionCode(): Int64 {
         return optionCode
     }
 
     /**
-     * Gets a boolean indicating whether a {@code WILL} request sent to the other side has been acknowledged.
+     * 获取一个布尔值，指示发送到另一端的 WILL 请求是否已被确认。
      *
-     * @return true if a {@code WILL} sent to the other side has been acknowledged.
+     * @return 如果发送给另一方的 WILL 已经被确认，则为 true。
      */
     func getWill(): Bool {
         return willFlag
     }
 
     /**
-     * Sets behavior of the option for DO requests coming from the other end.
+     * 设置来自另一端的 DO 请求选项的行为。
      *
-     * @param accept - if true, subsequent DO requests will be accepted.
+     * @param accept-如果为真，则后续 DO 请求将被接受。
      */
     public func setAcceptLocal(accept: Bool): Unit {
         acceptLocal = accept
     }
 
     /**
-     * Sets behavior of the option for {@code WILL} requests coming from the other end.
+     * 设置来自另一端的 WILL 请求选项的行为。
      *
-     * @param accept - if true, subsequent {@code WILL} requests will be accepted.
+     * @param accept - 如果为真，则后续 WILL 请求将被接受。
      */
     public func setAcceptRemote(accept: Bool): Unit {
         acceptRemote = accept
     }
 
     /**
-     * Sets this option whether a {@code DO} request sent to the other side has been acknowledged (invoked by TelnetClient).
+     * 设置此选项，确定发送到另一端的 DO 请求是否已被确认。
      *
-     * @param state - if true, a {@code DO} request has been acknowledged.
+     * @param state - 如果为真，则表示 {@code DO} 请求已经被确认。
      */
     func setDo(state: Bool): Unit {
         doFlag = state
     }
 
     /**
-     * Sets this option whether to send a {@code WILL} request upon connection.
+     * 设置此选项是否在连接时发送 WILL 请求。
      *
-     * @param init - if true, a {@code WILL} request will be sent upon subsequent connections.
+     * @param init - 如果为真，则在后续连接时将发送 WILL 请求。
      */
     public func setInitLocal(_init: Bool): Unit {
         initialLocal = _init
     }
 
     /**
-     * Sets this option whether to send a {@code DO} request upon connection.
+     * 设置此选项是否在连接时发送 DO 请求。
      *
-     * @param init - if true, a {@code DO} request will be sent upon subsequent connections.
+     * @param init - 如果为真，则在后续连接时将发送 DO 请求。
      */
     public func setInitRemote(_init: Bool): Unit {
         initialRemote = _init
     }
 
     /**
-     * Sets this option whether a {@code WILL} request sent to the other side has been acknowledged (invoked by TelnetClient).
+     * 设置此选项，确定发送到另一端的 WILL 请求是否已被确认。
      *
-     * @param state - if true, a {@code WILL} request has been acknowledged.
+     * @param state - 如果为真，则表示 WILL 请求已经被确认。
      */
     func setWill(state: Bool): Unit {
         willFlag = state
     }
 
     /**
-     * This method is invoked whenever this option is acknowledged active on the local end (TelnetClient sent a WILL, remote side sent a DO). The method is used
-     * to specify a subnegotiation sequence that will be sent by TelnetClient when the option is activated.
-     * <p>
-     * This implementation returns null, and must be overriden by the actual TelnetOptionHandler to specify which response must be sent for the subnegotiation
-     * request.
-     * </p>
+     * 每当本地端确认此选项有效时（TelnetClient 发送 WILL，远程端发送 DO），都会调用此方法。
+     * 该方法用于指定激活选项时 TelnetClient 将发送的子协商序列。
+     * 此实现返回None，并且必须由实际的 TelnetOptionHandler 覆盖以指定必须为子协商请求发送哪个响应。
      *
-     * @return subnegotiation sequence to be sent by TelnetClient. TelnetClient will add IAC SB &amp; IAC SE. null means no subnegotiation.
+     * @return TelnetClient 将发送的子协商序列。TelnetClient 将添加 IAC SB 和 IAC SE。None表示没有子协商。
      */
     public open func startSubnegotiationLocal(): ?Array<Int64>{
         return None
     }
 
     /**
-     * This method is invoked whenever this option is acknowledged active on the remote end (TelnetClient sent a DO, remote side sent a WILL). The method is
-     * used to specify a subnegotiation sequence that will be sent by TelnetClient when the option is activated.
-     * <p>
-     * This implementation returns null, and must be overridden by the actual TelnetOptionHandler to specify which response must be sent for the subnegotiation
-     * request.
-     * </p>
+     * 每当远程端确认此选项有效时（TelnetClient 发送 DO，远程端发送 WILL），都会调用此方法
+     * 该方法用于指定激活选项时 TelnetClient 将发送的子协商序列。
+     * 此实现返回 None，并且必须由实际的 TelnetOptionHandler 覆盖以指定必须为子协商请求发送哪个响应。
      *
-     * @return subnegotiation sequence to be sent by TelnetClient. TelnetClient will add IAC SB &amp; IAC SE. null means no subnegotiation.
+     * @return TelnetClient 将发送的子协商序列。TelnetClient 将添加 IAC SB 和 IAC SE。None表示没有子协商。
      */
     public func startSubnegotiationRemote(): ?Array<Int64>{
         return None

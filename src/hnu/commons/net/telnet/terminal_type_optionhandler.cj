@@ -1,33 +1,33 @@
 package hnu.commons.net.telnet
 
 /**
- * Implements the telnet terminal type option RFC 1091.
+ * 实现 telnet 终端类型选项
  */
 public class TerminalTypeOptionHandler <: TelnetOptionHandler {
     /**
-     * Terminal type option
+     * 终端类型选项
      */
     protected static let TERMINAL_TYPE = 24;
 
     /**
-     * Send (for subnegotiation)
+     * 发送（用于子协商）
      */
     protected static let TERMINAL_TYPE_SEND = 1;
 
     /**
-     * Is (for subnegotiation)
+     * 是（用于子协商）
      */
     protected static let TERMINAL_TYPE_IS = 0;
 
     /**
-     * Terminal type
+     * 终端类型
      */
     private var termType: String
 
     /**
-     * Constructor for the TerminalTypeOptionHandler. Initial and accept behavior flags are set to false
+     * 构造函数：初始和接受行为标志设置为 false
      *
-     * @param termtype - terminal type that will be negotiated.
+     * @param termtype - 将要协商的终端类型
      */
     public init(termtype: String) {
         super(TelnetOption.TERMINAL_TYPE, false, false, false, false)
@@ -35,14 +35,13 @@ public class TerminalTypeOptionHandler <: TelnetOptionHandler {
     }
 
     /**
-     * Constructor for the TerminalTypeOptionHandler. Allows defining desired initial setting for local/remote activation of this option and behavior in case a
-     * local/remote activation request for this option is received.
+     * 构造函数：允许定义此选项的本地/远程激活所需的初始设置，以及在收到此选项的本地/远程激活请求时的行为。
      *
-     * @param termtype     - terminal type that will be negotiated.
-     * @param initlocal    - if set to true, a {@code WILL} is sent upon connection.
-     * @param initremote   - if set to true, a {@code DO} is sent upon connection.
-     * @param acceptlocal  - if set to true, any {@code DO} request is accepted.
-     * @param acceptremote - if set to true, any {@code WILL} request is accepted.
+     * @param termtype     - 将要协商的终端类型。
+     * @param initlocal    - 如果设置为 true，则连接时会发送 WILL。
+     * @param initremote   - 如果设置为 true，则在连接时发送 DO。
+     * @param acceptlocal  - 如果设置为 true，则接受任何 DO 请求。
+     * @param acceptremote - 如果设置为 true，则接受任何 WILL 请求。
      */
     public init(termtype: String, initlocal: Bool, initremote: Bool, acceptlocal: Bool, acceptremote: Bool) {
         super(TelnetOption.TERMINAL_TYPE, initlocal, initremote, acceptlocal, acceptremote)
@@ -50,11 +49,11 @@ public class TerminalTypeOptionHandler <: TelnetOptionHandler {
     }
 
     /**
-     * Implements the abstract method of TelnetOptionHandler.
+     * 实现TelnetOptionHandler的抽象方法。
      *
-     * @param suboptionData   - the sequence received, without IAC SB &amp; IAC SE
-     * @param suboptionLength - the length of data in suboption_data
-     * @return terminal type information
+     * @param suboptionData   - 收到的序列，不含 IAC SB 和 IAC SE
+     * @param suboptionLength - suboption_data 中数据的长度
+     * @return 终端类型信息
      */
     public override func answerSubnegotiation(suboptionData: Array<Int64>, suboptionLength: Int64): ?Array<Int64> {
         if (!suboptionData.isEmpty() && suboptionLength > 1 && !termType.isEmpty()) {
