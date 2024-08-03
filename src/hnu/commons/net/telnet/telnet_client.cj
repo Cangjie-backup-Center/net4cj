@@ -67,7 +67,7 @@ public class TelnetClient <: Telnet {
         }
         // __输入不能引用TelnetInputStream。
         //当某些类使用TelnetInputStream时，会遇到阻塞问题，因此用安全的BufferedInputStream来包装它。
-        input = BufferedInputStream(tmp)
+        input = tmp
         output = TelnetOutputStream(this)
     }
 
@@ -76,8 +76,8 @@ public class TelnetClient <: Telnet {
      *
      * @param opthand - 要注册的选项处理程序。
      *
-     * @throws InvalidTelnetOptionException 
-     * @throws IOException                 
+     * @throws InvalidTelnetOptionException
+     * @throws IOException
      */
     public override func addOptionHandler(opthand: TelnetOptionHandler): Unit {
         super.addOptionHandler(opthand)
@@ -90,7 +90,6 @@ public class TelnetClient <: Telnet {
         try {
             (_output_.getOrThrow() as Resource)?.close()
         } finally {
-            _output_ = None
         }
     }
 
@@ -99,8 +98,8 @@ public class TelnetClient <: Telnet {
      *
      * @param optcode - 要注销的选项代码
      *
-     * @throws InvalidTelnetOptionException 
-     * @throws IOException                  
+     * @throws InvalidTelnetOptionException
+     * @throws IOException
      */
     public override func deleteOptionHandler(optcode: Int64): Unit {
         super.deleteOptionHandler(optcode)
@@ -117,7 +116,7 @@ public class TelnetClient <: Telnet {
             if (output.isSome()) {
                 (output.getOrThrow() as Resource)?.close()
             }
-        } finally { 
+        } finally {
             output = None
             input = None
             super.disconnect()
@@ -184,7 +183,7 @@ public class TelnetClient <: Telnet {
     // 通知输入监听器
     func notifyInputListener() {
         var listener: ?TelnetInputListener
-        synchronized (lock) {
+        synchronized(lock) {
             listener = this.inputListener
         }
         if (listener.isSome()) {
@@ -201,7 +200,7 @@ public class TelnetClient <: Telnet {
      * @param listener 注册监听器；替换之前的任何内容
      */
     public func registerInputListener(listener: TelnetInputListener) {
-        synchronized(lock){
+        synchronized(lock) {
             this.inputListener = listener
         }
     }
@@ -232,9 +231,9 @@ public class TelnetClient <: Telnet {
      *
      * @return 如果AYT收到响应，则为true，否则为false。
      *
-     * @throws InterruptedException     
-     * @throws IllegalArgumentException 
-     * @throws IOException            
+     * @throws InterruptedException
+     * @throws IllegalArgumentException
+     * @throws IOException
      */
     public func sendAYT(timeout: Duration): Bool {
         return _sendAYT(timeout)
@@ -247,7 +246,7 @@ public class TelnetClient <: Telnet {
      *
      * @param command 命令的代码
      * @throws IOException              如果在写入消息时发生I/O错误
-     * @throws IllegalArgumentException 
+     * @throws IllegalArgumentException
      */
     public func sendCommand(command: UInt8) {
         _sendCommand(command)
@@ -297,7 +296,7 @@ public class TelnetClient <: Telnet {
      *
      */
     public func unregisterInputListener() {
-        synchronized(lock){
+        synchronized(lock) {
             this.inputListener = None
         }
     }

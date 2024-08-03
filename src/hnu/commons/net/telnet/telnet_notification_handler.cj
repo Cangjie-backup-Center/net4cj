@@ -37,26 +37,19 @@ public open class TelnetNotificationHandler {
      *
      * @param option_code      - 协商的选项代码或命令代码本身（例如NOP）。
      */
-    func receivedNegotiation(negotiation_code: Int64, option_code: Int64): Unit{
+    func receivedNegotiation(negotiation_code: Int64, option_code: Int64): Unit {
         var command: String
         match (negotiation_code) {
-        case 1=>
-            command = "DO"
-        case 2=>
-            command = "DONT"
-        case 3=>
-            command = "WILL"
-        case 4=>
-            command = "WONT"
-        case 5=>
-            command = "COMMAND"
-        case _=>
-            command = negotiation_code.toString() // Should not happen
+            case 1 => command = "DO"
+            case 2 => command = "DONT"
+            case 3 => command = "WILL"
+            case 4 => command = "WONT"
+            case 5 => command = "COMMAND"
+            case _ => command = negotiation_code.toString() // Should not happen
         }
         println("Received " + command + " for option code " + option_code.toString())
     }
 
-    public init() { 
-
+    public init() {
     }
 }

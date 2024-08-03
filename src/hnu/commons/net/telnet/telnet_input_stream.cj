@@ -4,17 +4,32 @@ from std import io.*
 from std import socket.*
 
 enum State {
-    | DATA | IAC | WILL| WONT | DO | DONT| SB | SE | CR | IAC_SB
+    DATA | IAC | WILL | WONT | DO | DONT | SB | SE | CR | IAC_SB
 }
 
-public class TelnetInputStream<T> <: InputStream where T<: InputStream{
+public class TelnetInputStream<T> <: InputStream where T <: InputStream {
     /** 已到达文件结尾 */
-    protected static let EOF = -1
+    protected static let EOF: Int16 = -1
 
     /** 读取阻塞 */
-    protected static let WOULD_BLOCK = -2
+    protected static let WOULD_BLOCK: Int16 = -2
 
-    protected var hasReachedEOF: Bool 
+    private let readerThread: Bool
+
+    private let bufferLock = ReentrantMutex()
+    private let buffer: Array<Byte>
+    private var bufferLength: Int64
+    private var bufferPointer: Int64
+
+    private prop bufferAvailable: Int64 {
+        get() {
+            synchronized(bufferLock) {
+                return bufferLength - bufferPointer
+            }
+        }
+    }
+
+    protected var hasReachedEOF: Bool
     protected var _isClosed: Bool
     protected var readIsWaiting: Bool
     private var receiveState: State
@@ -22,7 +37,7 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
     protected var queueTail: Int64
     protected var bytesAvailable: Int64
 
-    protected var queue: Array<Int64>
+    protected var queue: Array<Byte>
     protected var monitor: Monitor
     protected var client: TelnetClient
     protected var thread: ?Future<Unit>
@@ -34,38 +49,33 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
 
     protected var threaded: Bool
 
-    protected var _input: BufferedInputStream<T>
+    protected var _input: T
 
     public init(input: T, client: TelnetClient) {
         this(input, client, true)
     }
 
     public init(input: T, client: TelnetClient, readerThread: Bool) {
-        this._input = BufferedInputStream(input)
+        this._input = input
         this.client = client
         this.receiveState = DATA
         this._isClosed = true
         this.hasReachedEOF = false
-        this.queue = Array<Int64>(2049, item: 0)
+        this.queue = Array<Byte>(2049, item: 0)
         this.monitor = Monitor()
         this.queueHead = 0
         this.queueTail = 0
         this.suboption = Array<Int64>(client.maxSubnegotiationLength, item: 0)
-        this.bytesAvailable = 0;
+        this.bytesAvailable = 0
         this.ioException = None
         this.readIsWaiting = false
         this.threaded = false
         this.thread = None
-    }
+        this.readerThread = readerThread
 
-    public func available(): Int64 {
-        // 临界区，因为 run() 可能会改变 bytesAvailable
-        synchronized (monitor) {
-            if (threaded) { // 运行线程时不得调用 super.available：NET-466
-                return bytesAvailable;
-            }
-            return bytesAvailable
-        }
+        buffer = Array<Byte>(4096, item: 0)
+        bufferLength = 0
+        bufferPointer = 0
     }
 
     public func close(): Unit {
@@ -73,7 +83,7 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
         // 我们不能通过等待线程终止来阻塞此关闭，因为几乎没有 JVM 会真正从 Interrupt() 方法中断系统 read()。
         (_input as Resource)?.close()
 
-        synchronized (monitor) {
+        synchronized(monitor) {
             hasReachedEOF = true
             _isClosed = true
             if (thread.isSome()) {
@@ -81,21 +91,16 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
             }
             monitor.notifyAll()
         }
-
-    }
-
-    /** 返回 false。不支持标记。 */
-    public func markSupported(): Bool {
-        return false
     }
 
     // synchronized(lock) 关键部分是为了防止 TelnetOutputStream 通过 telnet 客户端写入
     // 如果缓冲区之前为空，则返回 true。
-    public func processChar(ch: Int64): Bool {
+    public func processChar(ch: Byte): Bool {
+
         // 关键部分，因为我们正在改变 bytesAvailable、queueTail 和 _queue 的内容。
         var bufferWasEmpty: Bool
-        synchronized (monitor) {
-            bufferWasEmpty = bytesAvailable == 0;
+        synchronized(monitor) {
+            bufferWasEmpty = bytesAvailable == 0
             while (bytesAvailable >= queue.size - 1) {
                 // 队列已满。需要等待才能向其中添加更多数据。
                 if (!threaded) {
@@ -125,102 +130,105 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
         return bufferWasEmpty
     }
 
-    public func read(): Int64 {
+    public func read(): ?Byte {
         // 关键部分，因为我们除了测试 hasReachedEOF 的值之外，还在改变 bytesAvailable、queueHead 和 _queue 的内容。
-        synchronized (monitor) {
-            while(true){
+        synchronized(monitor) {
+            while (true) {
                 if (ioException.isSome()) {
                     let e = ioException.getOrThrow()
                     ioException = None
                     throw e
                 }
-                // print("bytesAvailable=")
-                // println(bytesAvailable)
+
                 if (bytesAvailable == 0) {
                     // 如果到达文件末尾，则返回 EOF
                     if (hasReachedEOF) {
-                        return EOF
+                        return None
                     }
                     // 否则，我们必须排队才能得到一些东西
                     if (threaded) {
-                        // println(2)
-                        // monitor.unlock()
                         monitor.notify()
-                        try {
-                            readIsWaiting = true
-                            monitor.wait()
-                            readIsWaiting = false
-                        } catch (e: Exception) {
-                            throw Exception("Fatal thread interruption during read.")
-                        }
-                    } else {
-                        // println(3)
-                        // alreadyread = false;
                         readIsWaiting = true
-                        var ch: Int64
-                        var mayBlock = true // 第一次只读时阻塞
+                        monitor.wait()
+                        readIsWaiting = false
+                    } else {
+                        readIsWaiting = true
+                        var ch: Int16
+                        var mayBlock = true // 只第一次读时阻塞
 
                         do {
                             try {
                                 ch = read(mayBlock)
-                                if (ch < 0) { 
-                                    if (Int64(ch) != WOULD_BLOCK) {
-                                        return Int64(ch)
+
+                                if (ch < 0) {
+                                    if (ch != WOULD_BLOCK) {
+                                        return None
                                     }
                                 }
                             } catch (e: IOException) {
-                                synchronized (monitor) {
-                                    ioException = e;
+                                synchronized(monitor) {
+                                    ioException = e
                                     monitor.notifyAll()
                                     try {
                                         monitor.wait(timeout: 100 * Duration.millisecond)
                                     } catch (interrupted: Exception) {
-
                                     }
                                 }
-                                return EOF;
+                                return None
                             }
-                            // println(ch)
+
                             try {
-                                if (Int64(ch) != WOULD_BLOCK) {
-                                    processChar(Int64(ch))
+                                if (ch != WOULD_BLOCK) {
+                                    processChar(UInt8(ch & 0xff))
                                 }
                             } catch (e: Exception) {
                                 if (_isClosed) {
-                                    return EOF
+                                    return None
                                 }
                             }
 
                             // 读取不应在后续迭代中阻塞。如果剩余的缓冲套接字数据完全由 Telnet 命令序列组成，而没有“用户”数据，则可能会发生这种情况。
                             mayBlock = false
-                            // print("bytesAvailable=")
-                            // println(bytesAvailable)
-
-                        }
-                        while (bytesAvailable < queue.size - 1)
+                        } while (bufferAvailable > 0 && bytesAvailable < queue.size - 1)
                         // println(4)
-                        readIsWaiting = false;
+                        readIsWaiting = false
                     }
-                    continue;
+                    continue
                 }
-                var ch: Int64
 
-                ch = queue[queueHead]
+                let ch = queue[queueHead]
                 queueHead++
                 if (queueHead >= queue.size) {
                     queueHead = 0
                 }
-
                 bytesAvailable--
-                // 需要明确通知（）以便 available（）正常工作
+                // 需要明确notify（）以便 available（）正常工作
                 if (bytesAvailable == 0 && threaded) {
                     monitor.notify()
                 }
                 return ch
-            
             }
+
+            return None
         }
-        return 0
+    }
+
+    private func _read(): ?Byte {
+        synchronized(bufferLock) {
+            if (bufferPointer == bufferLength) {
+                bufferLength = _input.read(buffer)
+
+                bufferPointer = 0
+                if (bufferLength == 0) {
+                    return None
+                }
+            }
+
+            let byte = buffer[bufferPointer]
+            bufferPointer++
+
+            return byte
+        }
     }
 
     /**
@@ -229,158 +237,155 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
      * @param mayBlock 如果方法允许阻塞，则为 true
      * @return 数据的下一个字节，如果到达了线程末尾，则返回 -1 (EOF)；如果 mayBlock 为 false ，则返回 -2 (WOULD_BLOCK)
      */
-    private func read(mayBlock: Bool): Int64 {
-        var ch: UInt8 = 0
+    private func read(mayBlock: Bool): Int16 {
+        var ch: Byte = 0
 
         while (true) {
 
             // 如果没有更多数据并且我们被告知不要阻塞，则仅返回 WOULD_BLOCK (-2)。
-            if (!mayBlock && bytesAvailable == 0) {
+            if (!mayBlock && bufferAvailable <= 0) {
                 return WOULD_BLOCK
             }
+
             // 否则，仅当到达流的末尾时才退出。
-            var buf = Array<UInt8>(1, item:0)
-            var re = _input.read(buf)
-            ch  = buf[0]
-            // println(String(Char(ch)))
-            if (ch < 0 || re == 0) {
+            if (let Some(byte) <- _read()) {
+                ch = byte
+            } else {
                 return EOF
             }
 
-            ch = ch & 0xff
-
-            synchronized (monitor) {
+            synchronized(monitor) {
                 client.processAYTResponse()
             }
 
-            client.spyRead(UInt8(ch))
+            client.spyRead(ch)
 
-            match(receiveState) {
-            case CR =>
-                if (UInt8(ch) == b'\0') {
-                    // 删除空值
-                    continue
-                }
-
-            case DATA =>
-                if (ch == 255) {
-                    receiveState = IAC
-                    continue
-                }
-
-                if (UInt8(ch) == b'\r') {
-                    synchronized (monitor) {
-                        if (client.requestedDont(TelnetOption.BINARY)) {
-                            receiveState = CR
-                        } else {
-                            receiveState = DATA
+            match (receiveState) {
+                case CR | DATA =>
+                    match (receiveState) {
+                        case CR => if (ch == 0) {
+                            // 删除空值
+                            continue
                         }
+                        case _ => ()
                     }
-                } else {
-                    receiveState = DATA
-                }
-                break
 
-            case IAC =>
-                match (ch) {
-                case 251 =>
-                    receiveState = WILL
-                    continue
-                case 252=>
-                    receiveState = WONT
-                    continue
-                case 253=>
-                    receiveState = DO
-                    continue
-                case 254=>
-                    receiveState = DONT
-                    continue
-                case 250=>
-                    suboptionCount = 0
-                    receiveState = SB
-                    continue;
-                case 255=>
-                    receiveState = DATA
-                    break; // 退出到封闭开关以从读取返回 IAC
-                case 240=>           
-                    receiveState = DATA
-                    continue
-                case _ =>
-                    receiveState = DATA
-                    client.processCommand(Int64(ch)) // 通知用户
-                    continue; // 移动到下一个字符
-                }
-                break; // 退出并从读取返回
-            case WILL =>
-                synchronized (monitor) {
-                    client.processWill(Int64(ch))
-                    client.flushOutputStream()
-                }
-                receiveState = DATA
-                continue
-            case WONT =>
-                synchronized (monitor) {
-                    client.processWont(Int64(ch))
-                    client.flushOutputStream()
-                }
-                receiveState = DATA
-                continue
-            case DO =>
-                synchronized (monitor) {
-                    client.processDo(Int64(ch))
-                    client.flushOutputStream()
-                }
-                receiveState = DATA
-                continue
-            case DONT =>
-                synchronized (monitor) {
-                    client.processDont(Int64(ch))
-                    client.flushOutputStream()
-                }
-                receiveState = DATA
-                continue
-            case SB =>
-                match (ch) {
-                case 255=>
-                    receiveState = IAC_SB
-                    continue;
-                case _ =>
-                    // 存储子选项 char
-                    if (suboptionCount < suboption.size) {
-                        suboptionCount++
-                        suboption[suboptionCount] = Int64(ch)
+                    if (ch == TelnetCommand.IAC) {
+                        receiveState = IAC
+                        continue
                     }
-                    break;
-                }
-                receiveState = SB
-                continue;
-            case IAC_SB => // 在 SB 阶段收到 IAC
-                match (ch) {
-                case 240=>
-                    synchronized (monitor) {
-                        client.processSuboption(suboption, suboptionCount)
+
+                    if (ch == b'\r') {
+                        synchronized(monitor) {
+                            if (client.requestedDont(TelnetOption.BINARY)) {
+                                receiveState = CR
+                            } else {
+                                receiveState = DATA
+                            }
+                        }
+                    } else {
+                        receiveState = DATA
+                    }
+
+                case IAC =>
+                    ()
+                    if (ch == TelnetCommand.WILL) {
+                        receiveState = WILL
+                        continue
+                    } else if (ch == TelnetCommand.WONT) {
+                        receiveState = WONT
+                        continue
+                    } else if (ch == TelnetCommand.DO) {
+                        receiveState = DO
+                        continue
+                    } else if (ch == TelnetCommand.DONT) {
+                        receiveState = DONT
+                        continue
+                    } else if (ch == TelnetCommand.SB) {
+                        suboptionCount = 0
+                        receiveState = SB
+                        continue
+                    } else if (ch == TelnetCommand.IAC) {
+                        receiveState = DATA
+                    // 退出到封闭开关以从读取返回 IAC
+                    } else if (ch == TelnetCommand.SE) {
+                        receiveState = DATA
+                        continue
+                    } else {
+                        receiveState = DATA
+                        client.processCommand(Int64(ch)) // 通知用户
+                        continue // 移动到下一个字符
+                    }
+
+                // 退出并从读取返回
+                case WILL =>
+                    synchronized(monitor) {
+                        client.processWill(Int64(ch))
                         client.flushOutputStream()
                     }
                     receiveState = DATA
-                    continue;
-                case 255=>          // 删除重复的 IAC
-                    if (suboptionCount < suboption.size) {
-                        suboptionCount++
-                        suboption[suboptionCount] = Int64(ch)
+                    continue
+                case WONT =>
+                    synchronized(monitor) {
+                        client.processWont(Int64(ch))
+                        client.flushOutputStream()
                     }
-                    break;
-                case _ => 
-                    break
-                }
-                receiveState = SB
-                continue
-            case _ =>
-                continue
+                    receiveState = DATA
+                    continue
+                case DO =>
+                    synchronized(monitor) {
+                        client.processDo(Int64(ch))
+                        client.flushOutputStream()
+                    }
+                    receiveState = DATA
+                    continue
+                case DONT =>
+                    synchronized(monitor) {
+                        client.processDont(Int64(ch))
+                        client.flushOutputStream()
+                    }
+                    receiveState = DATA
+                    continue
+                case SB =>
+                    ()
+                    if (ch == TelnetCommand.IAC) {
+                        receiveState = IAC_SB
+                        continue
+                    } else {
+                        // 存储子选项 char
+                        if (suboptionCount < suboption.size) {
+                            suboption[suboptionCount] = Int64(ch)
+                            suboptionCount++
+                        }
+                    }
+
+                    receiveState = SB
+                    continue;
+                case IAC_SB => // 在 SB 阶段收到 IAC
+                    if (ch == TelnetCommand.SE) {
+                        synchronized(monitor) {
+                            client.processSuboption(suboption, suboptionCount)
+                            client.flushOutputStream()
+                        }
+                        receiveState = DATA
+                        continue;
+                    } else if (ch == TelnetCommand.IAC) {
+                        // 删除重复的 IAC
+                        if (suboptionCount < suboption.size) {
+                            suboption[suboptionCount] = Int64(ch)
+                            suboptionCount++
+                        }
+                    }
+
+                    receiveState = SB
+                    continue
+                case _ => ()
             }
+
             break
         }
 
-        return Int64(ch)
+        return Int16(ch)
     }
 
     /**
@@ -391,60 +396,34 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
      * @throws IOException 如果读取底层流时发生错误。
      */
     public override func read(buffer: Array<UInt8>): Int64 {
-        return read(buffer, 0, buffer.size)
-    }
-
-    /**
-     * 将流中的下一个字节数读入数组并返回读取的字节数。如果已到达消息末尾，则返回 -1。
-     * 字符存储在数组中，从给定的偏移量开始，直到指定的长度。
-     *
-     * @param buffer 存储数据的字节数组。
-     * @param offset 数组中开始存储数据的偏移量。
-     * @param length 要读取的字节数。
-     * @return 读取的字节数。如果已到达流末尾，则返回 -1。
-     * @throws IOException 如果读取底层流时发生错误。
-     */
-    public func read(buffer: Array<Byte>, _offset: Int64, _length: Int64): Int64 {
-
-        // print("first: bytesAvailable=")
-        // println(bytesAvailable)
-        var offset = _offset
-        var length = _length
-        var ch: Int64
-        var off: Int64
-
-        if (length < 1) {
+        if (buffer.size < 1) {
             return 0
         }
+        var length = buffer.size
 
         // 临界区，因为 run() 可能会改变 bytesAvailable
-        synchronized (monitor) {
+        synchronized(monitor) {
             if (length > bytesAvailable) {
                 length = bytesAvailable
             }
         }
-        ch = read()
-        if (ch == EOF) {
-            return EOF
+
+        var cnt = 0
+        while (let Some(ch) <- read()) {
+            buffer[cnt] = ch
+            cnt++
+            if (cnt >= length) {
+                break
+            }
         }
 
-        off = offset;
-
-        do {
-            offset++
-            buffer[offset] = UInt8(ch)
-            length--
-            ch = read()
-        } while (length > 0 && ch != EOF)
-
-        return offset - off;
+        return cnt
     }
-
 
     func start(): Unit {
         _isClosed = false
         threaded = true // 告诉 _processChar 我们正在运行线程
-        this.thread = Some(spawn{
+        this.thread = Some(spawn {
             run()
         })
     }
@@ -454,7 +433,7 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
     }
 
     public func run() {
-        var ch:Int64
+        var ch: Int16
         var _outerLoop = true
         try {
             while (!_isClosed && _outerLoop) {
@@ -464,7 +443,7 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
                         break
                     }
                 } catch (e: IOException) {
-                    synchronized (monitor) {
+                    synchronized(monitor) {
                         ioException = e
                         monitor.notifyAll()
                         try {
@@ -485,8 +464,8 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
 
                 var notify = false
                 try {
-                    notify = processChar(ch);
-                } catch (e :Exception) {
+                    notify = processChar(UInt8(ch & 0xff))
+                } catch (e: Exception) {
                     if (_isClosed) {
                         _outerLoop = false
                         break
@@ -497,23 +476,20 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
                 if (notify) {
                     client.notifyInputListener();
                 }
-                // print("run:bytesAvailable=")
-                // println(bytesAvailable)
             }
         } catch (ioe: IOException) {
-            synchronized (monitor) {
+            synchronized(monitor) {
                 ioException = ioe
             }
             client.notifyInputListener()
         }
 
-        synchronized (monitor) {
-            _isClosed = true 
+        synchronized(monitor) {
+            _isClosed = true
             hasReachedEOF = true
             monitor.notify()
         }
 
-        threaded = false;
+        threaded = false
     }
 }
-

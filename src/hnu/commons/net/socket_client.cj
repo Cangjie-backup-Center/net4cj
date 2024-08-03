@@ -89,6 +89,18 @@ public abstract class SocketClient {
         _receiveBufferSize = -1
     }
 
+    protected prop _input_: ?InputStream {
+        get() {
+            _socket_ ?? None
+        }
+    }
+
+    protected prop _output_: ?OutputStream {
+        get() {
+            _socket_ ?? None
+        }
+    }
+
     /**
      * The remote address to which the client is connected. Delegates to {@link Socket#remoteAddress}
      */

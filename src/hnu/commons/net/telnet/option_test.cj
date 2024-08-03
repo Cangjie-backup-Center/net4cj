@@ -8,7 +8,7 @@ class telnetoptionTest {
     @TestCase
     public func testechooption():Unit {
         var opthand1 = EchoOptionHandler()
-        let subn = [TelnetCommand.IAC, TelnetCommand.SB, TelnetOption.ECHO, 1, TelnetCommand.IAC, TelnetCommand.SE]
+        let subn = [Int64(TelnetCommand.IAC), Int64(TelnetCommand.SB), TelnetOption.ECHO, 1, Int64(TelnetCommand.IAC), Int64(TelnetCommand.SE)]
         let resp1 = opthand1.answerSubnegotiation(subn, subn.size)
         @Assert(resp1.isNone())
         @Assert(opthand1.getOptionCode(), TelnetOption.ECHO)
@@ -30,7 +30,7 @@ class telnetoptionTest {
     @TestCase
     public func testsimpleoption():Unit {
         var opthand1 = SimpleOptionHandler(4)
-        let subn = [TelnetCommand.IAC, TelnetCommand.SB, 4, 1, TelnetCommand.IAC, TelnetCommand.SE]
+        let subn = [Int64(TelnetCommand.IAC), Int64(TelnetCommand.SB), 4, 1, Int64(TelnetCommand.IAC), Int64(TelnetCommand.SE)]
         let resp1 = opthand1.answerSubnegotiation(subn, subn.size)
         @Assert(resp1.isNone())
         @Assert(opthand1.getOptionCode(), 4)
@@ -44,7 +44,7 @@ class telnetoptionTest {
     @TestCase
     public func testsuppressoption():Unit {
         var opthand1 = SuppressGAOptionHandler()
-        let subn = [TelnetCommand.IAC, TelnetCommand.SB, TelnetOption.SUPPRESS_GO_AHEAD, 1, TelnetCommand.IAC, TelnetCommand.SE]
+        let subn = [Int64(TelnetCommand.IAC), Int64(TelnetCommand.SB), TelnetOption.SUPPRESS_GO_AHEAD, 1, Int64(TelnetCommand.IAC), Int64(TelnetCommand.SE)]
         let resp1 = opthand1.answerSubnegotiation(subn, subn.size)
         @Assert(resp1.isNone())
         @Assert(opthand1.getOptionCode(), TelnetOption.SUPPRESS_GO_AHEAD)

@@ -59,10 +59,6 @@ public open class Telnet <: SocketClient {
 
     private var options: Array<Int64>
 
-    protected var _input_: ?InputStream
-
-    protected var _output_: ?OutputStream
-
     protected let lock = ReentrantMutex()
     /**
      * 终端类型
@@ -106,8 +102,6 @@ public open class Telnet <: SocketClient {
         notifhand = None
         spyStream = None
         terminalType = ""
-        _input_ = None
-        _output_ = None
     }
 
     /**
@@ -124,8 +118,6 @@ public open class Telnet <: SocketClient {
         optionHandlers = Array<?TelnetOptionHandler>(TelnetOption.MAX_OPTION_VALUE + 1, item: None)
         notifhand = None
         spyStream = None
-        _input_ = None
-        _output_ = None
     }
 
     /**
@@ -146,8 +138,6 @@ public open class Telnet <: SocketClient {
         }
 
         super._connectAction_()
-        _input_ = _socket_.getOrThrow()
-        _output_ = _socket_.getOrThrow()
 
         /* 打开TelnetOptionHandler功能 */
         for (ii in 0..TelnetOption.MAX_OPTION_VALUE + 1) {
