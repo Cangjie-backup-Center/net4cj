@@ -118,6 +118,7 @@ public open class IMAPSClient <: IMAPClient {
      */
     public func execTLS() {
         if (sendCommand(IMAPCommand.STARTTLS) != IMAPReply.OK) {
+            println(1)
             return false
             // throw new SSLException(getReplyString());
         }

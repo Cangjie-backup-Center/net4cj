@@ -41,7 +41,7 @@ public class IMAPReply {
     // 继续回复的行首
     private static let IMAP_CONTINUATION_PREFIX = "+"
 
-    private static let TAGGED_RESPONSE = "^\\[A-Z]+ (\\S+).*"
+    private static let TAGGED_RESPONSE = "^\\w+ (\\S+).*"
 
     // tag cannot contain: + ( ) { SP CTL % * " \ ]
     private static let TAGGED_PATTERN = Regex(TAGGED_RESPONSE)

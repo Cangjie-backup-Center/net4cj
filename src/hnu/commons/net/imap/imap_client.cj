@@ -328,25 +328,25 @@ public open class IMAPClient <: IMAP {
  */
 public class FETCH_ITEM_NAMES {
     /** 宏相当于： (FLAGS INTERNALDATE RFC822.SIZE ENVELOPE) */
-    public const ALL = "ALL"
+    public static const ALL = "ALL"
     /** 宏相当于： (FLAGS INTERNALDATE RFC822.SIZE) */
-    public const FAST = "FAST"
+    public static const FAST = "FAST"
     /** 宏相当于： (FLAGS INTERNALDATE RFC822.SIZE ENVELOPE BODY) */
-    public const FULL = "FULL"
+    public static const FULL = "FULL"
     /** BODYSTRUCTURE的不可扩展形式或特定正文部分的文本 */
-    public const BODY = "BODY"
+    public static const BODY = "BODY"
     /** 消息的[MIME-IMB]正文结构。 */
-    public const BODYSTRUCTURE = "BODYSTRUCTURE"
+    public static const BODYSTRUCTURE = "BODYSTRUCTURE"
     /** 消息的信封结构。 */
-    public const ENVELOPE = "ENVELOPE"
+    public static const ENVELOPE = "ENVELOPE"
     /** 为此消息设置的标志。 */
-    public const FLAGS = "FLAGS"
+    public static const FLAGS = "FLAGS"
     /** 消息的内部日期。 */
-    public const INTERNALDATE = "INTERNALDATE"
+    public static const INTERNALDATE = "INTERNALDATE"
     /** RFC-822项目名称的前缀。 */
-    public const RFC822 = "RFC822"
+    public static const RFC822 = "RFC822"
     /** 消息的唯一标识符。 */
-    public const UID = "UID"
+    public static const UID = "UID"
 }
 
 /**
@@ -354,113 +354,113 @@ public class FETCH_ITEM_NAMES {
  */
 public class SEARCH_CRITERIA {
     /** 邮箱中的所有消息。 */
-    public const ALL = "ALL"
+    public static const ALL = "ALL"
     /** 设置了\Answered标志的消息。 */
-    public const ANSWERED = "ANSWERED"
+    public static const ANSWERED = "ANSWERED"
     /**
      * 在信封结构的BCC字段中包含指定字符串的消息。
      */
-    public const BCC = "BCC"
+    public static const BCC = "BCC"
     /**
      * 内部日期（不考虑时间和时区）早于指定日期的消息。
      */
-    public const BEFORE = "BEFORE"
+    public static const BEFORE = "BEFORE"
     /**
      * 在消息正文中包含指定字符串的消息。
      */
-    public const BODY = "BODY"
+    public static const BODY = "BODY"
     /**
      * 在信封结构的CC字段中包含指定字符串的消息。
      */
-    public const CC = "CC"
+    public static const CC = "CC"
     /** 设置了\Deleted标志的消息。*/
-    public const DELETED = "DELETED"
+    public static const DELETED = "DELETED"
     /** 设置了\Draft标志的消息。*/
-    public const DRAFT = "DRAFT"
+    public static const DRAFT = "DRAFT"
     /** 设置了\Flagged标志的消息。 */
-    public const FLAGGED = "FLAGGED"
+    public static const FLAGGED = "FLAGGED"
     /**
      * 在信封结构的FROM字段中包含指定字符串的消息。
      */
-    public const FROM = "FROM"
+    public static const FROM = "FROM"
     /**
      * 具有指定字段名（[RFC-2822]）标头且并且在后面的文本中包含指定字符串的消息。如果要搜索的字符串为空，则匹配所有包含指定标头的消息。
      */
-    public const HEADER = "HEADER"
+    public static const HEADER = "HEADER"
     /** 设置了指定关键字标志的消息。 */
-    public const KEYWORD = "KEYWORD"
+    public static const KEYWORD = "KEYWORD"
     /**
      * [RFC-2822]大小大于指定八位字节数的消息。
      */
-    public const LARGER = "LARGER"
+    public static const LARGER = "LARGER"
     /**
      * 设置了\Recent标志但未设置\Seen标志的消息。这在功能上相当于"(RECENT UNSEEN)"。
      */
-    public const NEW = "NEW"
+    public static const NEW = "NEW"
     /** 与指定搜索关键字不匹配的消息。 */
-    public const NOT = "NOT"
+    public static const NOT = "NOT"
     /**
      * 未设置\Recent标志的消息。这在功能上相当于"NOT RECENT"（与"NOT NEW"相反）。
      */
-    public const OLD = "OLD"
+    public static const OLD = "OLD"
     /**
      * 内部日期（不考虑时间和时区）在指定日期内的消息。
      */
-    public const ON = "ON"
+    public static const ON = "ON"
     /** 与任一搜索关键字匹配的消息。 */
-    public const OR = "OR"
+    public static const OR = "OR"
     /** 设置了\Recent标志的消息。 */
-    public const RECENT = "RECENT"
+    public static const RECENT = "RECENT"
     /** 设置了\Seen标志的消息。 */
-    public const SEEN = "SEEN"
+    public static const SEEN = "SEEN"
     /**
      * [RFC-2822]Date:标头（不考虑时间和时区）早于指定日期的消息。
      */
-    public const SENTBEFORE = "SENTBEFORE"
+    public static const SENTBEFORE = "SENTBEFORE"
     /**
      * [RFC-2822]日期：标头（不考虑时间和时区）在指定日期内的消息。
      */
-    public const SENTON = "SENTON"
+    public static const SENTON = "SENTON"
     /**
      * [RFC-2822]日期：标头（不考虑时间和时区）在指定日期以内或之后的消息。
      */
-    public const SENTSINCE = "SENTSINCE"
+    public static const SENTSINCE = "SENTSINCE"
     /**
      * 内部日期（不考虑时间和时区）在指定日期以内或之后的消息。
      */
-    public const SINCE = "SINCE"
+    public static const SINCE = "SINCE"
     /**
      * [RFC-2822]大小小于指定八位字节数的消息。
      */
-    public const SMALLER = "SMALLER"
+    public static const SMALLER = "SMALLER"
     /**
      * 在信封结构的SUBJECT字段中包含指定字符串的消息。
      */
-    public const SUBJECT = "SUBJECT"
+    public static const SUBJECT = "SUBJECT"
     /**
      * 在消息的标头或正文中包含指定字符串的消息。
      */
-    public const TEXT = "TEXT"
+    public static const TEXT = "TEXT"
     /**
      * 在信封结构的TO字段中包含指定字符串的消息。
      */
-    public const TO = "TO"
+    public static const TO = "TO"
     /**
      * 具有与指定唯一标识符集对应的唯一标识符的消息。允许序列设置范围。
      */
-    public const UID = "UID"
+    public static const UID = "UID"
     /** 未设置\Answered标志的消息。 */
-    public const UNANSWERED = "UNANSWERED"
+    public static const UNANSWERED = "UNANSWERED"
     /** 未设置\Deleted标志的消息。 */
-    public const UNDELETED = "UNDELETED"
+    public static const UNDELETED = "UNDELETED"
     /**未设置\Draft标志的消息。*/
-    public const UNDRAFT = "UNDRAFT"
+    public static const UNDRAFT = "UNDRAFT"
     /**未设置\Flagged标志的消息。*/
-    public const UNFLAGGED = "UNFLAGGED"
+    public static const UNFLAGGED = "UNFLAGGED"
     /** 未设置指定关键字标志的消息。 */
-    public const UNKEYWORD = "UNKEYWORD"
+    public static const UNKEYWORD = "UNKEYWORD"
     /**未设置\Seen标志的消息。 */
-    public const UNSEEN = "UNSEEN"
+    public static const UNSEEN = "UNSEEN"
 }
 
 /**
@@ -468,13 +468,13 @@ public class SEARCH_CRITERIA {
  */
 public class STATUS_DATA_ITEMS {
     /** 邮箱中的消息数。*/
-    public const MESSAGES = "MESSAGES"
+    public static const MESSAGES = "MESSAGES"
     /** 设置了\Recent标志的消息数。 */
-    public const RECENT = "RECENT"
+    public static const RECENT = "RECENT"
     /** 邮箱的下一个唯一标识符值。 */
-    public const UIDNEXT = "UIDNEXT"
+    public static const UIDNEXT = "UIDNEXT"
     /** 邮箱的唯一标识符有效性值。 */
-    public const UIDVALIDITY = "UIDVALIDITY"
+    public static const UIDVALIDITY = "UIDVALIDITY"
     /** 未设置\Seen标志的消息数。 */
-    public const UNSEEN = "UNSEEN"
+    public static const UNSEEN = "UNSEEN"
 }
