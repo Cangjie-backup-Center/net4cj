@@ -7,7 +7,6 @@ package hnu.commons.net.telnet
  */
 public class TelnetOutputStream <: OutputStream {
     private var client: TelnetClient
-    let lock = ReentrantMutex()
 
     private var convertCRtoCRLF = true
     private var lastWasCR: Bool = false
@@ -33,7 +32,7 @@ public class TelnetOutputStream <: OutputStream {
      * @throws IOException 如果在写入底层流时发生错误。
      */
     public override func write(buffer: Array<Byte>) {
-        synchronized(lock) {
+        synchronized(client.lock) {
             for (b in buffer) {
                 write(b)
             }
@@ -47,7 +46,7 @@ public class TelnetOutputStream <: OutputStream {
      * @throws IOException 如果在写入底层流时发生错误。
      */
     public func write(ch: UInt8): Unit {
-        synchronized(lock) {
+        synchronized(client.lock) {
             if (client.requestedWont(TelnetOption.BINARY)) {
                 if (lastWasCR) {
                     if (convertCRtoCRLF) {

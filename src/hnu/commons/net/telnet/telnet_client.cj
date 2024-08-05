@@ -65,8 +65,7 @@ public class TelnetClient <: Telnet {
         if (readerThread) {
             tmp.start()
         }
-        // __输入不能引用TelnetInputStream。
-        //当某些类使用TelnetInputStream时，会遇到阻塞问题，因此用安全的BufferedInputStream来包装它。
+        // _input_不能引用TelnetInputStream。当某些类使用TelnetInputStream时，会遇到阻塞问题
         input = tmp
         output = TelnetOutputStream(this)
     }

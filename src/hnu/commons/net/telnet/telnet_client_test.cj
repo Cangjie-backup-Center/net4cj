@@ -61,7 +61,10 @@ class telnetClientTest {
                         } else {
                             out.write([toSend - b'A' + 1])
                         }
-                    case _ => out.write(line.toArray())
+                        out.flush()
+                    case _ =>
+                        out.write(line.toArray())
+                        out.flush()
                 }
                 sb.reset()
             }

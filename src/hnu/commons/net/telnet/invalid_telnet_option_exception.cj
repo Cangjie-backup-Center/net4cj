@@ -5,8 +5,6 @@ package hnu.commons.net.telnet
  */
 public class InvalidTelnetOptionException <: Exception {
 
-    private static let serialVersionUID: IntNative = -2516777155928793597
-
     /**
      * 选项代码
      */
