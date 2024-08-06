@@ -1,43 +1,35 @@
 package hnu.commons.net.tftp
 
 from std import math.min
+
 /**
- * A final class derived from TFTPPacket defining the TFTP Data packet type.
- * <p>
- * Details regarding the TFTP protocol and the format of TFTP packets can be found in RFC 783. But the point of these classes is to keep you from having to
- * worry about the internals. Additionally, only very few people should have to care about any of the TFTPPacket classes or derived classes. Almost all users
- * should only be concerned with the {@link org.apache.commons.net.tftp.TFTPClient} class {@link org.apache.commons.net.tftp.TFTPClient#receiveFile
- * receiveFile()} and {@link org.apache.commons.net.tftp.TFTPClient#sendFile sendFile()} methods.
- *
- *
- * @see TFTPPacket
- * @see TFTPPacketException
- * @see TFTP
+ * TFTPAckPacket 是从 TFTPPacket 派生的类，定义了 TFTP 数据数据包类型。
  */
 public class TFTPDataPacket <: TFTPPacket {
-    /** The maximum number of bytes in a TFTP data packet (512) */
+    /**TFTP 数据数据包的最大长度，为512字节。*/
     public static let MAX_DATA_LENGTH: Int64 = 512
 
-    /** The minimum number of bytes in a TFTP data packet (0) */
+    /**TFTP 数据数据包的最小长度，为0字节。*/
     public static let MIN_DATA_LENGTH: Int64 = 0
 
-    /** The block number of the packet. */
-    var blockNumber: Int64 = 0
+    /**数据包的块编号。*/
+    var blockNumber: Int32 = 0
 
-    /** The length of the data. */
+    /**数据的长度。*/
     public var length: Int64 = 0
 
-    /** The offset into the _data array at which the data begins. */
+    /**数据在数组中的偏移量。*/
     public var offset: Int64 = 0
 
-    /** The data stored in the packet. */
+    /**存储数据的数组。*/
     private var data: Array<Byte> = Array<Byte>()
 
     /**
-     * Creates a data packet based from a received datagram. Assumes the datagram is at least length 4, else an ArrayIndexOutOfBoundsException may be thrown.
+     * 根据接收到的数据创建一个 TFTPDataPacket 对象。
      *
-     * @param datagram The datagram containing the received data.
-     * @throws TFTPPacketException If the datagram isn't a valid TFTP data packet.
+     * @param data 接收到的数据
+     * @para address 数据报文来源的远程地址
+     * @throws TFTPPacketException 如果数据报文不是有效的 TFTP 数据数据包
      */
     init(data: Array<Byte>, address: SocketAddress) {
         super(TFTPPacket.DATA, address.hostAddress, address.port);
@@ -49,7 +41,7 @@ public class TFTPDataPacket <: TFTPPacket {
             throw TFTPPacketException("TFTP operator code does not match type.");
         }
 
-        this.blockNumber = Int64((this.data[2] & 0xff)) << 8 | Int64(this.data[3]) & 0xff
+        this.blockNumber = Int32((this.data[2] & 0xff)) << 8 | Int32(this.data[3]) & 0xff
 
         this.length = data.size - 4
 
@@ -58,84 +50,86 @@ public class TFTPDataPacket <: TFTPPacket {
         }
     }
 
-    public init(destination: String, port: UInt16, blockNumber: Int64, data: Array<Byte>) {
+    /**
+     * 创建一个 TFTPDataPacket 对象，用于向指定端口的主机发送指定数据。
+     *
+     * @param destination 要发送数据包的目标主机
+     * @param port 发送数据包的目标端口
+     * @param blockNumber 数据包的块编号
+     * @param data 要发送的数据所在的数组
+     */
+    init(destination: String, port: UInt16, blockNumber: Int32, data: Array<Byte>) {
         this(destination, port, blockNumber, data, 0, data.size);
     }
 
     /**
-     * Creates a data packet to be sent to a host at a given port with a given block number. The actual data to be sent is passed as an array, an offset, and a
-     * length. The offset is the offset into the byte array where the data starts. The length is the length of the data. If the length is greater than
-     * MAX_DATA_LENGTH, it is truncated.
+     * 创建一个要发送到指定端口和块号的 TFTPDataPacket 对象。实际要发送的数据是通过数组、偏移量和长度传递的。如果长度大于MAX_DATA_LENGTH，则截断。
      *
-     * @param destination The host to which the packet is going to be sent.
-     * @param port        The port to which the packet is going to be sent.
-     * @param blockNumber The block number of the data.
-     * @param data        The byte array containing the data.
-     * @param offset      The offset into the array where the data starts.
-     * @param length      The length of the data.
+     * @param destination 要发送数据包的目标主机
+     * @param port        发送数据包的目标端口
+     * @param blockNumber 数据包的块编号
+     * @param data        要发送的数据所在的数组
+     * @param offset      数据在数组中的偏移量
+     * @param length      数据的长度
      */
-    public init(destination: String, port: UInt16, blockNumber: Int64, data: Array<Byte>, offset: Int64, length: Int64) {
+    public init(destination: String, port: UInt16, blockNumber: Int32, data: Array<Byte>, offset: Int64, length: Int64) {
         super(TFTPPacket.DATA, destination, port);
 
         this.blockNumber = blockNumber
         this.data = data
         this.offset = offset
-
         this.length = min(length, MAX_DATA_LENGTH)
     }
 
     /**
-     * Returns the block number of the data packet.
-     *
-     * @return The block number of the data packet.
+     * 获取数据数据包的块编号。
+     * @return 块编号
      */
-    public func getBlockNumber(): Int64 {
+    public func getBlockNumber(): Int32 {
         return blockNumber;
     }
 
     /**
-     * Returns the byte array containing the packet data.
+     * 返回存储数据的数组。
      *
-     * @return The byte array containing the packet data.
+     * @return 返回存储数据的数组
      */
     public func getData(): Array<Byte> {
         return data;
     }
 
     /**
-     * Returns the length of the data part of the data packet.
+     * 获取在数组中数据的长度。
      *
-     * @return The length of the data part of the data packet.
+     * @return 数组中数据的长度
      */
     public func getDataLength(): Int64 {
         return length;
     }
 
     /**
-     * Returns the offset into the byte array where the packet data actually starts.
+     * 获取数据在数组中的偏移量。
      *
-     * @return The offset into the byte array where the packet data actually starts.
+     * @return 数据在数组中的偏移量
      */
     public func getDataOffset(): Int64 {
         return offset;
     }
 
     /**
-     * Creates a UDP datagram containing all the TFTP data packet data in the proper format. This is a method exposed to the programmer in case he wants to
-     * implement his own TFTP client instead of using the {@link org.apache.commons.net.tftp.TFTPClient} class. Under normal circumstances, you should not have
-     * a need to call this method.
+     * 创建一个包含 TFTP 数据数据包所有数据的 UDP 数据报文，按照正确的格式组织。
      *
-     * @return A UDP datagram containing the TFTP data packet.
+     * @return 包含 TFTP 数据数据包的 UDP 数据报文
      */
     public override func newData(): Array<Byte> {
-        var data: Array<Byte> = Array<Byte>(length+4,item:0)
+        var data: Array<Byte> = Array<Byte>(length + 4, item: 0)
 
         data[0] = 0
         data[1] = UInt8(packettype)
         data[2] = UInt8((blockNumber & 0xffff) >> 8)
         data[3] = UInt8(blockNumber & 0xff)
 
-        this.data.copyTo(data, offset, 4, length) 
+        this.data.copyTo(data, offset, 4, length)
         return data
     }
 
@@ -168,33 +162,30 @@ public class TFTPDataPacket <: TFTPPacket {
     // }
 
     /**
-     * Sets the block number of the data packet.
+     * 设置数据数据包的块编号
      *
-     * @param blockNumber the number to set
+     * @param 要设置的块编号
      */
-    public func setBlockNumber(blockNumber: Int64): Unit {
+    public func setBlockNumber(blockNumber: Int32): Unit {
         this.blockNumber = blockNumber
     }
 
     /**
-     * Sets the data for the data packet.
+     * 设置数据数据包中的数据。
      *
-     * @param data   The byte array containing the data.
-     * @param offset The offset into the array where the data starts.
-     * @param length The length of the data.
+     * @param data   数组中包含的数据
+     * @param offset 数据在数组中的偏移量
+     * @param length 数据的长度
      */
     public func setData(data: Array<Byte>, offset: Int64, length: Int64): Unit {
         this.data = data
         this.offset = offset
-        this.length = length
-
         this.length = min(length, MAX_DATA_LENGTH)
     }
 
     /**
-     * For debugging
-     *
-     * @since 3.6
+     * 用于调试，返回对象的字符串表示，包括类型、块编号、数据长度。
+     * @return 返回表示对象的字符串
      */
     public override func toString(): String {
         return "${super.toString()} DATA ${blockNumber} ${length}";

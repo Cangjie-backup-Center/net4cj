@@ -1,50 +1,37 @@
 package hnu.commons.net.tftp
 
 /**
- * A class derived from TFTPRequestPacket defining a TFTP read request packet type.
- * <p>
- * Details regarding the TFTP protocol and the format of TFTP packets can be found in RFC 783. But the point of these classes is to keep you from having to
- * worry about the internals. Additionally, only very few people should have to care about any of the TFTPPacket classes or derived classes. Almost all users
- * should only be concerned with the {@link org.apache.commons.net.tftp.TFTPClient} class {@link org.apache.commons.net.tftp.TFTPClient#receiveFile
- * receiveFile()} and {@link org.apache.commons.net.tftp.TFTPClient#sendFile sendFile()} methods.
- *
- *
- * @see TFTPPacket
- * @see TFTPRequestPacket
- * @see TFTPPacketException
- * @see TFTP
+ * TFTPReadRequestPacket 是从 TFTPPacket 派生的类，定义了 TFTP 读取请求数据包类型。
  */
 public class TFTPReadRequestPacket <: TFTPRequestPacket {
 
-    /**
-     * Creates a read request packet of based on a received datagram and assumes the datagram has already been identified as a read request. Assumes the
-     * datagram is at least length 4, else an ArrayIndexOutOfBoundsException may be thrown.
+     /**
+     * 根据接收到的数据报创建一个读取请求数据包，假定数据报已经被标识为读取请求。假定数据报至少长度为4，否则可能会抛出 IndexOutOfBoundsException 。
      *
-     * @param datagram The datagram containing the received request.
-     * @throws TFTPPacketException If the datagram isn't a valid TFTP request packet.
+     * @param datagram 包含接收到的请求的数据报。
+     * @throws TFTPPacketException 如果数据报不是有效的TFTP请求数据包。
      */
     init(data: Array<Byte>, datagram: SocketAddress) {
         super(TFTPPacket.READ_REQUEST, data, datagram);
     }
 
-    /**
-     * Creates a read request packet to be sent to a host at a given port with a file name and transfer mode request.
+     /**
+     * 创建一个读取请求数据包，将其发送到指定端口的主机，并带有文件名和传输模式请求。
      *
-     * @param destination The host to which the packet is going to be sent.
-     * @param port        The port to which the packet is going to be sent.
-     * @param fileName    The requested file name.
-     * @param mode        The requested transfer mode. This should be on of the TFTP class MODE constants (e.g., TFTP.NETASCII_MODE).
+     * @param destination 要发送数据包的主机。
+     * @param port        要发送数据包的端口。
+     * @param fileName    请求的文件名。
+     * @param mode        请求的传输模式。这应该是TFTP类的MODE常量之一（例如，TFTP.NETASCII_MODE）。
      */
     init(destination: String, port: UInt16, fileName: String, mode: Int64) {
         super(destination, port, TFTPPacket.READ_REQUEST, fileName, mode);
     }
 
-    /**
-     * For debugging
-     *
-     * @since 3.6
+   /**
+     * 用于调试，返回对象的字符串表示，包括类型、请求文件名、 TFTP 传输模式。
+     * @return 返回表示对象的字符串
      */
     public override func toString(): String {
-        return super.toString() + " RRQ " + getFilename() + " " + TFTP.getModeName(getMode());
+        return "${super.toString()} RRQ ${getFilename()} ${TFTP.getModeName(getMode())}"
     }
 }

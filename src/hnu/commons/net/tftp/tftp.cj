@@ -5,29 +5,12 @@ from std import socket.SocketTimeoutException
 from std import socket.SocketException
 from std import collection.ArrayList
 import hnu.commons.net.DatagramSocketClient
-/**
- * The TFTP class exposes a set of methods to allow you to deal with the TFTP protocol directly, in case you want to write your own TFTP client or server.
- * However, almost every user should only be concerend with the {@link org.apache.commons.net.DatagramSocketClient#open open() }, and
- * {@link org.apache.commons.net.DatagramSocketClient#close close() }, methods. Additionally,the a
- * {@link org.apache.commons.net.DatagramSocketClient#setDefaultTimeout setDefaultTimeout() } method may be of importance for performance tuning.
- * <p>
- * Details regarding the TFTP protocol and the format of TFTP packets can be found in RFC 783. But the point of these classes is to keep you from having to
- * worry about the internals.
- *
- *
- * @see org.apache.commons.net.DatagramSocketClient
- * @see TFTPPacket
- * @see TFTPPacketException
- * @see TFTPClient
- */
 
 /**
- * TFTP 类提供了直接与 TFTP（Trivial File Transfer Protocol）协议交互的方法。它扩展了 {@link hnu.apache.commons.net.DatagramSocketClient DatagramSocketClient}，
- * 并包括用于高效处理数据包的缓冲操作。\n
+ * TFTP 类提供了直接与 TFTP（Trivial File Transfer Protocol）协议交互的方法。它扩展了 DatagramSocketClient 。\n
  * 大多数用户只需关注 {@link #open()}、{@link #close()} 方法以及可能的 {@link #setDefaultTimeout(Duration)} 进行性能调优。
  * TFTP 协议和数据包格式的详细信息可在 RFC 783 中找到。
  *
- * @see hnu.apache.commons.net.DatagramSocketClient
  * @see TFTPPacket
  * @see TFTPPacketException
  * @see TFTPClient
@@ -74,10 +57,10 @@ sealed class TFTP <: DatagramSocketClient {
     /**
      * TFTP 的默认端口号，根据 RFC 783 定义为 69。
      */
-    public static let DEFAULT_PORT : UInt16= 69;
+    public static let DEFAULT_PORT: UInt16 = 69;
 
     /**
-     * TFTP 数据包缓冲区大小。计算为 TFTPPacket.SEGMENT_SIZE(512) + 4。
+     * TFTP 数据包缓冲区大小。数值为 TFTPPacket.SEGMENT_SIZE + 4。
      */
     static let PACKET_SIZE = TFTPPacket.SEGMENT_SIZE + 4;
 
@@ -109,7 +92,7 @@ sealed class TFTP <: DatagramSocketClient {
 
     /**构造一个默认的 TFTP 实例。*/
     public TFTP() {
-        _timeout_ = DEFAULT_TIMEOUT_DURATION.toMicroseconds()
+        _timeout_ = DEFAULT_TIMEOUT_DURATION.toMilliseconds()
         //receiveBuffer = ArrayList<Byte>(PACKET_SIZE)
         //sendBuffer=Array<Byte>()
         //receiveDatagram = null;
@@ -199,7 +182,7 @@ sealed class TFTP <: DatagramSocketClient {
     /**
      * 接收一个 TFTPPacket 数据包。
      *
-     * @return 接收到的 TFTPPacket 数据包。
+     * @return 接收到的 TFTPPacket 数据包
      * @throws NoneValueException 未打开可用的 UdpSocket
      * @throws SocketException 本机缓存过小无法读取报文
      * @throws SocketTimeoutException 读取超时
@@ -207,8 +190,12 @@ sealed class TFTP <: DatagramSocketClient {
      */
     public func receive() {
         var receivedate: Array<Byte> = Array<Byte>(PACKET_SIZE, item: 0)
-        checkOpen().receive(receivedate)
-        let newTFTPPacket = TFTPPacket.newTFTPPacket(receivedate)
+        let (remoteAddr, count) = checkOpen().receiveFrom(receivedate)
+        let newTFTPPacket = TFTPPacket.newTFTPPacket(
+            receivedate[0..count],
+            remoteAddr.hostAddress,
+            remoteAddr.port
+        )
         trace("<", newTFTPPacket);
         return newTFTPPacket;
     }
@@ -222,17 +209,19 @@ sealed class TFTP <: DatagramSocketClient {
      */
     public func send(packet: TFTPPacket): Unit {
         trace(">", packet);
-        checkOpen().send(packet.newData());
+        var remote: SocketAddress = SocketAddress(packet.address, packet.port)
+        checkOpen().sendTo(remote, packet.newData())
     }
 
     /**
      * 跟踪功能，此实现不执行任何操作。\n
      * 可以重写此方法以跟踪数据，例如：\n
-     * System.out.println(direction + " " + packet.toString());
+     * println(direction + " " + packet.toString());
      *
-     * @param direction 方向标识，> 表示发送,  < 表示接收
+     * @param direction 方向标识，">" 表示发送,  "<" 表示接收
      * @param packet    要发送或已接收的数据包
      */
     protected func trace(direction: String, packet: TFTPPacket): Unit {
+        //println(direction + " " + packet.toString());
     }
 }
