@@ -1,16 +1,13 @@
 package hnu.commons.net.telnet
 
+from std import time.Duration
+from std import io.OutputStream
+from std import io.OutputStream
+from std import sync.ReentrantMutex
+from std import sync.Monitor
 import hnu.commons.net.SocketClient
-from std import io.*
-from std import console.*
-from std import sync.*
-from std import time.*
 
 public open class Telnet <: SocketClient {
-    static let debug = false
-
-    static let debugoptions = false
-
     static let COMMAND_DO = [UInt8(TelnetCommand.IAC), UInt8(TelnetCommand.DO)]
 
     static let COMMAND_DONT = [UInt8(TelnetCommand.IAC), UInt8(TelnetCommand.DONT)]
@@ -94,14 +91,7 @@ public open class Telnet <: SocketClient {
      * 空构造函数
      */
     public init() {
-        _defaultPort_ = DEFAULT_PORT
-        doResponse = Array<Int64>(TelnetOption.MAX_OPTION_VALUE + 1, item: 0)
-        willResponse = Array<Int64>(TelnetOption.MAX_OPTION_VALUE + 1, item: 0)
-        options = Array<Int64>(TelnetOption.MAX_OPTION_VALUE + 1, item: 0)
-        optionHandlers = Array<?TelnetOptionHandler>(TelnetOption.MAX_OPTION_VALUE + 1, item: None)
-        notifhand = None
-        spyStream = None
-        terminalType = ""
+        this("")
     }
 
     /**
@@ -200,9 +190,9 @@ public open class Telnet <: SocketClient {
      */
     func _sendCommand(cmd: Byte): Unit {
         synchronized(lock) {
-            _output_.getOrThrow().write(UInt8(TelnetCommand.IAC))
-            _output_.getOrThrow().write(cmd)
-            _output_.getOrThrow().flush()
+            let out = _output_.getOrThrow()
+            out.write([TelnetCommand.IAC, cmd])
+            out.flush()
         }
     }
 
@@ -214,25 +204,19 @@ public open class Telnet <: SocketClient {
      **/
     func _sendSubnegotiation(subn: Array<Int64>): Unit {
         synchronized(lock) {
-            if (debug) {
-                Console.stdErr.writeln("SEND SUBNEGOTIATION: ")
-                if (!subn.isEmpty()) {
-                    Console.stdErr.writeln(subn.toString())
-                }
-            }
+            let out = _output_.getOrThrow()
             if (!subn.isEmpty()) {
-                _output_.getOrThrow().write(COMMAND_SB);
+                out.write(COMMAND_SB);
                 // 注意 _output_ 是缓冲的，因此也可以通过写入单个字节来简化
                 for (element in subn) {
                     let b = UInt8(element)
-                    if (b == UInt8(TelnetCommand.IAC)) { // 由于 IAC 超出了有符号字节范围，因此需要进行强制转换
-                        _output_.getOrThrow().write(b) // 任何 IAC 字节数加倍
+                    if (b == TelnetCommand.IAC) {
+                        out.write(b) // 任何 IAC 字节加倍
                     }
-                    _output_.getOrThrow().write(b)
+                    out.write(b)
                 }
-                _output_.getOrThrow().write(COMMAND_SE)
-
-                _output_.getOrThrow().flush()
+                out.write(COMMAND_SE)
+                out.flush()
             }
         }
     }
@@ -317,10 +301,6 @@ public open class Telnet <: SocketClient {
      * @param command - 命令代码。
      **/
     func processCommand(command: Int64): Unit {
-        if (debugoptions) {
-            Console.stdErr.writeln("RECEIVED COMMAND: " + command.toString())
-        }
-
         if (notifhand.isSome()) {
             notifhand.getOrThrow().receivedNegotiation(TelnetNotificationHandler.RECEIVED_COMMAND, command)
         }
@@ -333,10 +313,6 @@ public open class Telnet <: SocketClient {
      * @throws IOException
      **/
     func processDo(option: Int64): Unit {
-        if (debugoptions) {
-            Console.stdErr.writeln("RECEIVED DO: " + TelnetOption.getOption(option))
-        }
-
         if (notifhand.isSome()) {
             notifhand.getOrThrow().receivedNegotiation(TelnetNotificationHandler.RECEIVED_DO, option)
         }
@@ -379,9 +355,6 @@ public open class Telnet <: SocketClient {
      * @throws IOException
      **/
     func processDont(option: Int64): Unit {
-        if (debugoptions) {
-            Console.stdErr.writeln("RECEIVED DONT: " + TelnetOption.getOption(option))
-        }
         if (notifhand.isSome()) {
             notifhand.getOrThrow().receivedNegotiation(TelnetNotificationHandler.RECEIVED_DONT, option)
         }
@@ -410,10 +383,6 @@ public open class Telnet <: SocketClient {
      * @throws IOException
      **/
     func processSuboption(suboption: Array<Int64>, suboptionLength: Int64): Unit {
-        if (debug) {
-            Console.stdErr.writeln("PROCESS SUBOPTION.")
-        }
-
         if (suboptionLength > 0) {
             if (optionHandlers[suboption[0]].isSome()) {
                 let responseSuboption = optionHandlers[suboption[0]].getOrThrow().answerSubnegotiation(
@@ -422,11 +391,6 @@ public open class Telnet <: SocketClient {
                 )
                 _sendSubnegotiation(responseSuboption.getOrThrow())
             } else if (suboptionLength > 1) {
-                if (debug) {
-                    for (ii in 0..suboptionLength) {
-                        Console.stdErr.writeln("SUB[" + ii.toString() + "]: " + suboption[ii].toString())
-                    }
-                }
                 if (suboption[0] == TERMINAL_TYPE && suboption[1] == TERMINAL_TYPE_SEND) {
                     sendTerminalType()
                 }
@@ -441,10 +405,6 @@ public open class Telnet <: SocketClient {
      * @throws IOException
      **/
     func processWill(option: Int64): Unit {
-        if (debugoptions) {
-            Console.stdErr.writeln("RECEIVED WILL: " + TelnetOption.getOption(option))
-        }
-
         if (notifhand.isSome()) {
             notifhand.getOrThrow().receivedNegotiation(TelnetNotificationHandler.RECEIVED_WILL, option)
         }
@@ -482,10 +442,6 @@ public open class Telnet <: SocketClient {
      * @throws IOException
      **/
     func processWont(option: Int64): Unit {
-        if (debugoptions) {
-            Console.stdErr.writeln("RECEIVED WONT: " + TelnetOption.getOption(option))
-        }
-
         if (notifhand.isSome()) {
             notifhand.getOrThrow().receivedNegotiation(TelnetNotificationHandler.RECEIVED_WONT, option)
         }
@@ -649,13 +605,10 @@ public open class Telnet <: SocketClient {
      **/
     func sendDo(option: Int64): Unit {
         synchronized(lock) {
-            if (debug || debugoptions) {
-                Console.stdErr.writeln("DO: " + TelnetOption.getOption(option))
-            }
-            _output_.getOrThrow().write(COMMAND_DO)
-            _output_.getOrThrow().write(UInt8(option))
-
-            _output_.getOrThrow().flush()
+            let out = _output_.getOrThrow()
+            out.write(COMMAND_DO)
+            out.write(UInt8(option))
+            out.flush()
         }
     }
 
@@ -667,13 +620,10 @@ public open class Telnet <: SocketClient {
      **/
     func sendDont(option: Int64): Unit {
         synchronized(lock) {
-            if (debug || debugoptions) {
-                Console.stdErr.writeln("DONT: " + TelnetOption.getOption(option))
-            }
-            _output_.getOrThrow().write(COMMAND_DONT);
-            _output_.getOrThrow().write(UInt8(option));
-
-            _output_.getOrThrow().flush();
+            let out = _output_.getOrThrow()
+            out.write(COMMAND_DONT);
+            out.write(UInt8(option));
+            out.flush();
         }
     }
 
@@ -684,15 +634,13 @@ public open class Telnet <: SocketClient {
      */
     func sendTerminalType(): Unit {
         synchronized(lock) {
-            if (debug) {
-                Console.stdErr.writeln("SEND TERMINAL-TYPE: " + terminalType)
-            }
             if (!terminalType.isEmpty()) {
-                _output_.getOrThrow().write(COMMAND_SB)
-                _output_.getOrThrow().write(COMMAND_IS)
-                _output_.getOrThrow().write(terminalType.toArray())
-                _output_.getOrThrow().write(COMMAND_SE)
-                _output_.getOrThrow().flush()
+                let out = _output_.getOrThrow()
+                out.write(COMMAND_SB)
+                out.write(COMMAND_IS)
+                out.write(terminalType.toArray())
+                out.write(COMMAND_SE)
+                out.flush()
             }
         }
     }
@@ -705,13 +653,10 @@ public open class Telnet <: SocketClient {
      **/
     func sendWill(option: Int64): Unit {
         synchronized(lock) {
-            if (debug || debugoptions) {
-                Console.stdErr.writeln("WILL: " + TelnetOption.getOption(option))
-            }
-            _output_.getOrThrow().write(COMMAND_WILL)
-            _output_.getOrThrow().write(UInt8(option))
-
-            _output_.getOrThrow().flush()
+            let out = _output_.getOrThrow()
+            out.write(COMMAND_WILL)
+            out.write(UInt8(option))
+            out.flush()
         }
     }
 
@@ -723,13 +668,10 @@ public open class Telnet <: SocketClient {
      **/
     func sendWont(option: Int64): Unit {
         synchronized(lock) {
-            if (debug || debugoptions) {
-                Console.stdErr.writeln("WONT: " + TelnetOption.getOption(option))
-            }
-            _output_.getOrThrow().write(COMMAND_WONT)
-            _output_.getOrThrow().write(UInt8(option))
-
-            _output_.getOrThrow().flush()
+            let out = _output_.getOrThrow()
+            out.write(COMMAND_WONT)
+            out.write(UInt8(option))
+            out.flush()
         }
     }
 
@@ -841,15 +783,14 @@ public open class Telnet <: SocketClient {
      * @param ch - 从会话中读取的字符
      */
     func spyRead(ch: UInt8): Unit {
-        var spy = spyStream
-        if (spy.isSome()) {
+        if (let Some(spy) <- spyStream) {
             try {
                 if (ch != b'\r') {
                     if (ch == b'\n') {
-                        spy.getOrThrow().write(b'\r')
+                        spy.write(b'\r')
                     }
-                    spy.getOrThrow().write(ch)
-                    spy.getOrThrow().flush()
+                    spy.write(ch)
+                    spy.flush()
                 }
             } catch (e: IOException) {
                 spyStream = None
@@ -864,11 +805,10 @@ public open class Telnet <: SocketClient {
      */
     func spyWrite(ch: UInt8): Unit {
         if (!(stateIsDo(TelnetOption.ECHO) && requestedDo(TelnetOption.ECHO))) {
-            var spy = spyStream
-            if (spy.isSome()) {
+            if (let Some(spy) <- spyStream) {
                 try {
-                    spy.getOrThrow().write(ch)
-                    spy.getOrThrow().flush()
+                    spy.write(ch)
+                    spy.flush()
                 } catch (e: IOException) {
                     spyStream = None
                 }

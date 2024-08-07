@@ -12,9 +12,9 @@ public class TelnetClient <: Telnet {
 
     var maxSubnegotiationLength: Int64
     private var input: ?InputStream
-    private var output: ?OutputStream
+    private var output: ?TelnetOutputStream
     protected var readerThread = true
-    private var inputListener: ?TelnetInputListener = None
+    private var inputListener: Option<() -> Unit> = None
 
     /**
      * 默认TelnetClient构造函数，设置终端类型 VT100 。
@@ -83,12 +83,8 @@ public class TelnetClient <: Telnet {
     }
 
     func closeOutputStream(): Unit {
-        if (_output_.isNone()) {
-            return;
-        }
-        try {
+        if (_output_.isSome()) {
             (_output_.getOrThrow() as Resource)?.close()
-        } finally {
         }
     }
 
@@ -134,7 +130,7 @@ public class TelnetClient <: Telnet {
      *
      * @return telnet连接输入流。
      */
-    public func getInputStream(): ?InputStream {
+    public func getInputStream() {
         return input
     }
 
@@ -155,7 +151,7 @@ public class TelnetClient <: Telnet {
      *
      * @return telnet连接输出流
      */
-    public func getOutputStream(): ?OutputStream {
+    public func getOutputStream() {
         return output
     }
 
@@ -181,12 +177,12 @@ public class TelnetClient <: Telnet {
 
     // 通知输入监听器
     func notifyInputListener() {
-        var listener: ?TelnetInputListener
+        var listener: ?() -> Unit
         synchronized(lock) {
             listener = this.inputListener
         }
-        if (listener.isSome()) {
-            listener.getOrThrow().telnetInputAvailable()
+        if (let Some(listener) <- listener) {
+            listener()
         }
     }
 
@@ -198,7 +194,7 @@ public class TelnetClient <: Telnet {
      *
      * @param listener 注册监听器；替换之前的任何内容
      */
-    public func registerInputListener(listener: TelnetInputListener) {
+    public func registerInputListener(listener: () -> Unit) {
         synchronized(lock) {
             this.inputListener = listener
         }
@@ -226,7 +222,7 @@ public class TelnetClient <: Telnet {
     /**
      * 发送 Are You There（AYT）}序列并等待结果。
      *
-     * @param timeout - 是时候等待回应了。
+     * @param timeout - 等待回应的时间。
      *
      * @return 如果AYT收到响应，则为true，否则为false。
      *

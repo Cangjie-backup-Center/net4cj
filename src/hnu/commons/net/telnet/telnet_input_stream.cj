@@ -7,12 +7,6 @@ enum State {
 }
 
 public class TelnetInputStream<T> <: InputStream & Resource where T <: InputStream {
-    /** 已到达文件结尾 */
-    protected static let EOF: Int16 = -1
-
-    /** 读取阻塞 */
-    protected static let WOULD_BLOCK: Int16 = -2
-
     private let readerThread: Bool
 
     private let bufferLock = ReentrantMutex()
@@ -28,19 +22,19 @@ public class TelnetInputStream<T> <: InputStream & Resource where T <: InputStre
         }
     }
 
-    protected var hasReachedEOF: Bool
-    protected var _isClosed: Bool
-    protected var readIsWaiting: Bool
     private var receiveState: State
+    protected var _isClosed: Bool
+    protected var hasReachedEOF: Bool
+    protected var readIsWaiting: Bool
+
+    protected var queue: Array<Byte>
     protected var queueHead: Int64
     protected var queueTail: Int64
     protected var bytesAvailable: Int64
 
-    protected var queue: Array<Byte>
     protected var queueMonitor: Monitor
     protected var client: TelnetClient
     protected var thread: ?Future<Unit>
-    protected var ioException: ?IOException
 
     protected var suboption: Array<Int64>
     protected var suboptionCount: Int64 = 0
@@ -65,13 +59,12 @@ public class TelnetInputStream<T> <: InputStream & Resource where T <: InputStre
         this.queueTail = 0
         this.suboption = Array<Int64>(client.maxSubnegotiationLength, item: 0)
         this.bytesAvailable = 0
-        this.ioException = None
         this.readIsWaiting = false
         this.threaded = false
         this.thread = None
         this.readerThread = readerThread
 
-        buffer = Array<Byte>(4096, item: 0)
+        buffer = Array<Byte>(2048, item: 0)
         bufferLength = 0
         bufferPointer = 0
     }
@@ -83,10 +76,7 @@ public class TelnetInputStream<T> <: InputStream & Resource where T <: InputStre
 
         synchronized(queueMonitor) {
             hasReachedEOF = true
-            _isClosed = true
-            ifSome(thread) {
-                t => t.cancel()
-            }
+            _isClosed = false
             queueMonitor.notifyAll()
         }
     }
@@ -106,13 +96,10 @@ public class TelnetInputStream<T> <: InputStream & Resource where T <: InputStre
                 // 队列已满。需要等待才能向其中添加更多数据。
                 if (!threaded) {
                     // 被要求将另一个字符添加到队列中，但队列已满，并且没有其他线程可以将其清空。抛出异常
-                    throw Exception("Queue is full! Cannot process another character.");
+                    throw IllegalStateException("Queue is full! Cannot process another character.")
                 }
                 queueMonitor.notify()
                 queueMonitor.wait()
-                if (Thread.currentThread.hasPendingCancellation) {
-                    return false
-                }
             }
 
             // 如果我们还没有满，但读取时会阻塞，则需要这样做
@@ -313,12 +300,6 @@ public class TelnetInputStream<T> <: InputStream & Resource where T <: InputStre
         // 临界区，因为我们除了测试 hasReachedEOF 的值之外，还在改变 bytesAvailable、queueHead 和 _queue 的内容。
         synchronized(queueMonitor) {
             while (true) {
-                if (ioException.isSome()) {
-                    let e = ioException.getOrThrow()
-                    ioException = None
-                    throw e
-                }
-
                 if (bytesAvailable == 0) {
                     // 如果到达文件末尾，则返回 None
                     if (hasReachedEOF) {
@@ -331,9 +312,6 @@ public class TelnetInputStream<T> <: InputStream & Resource where T <: InputStre
                         readIsWaiting = true
                         queueMonitor.wait()
                         readIsWaiting = false
-                        if (Thread.currentThread.hasPendingCancellation) {
-                            return None
-                        }
                     } else {
                         readIsWaiting = true
 
@@ -342,17 +320,9 @@ public class TelnetInputStream<T> <: InputStream & Resource where T <: InputStre
                         var mayBlock = true // 只第一次读时阻塞
 
                         do {
-                            try {
-                                (ch, wouldBlock) = read(mayBlock)
-                                if (ch.isNone() && !wouldBlock) {
-                                    return None
-                                }
-                            } catch (e: IOException) {
-                                synchronized(queueMonitor) {
-                                    ioException = e
-                                    queueMonitor.notifyAll()
-                                    queueMonitor.wait(timeout: 100 * Duration.millisecond)
-                                }
+                            (ch, wouldBlock) = read(mayBlock)
+                            if (ch.isNone() && !wouldBlock) {
+                                // EOF
                                 return None
                             }
 
@@ -441,40 +411,24 @@ public class TelnetInputStream<T> <: InputStream & Resource where T <: InputStre
         var ch: ?Byte
         var wouldBlock: Bool
 
-        try {
-            while (!_isClosed && !Thread.currentThread.hasPendingCancellation) {
-                try {
-                    (ch, _) = read(true)
-                    if (ch.isNone()) {
-                        break
-                    }
-                } catch (e: IOException) {
-                    synchronized(queueMonitor) {
-                        ioException = e
-                        queueMonitor.notifyAll()
-                        queueMonitor.wait(timeout: 100 * Duration.millisecond)
-                        continue
-                    }
-                } catch (re: Exception) {
-                    close()
+        while (!_isClosed) {
+            try {
+                (ch, _) = read(true)
+                if (ch.isNone()) {
                     break
                 }
-
-                let notify = processChar(ch.getOrThrow())
-                if (Thread.currentThread.hasPendingCancellation) {
-                    break
-                }
-
-                // 如果缓冲区之前为空，则通知输入监听器
-                if (notify) {
-                    client.notifyInputListener()
-                }
+            } catch (e: Exception) {
+                // e.printStackTrace()
+                (_input as Resource)?.close()
+                break
             }
-        } catch (ioe: IOException) {
-            synchronized(queueMonitor) {
-                ioException = ioe
+
+            let notify = processChar(ch.getOrThrow())
+
+            // 如果缓冲区之前为空，则通知输入监听器
+            if (notify) {
+                client.notifyInputListener()
             }
-            client.notifyInputListener()
         }
 
         synchronized(queueMonitor) {
