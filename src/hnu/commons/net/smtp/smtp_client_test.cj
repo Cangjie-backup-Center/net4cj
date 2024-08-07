@@ -4,41 +4,165 @@ import hnu.commons.net.PrintCommandListener
 from std import console.Console
 from std import unittest.*
 from std import unittest.testmacro.*
+from std import socket.*
+from std import time.*
+from std import sync.*
+
+
+const user = ""
+const user2 = ""
+const pass = ""
+const server = "smtp.qq.com"
 
 @Test
 class SMTPClientTest {
     @TestCase
-    public func test() {
+    public func testauth() {
         let client = AuthenticatingSMTPClient(true)
         client.setVerifyMode(CertificateVerifyMode.TrustAll)
+        // client.createCommandSupport()
+        // client.addProtocolCommandListener(PrintCommandListener(Console.stdOut, true, None, true))
+        client.connect(server, 465)
+        @Assert(client.elogin("localhost"))
+        @Assert(client.auth(SMTP_AUTH_METHOD.LOGIN, user, pass))
 
-        client.createCommandSupport()
-        client.addProtocolCommandListener(PrintCommandListener(Console.stdOut, true, None, true))
-
-        client.connect("smtp.qq.com", 465)
-
-        client.elogin("localhost")
-
-        client.auth(SMTP_AUTH_METHOD.LOGIN, "user", "pass")
-
-        client.setSender("cyan666@qq.com")
-        client.addRecipient("cyan666@qq.com")
-
-        let header = SimpleSMTPHeader("z<cyan666@qq.com>",None,None)
+        @Assert(client.setSender(user))
+        @Assert(client.addRecipient(user))
+        let header = SimpleSMTPHeader(user,None,None)
         try (writer = client.sendMessageData().getOrThrow()) {
             writer.write(header.toString())
             writer.write("test smtp")
         }
-        println(client.completePendingCommand())
-
+        @Assert(client.completePendingCommand())
+        @Assert(client.sendNoop())
+        @Assert(client.logout())
         client.disconnect()
     }
 
-    // @TestCase
-    // public func testSMTPS() {
-    // }
+    @TestCase
+    public func testauthsendSimpleMessage() {
+        let client = AuthenticatingSMTPClient(true)
+        client.setVerifyMode(CertificateVerifyMode.TrustAll)
+        client.connect(server, 465)
+        @Assert(client.login())
+        @Assert(client.auth(SMTP_AUTH_METHOD.LOGIN, user, pass))
+        let header = SimpleSMTPHeader(user,user,"test")
+        header.addCC(user2)
+        @Assert(client.sendSimpleMessage(user,user,header.toString()+"hello test"))
+        @Assert(client.sendSimpleMessage(user,[user],header.toString()+"hello test"))
 
-    // @TestCase
-    // public func testAuth() {
-    // }
+        // false
+        @Assert(!client.sendSimpleMessage("",user,header.toString()+"hello test"))
+        @Assert(!client.sendSimpleMessage(user,"",header.toString()+"hello test"))
+        @Assert(!client.sendSimpleMessage("",[user],header.toString()+"hello test"))
+        @Assert(!client.sendSimpleMessage(user,[],header.toString()+"hello test"))
+
+        client.listHelp("NOOP")
+        client.disconnect()
+    }
+
+    @TestCase
+    public func testauthRelayPath() {
+        let client = AuthenticatingSMTPClient(true)
+        client.setVerifyMode(CertificateVerifyMode.TrustAll)
+        client.connect(server, 465)
+        @Assert(client.elogin())
+        @Assert(client.auth(SMTP_AUTH_METHOD.LOGIN, user, pass))
+        var path = RelayPath(user)
+        path.addRelay("163.com")
+        path.addRelay("qq.com")
+        @Assert(path.toString(),"<@163.com,@qq.com:"+ user +">")
+
+        client.setSender(path)
+        client.addRecipient(path)
+        client.disconnect()
+    }
+
+    @TestCase
+    public func testauthExplicit() {
+        let client = AuthenticatingSMTPClient()
+        client.setTlsConfig(TlsClientConfig())
+        client.setVerifyMode(CertificateVerifyMode.TrustAll)
+        client.connect(server, 25)
+        client.execTLS()
+        @Assert(client.login("localhost"))
+        @Assert(client.auth(SMTP_AUTH_METHOD.LOGIN, user, pass))
+        client.verify(user)
+        client.disconnect()
+
+        let client2 = AuthenticatingSMTPClient(TlsClientConfig())
+        client2.setVerifyMode(CertificateVerifyMode.TrustAll)
+        client2.connect(server, 25)
+        @Assert(client2.elogin("localhost"))
+        @Assert(client2.auth(SMTP_AUTH_METHOD.LOGIN, user, pass))
+        client2.listHelp()
+        @Assert(client2.reset())
+        client2.disconnect()
+
+        let client3 = AuthenticatingSMTPClient()
+        client3.setVerifyMode(CertificateVerifyMode.TrustAll)
+        client3.connect(server, 25)
+        @Assert(client3.elogin("localhost"))
+        @Assert(!client3.auth(SMTP_AUTH_METHOD.CRAM_MD5, user, pass)) //smtp.qq.com 不支持CRAM_MD5
+        client3.disconnect()
+
+        let client4 = AuthenticatingSMTPClient()
+        client4.setVerifyMode(CertificateVerifyMode.TrustAll)
+        client4.connect(server, 25)
+        client4.elogin()
+        @Assert(client4.auth(SMTP_AUTH_METHOD.LOGIN, user, pass))
+        client4.disconnect()
+    }
+
+    @TestCase
+    public func testSMTPSClient() {
+        let client = SMTPSClient()
+        client.setTlsConfig(TlsClientConfig())
+        client.setVerifyMode(CertificateVerifyMode.TrustAll)
+        client.connect(server, 25)
+        @Assert(client.execTLS())
+        client.disconnect()
+
+        let client2 = SMTPSClient(TlsClientConfig())
+        client2.setVerifyMode(CertificateVerifyMode.TrustAll)
+        client2.connect(server, 25)
+        @Assert(client2.execTLS())
+        client2.disconnect()
+    }
+
+    @TestCase
+    public func testreply() {
+        let client = AuthenticatingSMTPClient(true)
+        client.setVerifyMode(CertificateVerifyMode.TrustAll)
+        client.connect(server, 465)
+        @Assert(client.elogin("localhost"))
+        @Assert(client.auth(SMTP_AUTH_METHOD.LOGIN, user, pass))
+        client.noop()
+        @Assert(client.getReplyCode(),250)
+        @Assert(client.getReplyStrings()[0][0..3],"250")
+
+        @Assert(!SMTPReply.isPositivePreliminary(client.rset()))    //RFC 822中定义的SMTP命令没有提供这种类型的回复
+        @Assert(!SMTPReply.isNegativeTransient(client.noop()))      //回复：250 OK
+        @Assert(SMTPReply.isNegativePermanent(client.help()))       //502 Invalid input
+        client.disconnect()
+    }
+
+    @TestCase
+    public func testgetEnhancedReplyCode(){
+        let client = AuthenticatingSMTPClient()
+        spawn {
+            let server = TcpServerSocket(bindAt:12399)
+            server.bind()
+            let socket = server.accept()
+            socket.write(b"220 xxxx.qq.com XMail Esmtp QQ Mail Server.\r\n")
+            socket.write(b"250-2.1.5 xxxxx \r\n250 xxxx\r\n")
+            sleep(Duration.second * 10)
+        }
+        // client.createCommandSupport()
+        // client.addProtocolCommandListener(PrintCommandListener(Console.stdOut, true, None, true))
+        client.connect("127.0.0.1", 12399)
+        client.getReply()
+        let re = client.getEnhancedReplyCode()
+        @Assert(re==[2,1,5])
+    }
 }

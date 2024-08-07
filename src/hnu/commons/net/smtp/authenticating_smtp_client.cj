@@ -76,10 +76,10 @@ public class AuthenticatingSMTPClient <: SMTPSClient {
         var host = this.getLocalAddress()
         var name = host.hostName
         if (name.isNone()) {
-            false
-        } else {
-            SMTPReply.isPositiveCompletion(this.ehlo(name.getOrThrow()))
-        }
+            name = host.hostAddress
+        } 
+        return SMTPReply.isPositiveCompletion(this.ehlo(name.getOrThrow()))
+        
     }
 
     /**
@@ -92,7 +92,7 @@ public class AuthenticatingSMTPClient <: SMTPSClient {
         let parts = reply[0..(reply.indexOf(b' ').getOrThrow())].split(".")
         let res = Array<Int64>(parts.size, item: 0)
         for (i in 0..parts.size) {
-            res[i] = Int64.parse(parts[i])
+            res[i] = Int64.parse(parts[i].trimAscii())
         }
         return res
     }

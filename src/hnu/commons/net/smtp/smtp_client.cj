@@ -62,10 +62,9 @@ public open class SMTPClient <: SMTP {
         var host = this.getLocalAddress()
         var name = host.hostName
         if (name.isNone()) {
-            return false
-        } else {
-            return SMTPReply.isPositiveCompletion(this.helo(name.getOrThrow()))
-        }
+            name = host.hostAddress
+        } 
+        return SMTPReply.isPositiveCompletion(this.helo(name.getOrThrow()))
     }
 
     /**
@@ -243,7 +242,7 @@ public open class SMTPClient <: SMTP {
      *
      * @return 如果成功完成，则为true，否则为false。
      */
-    public func sendNoOp(): Bool {
+    public func sendNoop(): Bool {
         return SMTPReply.isPositiveCompletion(this.noop())
     }
 }

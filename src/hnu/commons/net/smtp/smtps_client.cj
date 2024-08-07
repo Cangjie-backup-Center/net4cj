@@ -23,9 +23,6 @@ from net import tls.TlsException
  */
 public open class SMTPSClient <: SMTPClient {
 
-    /** 默认的IMAP over SSL端口。 */
-    public static let DEFAULT_IMAPS_PORT = 993u16;
-
     /** 安全模式。true-隐式模式/false-显式模式。 */
     private let isImplicit: Bool
 
@@ -69,7 +66,6 @@ public open class SMTPSClient <: SMTPClient {
         }
 
         this.isImplicit = isImplicit
-        _defaultPort_ = DEFAULT_IMAPS_PORT
     }
 
     /** 
