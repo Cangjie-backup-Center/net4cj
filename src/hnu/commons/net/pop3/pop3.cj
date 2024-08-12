@@ -3,7 +3,7 @@ package hnu.commons.net.pop3
 import hnu.commons.net.MalformedServerReplyException
 import hnu.commons.net.SocketClient
 import hnu.commons.net.io.CRLFLineReader
-import hnu.commons.net.util.NetConstants
+// import hnu.commons.net.util.NetConstants
 import hnu.commons.net.ProtocolCommandListener
 from std import collection.ArrayList
 from std import io.*

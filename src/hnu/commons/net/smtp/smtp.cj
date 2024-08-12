@@ -14,7 +14,7 @@ import hnu.commons.net.ProtocolCommandSupport
 import hnu.commons.net.ProtocolCommandListener
 import hnu.commons.net.MalformedServerReplyException
 import hnu.commons.net.io.CRLFLineReader
-import hnu.commons.net.util.NetConstants
+// import hnu.commons.net.util.NetConstants
 
 /**
  * SMTP类提供实现SMTP客户端所需的基本功能，提供一组与命令名称对应的方法以便于实现SMTP客户端。

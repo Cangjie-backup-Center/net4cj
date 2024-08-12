@@ -1,6 +1,6 @@
 package hnu.commons.net.ftp
 
-import hnu.commons.net.util.NetConstants
+// import hnu.commons.net.util.NetConstants
 import hnu.commons.net.io.CopyStreamAdapter
 import hnu.commons.net.io.closeQuietly
 import hnu.commons.net.io.copyStream
@@ -2881,6 +2881,7 @@ class CSL <: CopyStreamListener {
     CSL(parent: FTPClient, idleDuration: Duration, maxWaitDuration: Duration) {
         this.idleDuration = idleDuration
         this.parent = parent
+
         this.currentWriteTimeout = parent.writeTimeout
         this.currentReadTimeout = parent.readTimeout
         parent.writeTimeout = maxWaitDuration

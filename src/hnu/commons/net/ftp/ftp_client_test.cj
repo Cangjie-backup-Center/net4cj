@@ -19,7 +19,6 @@ class FTPClientTest {
     @TestCase
     func testclientfile() {
         let ftp = FTPClient()
-        ftp.createCommandSupport()
         ftp.addProtocolCommandListener(MyListener())
         ftp.configure(FTPClientConfig("WINDOWS"))
         ftp.connect(ip)
@@ -161,9 +160,9 @@ class FTPClientTest {
     func testremotemode() {
         let ftp1 = FTPClient()
         let ftp2 = FTPClient()
-        // ftp1.createCommandSupport()
+
         // ftp1.addProtocolCommandListener(MyListener("ftp1"))
-        // ftp2.createCommandSupport()
+
         // ftp2.addProtocolCommandListener(MyListener("ftp2"))
         ftp1.connect(ip)
         ftp2.connect(ip,3000)

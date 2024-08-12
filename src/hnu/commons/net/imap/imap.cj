@@ -51,7 +51,7 @@ public open class IMAP <: SocketClient {
 
     private var state: IMAPState = IMAPState.DISCONNECTED_STATE
 
-    protected var __writer: ?StringWriter<StreamingSocket> = None
+    protected var _writer: ?StringWriter<StreamingSocket> = None
     protected var _reader: ?StringReader<StreamingSocket> = None
 
     private var replyCode: Int64 = 0
@@ -73,16 +73,17 @@ public open class IMAP <: SocketClient {
      */
     protected open override func _connectAction_() {
         super._connectAction_()
-        _reader = StringReader(_socket_.getOrThrow())
-        __writer = StringWriter(_socket_.getOrThrow())
+        let socket = _socket_.getOrThrow()
+        _reader = StringReader(socket)
+        _writer = StringWriter(socket)
 
-        let tmo = readTimeout
+        let tmo = socket.readTimeout
         if (tmo.isNone()) { // none set currently
-            readTimeout = connectTimeout // use connect timeout to ensure we don't block forever
+            socket.readTimeout = connectTimeout // use connect timeout to ensure we don't block forever
         }
         getReply(false); // untagged response
         if (tmo.isNone()) {
-            readTimeout = tmo // restore the original value
+            socket.readTimeout = tmo // restore the original value
         }
         setState(IMAPState.NOT_AUTH_STATE);
     }
@@ -94,7 +95,7 @@ public open class IMAP <: SocketClient {
     public override func disconnect() {
         super.disconnect()
         _reader = None
-        __writer = None
+        _writer = None
         replyLines.clear()
         setState(IMAPState.DISCONNECTED_STATE)
     }
@@ -126,8 +127,8 @@ public open class IMAP <: SocketClient {
      * @param replyCode 传递给监听器的响应码
      */
     protected override func fireReplyReceived(replyCode: Int64, _: String) {
-        if (getCommandSupport().isSome() && getCommandSupport().getOrThrow().listenerCount > 0) {
-            getCommandSupport().getOrThrow().fireReplyReceived(replyCode, getReplyString())
+        if (super._commandSupport.listenerCount > 0) {
+            _commandSupport.fireReplyReceived(replyCode, getReplyString())
         }
     }
 
@@ -281,8 +282,8 @@ public open class IMAP <: SocketClient {
         __commandBuffer.append(SocketClient.NETASCII_EOL)
 
         let message = __commandBuffer.toString()
-        __writer.getOrThrow().write(message)
-        __writer.getOrThrow().flush()
+        _writer.getOrThrow().write(message)
+        _writer.getOrThrow().flush()
 
         fireCommandSent(command, message)
 

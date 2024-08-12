@@ -1,6 +1,4 @@
-package hnu.commons.net.io;
-
-import hnu.commons.net.util.EventListener;
+package hnu.commons.net.io
 
 /**
  * The CopyStreamListener class can accept CopyStreamEvents to keep track of the progress of a stream copying operation. However, it is currently not used that
@@ -14,14 +12,14 @@ import hnu.commons.net.util.EventListener;
  * @see CopyStreamAdapter
  * @see Util
  */
-public abstract class CopyStreamListener <: EventListener {
+public abstract class CopyStreamListener {
     /**
      * This method is invoked by a CopyStreamEvent source after copying a block of bytes from a stream. The CopyStreamEvent will contain the total number of
      * bytes transferred so far and the number of bytes transferred in the last write.
      *
      * @param event The CopyStreamEvent fired by the copying of a block of bytes.
      */
-    public func bytesTransferred(event : CopyStreamEvent) : Unit;
+    public func bytesTransferred(event: CopyStreamEvent): Unit
 
     /**
      * This method is not part of the JavaBeans model and is used by the static methods in the org.apache.commons.io.Util class for efficiency. It is invoked
@@ -32,5 +30,5 @@ public abstract class CopyStreamListener <: EventListener {
      * @param streamSize            The number of bytes in the stream being copied. This may be equal to CopyStreamEvent.UNKNOWN_STREAM_SIZE if the size is
      *                              unknown.
      */
-    public func bytesTransferred(totalBytesTransferred : Int64, bytesTransferred : Int64,streamSize : Int64) : Unit;
+    public func bytesTransferred(totalBytesTransferred: Int64, bytesTransferred: Int64, streamSize: Int64): Unit
 }

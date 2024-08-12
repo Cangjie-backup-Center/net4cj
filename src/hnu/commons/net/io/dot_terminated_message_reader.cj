@@ -2,7 +2,6 @@ package hnu.commons.net.io
 
 from std import sync.ReentrantMutex
 from std import collection.LinkedList
-import hnu.commons.net.util.NetConstants
 
 /**
  * DotTerminatedMessageReader是一个用于从服务器读取消息的类，这些消息以单个点后跟<CR><LF>序列结尾，在不表示消息结束\n

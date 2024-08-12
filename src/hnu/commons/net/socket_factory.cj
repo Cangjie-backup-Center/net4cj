@@ -1,13 +1,24 @@
-package hnu.commons.net.util
+package hnu.commons.net
 
 from std import socket.*
 
 public abstract class SocketFactory {
     public func createSocket(address: String, port: UInt16): StreamingSocket
-
     public func createSocket(address: SocketAddress): StreamingSocket
-
     public func createSocket(address: SocketAddress, localAddress!: Option<SocketAddress>): StreamingSocket
+}
+
+public class DefalutSocketFactory <: SocketFactory {
+    public func createSocket(address: String, port: UInt16): StreamingSocket {
+        return createSocket(SocketAddress(address, port))
+    }
+    public func createSocket(address: SocketAddress): StreamingSocket {
+        return createSocket(address, localAddress: None)
+    }
+    public func createSocket(address: SocketAddress, localAddress!: Option<SocketAddress>): StreamingSocket {
+        let socket = TcpSocket(address, localAddress: localAddress)
+        return socket
+    }
 }
 
 public abstract class ServerSocketFactory {
@@ -28,4 +39,5 @@ class DefalutServerSocketFacotry <: ServerSocketFactory {
     }
 }
 
+public let DEFAULT_SOCKET_FACTORY: SocketFactory = DefalutSocketFactory()
 public let DEFAULT_SERVER_SOCKET_FACTORY: ServerSocketFactory = DefalutServerSocketFacotry()

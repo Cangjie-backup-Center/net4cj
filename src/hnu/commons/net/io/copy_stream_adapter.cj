@@ -1,7 +1,5 @@
 package hnu.commons.net.io
 
-import hnu.commons.net.util.ListenerList
-
 /**
  * The CopyStreamAdapter will relay CopyStreamEvents to a list of listeners when either of its bytesTransferred() methods are called. Its purpose is to
  * facilitate the notification of the progress of a copy operation performed by one of the static copyStream() methods in org.apache.commons.io.Util to multiple
@@ -14,14 +12,7 @@ import hnu.commons.net.util.ListenerList
  * @see Util
  */
 public class CopyStreamAdapter <: CopyStreamListener {
-    private let internalListeners: ListenerList
-
-    /**
-     * Creates a new copyStreamAdapter.
-     */
-    public CopyStreamAdapter() {
-        internalListeners = ListenerList()
-    }
+    private let internalListeners = ArrayList<CopyStreamListener>()
 
     /**
      * Registers a CopyStreamListener to receive CopyStreamEvents. Although this method is not declared to be synchronized, it is implemented in a thread safe
@@ -30,7 +21,7 @@ public class CopyStreamAdapter <: CopyStreamListener {
      * @param listener The CopyStreamlistener to register.
      */
     public func addCopyStreamListener(listener: CopyStreamListener) {
-        internalListeners.addListener(listener)
+        internalListeners.append(listener)
     }
 
     /**
@@ -42,7 +33,7 @@ public class CopyStreamAdapter <: CopyStreamListener {
      */
     public override func bytesTransferred(event: CopyStreamEvent) {
         for (listener in internalListeners) {
-            (listener as CopyStreamListener).getOrThrow().bytesTransferred(event)
+            listener.bytesTransferred(event)
         }
     }
 
@@ -58,7 +49,7 @@ public class CopyStreamAdapter <: CopyStreamListener {
      */
     public override func bytesTransferred(totalBytesTransferred: Int64, bytesTransferred: Int64, streamSize: Int64) {
         for (listener in internalListeners) {
-            (listener as CopyStreamListener).getOrThrow().bytesTransferred(
+            listener.bytesTransferred(
                 totalBytesTransferred,
                 bytesTransferred,
                 streamSize
@@ -72,6 +63,8 @@ public class CopyStreamAdapter <: CopyStreamListener {
      * @param listener The CopyStreamlistener to unregister.
      */
     public func removeCopyStreamListener(listener: CopyStreamListener) {
-        internalListeners.removeListener(listener)
+        internalListeners.removeIf {
+            l => refEq(l, listener)
+        }
     }
 }

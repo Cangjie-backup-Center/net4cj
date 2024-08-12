@@ -146,7 +146,6 @@ public class FTPSClient <: FTPClient {
     protected override func _connectAction_() {
         // Implicit mode.
         if (isImplicit) {
-            applySocketAttributes()
             sslNegotiation()
         }
         super._connectAction_()

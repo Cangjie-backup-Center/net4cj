@@ -89,7 +89,6 @@ public open class SMTPSClient <: SMTPClient {
     protected override func _connectAction_() {
         // Implicit mode.
         if (isImplicit) {
-            applySocketAttributes()
             performSSLNegotiation()
         }
         super._connectAction_()

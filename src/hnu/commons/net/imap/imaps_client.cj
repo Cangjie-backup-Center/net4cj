@@ -108,7 +108,7 @@ public open class IMAPSClient <: IMAPClient {
         socket.handshake()
         _socket_ = socket
         _reader = StringReader(_socket_.getOrThrow())
-        __writer = StringWriter(_socket_.getOrThrow())
+        _writer = StringWriter(_socket_.getOrThrow())
     }
 
     /**

@@ -1,7 +1,6 @@
 package hnu.commons.net.telnet
 
 from std import io.*
-import hnu.commons.net.util.EventListener
 
 /**
  * 该类可以通过首先使用SocketClient方法连接到服务器来使用。

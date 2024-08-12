@@ -112,7 +112,6 @@ public open class POP3SClient <: POP3Client {
     protected override func _connectAction_(): Unit {
         // 隐式模式
         if (isImplicit) {
-            applySocketAttributes()
             performSSLNegotiation()
         }
         super._connectAction_()

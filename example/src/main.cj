@@ -17,7 +17,7 @@ from std import console.Console
 main(args: Array<String>) {
 
     let ftp = FTPClient()
-    ftp.createCommandSupport()
+    // ftp.createCommandSupport()
     ftp.addProtocolCommandListener(PrintCommandListener())
     ftp.configure(FTPClientConfig("WINDOWS"))
     ftp.connect("127.0.0.1")
@@ -270,7 +270,7 @@ func ftpClientExample(args: Array<String>): Unit {
 
     ftp.setListHiddenFiles(hidden)
 
-    ftp.createCommandSupport()
+    // ftp.createCommandSupport()
     // suppress login details
     ftp.addProtocolCommandListener(PrintCommandListener())
 
