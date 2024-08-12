@@ -1,28 +1,25 @@
 package hnu.commons.net.telnet
 
 /**
- * The InvalidTelnetOptionException is the exception that is thrown whenever a TelnetOptionHandler with an invlaid option code is registered in TelnetClient
- * with addOptionHandler.
+ * *InvalidTelnetOptionException是在TelnetClient中使用addOptionHandler注册具有invled选项代码的TelnetOptionHandler时引发的异常。
  */
 public class InvalidTelnetOptionException <: Exception {
 
-    private static let serialVersionUID: IntNative = -2516777155928793597
-
     /**
-     * Option code
+     * 选项代码
      */
     private var optionCode: Int64
 
     /**
-     * Error message
+     * 错误信息
      */
     private var msg: String
 
     /**
-     * Constructor for the exception.
+     * 构造函数
      *
-     * @param message - Error message.
-     * @param optcode - Option code.
+     * @param message - 错误信息
+     * @param optcode - 选项代码
      */
     public init(message: String, optcode: Int64) {
         optionCode = optcode
@@ -30,9 +27,9 @@ public class InvalidTelnetOptionException <: Exception {
     }
 
     /**
-     * Gets the error message of ths exception.
+     * 获取异常的错误消息。
      *
-     * @return the error message.
+     * @return 错误信息
      */
     public func getMessage(): String {
         return msg + ": " + optionCode.toString()

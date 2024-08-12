@@ -1,31 +1,37 @@
 package hnu.commons.net.ftp
 
-/**
- * Implementation of FTPFileEntryParser and FTPFileListParser for IBM zOS/MVS Systems.
- */
+/** 一个用于IBM zOS/MVS操作系统的 FTP 文件条目解析器的实现类。*/
 public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
+
+    /**列表类型常量：未知的文件列表*/
     static let UNKNOWN_LIST_TYPE = -1
+
+    /**列表类型常量：文件列表*/
     static let FILE_LIST_TYPE = 0
+
+    /**列表类型常量：成员列表*/
     static let MEMBER_LIST_TYPE = 1
+
+    /**列表类型常量：Unix 列表*/
     static let UNIX_LIST_TYPE = 2
+
+    /**列表类型常量：JES 一级列表*/
     static let JES_LEVEL_1_LIST_TYPE = 3
+
+    /**列表类型常量：JES 二级列表*/
     static let JES_LEVEL_2_LIST_TYPE = 4
 
-    /**
-     * Dates are ignored for file lists, but are used for member lists where possible
-     */
+    //Dates are ignored for file lists, but are used for member lists where possible
+    /**默认日期格式。*/
     static let DEFAULT_DATE_FORMAT = "yyyy/MM/dd HH:mm" // 2001/09/18
-    // 13:52
 
     /**
-     * Matches these entries:
-     *
+     * 文件列表条目正则表达式。可以参阅：(https://www.ibm.com/support/knowledgecenter/zosbasics/com.ibm.zos.zconcepts/zconcepts_159.htm)\n
+     * 匹配条目示例如下：\n
      * <pre>
      *  Volume Unit    Referred Ext Used Recfm Lrecl BlkSz Dsorg Dsname
      *  B10142 3390   2006/03/20  2   31  F       80    80  PS   MDI.OKL.WORK
      * </pre>
-     *
-     * @see <a href= "https://www.ibm.com/support/knowledgecenter/zosbasics/com.ibm.zos.zconcepts/zconcepts_159.htm">Data set record formats</a>
      */
     static let FILE_LIST_REGEX = "\\S+\\s+" + // volume
         // ignored
@@ -36,14 +42,14 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
         "(?:\\S+\\s+)?" + // used - ignored
         "\\S+\\s+" + // recfm - ignored
         "\\S+\\s+" + // logical record length -ignored
-    "\\S+\\s+" + // block size - ignored
-    "(PS|PO|PO-E)\\s+" + // Dataset organisation. Many exist
-    // but only support: PS, PO, PO-E
-    "(\\S+)\\s*" // Dataset Name (file name)
+            "\\S+\\s+" + // block size - ignored
+            "(PS|PO|PO-E)\\s+" + // Dataset organisation. Many exist
+            // but only support: PS, PO, PO-E
+            "(\\S+)\\s*" // Dataset Name (file name)
 
     /**
-     * Matches these entries:
-     *
+     * 成员列表条目正则表达式。\n
+     * 匹配条目示例如下：\n
      * <pre>
      *   Name      VV.MM   Created       Changed      Size  Init   Mod   Id
      *   TBSHELF   01.03 2002/09/12 2002/10/11 09:37    11    11     0 KIL001
@@ -56,12 +62,12 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
         "(\\S+)\\s+" + // modification time
         "\\S+\\s+" + // size in lines (ignored)
         "\\S+\\s+" + // size in lines at creation(ignored)
-    "\\S+\\s+" + // lines modified (ignored)
-    "\\S+\\s*" // id of user who modified (ignored)
+            "\\S+\\s+" + // lines modified (ignored)
+            "\\S+\\s*" // id of user who modified (ignored)
 
     /**
-     * Matches these entries, note: no header:
-     *
+     * JES一级列表条目正则表达式，没有标题行。\n
+     * 匹配条目示例如下：\n
      * <pre>
      *   IBMUSER1  JOB01906  OUTPUT    3 Spool Files
      *   012345678901234567890123456789012345678901234
@@ -76,15 +82,15 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
         "(\\S+)\\s*" // Text "Files" ignored
 
     /**
-     * JES INTERFACE LEVEL 2 parser Matches these entries:
-     *
+     * JES二级列表条目正则表达式。\n
+     * 匹配条目示例如下：\n
      * <pre>
      * JOBNAME  JOBID    OWNER    STATUS CLASS
      * IBMUSER1 JOB01906 IBMUSER  OUTPUT A        RC=0000 3 spool files
      * IBMUSER  TSU01830 IBMUSER  OUTPUT TSU      ABEND=522 3 spool files
      * </pre>
-     *
-     * Sample output from FTP session:
+     * \n
+     * 实际FTP会话示例如下:\n
      *
      * <pre>
      * ftp> quote site filetype=jes
@@ -117,77 +123,14 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
         "(\\S+)\\s+" + // job class ignored
         "(\\S+).*" // rest ignored
 
+    /**列表类型。*/
     private var isType = UNKNOWN_LIST_TYPE
 
-    /**
-     * Fallback parser for Unix-style listings
-     */
+    /** Unix 风格的FTP条目解析器。*/
     private var unixFTPEntryParser: ?UnixFTPEntryParser = None
 
-    /*
-     * --------------------------------------------------------------------- Very brief and incomplete description of the zOS/MVS-file system. (Note: "zOS" is
-     * the operating system on the mainframe, and is the new name for MVS)
-     *
-     * The file system on the mainframe does not have hierarchical structure as for example the unix file system. For a more comprehensive description,
-     * please refer to the IBM manuals
-     *
-     * @LINK: http://publibfp.boulder.ibm.com/cgi-bin/bookmgr/BOOKS/dgt2d440/CONTENTS
-     *
-     *
-     * Dataset names =============
-     *
-     * A dataset name consist of a number of qualifiers separated by '.', each qualifier can be at most 8 characters, and the total length of a dataset can be
-     * max 44 characters including the dots.
-     *
-     *
-     * Dataset organisation ====================
-     *
-     * A dataset represents a piece of storage allocated on one or more disks. The structure of the storage is described with the field dataset organisation
-     * (DSORG). There are a number of dataset organisations, but only two are usable for FTP transfer.
-     *
-     * DSORG: PS: sequential, or flat file PO: partitioned dataset PO-E: extended partitioned dataset
-     *
-     * The PS file is just a flat file, as you would find it on the unix file system.
-     *
-     * The PO and PO-E files, can be compared to a single level directory structure. A PO file consist of a number of dataset members, or files if you will. It
-     * is possible to CD into the file, and to retrieve the individual members.
-     *
-     *
-     * Dataset record format =====================
-     *
-     * The physical layout of the dataset is described on the dataset itself. There are a number of record formats (RECFM), but just a few is relevant for the
-     * FTP transfer.
-     *
-     * Any one beginning with either F or V can safely be used by FTP transfer. All others should only be used with great care. F means a fixed number of
-     * records per allocated storage, and V means a variable number of records.
-     *
-     *
-     * Other notes ===========
-     *
-     * The file system supports automatically backup and retrieval of datasets. If a file is backed up, the ftp LIST command will return: ARCIVE Not Direct
-     * Access Device KJ.IOP998.ERROR.PL.UNITTEST
-     *
-     *
-     * Implementation notes ====================
-     *
-     * Only datasets that have dsorg PS, PO or PO-E and have recfm beginning with F or V or U, is fully parsed.
-     *
-     * The following fields in FTPFile is used: FTPFile.Rawlisting: Always set. FTPFile.Type: DIRECTORY_TYPE or FILE_TYPE or UNKNOWN FTPFile.Name: name
-     * FTPFile.Timestamp: change time or null
-     *
-     *
-     *
-     * Additional information ======================
-     *
-     * The MVS ftp server supports a number of features via the FTP interface. The features are controlled with the FTP command quote site
-     * filetype=<SEQ|JES|DB2> SEQ is the default and used for normal file transfer JES is used to interact with the Job Entry Subsystem (JES) similar to a job
-     * scheduler DB2 is used to interact with a DB2 subsystem
-     *
-     * This parser supports SEQ and JES.
-     */
-
     /**
-     * The sole constructor for a MVSFTPEntryParser object.
+     * 构造一个默认的 MVSFTPEntryParser 对象。
      */
     public init() {
         super("") // note the regex is set in preParse.
@@ -195,16 +138,18 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     }
 
     /**
-     * Defines a default configuration to be used when this class is instantiated without a {@link FTPClientConfig FTPClientConfig} parameter being specified.
+     * 获取在没有显式指定 FTPClientConfig 参数时使用的默认 FTP 客户端配置。
      *
-     * @return the default configuration for this parser.
+     * @return 此解析器的默认配置。
      */
     protected override func getDefaultConfiguration(): FTPClientConfig {
         return FTPClientConfig(FTPClientConfig.SYST_MVS, DEFAULT_DATE_FORMAT, None)
     }
 
     /**
-     * Parses entries representing a dataset list.
+     * 解析与ZOS/MVS文件相关的数据集条目，并将其转换为 {@link FTPFile} 实例。如果相应内容不描述文件或格式错误，则返回 None 。\n
+     * \n
+     * ZOS/MVS文件列表格式如下:\n
      * <pre>
      * Format of ZOS/MVS file list: 1 2 3 4 5 6 7 8 9 10
      * Volume Unit Referred Ext Used Recfm Lrecl BlkSz Dsorg Dsname
@@ -214,13 +159,12 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
      * B1N231 3390 2006/03/20 1 15 VB 256 27998 PO-E PLB
      * Migrated                                                HLQ.DATASET.NAME
      * </pre>
-     * <pre>
-     * ----------------------------------- Group within Regex [1] Volume [2] Unit [3] Referred [4] Ext: number of extents [5] Used [6] Recfm: Record format [7]
-     * Lrecl: Logical record length [8] BlkSz: Block size [9] Dsorg: Dataset organisation. Many exists but only support: PS, PO, PO-E [10] Dsname: Dataset name
-     * </pre>
-     *
-     * @param entry zosDirectoryEntry
-     * @return null: entry was not parsed.
+     * 正则表达式中分组如下：\n
+     * [1] Volume [2] Unit [3] Referred [4] Ext: number of extents [5] Used [6] Recfm: Record format [7]Lrecl: Logical record length \n
+     * [8] BlkSz: Block size [9] Dsorg: Dataset organisation. Many exists but only support: PS, PO, PO-E [10] Dsname: Dataset name
+     * @param entry 与ZOS/MVS文件相关的数据集条目
+     * @return 与条目内容对应的 FTPFile 实例
+     * @throws NoneValueException 传入条目解析后存在缺失
      */
     private func parseFileList(entry: String): ?FTPFile {
         if (matches(entry)) {
@@ -249,7 +193,11 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             let file = FTPFile()
             file.setRawListing(entry)
             file.setType(FTPFile.UNKNOWN_TYPE)
-            file.setName(Regex("\\s+").matcher(entry).split()[if (migrated) {1} else {5}])
+            file.setName(Regex("\\s+").matcher(entry).split()[if (migrated) {
+                    1
+                } else {
+                    5
+                }])
             return file
         }
 
@@ -257,12 +205,10 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     }
 
     /**
-     * Parses a line of a z/OS - MVS FTP server file listing and converts it into a usable format in the form of an <code> FTPFile </code> instance. If the
-     * file listing line doesn't describe a file, then <code> null </code> is returned. Otherwise, a <code> FTPFile </code> instance representing the file is
-     * returned.
+     * 解析z/OS - MVS FTP服务器文件列表中的一行，并将其转换为 {@link FTPFile} 实例。如果文件列表行不描述一个文件，则返回 None 。
      *
-     * @param entry A line of text from the file listing
-     * @return An FTPFile instance corresponding to the supplied entry
+     * @param entry 文件列表中的一行文本
+     * @return 与提供的条目对应的FTPFile实例
      */
     public override func parseFTPEntry(entry: String): ?FTPFile {
         if (isType == FILE_LIST_TYPE) {
@@ -281,56 +227,37 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     }
 
     /**
-     * Matches these entries, note: no header:
+     * 解析 JES 一级列表条目。
      *
-     * <pre>
-     * [1]      [2]      [3]   [4] [5]
-     * IBMUSER1 JOB01906 OUTPUT 3 Spool Files
-     * 012345678901234567890123456789012345678901234
-     *           1         2         3         4
-     * -------------------------------------------
-     * Group in regex
-     * [1] Job name
-     * [2] Job number
-     * [3] Job status (INPUT,ACTIVE,OUTPUT)
-     * [4] Number of sysout files
-     * [5] The string "Spool Files"
-     * </pre>
-     *
-     * @param entry zosDirectoryEntry
-     * @return null: entry was not parsed.
+     * @see JES_LEVEL_1_LIST_REGEX
+     * @param entry 与 ZOS/MVS 文件相关的数据集条目
+     * @return 与条目内容对应的 FTPFile 实例
+     * @throws NoneValueException 传入条目解析后存在缺失
      */
     private func parseJeslevel1List(entry: String): ?FTPFile {
         return parseJeslevelList(entry, 3)
     }
 
     /**
-     * Matches these entries:
+     * 解析 JES 二级列表条目。
      *
-     * <pre>
-     * [1]      [2]      [3]     [4]    [5]
-     * JOBNAME  JOBID    OWNER   STATUS CLASS
-     * IBMUSER1 JOB01906 IBMUSER OUTPUT A       RC=0000 3 spool files
-     * IBMUSER  TSU01830 IBMUSER OUTPUT TSU     ABEND=522 3 spool files
-     * 012345678901234567890123456789012345678901234
-     *           1         2         3         4
-     * -------------------------------------------
-     * Group in regex
-     * [1] Job name
-     * [2] Job number
-     * [3] Owner
-     * [4] Job status (INPUT,ACTIVE,OUTPUT)
-     * [5] Job Class
-     * [6] The rest
-     * </pre>
-     *
-     * @param entry zosDirectoryEntry
-     * @return null: entry was not parsed.
+     * @see JES_LEVEL_2_LIST_REGEX
+     * @param entry 与 ZOS/MVS 文件相关的数据集条目
+     * @return 与条目内容对应的 FTPFile 实例
+     * @throws NoneValueException 传入条目解析后存在缺失
      */
     private func parseJeslevel2List(entry: String): ?FTPFile {
         return parseJeslevelList(entry, 4)
     }
 
+    /**
+     * 解析 JES 列表条目。
+     *
+     * @param entry 与 ZOS/MVS 文件相关的数据集条目
+     * @param match 用于判断 JES 列表的正则表达式匹配组索引
+     * @return 与条目内容对应的 FTPFile 实例
+     * @throws NoneValueException 传入条目解析后存在缺失
+     */
     private func parseJeslevelList(entry: String, matchNum: Int64): ?FTPFile {
         if (matches(entry)) {
             let file = FTPFile()
@@ -346,29 +273,11 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     }
 
     /**
-     * Parses entries within a partitioned dataset.
+     * 解析成员列表条目。
      *
-     * Format of a memberlist within a PDS:
-     *
-     * <pre>
-     *    0         1        2          3        4     5     6      7    8
-     *   Name      VV.MM   Created       Changed      Size  Init   Mod   Id
-     *   TBSHELF   01.03 2002/09/12 2002/10/11 09:37    11    11     0 KIL001
-     *   TBTOOL    01.12 2002/09/12 2004/11/26 19:54    51    28     0 KIL001
-     *
-     * -------------------------------------------
-     * [1] Name
-     * [2] VV.MM: Version . modification
-     * [3] Created: yyyy / MM / dd
-     * [4,5] Changed: yyyy / MM / dd HH:mm
-     * [6] Size: number of lines
-     * [7] Init: number of lines when first created
-     * [8] Mod: number of modified lines a last save
-     * [9] Id: User id for last update
-     * </pre>
-     *
-     * @param entry zosDirectoryEntry
-     * @return null: entry was not parsed.
+     * @param entry 与 ZOS/MVS 文件相关的数据集条目
+     * @return 与条目内容对应的 FTPFile 实例
+     * @throws NoneValueException 传入条目解析后存在缺失
      */
     private func parseMemberList(entry: String): ?FTPFile {
         let file = FTPFile()
@@ -403,12 +312,11 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     }
 
     /**
-     * Pre-parses is called as part of the interface. Per definition, it is called before the parsing takes place. Three kinds of lists are recognized:
-     * <ul>
-     *     <li>z/OS-MVS File lists,</li>
-     *     <li>z/OS-MVS Member lists,</li>
-     *     <li>unix file lists.</li>
-     * </ul>
+     * 用于预解析文件列表。\n
+     * 它根据输入的文件列表类型来设置相应的正则表达式和解析器。另外，如果列表类型不是 {@link JES_LEVEL_1_LIST_TYPE} ，它会从原始列表中删除头部信息。
+     *
+     * @param orig 从服务器流创建的原始 FTP 文件列表 FTPFileList
+     * @return 经过此方法处理后的原始 FTP 文件列表 FTPFileList
      */
     public override func preParse(orig: LinkedList<String>): LinkedList<String> {
         // simply remove the header line. Composite logic will take care of the
@@ -444,15 +352,19 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     }
 
     /**
-     * Sets the type of listing being processed.
+     * 设置正在处理的列表类型。
      *
-     * @param type The listing type.
+     * @param t 列表类型对应的常量
      */
     func setType(t: Int64): Unit {
         isType = t
     }
 
-    func getType(){
+    /**
+     * 获取正在处理的列表类型。
+     * @return 列表类型对应的常量
+     */
+    func getType() {
         return isType
     }
 }

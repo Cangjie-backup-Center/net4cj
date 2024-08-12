@@ -1,48 +1,38 @@
 package hnu.commons.net.ftp
 
-/**
- * Implementation FTPFileEntryParser and FTPFileListParser for pre MacOS-X Systems.
- */
+/**一个用于早期 macOS-X 系统的 FTP 文件条目解析器的实现类。*/
 public class MacOsPeterFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
+    /**默认的日期格式。*/
     static let DEFAULT_DATE_FORMAT = "MMM d yyyy"; // Nov 9 2001
 
+    /**默认的最近日期格式。*/
     static let DEFAULT_RECENT_DATE_FORMAT = "MMM d HH:mm"; // Nov 9 20:06
 
-    /**
-     * this is the regular expression used by this parser.
-     *
-     * Permissions: r the file is readable w the file is writable x the file is executable - the indicated permission is not granted L mandatory locking occurs
-     * during access (the set-group-ID bit is on and the group execution bit is off) s the set-user-ID or set-group-ID bit is on, and the corresponding user or
-     * group execution bit is also on S undefined bit-state (the set-user-ID bit is on and the user execution bit is off) t the 1000 (octal) bit, or sticky bit,
-     * is on [see chmod(1)], and execution is on T the 1000 bit is turned on, and execution is off (undefined bit-state) e z/OS external link bit
-     */
+    /**MacOsPeterFTPEntryParser 使用的正则表达式。*/
     private static let REGEX = "([bcdelfmpSs-])" + // type (1)
         "(((r|-)(w|-)([xsStTL-]))((r|-)(w|-)([xsStTL-]))((r|-)(w|-)([xsStTL-])))\\+?\\s+" + // permission
-        "(" + "(folder\\s+)" + "|" +
+            "(" + "(folder\\s+)" + "|" +
         "((\\d+)\\s+(\\d+)\\s+)" + // resource size & data size
-        ")" + "(\\d+)\\s+" + // size
+            ")" + "(\\d+)\\s+" + // size
         /*
          * numeric or standard format date: yyyy-mm-dd (expecting hh:mm to follow) MMM [d]d [d]d MMM N.B. use non-space for MMM to allow for languages such
          * as German which use diacritics (e.g. umlaut) in some abbreviations.
          */
         "((?:\\d+[-/]\\d+[-/]\\d+)|(?:\\S{3}\\s+\\d{1,2})|(?:\\d{1,2}\\s+\\S{3}))\\s+" +
-        /*
-         * year (for non-recent standard format) - yyyy or time (for numeric or recent standard format) [h]h:mm
-         */
-        "(\\d+(?::\\d+)?)\\s+" +
+            /*
+             * year (for non-recent standard format) - yyyy or time (for numeric or recent standard format) [h]h:mm
+             */
+            "(\\d+(?::\\d+)?)\\s+" +
         "(\\S*)(\\s*.*)" // the rest
 
-    /**
-     * The default constructor for a UnixFTPEntryParser object.
-     */
+    /**构造一个默认的 MacOsPeterFTPEntryParser 实例。*/
     public init() {
         this(None)
     }
 
     /**
-     * This constructor allows the creation of a UnixFTPEntryParser object with something other than the default configuration.
-     *
-     * @param config The {@link FTPClientConfig configuration} object used to configure this parser.
+     * 构造一个 MacOsPeterFTPEntryParser 实例，并使用给定 {@link FTPClientConfig }进行配置。
+     * @param config 用于配置此解析器的 FTPClientConfig 对象
      */
     public init(config: ?FTPClientConfig) {
         super(REGEX)
@@ -50,21 +40,18 @@ public class MacOsPeterFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     }
 
     /**
-     * Defines a default configuration to be used when this class is instantiated without a {@link FTPClientConfig FTPClientConfig} parameter being specified.
+     * 获取在没有显式指定 FTPClientConfig 参数时使用的默认 FTP 客户端配置。
      *
-     * @return the default configuration for this parser.
+     * @return 此解析器的默认配置。
      */
     protected override func getDefaultConfiguration(): FTPClientConfig {
         return FTPClientConfig(FTPClientConfig.SYST_UNIX, DEFAULT_DATE_FORMAT, DEFAULT_RECENT_DATE_FORMAT)
     }
 
     /**
-     * Parses a line of a unix (standard) FTP server file listing and converts it into a usable format in the form of an <code> FTPFile </code> instance. If the
-     * file listing line doesn't describe a file, <code> null </code> is returned, otherwise a <code> FTPFile </code> instance representing the files in the
-     * directory is returned.
-     *
-     * @param entry A line of text from the file listing
-     * @return An FTPFile instance corresponding to the supplied entry
+     * 解析 unix FTP 服务器文件列表中的一行，并将其转换为 FTPFile 实例。如果文件列表行不描述文件，则返回 None 。
+     * @param entry 文件列表中的一行文本
+     * @return 对应于提供的条目的 FTPFile 实例
      */
     public override func parseFTPEntry(entry: String): ?FTPFile {
         let file = FTPFile()
@@ -93,14 +80,14 @@ public class MacOsPeterFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             match (typeStr.getOrThrow()[0]) {
                 case b'd' => fileType = FTPFile.DIRECTORY_TYPE
                 case b'e' => // NET-39 => z/OS external link
-                fileType = FTPFile.SYMBOLIC_LINK_TYPE
+                    fileType = FTPFile.SYMBOLIC_LINK_TYPE
                 case b'l' => fileType = FTPFile.SYMBOLIC_LINK_TYPE
                 case b'b' | b'c' =>
                     isDevice = true
                     fileType = FTPFile.FILE_TYPE // TODO change this if DEVICE_TYPE implemented
                 case b'f' | b'-' => fileType = FTPFile.FILE_TYPE
                 case _ => // e.g. ? and w = whiteout
-                fileType = FTPFile.UNKNOWN_TYPE
+                    fileType = FTPFile.UNKNOWN_TYPE
             }
 
             file.setType(fileType)

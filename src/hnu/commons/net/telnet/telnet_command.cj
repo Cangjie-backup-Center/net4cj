@@ -1,107 +1,102 @@
 package hnu.commons.net.telnet
 
 /**
- * The TelnetCommand class cannot be instantiated and only serves as a storehouse for telnet command constants.
- *
- * @see org.apache.commons.net.telnet.Telnet
- * @see org.apache.commons.net.telnet.TelnetClient
+ * TelnetCommand类不能实例化，只能用作telnet命令常量的仓库。
  */
-
 public class TelnetCommand {
-    /** The maximum value a command code can have. This value is 255. */
+    /** 命令代码可以具有的最大值。这个值是255。 */
     public static let MAX_COMMAND_VALUE = 255
 
-    /** Interpret As Command code. Value is 255 according to RFC 854. */
-    public static let IAC = 255
+    /** 解释为命令代码。值为255。 */
+    public static let IAC: Byte = 255
 
-    /** Don't use option code. Value is 254 according to RFC 854. */
-    public static let DONT = 254
+    /** 不要使用选项代码。值为254。 */
+    public static let DONT: Byte = 254
 
-    /** Request to use option code. Value is 253 according to RFC 854. */
-    public static let DO = 253
+    /** 请求使用选项代码。值为253。 */
+    public static let DO: Byte = 253
 
-    /** Refuse to use option code. Value is 252 according to RFC 854. */
-    public static let WONT = 252
+    /** 拒绝使用选项代码。值为252。 */
+    public static let WONT: Byte = 252
 
-    /** Agree to use option code. Value is 251 according to RFC 854. */
-    public static let WILL = 251
+    /** 同意使用选项代码。值为251。*/
+    public static let WILL: Byte = 251
 
-    /** Start subnegotiation code. Value is 250 according to RFC 854. */
-    public static let SB = 250
+    /** 启动子协商代码。值为250。 */
+    public static let SB: Byte = 250
 
-    /** Go Ahead code. Value is 249 according to RFC 854. */
-    public static let GA = 249
+    /** 继续代码。值为249。 */
+    public static let GA: Byte = 249
 
-    /** Erase Line code. Value is 248 according to RFC 854. */
-    public static let EL = 248
+    /** 清除线路代码。值为248。 */
+    public static let EL: Byte = 248
 
-    /** Erase Character code. Value is 247 according to RFC 854. */
-    public static let EC = 247
+    /** 擦除字符代码。值为247。 */
+    public static let EC: Byte = 247
 
-    /** Are You There code. Value is 246 according to RFC 854. */
-    public static let AYT = 246
+    /** Are You There：值为246。 */
+    public static let AYT: Byte = 246
 
-    /** Abort Output code. Value is 245 according to RFC 854. */
-    public static let AO = 245
+    /** 中止输出代码。值为245 */
+    public static let AO: Byte = 245
 
-    /** Interrupt Process code. Value is 244 according to RFC 854. */
-    public static let IP = 244
+    /** 中断进程代码。值为244。 */
+    public static let IP: Byte = 244
 
-    /** Break code. Value is 243 according to RFC 854. */
-    public static let BREAK = 243
+    /** 破解密码。值为243。 */
+    public static let BREAK: Byte = 243
 
-    /** Data mark code. Value is 242 according to RFC 854. */
-    public static let DM = 242
+    /** 数据标记代码。值为242。 */
+    public static let DM: Byte = 242
 
-    /** No Operation code. Value is 241 according to RFC 854. */
-    public static let NOP = 241
+    /** 无操作代码。值为241。 */
+    public static let NOP: Byte = 241
 
-    /** End subnegotiation code. Value is 240 according to RFC 854. */
-    public static let SE = 240
+    /** 结束子协商代码。值为240。*/
+    public static let SE: Byte = 240
 
-    /** End of record code. Value is 239. */
-    public static let EOR = 239
+    /** 记录代码结束。值为239。 */
+    public static let EOR: Byte = 239
 
-    /** Abort code. Value is 238. */
-    public static let ABORT = 238
+    /** 中止代码。值为238。 */
+    public static let ABORT: Byte = 238
 
-    /** Suspend process code. Value is 237. */
-    public static let SUSP = 237
+    /** 暂停流程代码。值为237。 */
+    public static let SUSP: Byte = 237
 
-    /** End of file code. Value is 236. */
-    public static let EOF = 236
+    /** 文件结束代码。值为236。 */
+    public static let EOF: Byte = 236
 
-    /** Synchronize code. Value is 242. */
-    public static let SYNCH = 242
+    /** 同步代码。值为242。 */
+    public static let SYNCH: Byte = 242
 
-    /** String representations of commands. */
-    private static let commandString = [ "IAC", "DONT", "DO", "WONT", "WILL", "SB", "GA", "EL", "EC", "AYT", "AO", "IP", "BRK", "DMARK", "NOP", "SE",
-            "EOR", "ABORT", "SUSP", "EOF" ]
+    /** 命令的字符串表示。 */
+    private static let commandString = ["IAC", "DONT", "DO", "WONT", "WILL", "SB", "GA", "EL", "EC", "AYT", "AO", "IP",
+    "BRK", "DMARK", "NOP", "SE", "EOR", "ABORT", "SUSP", "EOF"]
 
     private static let FIRST_COMMAND = IAC
     private static let LAST_COMMAND = EOF
 
     /**
-     * Returns the string representation of the telnet protocol command corresponding to the given command code.
+     * 返回与给定命令代码对应的telnet协议命令的字符串表示形式。
      *
-     * @param code The command code of the telnet protocol command.
-     * @return The string representation of the telnet protocol command.
+     * @param code telnet协议命令的命令代码。
+     * @return telnet协议命令的字符串表示形式。
      */
     public static func getCommand(code: Int64): String {
-        return commandString[FIRST_COMMAND - code]
+        return commandString[Int64(FIRST_COMMAND) - code]
     }
 
     /**
-     * Determines if a given command code is valid. Returns true if valid, false if not.
+     * 确定给定的命令代码是否有效。如果有效则返回true，否则返回false。
      *
-     * @param code The command code to test.
-     * @return True if the command code is valid, false if not.
+     * @param code 要测试的命令代码。
+     * @return 如果命令代码有效，则为True，否则为false。
      **/
     public static func isValidCommand(code: Int64): Bool {
-        return code <= FIRST_COMMAND && code >= LAST_COMMAND
+        return code <= Int64(FIRST_COMMAND) && code >= Int64(LAST_COMMAND)
     }
 
-    /** Cannot be instantiated. */
     private init() {
     }
 }

@@ -5,44 +5,59 @@ from std import collection.*
 from std import io.StringReader
 from std import core.StringBuilder
 
+/** 
+ * 一个用于 VMS 操作系统的 FTP 文件条目解析器的实现类。\n
+ * 处理的输出行示例如下：\n
+ * <pre>
+ *  "1-JUN.LIS;1              9/9           2-JUN-1998 07:32:04  [GROUP,OWNER]    (RWED,RWED,RWED,RE)",
+ *  "1-JUN.LIS;2              9/9           2-JUN-1998 07:32:04  [GROUP,OWNER]    (RWED,RWED,RWED,RE)",
+ *  "DATA.DIR;1               1/9           2-JUN-1998 07:32:04  [GROUP,OWNER]    (RWED,RWED,RWED,RE)",
+ * </pre>
+ * @notic VMSFTPEntryParser 只能通过 DefaultFTPParserFactory 按类名实例化，自动检测方案不会自动选择它。
+ */
 public class VMSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
+    /**默认的日期格式。 */
     private static let DEFAULT_DATE_FORMAT = "d-MMM-yyyy HH:mm:ss" // 9-NOV-2001 12:30:24
 
-    /**
-     * this is the regular expression used by this parser.
-     */
+    /**此解析器使用的正则表达式。*/
     private static let REGEX: String = "(.*?;[0-9]+)\\s*" + // 1 file and version
         "(\\d+)(?:/\\d+)?\\s*" + // 2 size/allocated
         "(\\S+)\\s+(\\S+)\\s+" + // 3+4 date and time
         "\\[(([0-9$A-Za-z_]+)|([0-9$A-Za-z_]+),([0-9$a-zA-Z_]+))\\]?\\s*" + // 5(6,7,8) owner
         "\\([a-zA-Z]*,([a-zA-Z]*),([a-zA-Z]*),([a-zA-Z]*)\\)" // 9,10,11 Permissions (O,G,W)
-    // TODO - perhaps restrict permissions to [RWED]* ?
 
+    // TODO - perhaps restrict permissions to [RWED]* ?
+    /**记录是否支持版本控制的标记位。*/
     private let isVersioning: Bool
 
-    /**
-     * Constructor for a VMSFTPEntryParser object.
-     *
-     * @throws IllegalArgumentException Thrown if the regular expression is unparseable. Should not be seen under normal conditions. If the exception is seen,
-     *                                  this is a sign that <code>REGEX</code> is not a valid regular expression.
-     */
+    /**构造一个默认的 VMSFTPEntryParser 实例。*/
     public init() {
         this(false)
     }
+
+    /**
+     * 构造一个默认的 VMSFTPEntryParser 实例，并且对是否支持版本控制进行设置。
+     *
+     * @param isVersioning 是否支持版本控制
+     */
     public init(isVersioning: Bool) {
         this(None, isVersioning)
     }
 
+    /**
+     * 构造一个 VMSFTPEntryParser 实例，可以使用指定{@link FTPClientConfig FTPClientConfig}对象进行配置。
+     *
+     * @param config 用于配置此解析器的 FTPClientConfig 对象
+     */
     public init(config: ?FTPClientConfig) {
         this(config, false)
     }
+
     /**
-     * This constructor allows the creation of a VMSFTPEntryParser object with something other than the default configuration.
+     * 构造一个 VMSFTPEntryParser 实例，可以使用指定{@link FTPClientConfig FTPClientConfig}对象进行配置，并设置是否支持版本控制。
      *
-     * @param config The {@link FTPClientConfig configuration} object used to configure this parser.
-     * @throws IllegalArgumentException Thrown if the regular expression is unparseable. Should not be seen under normal conditions. If the exception is seen,
-     *                                  this is a sign that <code>REGEX</code> is not a valid regular expression.
-     * @since 1.4
+     * @param config 用于配置此解析器的 FTPClientConfig 对象
+     * @param isVersioning 是否支持版本控制
      */
     public init(config: ?FTPClientConfig, isVersioning: Bool) {
         super(REGEX)
@@ -51,15 +66,15 @@ public class VMSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     }
 
     /**
-     * Defines a default configuration to be used when this class is instantiated without a {@link FTPClientConfig FTPClientConfig} parameter being specified.
+     * 获取在没有显式指定 FTPClientConfig 参数时使用的默认 FTP 客户端配置。
      *
-     * @return the default configuration for this parser.
+     * @return 此解析器的默认配置。
      */
     protected override func getDefaultConfiguration(): FTPClientConfig {
         return FTPClientConfig(FTPClientConfig.SYST_VMS, DEFAULT_DATE_FORMAT, None)
     }
 
-    /**
+    /*
      * DO NOT USE
      *
      * @param listStream the stream
@@ -78,12 +93,10 @@ public class VMSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
      */
 
     /**
-     * Parses a line of a VMS FTP server file listing and converts it into a usable format in the form of an <code> FTPFile </code> instance. If the file
-     * listing line doesn't describe a file, <code> null </code> is returned, otherwise a <code> FTPFile </code> instance representing the files in the
-     * directory is returned.
+     * 解析 VMS FTP 服务器文件列表中的一行，并将其转换为 {@link FTPFile} 实例。如果文件列表行不描述文件，则返回 None 。
      *
-     * @param entry A line of text from the file listing
-     * @return An FTPFile instance corresponding to the supplied entry
+     * @param entry 文件列表中的一行文本
+     * @return 与提供的条目对应的 FTPFile 实例
      */
     public override func parseFTPEntry(entry: String): ?FTPFile {
         // one block in VMS equals 512 bytes
@@ -166,7 +179,7 @@ public class VMSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
 
     // DEPRECATED METHODS - for API compatibility only - DO NOT USE
 
-    /**
+    /*
      * Reads the next entry using the supplied BufferedReader object up to whatever delimits one entry from the next. This parser cannot use the default
      * implementation of simply calling BufferedReader.readLine(), because one entry may span multiple lines.
      *
@@ -197,7 +210,13 @@ public class VMSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     //         entry.toString()
     //     }
     // }    
-
+    /**
+     * 用于预解析文件列表。\n
+     * 如果需要进行版本控制，会首先找到条目中的最新版本，然后删除掉版本号小于最新版本的条目。
+     *
+     * @param original 从服务器流创建的原始 FTPFileList
+     * @return 经过此方法处理后的 FTPFileList
+     */
     public override func preParse(original: LinkedList<String>): LinkedList<String> {
         original.removeIf {
             it => it.startsWith("Directory") || it.startsWith("Total")

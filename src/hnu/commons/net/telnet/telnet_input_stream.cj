@@ -1,137 +1,110 @@
 package hnu.commons.net.telnet
 
-from std import io.*
-from std import socket.*
+from std import io.InputStream
 
 enum State {
-    | DATA | IAC | WILL| WONT | DO | DONT| SB | SE | CR | IAC_SB
+    DATA | IAC | WILL | WONT | DO | DONT | SB | SE | CR | IAC_SB
 }
 
-public class TelnetInputStream<T> <: InputStream where T<: InputStream{
-    /** End of file has been reached */
-    private static let EOF = -1
+public class TelnetInputStream<T> <: InputStream & Resource where T <: InputStream {
+    private let readerThread: Bool
 
-    /** Read would block */
-    private static let WOULD_BLOCK = -2
+    private let bufferLock = ReentrantMutex()
+    private let buffer: Array<Byte>
+    private var bufferLength: Int64
+    private var bufferPointer: Int64
 
-    protected var hasReachedEOF: Bool // @GuardedBy("queue")
-    protected var _isClosed: Bool
-    private var readIsWaiting: Bool
+    private prop bufferAvailable: Int64 {
+        get() {
+            synchronized(bufferLock) {
+                return bufferLength - bufferPointer
+            }
+        }
+    }
+
     private var receiveState: State
-    private var queueHead: Int64
-    private var queueTail: Int64
-    private var bytesAvailable: Int64
+    protected var _isClosed: Bool
+    protected var hasReachedEOF: Bool
+    protected var readIsWaiting: Bool
 
-    private var queue: Array<Int64>
-    protected var monitor: Monitor
-    private var client: TelnetClient
+    protected var queue: Array<Byte>
+    protected var queueHead: Int64
+    protected var queueTail: Int64
+    protected var bytesAvailable: Int64
+
+    protected var queueMonitor: Monitor
+    protected var client: TelnetClient
     protected var thread: ?Future<Unit>
-    private var ioException: ?IOException
 
-    /* TERMINAL-TYPE option (start) */
-    private var suboption: Array<Int64>
-    private var suboptionCount: Int64 = 0
-    protected let lock = ReentrantMutex()
-    /* TERMINAL-TYPE option (end) */
+    protected var suboption: Array<Int64>
+    protected var suboptionCount: Int64 = 0
 
-    private var threaded: Bool
+    protected var threaded: Bool
 
-    private var _input: BufferedInputStream<T>
+    protected var _input: T
 
     public init(input: T, client: TelnetClient) {
         this(input, client, true)
     }
 
     public init(input: T, client: TelnetClient, readerThread: Bool) {
-        this._input = BufferedInputStream(input)
+        this._input = input
         this.client = client
         this.receiveState = DATA
         this._isClosed = true
         this.hasReachedEOF = false
-        this.queue = Array<Int64>(2049, item: 0)
-        this.monitor = Monitor()
+        this.queue = Array<Byte>(2049, item: 0)
+        this.queueMonitor = Monitor()
         this.queueHead = 0
         this.queueTail = 0
         this.suboption = Array<Int64>(client.maxSubnegotiationLength, item: 0)
-        this.bytesAvailable = 0;
-        this.ioException = None
+        this.bytesAvailable = 0
         this.readIsWaiting = false
         this.threaded = false
-        if (readerThread) {
-            this.thread = Some(spawn{
-                if (Thread.currentThread.hasPendingCancellation) {
-                    return
-                }
-            })
-        } else {
-            this.thread = None
-        }
+        this.thread = None
+        this.readerThread = readerThread
+
+        buffer = Array<Byte>(2048, item: 0)
+        bufferLength = 0
+        bufferPointer = 0
     }
 
-    public func available(): Int64 {
-        // Critical section because run() may change bytesAvailable
-        synchronized (lock) {
-            if (threaded) { // Must not call super.available when running threaded: NET-466
-                return bytesAvailable;
-            }
-            return bytesAvailable
-        }
-    }
-
-    // // Cannot be synchronized. Will cause deadlock if run() is blocked
-    // // in read because BufferedInputStream read() is synchronized.
     public func close(): Unit {
-        // Completely disregard the fact thread may still be running.
-        // We can't afford to block on this close by waiting for
-        // thread to terminate because few if any JVM's will actually
-        // interrupt a system read() from the interrupt() method.
+        // 完全忽略线程可能仍在运行的事实。
+        // 我们不能通过等待线程终止来阻塞此关闭，因为几乎没有 JVM 会真正从 Interrupt() 方法中断系统 read()。
         (_input as Resource)?.close()
 
-        synchronized (lock) {
+        synchronized(queueMonitor) {
             hasReachedEOF = true
-            _isClosed = true
-            if (thread.isSome()) {
-                thread.getOrThrow().cancel()
-            }
-            monitor.notifyAll()
+            _isClosed = false
+            queueMonitor.notifyAll()
         }
-
     }
 
-    /** Returns false. Mark is not supported. */
-    public func markSupported(): Bool {
-        return false
-    }
+    /**
+     * 将一个字符加入缓冲队列中
+     *
+     * @return 如果加入之前缓存区为空则返回true
+     */
+    private func processChar(ch: Byte): Bool {
 
-    // synchronized(client) critical sections are to protect against
-    // TelnetOutputStream writing through the telnet client at same time
-    // as a processDo/Will/etc. command invoked from TelnetInputStream
-    // tries to write. Returns true if buffer was previously empty.
-    private func processChar(ch: Int64): Bool {
-        // Critical section because we're altering bytesAvailable,
-        // queueTail, and the contents of _queue.
+        // 关键部分，因为我们正在改变 bytesAvailable、queueTail 和 _queue 的内容。
         var bufferWasEmpty: Bool
-        synchronized (lock) {
-            bufferWasEmpty = bytesAvailable == 0;
+        synchronized(queueMonitor) {
+            bufferWasEmpty = bytesAvailable == 0
             while (bytesAvailable >= queue.size - 1) {
-                // The queue is full. We need to wait before adding any more data to it. Hopefully the stream owner
-                // will consume some data soon!
+                // 队列已满。需要等待才能向其中添加更多数据。
                 if (!threaded) {
-                    // We've been asked to add another character to the queue, but it is already full and there's
-                    // no other thread to drain it. This should not have happened!
-                    throw Exception("Queue is full! Cannot process another character.");
+                    // 被要求将另一个字符添加到队列中，但队列已满，并且没有其他线程可以将其清空。抛出异常
+                    throw IllegalStateException("Queue is full! Cannot process another character.")
                 }
-                monitor.notify()
-                try {
-                    monitor.wait()
-                } catch (e: Exception) {
-                    throw e
-                }
+                queueMonitor.notify()
+                queueMonitor.wait()
             }
 
-            // Need to do this in case we're not full, but block on a read
+            // 如果我们还没有满，但读取时会阻塞，则需要这样做
             if (readIsWaiting && threaded) {
-                monitor.notify()
+                queueMonitor.notify()
             }
 
             queue[queueTail] = ch
@@ -144,86 +117,230 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
         return bufferWasEmpty
     }
 
-    public func read(): Int64 {
-        // Critical section because we're altering bytesAvailable,
-        // queueHead, and the contents of _queue in addition to
-        // testing value of hasReachedEOF.
-        synchronized (lock) {
-            while(true){
-                if (ioException.isSome()) {
-                    let e = ioException.getOrThrow()
-                    ioException = None
-                    throw e
-                }
+    /**
+     * 从底层流中读取下一个字节
+     *
+     * @return 读取到的字节，没数据则返回None
+     */
+    private func _read(): ?Byte {
+        synchronized(bufferLock) {
+            if (bufferPointer == bufferLength) {
+                bufferLength = _input.read(buffer)
 
-                if (bytesAvailable == 0) {
-                    // Return EOF if at end of file
-                    if (hasReachedEOF) {
-                        return EOF
+                bufferPointer = 0
+                if (bufferLength == 0) {
+                    return None
+                }
+            }
+
+            let byte = buffer[bufferPointer]
+            bufferPointer++
+
+            return byte
+        }
+    }
+
+    // synchronized(client.lock) critical sections are to protect against
+    // TelnetOutputStream writing through the telnet client at same time
+    // as a processDo/Will/etc. command invoked from TelnetInputStream
+    // tries to write.
+
+    /**
+     * 获取下一个数据字节。
+     *
+     * @param mayBlock 如果方法允许阻塞，则为 true
+     * @return 数据的下一个字节(byte, false)，如果没有数据，允许阻塞时返回(None, false)，不允许阻塞时返回(None, true)
+     */
+    private func read(mayBlock: Bool): (?Byte, Bool) {
+        var ch: Byte = 0
+
+        while (true) {
+
+            // 如果没有更多数据并且我们被告知不要阻塞，则仅返回可能会阻塞。
+            if (!mayBlock && bufferAvailable <= 0) {
+                return (None, true)
+            }
+
+            // 否则，仅当到达流的末尾时才退出。
+            if (let Some(byte) <- _read()) {
+                ch = byte
+            } else {
+                return (None, false)
+            }
+
+            synchronized(client.lock) {
+                client.processAYTResponse()
+            }
+
+            client.spyRead(ch)
+
+            match (receiveState) {
+                case CR where ch == 0 => continue // 删除空值
+                case CR | DATA =>
+                    if (ch == TelnetCommand.IAC) {
+                        receiveState = IAC
+                        continue
                     }
 
-                    // Otherwise, we have to wait for queue to get something
-                    if (threaded) {
-                        monitor.notify()
-                        try {
-                            readIsWaiting = true
-                            monitor.wait()
-                            readIsWaiting = false
-                        } catch (e: Exception) {
-                            throw Exception("Fatal thread interruption during read.")
+                    if (ch == b'\r') {
+                        synchronized(client.lock) {
+                            if (client.requestedDont(TelnetOption.BINARY)) {
+                                receiveState = CR
+                            } else {
+                                receiveState = DATA
+                            }
                         }
                     } else {
-                        // alreadyread = false;
+                        receiveState = DATA
+                    }
+
+                case IAC => match {
+                    case ch == TelnetCommand.WILL =>
+                        receiveState = WILL
+                        continue
+                    case ch == TelnetCommand.WONT =>
+                        receiveState = WONT
+                        continue
+                    case ch == TelnetCommand.DO =>
+                        receiveState = DO
+                        continue
+                    case ch == TelnetCommand.DONT =>
+                        receiveState = DONT
+                        continue
+                    case ch == TelnetCommand.SB =>
+                        suboptionCount = 0
+                        receiveState = SB
+                        continue
+                    case ch == TelnetCommand.IAC => receiveState = DATA // 退出到match以从读取返回 IAC
+
+                    case ch == TelnetCommand.SE =>
+                        receiveState = DATA
+                        continue
+                    case _ =>
+                        receiveState = DATA
+                        client.processCommand(Int64(ch)) // 通知用户
+                        continue // 移动到下一个字符
+                } // 退出并返回read
+
+                case WILL =>
+                    synchronized(client.lock) {
+                        client.processWill(Int64(ch))
+                        client.flushOutputStream()
+                    }
+                    receiveState = DATA
+                    continue
+                case WONT =>
+                    synchronized(client.lock) {
+                        client.processWont(Int64(ch))
+                        client.flushOutputStream()
+                    }
+                    receiveState = DATA
+                    continue
+                case DO =>
+                    synchronized(client.lock) {
+                        client.processDo(Int64(ch))
+                        client.flushOutputStream()
+                    }
+                    receiveState = DATA
+                    continue
+                case DONT =>
+                    synchronized(client.lock) {
+                        client.processDont(Int64(ch))
+                        client.flushOutputStream()
+                    }
+                    receiveState = DATA
+                    continue
+                case SB =>
+                    match {
+                        case ch == TelnetCommand.IAC =>
+                            receiveState = IAC_SB
+                            continue
+                        case _ => if (suboptionCount < suboption.size) { // 存储子选项数据
+                            suboption[suboptionCount] = Int64(ch)
+                            suboptionCount++
+                        }
+                    }
+
+                    receiveState = SB
+                    continue
+                case IAC_SB => // 在 SB 阶段收到 IAC
+                    if (ch == TelnetCommand.SE) {
+                        synchronized(client.lock) {
+                            client.processSuboption(suboption, suboptionCount)
+                            client.flushOutputStream()
+                        }
+                        receiveState = DATA
+                        continue;
+                    } else if (ch == TelnetCommand.IAC) {
+                        // 消除重复的IAC
+                        if (suboptionCount < suboption.size) {
+                            suboption[suboptionCount] = Int64(ch)
+                            suboptionCount++
+                        }
+                    }
+
+                    receiveState = SB
+                    continue
+
+                case _ => ()
+            }
+
+            break
+        }
+
+        return (ch, false)
+    }
+
+    /**
+     * 从流中读取一个字节
+     *
+     * @return 读取到的字节，没有数据可读返回None
+     */
+    public func read(): ?Byte {
+        // 临界区，因为我们除了测试 hasReachedEOF 的值之外，还在改变 bytesAvailable、queueHead 和 _queue 的内容。
+        synchronized(queueMonitor) {
+            while (true) {
+                if (bytesAvailable == 0) {
+                    // 如果到达文件末尾，则返回 None
+                    if (hasReachedEOF) {
+                        return None
+                    }
+
+                    // 否则，我们等待队列获取到一些数据
+                    if (threaded) {
+                        queueMonitor.notify()
                         readIsWaiting = true
-                        var ch: Int64
-                        var mayBlock = true // block on the first read only
+                        queueMonitor.wait()
+                        readIsWaiting = false
+                    } else {
+                        readIsWaiting = true
+
+                        var ch: ?Byte
+                        var wouldBlock: Bool
+                        var mayBlock = true // 只第一次读时阻塞
 
                         do {
-                            try {
-                                ch = read(mayBlock)
-                                if (ch < 0) { // must be EOF
-                                    if (ch != WOULD_BLOCK) {
-                                        return ch
-                                    }
-                                }
-                            } catch (e: IOException) {
-                                synchronized (lock) {
-                                    ioException = e;
-                                    monitor.notifyAll()
-                                    try {
-                                        monitor.wait(timeout: 100 * Duration.millisecond)
-                                    } catch (interrupted: Exception) {
-                                        // Ignored
-                                    }
-                                }
-                                return EOF;
+                            (ch, wouldBlock) = read(mayBlock)
+                            if (ch.isNone() && !wouldBlock) {
+                                // EOF
+                                return None
                             }
 
-                            try {
-                                if (ch != WOULD_BLOCK) {
-                                    processChar(ch)
-                                }
-                            } catch (e: Exception) {
-                                if (_isClosed) {
-                                    return EOF
-                                }
+                            if (!wouldBlock) {
+                                processChar(ch.getOrThrow())
                             }
 
-                            // Reads should not block on subsequent iterations. Potentially, this could happen if the
-                            // remaining buffered socket data consists entirely of Telnet command sequence and no "user" data.
+                            // 读取不应在后续迭代中阻塞。如果剩余的缓冲套接字数据完全由 Telnet 命令序列组成，而没有“用户”数据，则可能会发生这种情况。
                             mayBlock = false
+                        } while (bufferAvailable > 0 && bytesAvailable < queue.size - 1)
 
-                        }
-                        // Continue reading as long as there is data available and the queue is not full.
-                        while (bytesAvailable < queue.size - 1);
-
-                        readIsWaiting = false;
+                        readIsWaiting = false
                     }
-                    continue;
-                }
-                var ch: Int64
 
-                ch = queue[queueHead]
+                    continue
+                }
+
+                let ch = queue[queueHead]
                 queueHead++
                 if (queueHead >= queue.size) {
                     queueHead = 0
@@ -231,325 +348,95 @@ public class TelnetInputStream<T> <: InputStream where T<: InputStream{
 
                 bytesAvailable--
 
-                // Need to explicitly notify() so available() works properly
                 if (bytesAvailable == 0 && threaded) {
-                    monitor.notify()
+                    queueMonitor.notify()
                 }
+
                 return ch
             }
+
+            return None
         }
-        return 0
-    }
-
-    // synchronized(client) critical sections are to protect against
-    // TelnetOutputStream writing through the telnet client at same time
-    // as a processDo/Will/etc. command invoked from TelnetInputStream
-    // tries to write.
-    /**
-     * Gets the next byte of data. IAC commands are processed internally and do not return data.
-     *
-     * @param mayBlock true if method is allowed to block
-     * @return the next byte of data, or -1 (EOF) if end of stread reached, or -2 (WOULD_BLOCK) if mayBlock is false and there is no data available
-     */
-    private func read(mayBlock: Bool): Int64 {
-        var ch: Int64 = 0
-
-        while (true) {
-
-            // If there is no more data AND we were told not to block,
-            // just return WOULD_BLOCK (-2). (More efficient than exception.)
-            if (!mayBlock) {
-                return WOULD_BLOCK
-            }
-
-            // Otherwise, exit only when we reach end of stream.
-            ch = _input.read()
-            if (ch < 0) {
-                return EOF
-            }
-
-            ch = ch & 0xff
-
-            /* Code Section added for supporting AYT (start) */
-            synchronized (lock) {
-                client.processAYTResponse()
-            }
-            /* Code Section added for supporting AYT (end) */
-
-            /* Code Section added for supporting spystreams (start) */
-            client.spyRead(UInt8(ch))
-            /* Code Section added for supporting spystreams (end) */
-
-            match(receiveState) {
-            case CR =>
-                if (UInt8(ch) == b'\0') {
-                    // Strip null
-                    continue
-                }
-                // How do we handle newline after cr?
-                // else if (ch == '\n' && _requestedDont(TelnetOption.ECHO) &&
-
-                // Handle as normal data by falling through to _STATE_DATA case
-
-                //$FALL-THROUGH$
-            case DATA =>
-                if (ch == 255) {
-                    receiveState = IAC
-                    continue
-                }
-
-                if (UInt8(ch) == b'\r') {
-                    synchronized (lock) {
-                        if (client.requestedDont(TelnetOption.BINARY)) {
-                            receiveState = CR
-                        } else {
-                            receiveState = DATA
-                        }
-                    }
-                } else {
-                    receiveState = DATA
-                }
-                break
-
-            case IAC =>
-                match (ch) {
-                case 251 =>
-                    receiveState = WILL
-                    continue
-                case 252=>
-                    receiveState = WONT
-                    continue
-                case 253=>
-                    receiveState = DO
-                    continue
-                case 254=>
-                    receiveState = DONT
-                    continue
-                /* TERMINAL-TYPE option (start) */
-                case 250=>
-                    suboptionCount = 0
-                    receiveState = SB
-                    continue;
-                /* TERMINAL-TYPE option (end) */
-                case 255=>
-                    receiveState = DATA
-                    break; // exit to enclosing switch to return IAC from read
-                case 240=>           // unexpected byte! ignore it (don't send it as a command)
-                    receiveState = DATA
-                    continue
-                case _ =>
-                    receiveState = DATA
-                    client.processCommand(ch) // Notify the user
-                    continue; // move on the next char
-                }
-                break; // exit and return from read
-            case WILL =>
-                synchronized (lock) {
-                    client.processWill(ch)
-                    client.flushOutputStream()
-                }
-                receiveState = DATA
-                continue
-            case WONT =>
-                synchronized (lock) {
-                    client.processWont(ch)
-                    client.flushOutputStream()
-                }
-                receiveState = DATA
-                continue
-            case DO =>
-                synchronized (lock) {
-                    client.processDo(ch)
-                    client.flushOutputStream()
-                }
-                receiveState = DATA
-                continue
-            case DONT =>
-                synchronized (lock) {
-                    client.processDont(ch)
-                    client.flushOutputStream()
-                }
-                receiveState = DATA
-                continue
-            /* TERMINAL-TYPE option (start) */
-            case SB =>
-                match (ch) {
-                case 255=>
-                    receiveState = IAC_SB
-                    continue;
-                case _ =>
-                    // store suboption char
-                    if (suboptionCount < suboption.size) {
-                        suboptionCount++
-                        suboption[suboptionCount] = ch
-                    }
-                    break;
-                }
-                receiveState = SB
-                continue;
-            case IAC_SB => // IAC received during SB phase
-                match (ch) {
-                case 240=>
-                    synchronized (lock) {
-                        client.processSuboption(suboption, suboptionCount)
-                        client.flushOutputStream()
-                    }
-                    receiveState = DATA
-                    continue;
-                case 255=>          // De-dup the duplicated IAC
-                    if (suboptionCount < suboption.size) {
-                        suboptionCount++
-                        suboption[suboptionCount] = ch
-                    }
-                    break;
-                case _ => // unexpected byte! ignore it
-                    break
-                }
-                receiveState = SB
-                continue
-            /* TERMINAL-TYPE option (end) */
-            case _ =>
-                continue
-            }
-            break
-        }
-
-        return ch
     }
 
     /**
-     * Reads the next number of bytes from the stream into an array and returns the number of bytes read. Returns -1 if the end of the stream has been reached.
+     * 从输入流中读取数据放到 buffer 中。没有数据可读，返回 0
      *
-     * @param buffer The byte array in which to store the data.
-     * @return The number of bytes read. Returns -1 if the end of the message has been reached.
-     * @throws IOException If an error occurs in reading the underlying stream.
+     * @param buffer 存储数据的字节数组。
+     * @return 读取的字节数
+     * @throws IOException 如果读取底层流时发生错误。
      */
     public override func read(buffer: Array<UInt8>): Int64 {
-        return read(buffer, 0, buffer.size)
-    }
-
-    /**
-     * Reads the next number of bytes from the stream into an array and returns the number of bytes read. Returns -1 if the end of the message has been reached.
-     * The characters are stored in the array starting from the given offset and up to the length specified.
-     *
-     * @param buffer The byte array in which to store the data.
-     * @param offset The offset into the array at which to start storing data.
-     * @param length The number of bytes to read.
-     * @return The number of bytes read. Returns -1 if the end of the stream has been reached.
-     * @throws IOException If an error occurs while reading the underlying stream.
-     */
-    public func read(buffer: Array<Byte>, _offset: Int64, _length: Int64): Int64 {
-        var offset = _offset
-        var length = _length
-        var ch: Int64
-        var off: Int64
-
-        if (length < 1) {
+        if (buffer.size < 1) {
             return 0
         }
+        var length = buffer.size
 
-        // Critical section because run() may change bytesAvailable
-        synchronized (lock) {
+        // 临界区，因为 run() 可能会改变 bytesAvailable
+        synchronized(queueMonitor) {
             if (length > bytesAvailable) {
                 length = bytesAvailable
             }
         }
-        ch = read()
-        if (ch == EOF) {
-            return EOF
-        }
 
-        off = offset;
-
-        do {
-            offset++
-            buffer[offset] = UInt8(ch)
-            length--
-            ch = read()
-        } while (length > 0 && ch != EOF)
-
-        // client._spyRead(buffer, off, offset - off);
-        return offset - off;
-    }
-
-    public func run() {
-        var ch:Int64
-        var _outerLoop = true
-        try {
-            while (!_isClosed && _outerLoop) {
-                try {
-                    ch = read(true)
-                    if (ch < 0) {
-                        break
-                    }
-                } catch (e: IOException) {
-                    synchronized (lock) {
-                        ioException = e
-                        monitor.notifyAll()
-                        try {
-                            monitor.wait(timeout: 100 * Duration.millisecond)
-                        } catch (interrupted: Exception) {
-                            if (_isClosed) {
-                                _outerLoop = false
-                                break
-                            }
-                        }
-                        continue;
-                    }
-                } catch (re: Exception) {
-                    // We treat any runtime exceptions as though the
-                    // stream has been closed. We close the
-                    // underlying stream just to be sure.
-                    close()
-                    // Breaking the loop has the effect of setting
-                    // the state to closed at the end of the method.
-                    _outerLoop = false
-                    break
-                }
-
-                // Process new character
-                var notify = false
-                try {
-                    notify = processChar(ch);
-                } catch (e :Exception) {
-                    if (_isClosed) {
-                        _outerLoop = false
-                        break
-                    }
-                }
-
-                // Notify input listener if buffer was previously empty
-                if (notify) {
-                    client.notifyInputListener();
-                }
+        var cnt = 0
+        while (let Some(ch) <- read()) {
+            buffer[cnt] = ch
+            cnt++
+            if (cnt >= length) {
+                break
             }
-        } catch (ioe: IOException) {
-            synchronized (lock) {
-                ioException = ioe
-            }
-            client.notifyInputListener()
         }
 
-        synchronized (lock) {
-            _isClosed = true // Possibly redundant
-            hasReachedEOF = true
-            monitor.notify()
-        }
-
-        threaded = false;
+        return cnt
     }
 
     func start(): Unit {
-        if (thread.isNone()) {
+        if (!readerThread) {
             return
         }
 
         _isClosed = false
-        // TODO remove this
-        // Need to set a higher priority in case JVM does not use pre-emptive
-        // threads. This should prevent scheduler induced deadlock (rather than
-        // deadlock caused by a bug in this code).
-        
-        threaded = true // tell _processChar that we are running threaded
+        threaded = true // 告诉 _processChar 我们正在运行线程
+        this.thread = Some(spawn {
+            run()
+        })
+    }
+
+    public func isClosed(): Bool {
+        return _isClosed
+    }
+
+    public func run() {
+        var ch: ?Byte
+        var wouldBlock: Bool
+
+        while (!_isClosed) {
+            try {
+                (ch, _) = read(true)
+                if (ch.isNone()) {
+                    break
+                }
+            } catch (e: Exception) {
+                // e.printStackTrace()
+                (_input as Resource)?.close()
+                break
+            }
+
+            let notify = processChar(ch.getOrThrow())
+
+            // 如果缓冲区之前为空，则通知输入监听器
+            if (notify) {
+                client.notifyInputListener()
+            }
+        }
+
+        synchronized(queueMonitor) {
+            _isClosed = true
+            hasReachedEOF = true
+            queueMonitor.notify()
+        }
+
+        threaded = false
     }
 }

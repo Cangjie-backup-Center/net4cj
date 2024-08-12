@@ -1,24 +1,24 @@
 package hnu.commons.net.telnet
 
 /**
- * Implements the telnet echo option RFC 857.
+ * 实现 telnet协议 echo选项
  */
 public class EchoOptionHandler <: TelnetOptionHandler {
     /**
-     * Constructor for the EchoOptionHandler. Initial and accept behavior flags are set to false
+     * EchoOptionHandler 的构造函数: 初始和接受行为标志设置为 false
      */
     public init() {
         super(TelnetOption.ECHO, false, false, false, false)
     }
 
     /**
-     * Constructor for the EchoOptionHandler. Allows defining desired initial setting for local/remote activation of this option and behavior in case a
-     * local/remote activation request for this option is received.
+     * EchoOptionHandler 的构造函数。
+     * 允许定义此选项的本地/远程激活所需的初始设置，以及在收到此选项的本地/远程激活请求时的行为。
      *
-     * @param initlocal    - if set to true, a WILL is sent upon connection.
-     * @param initremote   - if set to true, a DO is sent upon connection.
-     * @param acceptlocal  - if set to true, any DO request is accepted.
-     * @param acceptremote - if set to true, any WILL request is accepted.
+     * @param initlocal    - 如果设置为 true，则在连接时发送 WILL
+     * @param initremote   - 如果设置为 true，则在连接时发送 DO
+     * @param acceptlocal  - 如果设置为 true，则接受任何 DO 请求
+     * @param acceptremote - 如果设置为 true，则接受任何 WILL 请求
      */
     public init(initlocal: Bool, initremote: Bool, acceptlocal: Bool, acceptremote: Bool) {
         super(TelnetOption.ECHO, initlocal, initremote, acceptlocal, acceptremote)

@@ -3,32 +3,40 @@ package hnu.commons.net.ftp
 from encoding import base64.*
 from std import io.IOException
 
+/**
+ * 通过HTTP代理连接进行隧道传输实现FTP客户端。
+ */
 public class FTPHTTPClient <: FTPClient {
+    /**使用的换行符。*/
     private static let CRLF: Array<Byte> = b"\r\n";
+    /**HTTP代理主机名。*/
     private let proxyHost: String
+    /**HTTP代理端口号。*/
     private let proxyPort: UInt16
+    /**HTTP代理用户名。*/
     private let proxyUsername: String
+    /**HTTP代理密码。*/
     private let proxyPassword: String
+    /**在建立隧道时保存的主机名（用于 EPSV ）。*/
     private var tunnelHost: String // Save the host when setting up a tunnel (needed for EPSV)
 
     /**
-     * Create an instance using the UTF-8 encoding, with no proxy credentials.
+     * 构造一个 FTPHTTPClient 对象的实例。
      *
-     * @param proxyHost the hostname to use
-     * @param proxyPort the port to use
+     * @param proxyHost 要使用的代理主机名
+     * @param proxyPort 要使用的代理端口
      */
     init(proxyHost: String, proxyPort: UInt16) {
         this(proxyHost, proxyPort, String.empty, String.empty);
     }
 
     /**
-     * Create an instance with the specified encoding
+     * 构造一个 FTPHTTPClient 对象的实例。
      *
-     * @param proxyHost the hostname to use
-     * @param proxyPort the port to use
-     * @param proxyUser the user name for the proxy
-     * @param proxyPass the password for the proxy
-     * @param encoding  the encoding to use
+     * @param proxyHost 要使用的代理主机名
+     * @param proxyPort 要使用的代理端口
+     * @param proxyUser 要使用的代理用户名
+     * @param proxyPass 要使用的代理密码
      */
     init(proxyHost: String, proxyPort: UInt16, proxyUser: String, proxyPass: String) {
         this.proxyHost = proxyHost
@@ -40,10 +48,17 @@ public class FTPHTTPClient <: FTPClient {
     }
 
     /**
-     * {@inheritDoc}
+     * 与FTP服务器建立数据连接，如果成功则返回一个用于连接的 Socket 。
      *
-     * @throws IllegalStateException if connection mode is not passive
-     * @since 3.1
+     * @param command 要发送的 FTP 命令的文本表示形式
+     * @param arg     FTP 命令的参数。如果此参数设置为 None ，则命令不带参数发送。
+     *
+     * @return 对应于建立的数据连接的 Socket 。如果在建立和初始化连接的过程中报告了 FTP 协议错误，则返回 None 。
+     *
+     * @throws IllegalStateException 使用的模式不是被动模式
+     * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
+     * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
+     * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
     protected override func _openDataConnection_(command: String, arg: ?String): ?StreamingSocket {
         // Force local passive mode, active mode not supported by through proxy
@@ -89,6 +104,14 @@ public class FTPHTTPClient <: FTPClient {
         return socket;
     }
 
+    /**
+     * 使用代理与 FTP 服务器创建控制连接。
+     *
+     * @param host 目标主机名
+     * @param port 目标端口
+     *
+     * @throws IOException 隧道建立失败或代理响应无效
+     */
     public override func connect(host: String, port: UInt16): Unit {
         _socket_ = _socketFactory_.createSocket(proxyHost, proxyPort)
         match (_socket_) {
@@ -103,6 +126,16 @@ public class FTPHTTPClient <: FTPClient {
         }
     }
 
+    /**
+     * 执行与代理的隧道握手过程。
+     *
+     * @param host 目标主机名
+     * @param port 目标端口
+     *
+     * @return 从代理读取的数据流
+     *
+     * @throws IOException 隧道建立失败或代理响应无效
+     */
     private func tunnelHandshake(host: String, port: UInt16, socket: StreamingSocket): ?StringReader<StreamingSocket> {
         let connectString: String = "CONNECT " + host + ":" + port.toString() + " HTTP/1.1";
         let hostString: String = "Host: " + host + ":" + port.toString();

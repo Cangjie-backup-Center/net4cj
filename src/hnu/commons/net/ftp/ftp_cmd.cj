@@ -1,5 +1,6 @@
 package hnu.commons.net.ftp
 
+/**FTP中可执行的操作命令集合。*/
 public class FTPCmd {
     public static let ABOR = "ABOR"
 
@@ -85,105 +86,105 @@ public class FTPCmd {
 
     // Aliases
 
-    /** Alias. */
+   /**别名。*/
     public static let ABORT = ABOR;
 
-    /** Alias. */
+   /**别名。*/
     public static let ACCOUNT = ACCT;
 
-    /** Alias. */
+   /**别名。*/
     public static let ALLOCATE = ALLO;
 
-    /** Alias. */
+   /**别名。*/
     public static let APPEND = APPE;
 
-    /** Alias. */
+   /**别名。*/
     public static let CHANGE_TO_PARENT_DIRECTORY = CDUP;
 
-    /** Alias. */
+   /**别名。*/
     public static let CHANGE_WORKING_DIRECTORY = CWD;
 
-    /** Alias. */
+   /**别名。*/
     public static let DATA_PORT = PORT;
 
-    /** Alias. */
+   /**别名。*/
     public static let DELETE = DELE;
 
-    /** Alias. */
+   /**别名。*/
     public static let FEATURES = FEAT;
 
-    /** Alias. */
+   /**别名。*/
     public static let FILE_STRUCTURE = STRU;
 
-    /** Alias. */
+   /**别名。*/
     public static let GET_MOD_TIME = MDTM;
 
-    /** Alias. */
+   /**别名。*/
     public static let LOGOUT = QUIT;
 
-    /** Alias. */
+   /**别名。*/
     public static let MAKE_DIRECTORY = MKD;
 
-    /** Alias. */
+   /**别名。*/
     public static let MOD_TIME = MDTM;
 
-    /** Alias. */
+   /**别名。*/
     public static let NAME_LIST = NLST;
 
-    /** Alias. */
+   /**别名。*/
     public static let PASSIVE = PASV;
 
-    /** Alias. */
+   /**别名。*/
     public static let PASSWORD = PASS;
 
-    /** Alias. */
+   /**别名。*/
     public static let PRINT_WORKING_DIRECTORY = PWD;
 
-    /** Alias. */
+   /**别名。*/
     public static let REINITIALIZE = REIN;
 
-    /** Alias. */
+   /**别名。*/
     public static let REMOVE_DIRECTORY = RMD;
 
-    /** Alias. */
+   /**别名。*/
     public static let RENAME_FROM = RNFR;
 
-    /** Alias. */
+   /**别名。*/
     public static let RENAME_TO = RNTO;
 
-    /** Alias. */
+   /**别名。*/
     public static let REPRESENTATION_TYPE = TYPE;
 
-    /** Alias. */
+   /**别名。*/
     public static let RESTART = REST;
 
-    /** Alias. */
+   /**别名。*/
     public static let RETRIEVE = RETR;
 
-    /** Alias. */
+   /**别名。*/
     public static let SET_MOD_TIME = MFMT;
 
-    /** Alias. */
+   /**别名。*/
     public static let SITE_PARAMETERS = SITE;
 
-    /** Alias. */
+   /**别名。*/
     public static let STATUS = STAT;
 
-    /** Alias. */
+   /**别名。*/
     public static let STORE = STOR;
 
-    /** Alias. */
+   /**别名。*/
     public static let STORE_UNIQUE = STOU;
 
-    /** Alias. */
+   /**别名。*/
     public static let STRUCTURE_MOUNT = SMNT;
 
-    /** Alias. */
+   /**别名。*/
     public static let SYSTEM = SYST;
 
-    /** Alias. */
+   /**别名。*/
     public static let TRANSFER_MODE = MODE;
 
-    /** Alias. */
+   /**别名。*/
     public static let USERNAME = USER;
 }

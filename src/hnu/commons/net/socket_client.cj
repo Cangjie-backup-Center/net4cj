@@ -38,6 +38,10 @@ public abstract class SocketClient {
     /** The socket used for the connection. */
     protected var _socket_: ?StreamingSocket
 
+    protected var _input_: ?InputStream = None
+
+    protected var _output_: ?OutputStream = None
+
     /** The hostname used for the connection (null = no hostname supplied). */
     protected var _hostname_: ?String
 
@@ -418,8 +422,10 @@ public abstract class SocketClient {
      * connect() } again. _socket_ is set to None.
      */
     public open func disconnect(): Unit {
-        this._socket_.getOrThrow().close()
+        this._socket_?.close()
         _socket_ = None
+        _input_ = None
+        _output_ = None
         _hostname_ = None
     }
 
@@ -483,6 +489,8 @@ public abstract class SocketClient {
             case None => this._socket_.getOrThrow()
         }
 
+        this._input_ = this._socket_ ?? None
+        this._output_ = this._socket_ ?? None
         _connectAction_()
     }
 }
