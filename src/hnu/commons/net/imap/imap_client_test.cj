@@ -7,6 +7,10 @@ from std import unittest.testmacro.*
 from std import socket.TcpSocket
 from std import socket.SocketAddress
 
+const user = ""
+const pass = ""
+const server = "imap.qq.com"
+
 @Test
 class IMAPClientTest {
     @TestCase
@@ -95,7 +99,6 @@ class IMAPClientTest {
     public func testIMAPSImplicit() {
         let client = IMAPSClient(true)
         client.setVerifyMode(CertificateVerifyMode.TrustAll)
-        client.createCommandSupport()
         client.addProtocolCommandListener(PrintCommandListener(Console.stdOut, false, None, true))
         try {
             client.connect(server)
