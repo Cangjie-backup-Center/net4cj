@@ -40,7 +40,7 @@ public class DaytimeUDPClient <: DatagramSocketClient {
      * @return 时间字符串
      */
     public func getTime(host: String, port: UInt16): String {
-        /** 向指定地址和端口发送请求，并接受数据 */
+        //向指定地址和端口发送请求，并接受数据
         checkOpen().sendTo(SocketAddress(host, port), dummyData)
         checkOpen().receiveFrom(timeData)
 

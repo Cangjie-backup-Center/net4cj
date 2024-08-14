@@ -81,7 +81,7 @@ public class TFTPErrorPacket <: TFTPPacket {
         this.message = message
     }
 
-   /**
+    /**
      * 返回数据包的错误代码。
      *
      * @return 数据包的错误代码。
@@ -90,7 +90,7 @@ public class TFTPErrorPacket <: TFTPPacket {
         return error;
     }
 
-     /**
+    /**
      * 返回数据包的错误消息。
      *
      * @return 数据包的错误消息。
@@ -121,37 +121,6 @@ public class TFTPErrorPacket <: TFTPPacket {
 
         return data;
     }
-
-    // /**
-    //  * This is a method only available within the package for implementing efficient datagram transport by eliminating buffering. It takes a datagram as an
-    //  * argument, and a byte buffer in which to store the raw datagram data. Inside the method, the data is set as the datagram's data and the datagram returned.
-    //  *
-    //  * @param datagram The datagram to create.
-    //  * @param data     The buffer to store the packet and to use in the datagram.
-    //  * @return The datagram argument.
-    //  */
-    // @Override
-    // DatagramPacket newDatagram(final DatagramPacket datagram, final byte[] data) {
-    //     final int length;
-
-    //     length = message.length();
-
-    //     data[0] = 0;
-    //     data[1] = (byte) type;
-    //     data[2] = (byte) ((error & 0xffff) >> 8);
-    //     data[3] = (byte) (error & 0xff);
-
-    //     System.arraycopy(message.getBytes(), 0, data, 4, length);
-
-    //     data[length + 4] = 0;
-
-    //     datagram.setAddress(address);
-    //     datagram.setPort(port);
-    //     datagram.setData(data);
-    //     datagram.setLength(length + 4);
-
-    //     return datagram;
-    // }
 
     /**
      * 用于调试，返回对象的字符串表示，包括类型、错误编号、错误信息。

@@ -65,30 +65,6 @@ public class TFTPAckPacket <: TFTPPacket {
         return data;
     }
 
-    //舍弃，对于远程连接地址的设置直接在 客户端中 udpSocket.sendto()中设置
-    // /**
-    //  * This is a method only available within the package for implementing efficient datagram transport by eliminating buffering. It takes a datagram as an
-    //  * argument, and a byte buffer in which to store the raw datagram data. Inside the method, the data is set as the datagram's data and the datagram returned.
-    //  *
-    //  * @param datagram The datagram to create.
-    //  * @param data     The buffer to store the packet and to use in the datagram.
-    //  * @return The datagram argument.
-    //  */
-    // @Override
-    // DatagramPacket newDatagram(final DatagramPacket datagram, final byte[] data) {
-    //     data[0] = 0;
-    //     data[1] = (byte) type;
-    //     data[2] = (byte) ((blockNumber & 0xffff) >> 8);
-    //     data[3] = (byte) (blockNumber & 0xff);
-
-    //     datagram.setAddress(address);
-    //     datagram.setPort(port);
-    //     datagram.setData(data);
-    //     datagram.setLength(4);
-
-    //     return datagram;
-    // }
-
     /**
      * 设置 ACK 包中所确认的数据块编号
      *

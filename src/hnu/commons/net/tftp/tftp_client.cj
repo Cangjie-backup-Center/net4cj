@@ -101,10 +101,6 @@ public class TFTPClient <: TFTP {
 
         var sent: TFTPPacket = TFTPReadRequestPacket(remotehost, port, fileName, mode)
         var ack: TFTPAckPacket = TFTPAckPacket(remotehost, port, 0)
-
-        //未使用datapacket
-        //beginBufferedOps();
-
         var justStarted: Bool = true; //用于标记第一次接收到数据包
         try {
             do { // while more data to fetch
@@ -220,40 +216,6 @@ public class TFTPClient <: TFTP {
         return bytesRead;
     }
 
-    // /**
-    //  * Same as calling receiveFile(fileName, mode, output, hostname, TFTP.DEFAULT_PORT).
-    //  *
-    //  * @param fileName The name of the file to receive.
-    //  * @param mode     The TFTP mode of the transfer (one of the MODE constants).
-    //  * @param output   The OutputStream to which the file should be written.
-    //  * @param hostname The name of the remote host serving the file.
-    //  * @return number of bytes read
-    //  * @throws IOException          If an I/O error occurs. The nature of the error will be reported in the message.
-    //  * @throws UnknownHostException If the hostname cannot be resolved.
-    //  */
-    // public func receiveFile(final String fileName, final int mode, final OutputStream output, final String hostname) throws UnknownHostException, IOException {
-    //     return receiveFile(fileName, mode, output, InetAddress.getByName(hostname), DEFAULT_PORT);
-    // }
-
-    // /**
-    //  * Requests a named file from a remote host, writes the file to an OutputStream, closes the connection, and returns the number of bytes read. A local UDP
-    //  * socket must first be created by {@link org.apache.commons.net.DatagramSocketClient#open open()} before invoking this method. This method will not close
-    //  * the OutputStream containing the file; you must close it after the method invocation.
-    //  *
-    //  * @param fileName The name of the file to receive.
-    //  * @param mode     The TFTP mode of the transfer (one of the MODE constants).
-    //  * @param output   The OutputStream to which the file should be written.
-    //  * @param hostname The name of the remote host serving the file.
-    //  * @param port     The port number of the remote TFTP server.
-    //  * @return number of bytes read
-    //  * @throws IOException          If an I/O error occurs. The nature of the error will be reported in the message.
-    //  * @throws UnknownHostException If the hostname cannot be resolved.
-    //  */
-    // public int receiveFile(final String fileName, final int mode, final OutputStream output, final String hostname, final int port)
-    //         throws UnknownHostException, IOException {
-    //     return receiveFile(fileName, mode, output, InetAddress.getByName(hostname), port);
-    // }
-
     /**
      * 与调用 sendFile(fileName, mode, input, host, port) 相同。
      *
@@ -285,10 +247,6 @@ public class TFTPClient <: TFTP {
         var lastAckWait: Bool = false
 
         totalBytesSent = 0
-
-        // if (mode == TFTP.ASCII_MODE) {
-        //     input = new ToNetASCIIInputStream(input);
-        // }
 
         var sent: TFTPPacket = TFTPWriteRequestPacket(remotehost, port, fileName, mode);
         var data: TFTPDataPacket = TFTPDataPacket(remotehost, port, 0, Array<Byte>(), 4, 0);
@@ -400,38 +358,6 @@ public class TFTPClient <: TFTP {
             } while (true); // loops until after lastAckWait is set
         } finally {}
     }
-
-    // /**
-    //  * Same as calling sendFile(fileName, mode, input, hostname, TFTP.DEFAULT_PORT).
-    //  *
-    //  * @param fileName The name the remote server should use when creating the file on its file system.
-    //  * @param mode     The TFTP mode of the transfer (one of the MODE constants).
-    //  * @param input    the input stream containing the data to be sent
-    //  * @param hostname The name of the remote host receiving the file.
-    //  * @throws IOException          If an I/O error occurs. The nature of the error will be reported in the message.
-    //  * @throws UnknownHostException If the hostname cannot be resolved.
-    //  */
-    // public void sendFile(final String fileName, final int mode, final InputStream input, final String hostname) throws UnknownHostException, IOException {
-    //     sendFile(fileName, mode, input, InetAddress.getByName(hostname), DEFAULT_PORT);
-    // }
-
-    // /**
-    //  * Requests to send a file to a remote host, reads the file from an InputStream, sends the file to the remote host, and closes the connection. A local UDP
-    //  * socket must first be created by {@link org.apache.commons.net.DatagramSocketClient#open open()} before invoking this method. This method will not close
-    //  * the InputStream containing the file; you must close it after the method invocation.
-    //  *
-    //  * @param fileName The name the remote server should use when creating the file on its file system.
-    //  * @param mode     The TFTP mode of the transfer (one of the MODE constants).
-    //  * @param input    the input stream containing the data to be sent
-    //  * @param hostname The name of the remote host receiving the file.
-    //  * @param port     The port number of the remote TFTP server.
-    //  * @throws IOException          If an I/O error occurs. The nature of the error will be reported in the message.
-    //  * @throws UnknownHostException If the hostname cannot be resolved.
-    //  */
-    // public void sendFile(final String fileName, final int mode, final InputStream input, final String hostname, final int port)
-    //         throws UnknownHostException, IOException {
-    //     sendFile(fileName, mode, input, InetAddress.getByName(hostname), port);
-    // }
 
     /**
      * 设置允许超时尝试的最大次数。这是指在 receive() 方法等待数据包时允许的超时次数。

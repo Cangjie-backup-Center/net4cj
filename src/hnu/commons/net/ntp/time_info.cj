@@ -120,17 +120,6 @@ public class TimeInfo {
         let xmitNtpTime: TimeStamp = message.getTransmitTimeStamp();
         let xmitTimeMillis: Int64 = xmitNtpTime.getTime();
 
-        /*
-         * Round-trip network delay and local clock offset (or time drift) is calculated according to this standard NTP equation:
-         *
-         * LocalClockOffset = ((ReceiveTimestamp - OriginateTimestamp) + (TransmitTimestamp - DestinationTimestamp)) / 2
-         *
-         * equations from RFC-1305 (NTPv3) roundtrip delay = (t4 - t1) - (t3 - t2) local clock offset = ((t2 - t1) + (t3 - t4)) / 2
-         *
-         * It takes into account network delays and assumes that they are symmetrical.
-         *
-         * Note the typo in SNTP RFCs 1769/2030 which state that the delay is (T4 - T1) - (T2 - T3) with the "T2" and "T3" switched.
-         */
         if (origNtpTime.ntpValue() == 0) {
             // without originate time cannot determine when packet went out
             // might be via a broadcast NTP packet...

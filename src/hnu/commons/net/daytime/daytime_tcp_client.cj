@@ -37,19 +37,19 @@ public class DaytimeTCPClient <: SocketClient {
         var read: Int64
 
         var buffer_char = Array<Char>(64, item: ' ')
-        /** 通过 Array<Char> 创建一个 StringBuilder 对象 */
+        //通过 Array<Char> 创建一个 StringBuilder 对象 
         let result = StringBuilder(buffer_char)
 
         let reader = BufferedInputStream(_socket_.getOrThrow())
 
         while (true) {
-            /** 从绑定的输入流读出数据到 Array<Byte> 中，返回读取字节数 */
+            //从绑定的输入流读出数据到 Array<Byte> 中，返回读取字节数
             read = reader.read(buffer_byte)
             if (read <= 0) {
                 break
             }
 
-            /**  Array<Byte> 转换成 Array<Char> */
+            //Array<Byte> 转换成 Array<Char> 
             for (i in 0..read) {
                 buffer_char[i] = Char(buffer_byte[i])
             }

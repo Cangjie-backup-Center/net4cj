@@ -137,18 +137,6 @@ public abstract class TFTPPacket {
      */
     public func newData(): Array<Byte>
 
-    //这个函数未翻译
-    // /**
-    //  * This is an abstract method only available within the package for implementing efficient datagram transport by eliminating buffering. It takes a datagram
-    //  * as an argument, and a byte buffer in which to store the raw datagram data. Inside the method, the data should be set as the datagram's data and the
-    //  * datagram returned.
-    //  *
-    //  * @param datagram The datagram to create.
-    //  * @param data     The buffer to store the packet and to use in the datagram.
-    //  * @return The datagram argument.
-    //  */
-    // func newDatagram( datagram : DatagramPacket, data : Array<Byte>): DatagramPacket
-
     /**
      * 设置数据包要发送到的主机地址。
      *

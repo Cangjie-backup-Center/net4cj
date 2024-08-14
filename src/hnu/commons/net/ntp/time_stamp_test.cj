@@ -5,11 +5,6 @@ from std import unittest.testmacro.*
 
 @Test
 class TimeStampTest {
-
-    //appendHexString(buf: StringBuilder, l: Int64)
-    //toString(ntpTime: Int64)
-    //toString(): String
-    //ntpValue()
     @TestCase
     public func testtoString(): Unit {
         var timestamp_test1: TimeStamp = TimeStamp(300000)

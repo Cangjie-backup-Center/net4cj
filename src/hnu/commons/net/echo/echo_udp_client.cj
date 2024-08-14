@@ -17,7 +17,6 @@ public class EchoUDPClient <: DiscardUDPClient {
 
     /**放置接收数据的数组。*/
     private var receivedata: Array<Byte> = []
-    //private let DatagramPacket receivePacket = new DatagramPacket(NetConstants.EMPTY_BTYE_ARRAY, 0);
 
     /**
      * 与 receive(data, data.length) 相同。

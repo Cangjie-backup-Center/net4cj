@@ -426,10 +426,10 @@ public class NtpV3Impl <: NtpV3Packet {
      * @param value 32位整数值
      */
     private func setInt(idx: Int64, value: Int32): Unit {
-        var tempvalue:Int32=value
+        var tempvalue: Int32 = value
         for (i in 3..=0 : -1) {
             buf[idx + i] = UInt8(tempvalue & 0xff)
-            tempvalue=tempvalue >> 8 & 0x00ffffff // shift right one-byte
+            tempvalue = tempvalue >> 8 & 0x00ffffff // shift right one-byte
         }
     }
 
@@ -549,9 +549,8 @@ public class NtpV3Impl <: NtpV3Packet {
         // one byte at a time shifting 8-bits for each position.
         for (i in 7..=0 : -1) {
             buf[index + i] = UInt8(ntpTime & 0xFF)
-            ntpTime=ntpTime >> 8 ; // shift to next byte
+            ntpTime = ntpTime >> 8 // shift to next byte
         }
-        // buf[index] |= 0x80; // only set if 1900 baseline....
     }
 
     /**
@@ -562,6 +561,7 @@ public class NtpV3Impl <: NtpV3Packet {
     public override func setTransmitTime(ts: ?TimeStamp): Unit {
         setTimestamp(Int64(TRANSMIT_TIMESTAMP_INDEX), ts);
     }
+
     /**
      * 设置RFC-1305中定义的NTP版本。
      *

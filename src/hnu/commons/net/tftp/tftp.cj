@@ -41,14 +41,6 @@ sealed class TFTP <: DatagramSocketClient {
      */
     public static let OCTET_MODE = 1;
 
-    // /**
-    //  * The default number of milliseconds to wait to receive a datagram before timing out. The default is 5,000 milliseconds (5 seconds).
-    //  *
-    //  * @deprecated Use {@link #DEFAULT_TIMEOUT_DURATION}.
-    //  */
-    // @Deprecated
-    // public static let  DEFAULT_TIMEOUT = 5000;
-
     /**
      * 默认超时时间，为5秒。
      */
@@ -75,21 +67,6 @@ sealed class TFTP <: DatagramSocketClient {
         return TFTPRequestPacket.modeStrings[mode];
     }
 
-    ///** A buffer used to accelerate receives in bufferedReceive() */
-    //private var receiveBuffer: ArrayList<Byte>
-
-    // /** A datagram used to minimize memory allocation in bufferedReceive() */
-    // private DatagramPacket receiveDatagram;
-
-    // /** A datagram used to minimize memory allocation in bufferedSend() */
-    // private DatagramPacket sendDatagram;
-
-    // /**
-    //  * A buffer used to accelerate sends in bufferedSend(). It is left package visible so that TFTPClient may be slightly more efficient during file sends. It
-    //  * saves the creation of an additional buffer and prevents a buffer copy in _newDataPcket().
-    //  */
-    //  var sendBuffer : Array<Byte>;
-
     /**构造一个默认的 TFTP 实例。*/
     public TFTP() {
         _timeout_ = DEFAULT_TIMEOUT_DURATION.toMilliseconds()
@@ -97,56 +74,6 @@ sealed class TFTP <: DatagramSocketClient {
         //sendBuffer=Array<Byte>()
         //receiveDatagram = null;
     }
-
-    // /**
-    //  * 初始化内部缓冲区。缓冲区被 {@link #bufferedSend(TFTPPacket)} 和 {@link #bufferedReceive()} 方法使用。
-    //  * 在调用这两个方法之前，必须调用此方法。使用完缓冲操作后，必须调用 {@link #endBufferedOps()} 方法。
-    //  */
-    // public func beginBufferedOps(): Unit {
-    //     receiveBuffer = ArrayList<Byte>(PACKET_SIZE)
-    //     //receiveDatagram = new DatagramPacket(receiveBuffer, receiveBuffer.length);
-    //     //sendBuffer = Array<Byte>(PACKET_SIZE,item:0)
-    //     //sendDatagram = new DatagramPacket(sendBuffer, sendBuffer.length);
-    // }
-
-    //     /**
-    //      * This is a special method to perform a more efficient packet receive. It should only be used after calling {@link #beginBufferedOps beginBufferedOps() }.
-    //      * beginBufferedOps() initializes a set of buffers used internally that prevent the new allocation of a DatagramPacket and byte array for each send and
-    //      * receive. To use these buffers you must call the bufferedReceive() and bufferedSend() methods instead of send() and receive(). You must also be certain
-    //      * that you don't manipulate the resulting packet in such a way that it interferes with future buffered operations. For example, a TFTPDataPacket received
-    //      * with bufferedReceive() will have a reference to the internal byte buffer. You must finish using this data before calling bufferedReceive() again, or else
-    //      * the data will be overwritten by the call.
-    //      *
-    //      * @return The TFTPPacket received.
-    //      * @throws InterruptedIOException If a socket timeout occurs. The Java documentation claims an InterruptedIOException is thrown on a DatagramSocket timeout,
-    //      *                                but in practice we find a SocketException is thrown. You should catch both to be safe.
-    //      * @throws SocketException        If a socket timeout occurs. The Java documentation claims an InterruptedIOException is thrown on a DatagramSocket timeout,
-    //      *                                but in practice we find a SocketException is thrown. You should catch both to be safe.
-    //      * @throws IOException            If some other I/O error occurs.
-    //      * @throws TFTPPacketException    If an invalid TFTP packet is received.
-    //      */
-    //     public func bufferedReceive() : TFTPPacket {
-    //         checkOpen().receive(receiveBuffer)
-    //         let newTFTPPacket : TFTPPacket= TFTPPacket.newTFTPPacket(receiveBuffer)
-    //         trace("<", newTFTPPacket);
-    //         return newTFTPPacket;
-    //     }
-
-    // /**
-    //  * This is a special method to perform a more efficient packet send. It should only be used after calling {@link #beginBufferedOps beginBufferedOps() }.
-    //  * beginBufferedOps() initializes a set of buffers used internally that prevent the new allocation of a DatagramPacket and byte array for each send and
-    //  * receive. To use these buffers you must call the bufferedReceive() and bufferedSend() methods instead of send() and receive(). You must also be certain
-    //  * that you don't manipulate the resulting packet in such a way that it interferes with future buffered operations. For example, a TFTPDataPacket received
-    //  * with bufferedReceive() will have a reference to the internal byte buffer. You must finish using this data before calling bufferedReceive() again, or else
-    //  * the data will be overwritten by the call.
-    //  *
-    //  * @param packet The TFTP packet to send.
-    //  * @throws IOException If some I/O error occurs.
-    //  */
-    // public func bufferedSend(packet: TFTPPacket)  : Unit {
-    //     trace(">", packet);
-    //     checkOpen().send(packet.newData())
-    // }
 
     /**
      * 通过丢弃可能存在于本地套接字缓冲区中的所有数据包来同步连接。通常用于自定义TFTP客户端或服务器的实现。\n
@@ -168,16 +95,6 @@ sealed class TFTP <: DatagramSocketClient {
         }
         receiveTimeout = to
     }
-
-    // /**
-    //  * Releases the resources used to perform buffered sends and receives.
-    //  */
-    // public func endBufferedOps(): Unit {
-    //     receiveBuffer.clear()
-    //     //receiveDatagram = null;
-    //     //sendBuffer = null;
-    //     //sendDatagram = null;
-    // }
 
     /**
      * 接收一个 TFTPPacket 数据包。

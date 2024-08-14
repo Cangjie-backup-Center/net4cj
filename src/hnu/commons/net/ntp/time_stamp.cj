@@ -40,15 +40,6 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
     /**用于处理时间戳到日期和时间字符串的格式化，针对 UTC 时区。*/
     private var utcFormatter: ?DateTime = None
 
-    // /**
-    //  * Constructs a newly allocated NTP timestamp object that represents the Java Date argument.
-    //  *
-    //  * @param d - the Date to be represented by the Timestamp object.
-    //  */
-    // public init(final Date d) {
-    //     ntpTime = d == null ? 0 : toNtpTime(d.getTime());
-    // }
-
     /**
      * 创建一个 TimeStamp 对象，使用给定64位长整型参数对时间戳进行赋值。
      *
@@ -134,7 +125,6 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
         var fraction: Int64 = ntpTimeValue & 0xffffffff // low-order 32-bits
 
         // Use round-off on fractional part to preserve going to lower precision
-        // fraction = Math.round(1000D * fraction / 0x100000000L);
         fraction = Int64(round(Float64(1000 * fraction) / Float64(0x100000000)))
 
         let msb = seconds & 0x80000000
@@ -237,15 +227,6 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
         return false
     }
 
-    // /**
-    //  * Converts NTP timestamp to Java Date object.
-    //  *
-    //  * @return NTP Timestamp in Java Date
-    //  */
-    // public Date getDate() {
-    //     return new Date(getTime(ntpTime));
-    // }
-
     /**
      * 返回表示此 NTP 时间戳的低位 32 位，即表示小数秒部分。
      *
@@ -321,10 +302,6 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
         return toString(ntpTime);
     }
 
-    /*
-     * Serialization is unnecessary for this class. Reject attempts to do so until such time as the Serializable attribute can be dropped.
-     */
-
     /**
      * 将此将此 TimeStamp 对象的值转换为格式化的字符串，格式为：\n
      * EEE, MMM dd yyyy HH:mm:ss.SSS UTC
@@ -339,9 +316,6 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
         return utcFormatter.getOrThrow().toString(NTP_DATE_FORMAT + " UTC")
     }
 
-    // private func readObject(in:DataModel) : Unit{
-    //     throw new UnsupportedOperationException("Serialization is not supported");
-    // }
     /**
      * 将 DataModel 反序列化为 TimeStamp 对象。TimeStamp 不支持反序列化操作。
      * @throws UnsupportedOperationException TimeStamp 不支持反序列化操作
@@ -350,9 +324,6 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
         throw UnsupportedOperationException("Deserialization is not supported");
     }
 
-    // private void writeObject(final java.io.ObjectOutputStream out) {
-    //         throw new UnsupportedOperationException("Serialization is not supported");
-    //     }
     /**
      * 将自身序列化为 DataModel。TimeStamp 不支持序列化操作。
      * @throws UnsupportedOperationException TimeStamp 不支持反序列化操作

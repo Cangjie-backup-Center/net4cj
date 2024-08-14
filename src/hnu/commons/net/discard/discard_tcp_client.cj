@@ -17,7 +17,6 @@ public open class DiscardTCPClient <: SocketClient {
      * 默认的 DiscardTCPClient 构造函数。它仅将默认端口设置为 DISCARD_DEFAULT_PORT 。
      */
     public DiscardTCPClient() {
-        //setDefaultPort(DEFAULT_PORT)
         _defaultPort_ = DISCARD_DEFAULT_PORT
     }
 

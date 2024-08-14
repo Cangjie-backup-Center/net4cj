@@ -17,8 +17,7 @@ public open class DiscardUDPClient <: DatagramSocketClient {
 
     /**要发出的数据。*/
     private var senddata: Array<Byte>
-    //private final DatagramPacket sendPacket;
-
+    
     /**创建一个默认的 DiscardUDPClient 对象，将存储发出数据的数组初始化为空。*/
     public DiscardUDPClient() {
         senddata = []

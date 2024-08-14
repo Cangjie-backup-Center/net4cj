@@ -83,7 +83,6 @@ public sealed class TFTPRequestPacket <: TFTPPacket {
         for (i in 0..length) {
             if (modeString == modeStrings[index]) {
                 mode = index
-                //println("my string ="+modeString+" comparestring ="+modeStrings[index])
                 break;
             }
             index++
@@ -141,34 +140,4 @@ public sealed class TFTPRequestPacket <: TFTPPacket {
         }
         return data
     }
-
-    // /**
-    //  * This is a method only available within the package for implementing efficient datagram transport by elminating buffering. It takes a datagram as an
-    //  * argument, and a byte buffer in which to store the raw datagram data. Inside the method, the data is set as the datagram's data and the datagram returned.
-    //  *
-    //  * @param datagram The datagram to create.
-    //  * @param data     The buffer to store the packet and to use in the datagram.
-    //  * @return The datagram argument.
-    //  */
-    // @Override
-    // final DatagramPacket newDatagram(final DatagramPacket datagram, final byte[] data) {
-    //     final int fileLength;
-    //     final int modeLength;
-
-    //     fileLength = fileName.length();
-    //     modeLength = modeBytes[mode].length;
-
-    //     data[0] = 0;
-    //     data[1] = (byte) type;
-    //     System.arraycopy(fileName.getBytes(), 0, data, 2, fileLength);
-    //     data[fileLength + 2] = 0;
-    //     System.arraycopy(modeBytes[mode], 0, data, fileLength + 3, modeLength);
-
-    //     datagram.setAddress(address);
-    //     datagram.setPort(port);
-    //     datagram.setData(data);
-    //     datagram.setLength(fileLength + modeLength + 3);
-
-    //     return datagram;
-    // }
 }
