@@ -2,67 +2,74 @@ package hnu.commons.net.ntp
 
 from std import socket.SocketAddress
 
+/**
+ * 用于处理网络时间包消息（如 NTP 等），计算相关的计时信息和统计数据。
+ */
 public class TimeInfo {
+    /**NTP 消息包。*/
     private let message: NtpV3Packet
+    /**存储处理过程中的错误/警告信息的列表。*/
     private var comments: ?ArrayList<String>
+    /**延迟毫秒数。*/
     private var delayMillis: Int64
+    /**偏移毫秒数。*/
     private var offsetMillis: Int64
 
     /**
-     * time at which time message packet was received by local machine
+     * 本地机器接收到时间消息包的时间。
      */
     private let returnTimeMillis: Int64
 
     /**
-     * flag indicating that the TimeInfo details was processed and delay/offset were computed
+     * 标志位，表示 TimeInfo 的详细信息是否已处理并计算出延迟/偏移值
      */
     private var detailsComputed: Bool = false
 
     /**
-     * Create TimeInfo object with raw packet message and destination time received.
+     * 使用原始数据包消息和接收到的目标时间创建一个 TimeInfo 对象。
      *
-     * @param message          NTP message packet
-     * @param returnTimeMillis destination receive time
-     * @throws IllegalArgumentException if message is null
+     * @param message          NTP消息包
+     * @param returnTimeMillis 目标接收时间
+     * @throws IllegalArgumentException 传入的原始数据包消息为 None
      */
     public init(message: ?NtpV3Packet, returnTimeMillis: Int64) {
         this(message, returnTimeMillis, None, true);
     }
 
     /**
-     * Create TimeInfo object with raw packet message and destination time received. Auto-computes details if computeDetails flag set otherwise this is delayed
-     * until computeDetails() is called. Delayed computation is for fast initialization when sub-millisecond timing is needed.
+     * 使用原始数据包消息和接收到的目标时间创建一个 TimeInfo 对象，并对 TimeInfo 的 computeDetails 标志为进行设置，
+     * 如果为 true ,则自动计算延迟/偏移值，否则需要调用computeDetails()时进行计算。
      *
-     * @param msgPacket        NTP message packet
-     * @param returnTimeMillis destination receive time
-     * @param doComputeDetails flag to pre-compute delay/offset values
-     * @throws IllegalArgumentException if message is null
+     * @param msgPacket        NTP消息包
+     * @param returnTimeMillis 目标接收时间
+     * @param doComputeDetails 标志位，用于预先计算延迟/偏移值
+     * @throws IllegalArgumentException 传入的原始数据包消息为 None
      */
     public init(message: ?NtpV3Packet, returnTimeMillis: Int64, doComputeDetails: Bool) {
         this(message, returnTimeMillis, None, doComputeDetails);
     }
 
     /**
-     * Create TimeInfo object with raw packet message and destination time received.
+     * 使用原始数据包消息和接收到的目标时间创建一个 TimeInfo 对象。
      *
-     * @param message          NTP message packet
-     * @param returnTimeMillis destination receive time
-     * @param comments         List of errors/warnings identified during processing
-     * @throws IllegalArgumentException if message is null
+     * @param message          NTP消息包
+     * @param returnTimeMillis 目标接收时间
+     * @param comments         处理过程中识别的错误/警告信息列表
+     * @throws IllegalArgumentException 传入的原始数据包消息为 None
      */
     public init(message: ?NtpV3Packet, returnTimeMillis: Int64, comments: ArrayList<String>) {
         this(message, returnTimeMillis, comments, true);
     }
 
     /**
-     * Create TimeInfo object with raw packet message and destination time received. Auto-computes details if computeDetails flag set otherwise this is delayed
-     * until computeDetails() is called. Delayed computation is for fast initialization when sub-millisecond timing is needed.
+     * 使用原始数据包消息和接收到的目标时间创建一个 TimeInfo 对象，并对 TimeInfo 的 computeDetails 标志为进行设置，
+     * 如果为 true ,则自动计算延迟/偏移值，否则需要调用computeDetails()时进行计算。
      *
-     * @param message          NTP message packet
-     * @param returnTimeMillis destination receive time
-     * @param comments         list of comments used to store errors/warnings with message
-     * @param doComputeDetails flag to pre-compute delay/offset values
-     * @throws IllegalArgumentException if message is null
+     * @param message          NTP消息包
+     * @param returnTimeMillis 目标接收时间(毫秒)
+     * @param comments         处理过程中识别的错误/警告信息列表
+     * @param doComputeDetails 标志位，用于预先计算延迟/偏移值
+     * @throws IllegalArgumentException 传入的原始数据包消息为 None
      */
     public init(message: ?NtpV3Packet, returnTimeMillis: Int64, comments: ?ArrayList<String>, doComputeDetails: Bool) {
         if (message.isNone()) {
@@ -79,9 +86,9 @@ public class TimeInfo {
     }
 
     /**
-     * Add comment (error/warning) to list of comments associated with processing of NTP parameters. If comment list not create then one will be created.
+     * 添加错误/警告信息到 TimeInfo 中的相关存储列表中。如果列表不存在，则创建一个。
      *
-     * @param comment the comment
+     * @param comment 要添加的信息
      */
     public func addComment(comment: String): Unit {
         if (comments.isNone()) {
@@ -91,11 +98,11 @@ public class TimeInfo {
     }
 
     /**
-     * Compute and validate details of the NTP message packet. Computed fields include the offset and delay.
+     * 计算并验证 NTP 消息包的细节。计算出偏移和延迟的时间。
      */
     public func computeDetails(): Unit {
         if (detailsComputed) {
-            return; // details already computed - do nothing
+            return; //已经计算
         }
         detailsComputed = true
         if (comments.isNone()) {
@@ -168,8 +175,8 @@ public class TimeInfo {
                 if (deltaMillis <= delayValueMillis) {
                     delayValueMillis -= deltaMillis // delay = (t4 - t1) - (t3 - t2)
                 } else // if delta - delayValue == 1 ms then it's a round-off error
-                        // e.g. delay=3ms, processing=4ms
-                        if (deltaMillis - delayValueMillis == 1) {
+                    // e.g. delay=3ms, processing=4ms
+                    if (deltaMillis - delayValueMillis == 1) {
                     // delayValue == 0 -> local clock saw no tick change but destination clock did
                     if (delayValueMillis != 0) {
                         comments.getOrThrow().append(
@@ -190,12 +197,9 @@ public class TimeInfo {
     }
 
     /**
-     * Compares this object against the specified object. The result is {@code true} if and only if the argument is not <code>null</code> and is a
-     * <code>TimeStamp</code> object that contains the same values as this object.
-     *
-     * @param obj the object to compare with.
-     * @return {@code true} if the objects are the same; {@code false} otherwise.
-     * @since 3.4
+     * 将此对象与指定的对象进行比较。当比较对象为一个包含与此对象相同值的 TimeStamp 对象时返回 true ，否则返回 false 。
+     * @param obj 要与之比较的对象
+     * @return 如果对象相同则为 true ；否则为 false
      */
     public func equals(obj: ?Object): Bool {
         if (obj.isNone() || !(obj is TimeInfo)) {
@@ -208,10 +212,9 @@ public class TimeInfo {
     }
 
     /**
-     * Get host address from message datagram if available
+     * 从消息数据报中获取本地主机地址（如果有）
      *
-     * @return host address of available otherwise null
-     * @since 3.4
+     * @return 如果可用，则返回本地主机地址，否则为 None
      */
     public func getlocalAddress(): ?SocketAddress {
         let usesocket: ?UdpSocket = message.getUdpSocket()
@@ -222,6 +225,11 @@ public class TimeInfo {
         }
     }
 
+    /**
+     * 从消息数据报中获取远程主机地址（如果有）
+     *
+     * @return 如果可用，则返回远程主机地址，否则为 None
+     */
     public func getremoteAddress(): ?SocketAddress {
         let usesocket: ?UdpSocket = message.getUdpSocket()
         if (usesocket.isNone()) {
@@ -232,60 +240,59 @@ public class TimeInfo {
     }
 
     /**
-     * Return list of comments (if any) during processing of NTP packet.
+     * 获取存储处理过程中的错误/警告信息的列表。
      *
-     * @return List or null if not yet computed
+     * @return 相关列表或者 None
      */
     public func getComments(): ?ArrayList<String> {
         return comments;
     }
 
     /**
-     * Get round-trip network delay. If null then could not compute the delay.
+     * 获取往返网络延迟。
      *
-     * @return Long or null if delay not available.
+     * @return 延迟毫秒数
      */
     public func getDelay(): Int64 {
         return delayMillis;
     }
 
     /**
-     * Returns NTP message packet.
+     * 获取 NTP 消息包。
      *
-     * @return NTP message packet.
+     * @return NTP 消息包
      */
     public func getMessage(): NtpV3Packet {
         return message;
     }
 
     /**
-     * Get clock offset needed to adjust local clock to match remote clock. If null then could not compute the offset.
+     * 获取调整本地时钟以匹配远程时钟所需的时钟偏移量。
      *
-     * @return Long or null if offset not available.
+     * @return 偏移毫秒数
      */
     public func getOffset(): Int64 {
         return offsetMillis;
     }
 
     /**
-     * Returns time at which time message packet was received by local machine.
+     * 返回本地机器接收到时间消息包的时间。
      *
-     * @return packet return time.
+     * @return 数据包返回时间
      */
     public func getReturnTime(): Int64 {
         return returnTimeMillis;
     }
 
     /**
-     * Computes a hash code for this object. The result is the exclusive OR of the return time and the message hash code.
+     * 为此对象计算哈希码。结果是返回时间和消息哈希码的异或结果。
      *
-     * @return a hash code value for this object.
-     * @since 3.4
+     * @return 此对象的哈希码值。
      */
-    public func hashCode(): Int64 {
-        var prime: Int64 = 31
-        var result: Int64 = returnTimeMillis
-        result = prime * result + message.hashCode()
+    public func hashCode(): Int32 {
+        var prime: Int32 = 31
+        var result: Int32 = NtpUtils.UInt32toInt32(UInt32(returnTimeMillis & 0xffffffff))
+        result = prime.wrappingMul(result).wrappingAdd(Int32(message.hashCode()))
         return result;
     }
 }

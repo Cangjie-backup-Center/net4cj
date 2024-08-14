@@ -2,28 +2,17 @@ package hnu.commons.net.tftp
 
 from std import socket.UdpSocket
 /**
- * An abstract class derived from TFTPPacket definiing a TFTP Request packet type. It is subclassed by the
- * {@link org.apache.commons.net.tftp.TFTPReadRequestPacket} and {@link org.apache.commons.net.tftp.TFTPWriteRequestPacket} classes.
- * <p>
- * Details regarding the TFTP protocol and the format of TFTP packets can be found in RFC 783. But the point of these classes is to keep you from having to
- * worry about the internals. Additionally, only very few people should have to care about any of the TFTPPacket classes or derived classes. Almost all users
- * should only be concerned with the {@link org.apache.commons.net.tftp.TFTPClient} class {@link org.apache.commons.net.tftp.TFTPClient#receiveFile
- * receiveFile()} and {@link org.apache.commons.net.tftp.TFTPClient#sendFile sendFile()} methods.
- *
- *
- * @see TFTPPacket
- * @see TFTPReadRequestPacket
- * @see TFTPWriteRequestPacket
- * @see TFTPPacketException
- * @see TFTP
+ * TFTPRequestPacket 是从 TFTPPacket 派生的类，定义了 TFTP 请求数据包类型。
  */
 public sealed class TFTPRequestPacket <: TFTPPacket {
     /**存储传输模式的字符串表示数组*/
     static let modeStrings: Array<String> = ["netascii", "octet"]
 
     /**存储传输模式的 ASCII 字节表示，用于创建 TFTP 请求数据包*/
-    private static let modeBytes: Array<Array<Byte>> = [[b'n', b'e', b't', b'a', b's', b'c', b'i', b'i', 0],
-    [b'o', b'c', b't', b'e', b't', 0]]
+    private static let modeBytes: Array<Array<Byte>> = [
+        [b'n', b'e', b't', b'a', b's', b'c', b'i', b'i', 0],
+        [b'o', b'c', b't', b'e', b't', 0]
+    ]
 
     /**请求的传输模式*/
     private var mode: Int64 = 0;
@@ -37,9 +26,9 @@ public sealed class TFTPRequestPacket <: TFTPPacket {
      *
      * @param destination 数据包所来自的主机或将要发送到的主机
      * @param port 数据包所来自的端口或将要发送到的端口
-     * @param type 请求的类型，可以是TFTPPacket.READ_REQUEST或TFTPPacket.WRITE_REQUEST。
-     * @param fileName 请求的文件名。
-     * @param mode 请求的传输模式。应该对应于TFTP类中定义的常量之一，例如TFTP.NETASCII_MODE或TFTP.OCTET_MODE。
+     * @param packettype 请求的类型，可以是 TFTPPacket.READ_REQUEST 或 TFTPPacket.WRITE_REQUEST
+     * @param fileName 请求的文件名
+     * @param mode 请求的传输模式。应该对应于 TFTP 类中定义的常量之一，例如 TFTP.NETASCII_MODE 或 TFTP.OCTET_MODE
      */
     init(destination: String, port: UInt16, packettype: Int64, fileName: String, mode: Int64) {
         super(packettype, destination, port);
@@ -49,14 +38,13 @@ public sealed class TFTPRequestPacket <: TFTPPacket {
     }
 
     /**
-     * Creates a request packet of a given type based on a received datagram. Assumes the datagram is at least length 4, else an ArrayIndexOutOfBoundsException
-     * may be thrown.
+     * 根据接收到的数据报创建一个给定类型的请求数据包。假定数据报至少长度为4，否则可能会抛出 IndexOutOfBoundsException 。
      *
-     * @param type     The type of the request (either TFTPPacket.READ_REQUEST or TFTPPacket.WRITE_REQUEST).
-     * @param datagram The datagram containing the received request.
-     * @throws TFTPPacketException If the datagram isn't a valid TFTP request packet of the appropriate type.
+     * @param packettype     请求的类型（可以是 TFTPPacket.READ_REQUEST 或 TFTPPacket.WRITE_REQUEST ）
+     * @param data 接收到的数据
+     * @param remotesocket 远程套接字
+     * @throws TFTPPacketException 如果数据报不是有效的TFTP请求数据包或类型不匹配。
      */
-    //原函数中所使用的用于赋值的数据包为远程给的
     init(packettype: Int64, data: Array<Byte>, datagram: SocketAddress) {
         super(packettype, datagram.hostAddress, datagram.port);
 
@@ -70,7 +58,7 @@ public sealed class TFTPRequestPacket <: TFTPPacket {
         var length = data.size
 
         while (index < length && data[index] != 0) {
-            buffer.append(data[index])
+            buffer.append(Char(data[index]))
             index++
         }
 
@@ -83,7 +71,7 @@ public sealed class TFTPRequestPacket <: TFTPPacket {
         buffer.reset()
         index++ // need to advance beyond the end of string marker
         while (index < length && data[index] != 0) {
-            buffer.append(data[index]);
+            buffer.append(Char(data[index]));
             index++
         }
 
@@ -95,6 +83,7 @@ public sealed class TFTPRequestPacket <: TFTPPacket {
         for (i in 0..length) {
             if (modeString == modeStrings[index]) {
                 mode = index
+                //println("my string ="+modeString+" comparestring ="+modeStrings[index])
                 break;
             }
             index++
@@ -104,6 +93,7 @@ public sealed class TFTPRequestPacket <: TFTPPacket {
 
         if (index >= length) {
             throw TFTPPacketException("Unrecognized TFTP transfer mode: ${modeString}");
+
             // May just want to default to binary mode instead of throwing
             // exception.
             // _mode = TFTP.OCTET_MODE;
@@ -111,29 +101,28 @@ public sealed class TFTPRequestPacket <: TFTPPacket {
     }
 
     /**
-     * Returns the requested file name.
+     * 返回请求的文件名。
      *
-     * @return The requested file name.
+     * @return 请求的文件名。
      */
     public func getFilename(): String {
         return fileName
     }
 
     /**
-     * Returns the transfer mode of the request.
+     * 返回请求的传输模式。
      *
-     * @return The transfer mode of the request.
+     * @return 请求的传输模式。
      */
     public func getMode(): Int64 {
         return mode;
     }
 
     /**
-     * Creates a UDP datagram containing all the TFTP request packet data in the proper format. This is a method exposed to the programmer in case he wants to
-     * implement his own TFTP client instead of using the {@link org.apache.commons.net.tftp.TFTPClient} class. Under normal circumstances, you should not have
-     * a need to call this method.
+     * 创建一个UDP数据报，其中包含所有TFTP请求数据包数据的正确格式。
      *
-     * @return A UDP datagram containing the TFTP request packet.
+     * @return 包含TFTP请求数据包的UDP数据报
+     * @throws IndexOutOfBoundsException 设置的 mode 不为 TFTP 类中定义的常量之一，例如 TFTP.NETASCII_MODE 或 TFTP.OCTET_MODE
      */
     public override func newData(): Array<Byte> {
         let fileLength: Int64 = fileName.size;

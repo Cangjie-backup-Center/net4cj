@@ -1,20 +1,21 @@
 package hnu.commons.net.tftp
 
 /**
- * A class used to signify the occurrence of an error in the creation of a TFTP packet. It is not declared final so that it may be subclassed to identify more
- * specific errors. You would only want to do this if you were building your own TFTP client or server on top of the {@link org.apache.commons.net.tftp.TFTP}
- * class if you wanted more functionality than the {@link org.apache.commons.net.tftp.TFTPClient#receiveFile receiveFile()} and
- * {@link org.apache.commons.net.tftp.TFTPClient#sendFile sendFile()} methods provide.
- *
- *
- * @see TFTPPacket
- * @see TFTP
+ * 用于表示在创建TFTP数据包时发生错误的异常类。
  */
 public class TFTPPacketException <: Exception {
+    /**用于版本控制序列化。*/
     private static let serialVersionUID: Int64 = -8114699256840851439;
 
+    /**
+     * 构造一个默认的 TFTPPacketException 实例，默认异常信息为空。
+     */
     public init() {}
 
+    /**
+     * 根据异常信息构造一个 TFTPPacketException 实例。
+     * @param message 异常信息
+     */
     public init(message: String) {
         super(message)
     }

@@ -3,46 +3,54 @@ package hnu.commons.net.ntp
 import hnu.commons.net.DatagramSocketClient
 from std import io.IOException
 
+/**
+ * NTPUDPClient 类是基于UDP协议的 Network Time Protocol (NTP) 客户端实现，
+ * 符合 RFC 1305 描述的 NT P协议以及 RFC-2030 描述的简单网络时间协议（SNTP）。
+ * 使用本类时，只需通过 open 方法打开本地数据报套接字，
+ * 调用 getTime 方法获取时间，然后调用 close 方法正确关闭连接。
+ */
 public class NTPUDPClient <: DatagramSocketClient {
 
-    /** The default NTP port. It is set to 123 according to RFC 1305. */
+    /**默认NTP端口号，根据RFC 1305设置为123。*/
     public static let DEFAULT_PORT: Int32 = 123;
 
+    /**版本号，默认为 VERSION_3 。*/
     private var version: UInt32 = NtpV3Packet.VERSION_3;
 
     /**
-     * Retrieves the time information from the specified server on the default NTP port and returns it. The time is the number of milliseconds since 00:00
-     * (midnight) 1 January 1900 UTC, as specified by RFC 1305. This method reads the raw NTP packet and constructs a <i>TimeInfo</i> object that allows access
-     * to all the fields of the NTP message header.
+     * 从指定服务器上的默认 NTP 端口检索时间信息并返回。
+     * 时间以毫秒为单位，自1900年1月1日00:00（午夜）以来的毫秒数，根据RFC 1305规定。
+     * 此方法读取原始的NTP数据包，并构造一个 TimeInfo 对象，允许访问 NTP 消息头的所有字段。
      *
-     * @param host The address of the server.
-     * @return The time value retrieved from the server.
-     * @throws IOException If an error occurs while retrieving the time.
+     * @param host 服务器的地址
+     * @return 从服务器检索到的时间值
+     * @throws IOException 在检索时间时发生错误
      */
     public func getTime(host: String): TimeInfo {
         return getTime(host, NtpV3Packet.NTP_PORT);
     }
 
     /**
-     * Retrieves the time information from the specified server and port and returns it. The time is the number of milliseconds since 00:00 (midnight) 1 January
-     * 1900 UTC, as specified by RFC 1305. This method reads the raw NTP packet and constructs a <i>TimeInfo</i> object that allows access to all the fields of
-     * the NTP message header.
+     * 从指定服务器和端口检索时间信息并返回。
+     * 时间以毫秒为单位，自1900年1月1日00:00（午夜）以来的毫秒数，根据RFC 1305规定。
+     * 此方法读取原始的NTP数据包，并构造一个 TimeInfo 对象，允许访问 NTP 消息头的所有字段。
      *
-     * @param host The address of the server.
-     * @param port The port of the service.
-     * @return The time value retrieved from the server.
-     * @throws IOException If an error occurs while retrieving the time or if received packet does not match the request.
+     * @param host 服务器的地址
+     * @param port 服务的端口
+     * @return 从服务器检索到的时间值
+     * @throws IOException 在检索时间时发生错误，或者接收到的数据包与请求不匹配。
      */
     public func getTime(host: String, port: UInt16): TimeInfo {
         // if not connected then open to next available UDP port
         if (!isOpen()) {
-            open(NtpV3Impl.NTP_PORT);
+            setDefaultTimeout(3)
+            open(NtpV3Impl.NTP_PORT)
         }
 
         var sendmessage: NtpV3Impl = NtpV3Impl(_socket_.getOrThrow())
 
         sendmessage.setMode(NtpV3Packet.MODE_CLIENT)
-        sendmessage.setVersion(version);
+        sendmessage.setVersion(version)
 
         _socket_.getOrThrow().connect(SocketAddress(host, port))
 
@@ -73,19 +81,19 @@ public class NTPUDPClient <: DatagramSocketClient {
     }
 
     /**
-     * Returns the NTP protocol version number that client sets on request packet that is sent to remote host (e.g. 3=NTP v3, 4=NTP v4, etc.)
+     * 返回客户端在发送到远程主机的请求数据包上设置的 NT P协议版本号（例如 3 = NTP v3，4 = NTP v4 等）。
      *
-     * @return the NTP protocol version number that client sets on request packet.
-     * @see #setVersion(int)
+     * @return 客户端在请求数据包上设置的 NTP 协议版本号
+     * @see #setVersion()
      */
     public func getVersion(): UInt32 {
         return version;
     }
 
     /**
-     * Sets the NTP protocol version number that client sets on request packet communicate with remote host.
+     * 设置客户端在与远程主机通信时发送的 NTP 协议版本号。
      *
-     * @param version the NTP protocol version number
+     * @param version NTP 协议版本号。
      */
     public func setVersion(version: UInt32) {
         this.version = version

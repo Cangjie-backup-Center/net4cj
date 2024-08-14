@@ -60,7 +60,7 @@ public abstract class DatagramSocketClient {
         if (let Some(s) <- this._socket_) {
             return s
         } else {
-            throw NoneValueException("DatagramSocket")
+            throw NoneValueException("DatagramSocket is None.")
         }
     }
 
@@ -169,7 +169,7 @@ public abstract class DatagramSocketClient {
      * 此方法应在调用 {@link #open open（）} 之前使用
      */
     public func setDefaultTimeout(timeout: Duration) {
-        _timeout_ = timeout.toMicroseconds()
+        _timeout_ = timeout.toMilliseconds()
     }
 
     /**

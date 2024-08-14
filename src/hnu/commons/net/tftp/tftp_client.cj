@@ -6,16 +6,10 @@ from std import io.IOException
 from std import math.max
 
 /**
- * The TFTPClient class encapsulates all the aspects of the TFTP protocol necessary to receive and send files through TFTP. It is derived from the
- * {@link org.apache.commons.net.tftp.TFTP} because it is more convenient than using aggregation, and as a result exposes the same set of methods to allow you
- * to deal with the TFTP protocol directly. However, almost every user should only be concerend with the the
- * {@link org.apache.commons.net.DatagramSocketClient#open open() }, {@link org.apache.commons.net.DatagramSocketClient#close close() }, {@link #sendFile
- * sendFile() }, and {@link #receiveFile receiveFile() } methods. Additionally, the {@link #setMaxTimeouts setMaxTimeouts() } and
- * {@link org.apache.commons.net.DatagramSocketClient#setDefaultTimeout setDefaultTimeout() } methods may be of importance for performance tuning.
- * <p>
- * Details regarding the TFTP protocol and the format of TFTP packets can be found in RFC 783. But the point of these classes is to keep you from having to
- * worry about the internals.
- *
+ * TFTPClient类封装了通过 TFTP 接收和发送文件所需的所有 TFTP 协议方面的细节。
+ * 大多数用户只需关注 {@link #open()}、{@link #close()} 方法 {@link #sendFile sendFile()} 和
+ * {@link #receiveFile() receiveFile()}方法以及可能的{@link #setMaxTimeouts()} 、setDefaultTimeout() 进行性能调优。
+ * TFTP 协议和数据包格式的详细信息可在 RFC 783 中找到。
  *
  * @see TFTP
  * @see TFTPPacket
@@ -23,23 +17,21 @@ from std import math.max
  */
 public class TFTPClient <: TFTP {
     /**
-     * The default number of times a {@code receive} attempt is allowed to timeout before ending attempts to retry the {@code receive} and failing.
-     * The default is 5 timeouts.
+     * 在放弃重试 receive 并失败之前，允许的 receive 尝试超时的默认最大次数。默认为5次超时。
      */
     public static let DEFAULT_MAX_TIMEOUTS: Int64 = 5;
 
-    /** The maximum number of timeouts allowed before failing. */
+    /** 允许失败之前的最大超时次数。 */
     private var maxTimeouts: Int64
 
-    /** The number of bytes received in the ongoing download. */
+    /**下载中接收的字节数。 */
     private var totalBytesReceived: Int64
 
-    /** The number of bytes sent in the ongoing upload. */
+    /**上传中发送的字节数。 */
     private var totalBytesSent: Int64
 
     /**
-     * Creates a TFTPClient instance with a default timeout of DEFAULT_TIMEOUT, maximum timeouts value of DEFAULT_MAX_TIMEOUTS, a null socket, and buffered
-     * operations disabled.
+     * 创建一个 TFTPClient 实例，具有 DEFAULT_TIMEOUT 的默认超时值，DEFAULT_MAX_TIMEOUTS 的最大超时值。
      */
     TFTPClient() {
         maxTimeouts = DEFAULT_MAX_TIMEOUTS
@@ -48,70 +40,64 @@ public class TFTPClient <: TFTP {
     }
 
     /**
-     * Returns the maximum number of times a {@code receive} attempt is allowed to timeout before ending attempts to retry the {@code receive} and failing.
+     * 返回允许在接收文件或发送文件操作中超时之前尝试接收的最大次数。
      *
-     * @return The maximum number of timeouts allowed.
+     * @return 允许的最大超时次数。
      */
     public func getMaxTimeouts(): Int64 {
         return maxTimeouts;
     }
 
     /**
-     * @return The number of bytes received in the ongoing download
+     * @return 正在进行的下载中接收的总字节数
      */
     public func getTotalBytesReceived(): Int64 {
         return totalBytesReceived;
     }
 
     /**
-     * @return The number of bytes sent in the ongoing download
+     * @return 正在进行的上传中发送的总字节数
      */
     public func getTotalBytesSent(): Int64 {
         return totalBytesSent;
     }
 
     /**
-     * Same as calling receiveFile(fileName, mode, output, host, TFTP.DEFAULT_PORT).
+     * 与调用 receiveFile(fileName, mode, output, host, TFTP.DEFAULT_PORT) 相同。
      *
-     * @param fileName The name of the file to receive.
-     * @param mode     The TFTP mode of the transfer (one of the MODE constants).
-     * @param output   The OutputStream to which the file should be written.
-     * @param host     The remote host serving the file.
-     * @return number of bytes read
-     * @throws IOException If an I/O error occurs. The nature of the error will be reported in the message.
+     * @param fileName 要接收的文件的名称。
+     * @param mode     传输的TFTP模式（MODE常量之一）
+     * @param output   应写入文件的OutputStream
+     * @param host     提供文件的远程主机。
+     * @return 读取的字节数
+     * @throws IOException 如果发生I/O错误。错误的性质将在消息中报告。
      */
-    //localfile 为要写入的本地的文件。替换掉了写入文件的输出流
     public func receiveFile(fileName: String, mode: Int64, output: OutputStream, host: String): Int64 {
         return receiveFile(fileName, mode, output, host, DEFAULT_PORT);
     }
 
     /**
-     * Requests a named file from a remote host, writes the file to an OutputStream, closes the connection, and returns the number of bytes read. A local UDP
-     * socket must first be created by {@link org.apache.commons.net.DatagramSocketClient#open open()} before invoking this method. This method will not close
-     * the OutputStream containing the file; you must close it after the method invocation.
+     * 请求从远程主机获取指定的文件，将文件写入 OutputStream ，关闭连接，并返回读取的字节数。
+     * 必须先使用 open() 方法创建本地 DatagramSocket ,然后调用此方法。
+     * 此方法不会关闭包含文件的 OutputStream ，您必须在方法调用后关闭它。
      *
-     * @param fileName The name of the file to receive.
-     * @param mode     The TFTP mode of the transfer (one of the MODE constants).
-     * @param output   The OutputStream to which the file should be written.
-     * @param host     The remote host serving the file.
-     * @param port     The port number of the remote TFTP server.
-     * @return number of bytes read
-     * @throws IOException If an I/O error occurs. The nature of the error will be reported in the message.
+     * @param fileName 要接收的文件名
+     * @param mode     传输的TFTP模式（MODE常量之一）
+     * @param output   应写入文件的 OutputStream
+     * @param hostname 提供文件的远程主机名
+     * @param port     远程 TFTP 服务器的端口号
+     * @return 读取的字节数
+     * @throws IOException          如果发生I/O错误。错误的性质将在消息中报告
      */
     public func receiveFile(fileName: String, mode: Int64, output: OutputStream, host: String, port: UInt16): Int64 {
         var remotehost: String = host;
         var bytesRead: Int64 = 0;
-        var lastBlock: Int64 = 0;
-        var block: Int64 = 1;
+        var lastBlock: Int32 = 0;
+        var block: Int32 = 1;
         var hostPort: UInt16 = 0;
         var dataLength: Int64 = 0;
 
         totalBytesReceived = 0
-
-        //根据接收方系统的配置进行适当的转换换行符，未找到对应输出流，可能需要自己对输出内容进行更改
-        // if (mode == TFTP.ASCII_MODE) {
-        //     output = FromNetASCIIOutputStream(output);
-        // }
 
         var sent: TFTPPacket = TFTPReadRequestPacket(remotehost, port, fileName, mode)
         var ack: TFTPAckPacket = TFTPAckPacket(remotehost, port, 0)
@@ -169,10 +155,8 @@ public class TFTPClient <: TFTP {
 
                                     if (lastBlock == block) { // is the next block number?
                                         try {
-                                            //测试时需要检查不同系统间传ASCII文件时，换行符需不要进行转换处理！！
-
                                             var actualdata: Array<Byte> = data.getData().slice(data.offset, data.length)
-                                            output.write(data.getData());
+                                            output.write(actualdata);
                                         } catch (e: IOException) {
                                             var error = TFTPErrorPacket(
                                                 remotehost,
@@ -271,34 +255,31 @@ public class TFTPClient <: TFTP {
     // }
 
     /**
-     * Same as calling sendFile(fileName, mode, input, host, TFTP.DEFAULT_PORT).
+     * 与调用 sendFile(fileName, mode, input, host, port) 相同。
      *
-     * @param fileName The name the remote server should use when creating the file on its file system.
-     * @param mode     The TFTP mode of the transfer (one of the MODE constants).
-     * @param input    the input stream containing the data to be sent
-     * @param host     The name of the remote host receiving the file.
-     * @throws IOException          If an I/O error occurs. The nature of the error will be reported in the message.
-     * @throws UnknownHostException If the hostname cannot be resolved.
+     * @param fileName 远程服务器在其文件系统上创建文件时应使用的名称
+     * @param mode     传输的TFTP模式（MODE常量之一）
+     * @param input    包含要发送的数据的输入流
+     * @param host     接收文件的远程主机名
+     * @throws IOException          如果发生I/O错误。错误的性质将在消息中报告。
      */
     public func sendFile(fileName: String, mode: Int64, input: InputStream, host: String): Unit {
         sendFile(fileName, mode, input, host, DEFAULT_PORT);
     }
 
     /**
-     * Requests to send a file to a remote host, reads the file from an InputStream, sends the file to the remote host, and closes the connection. A local UDP
-     * socket must first be created by {@link org.apache.commons.net.DatagramSocketClient#open open()} before invoking this method. This method will not close
-     * the InputStream containing the file; you must close it after the method invocation.
+     * 请求发送文件到远程主机，从 InputStream 读取文件，将文件发送到远程主机，并关闭连接。
      *
-     * @param fileName The name the remote server should use when creating the file on its file system.
-     * @param mode     The TFTP mode of the transfer (one of the MODE constants).
-     * @param input    the input stream containing the data to be sent
-     * @param host     The remote host receiving the file.
-     * @param port     The port number of the remote TFTP server.
-     * @throws IOException If an I/O error occurs. The nature of the error will be reported in the message.
+     * @param fileName 远程服务器在其文件系统上创建文件时应使用的名称
+     * @param mode     传输的 TFTP 模式（MODE 常量之一）
+     * @param input    包含要发送的数据的输入流
+     * @param hostname 接收文件的远程主机的名称。
+     * @param port     远程 TFTP 服务器的端口号。
+     * @throws IOException 发生 I/O 错误
      */
     public func sendFile(fileName: String, mode: Int64, input: InputStream, host: String, port: UInt16) {
         var remotehost: String = host;
-        var block: Int64 = 0;
+        var block: Int32 = 0;
         var hostPort: UInt16 = 0;
         var justStarted: Bool = true
         var lastAckWait: Bool = false
@@ -390,7 +371,7 @@ public class TFTPClient <: TFTP {
                     } catch (e: TFTPPacketException) {
                         throw IOException("Bad packet: " + e.message);
                     }
-                    // retry until a good ack
+                // retry until a good ack
                 } while (wantReply)
 
                 if (lastAckWait) {
@@ -399,7 +380,7 @@ public class TFTPClient <: TFTP {
 
                 var dataLength = TFTPPacket.SEGMENT_SIZE;
                 var offset = 4;
-                var databuffer: Array<Byte> = Array<Byte>(dataLength, item: 0)
+                var databuffer: Array<Byte> = Array<Byte>(dataLength + offset, item: 0)
                 var receivebuffer: Array<Byte> = Array<Byte>(dataLength, item: 0)
                 var totalThisPacket = input.read(receivebuffer)
 
@@ -453,10 +434,9 @@ public class TFTPClient <: TFTP {
     // }
 
     /**
-     * Sets the maximum number of times a {@code receive} attempt is allowed to timeout during a receiveFile() or sendFile() operation before ending
-     * attempts to retry the {@code receive} and failing. The default is DEFAULT_MAX_TIMEOUTS.
+     * 设置允许超时尝试的最大次数。这是指在 receive() 方法等待数据包时允许的超时次数。
      *
-     * @param numTimeouts The maximum number of timeouts to allow. Values less than 1 should not be used, but if they are, they are treated as 1.
+     * @param numTimeouts 最大超时次数
      */
     public func setMaxTimeouts(numTimeouts: Int64): Unit {
         maxTimeouts = max(numTimeouts, 1)
