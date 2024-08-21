@@ -85,6 +85,9 @@ int32_t sftp_session_init(SFTP_CONTEXT *ctx) {
 
 // 关闭连接
 void sftp_disconnect(SFTP_CONTEXT *ctx) {
+    if(ctx == NULL){
+        return ;
+    }
     if (ctx->sftp_session) {
         libssh2_sftp_shutdown(ctx->sftp_session);
     }

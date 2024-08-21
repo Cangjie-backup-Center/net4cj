@@ -52,10 +52,12 @@ public class Sftp {
      *
      */
     ~init() {
-        unsafe {
-            sftp_disconnect(sftpCtx)
-            free_sftp_ctx(sftpCtx)
-            sftpCtx = CPointer<SFTP_CONTEXT>()
+        if (!sftpCtx.isNull()) {
+            unsafe {
+                sftp_disconnect(sftpCtx)
+                free_sftp_ctx(sftpCtx)
+                sftpCtx = CPointer<SFTP_CONTEXT>()
+            }
         }
     }
 
