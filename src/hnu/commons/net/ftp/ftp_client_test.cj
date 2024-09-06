@@ -31,10 +31,10 @@ class FTPClientTest {
         @Assert(ftp.getSize("/word.txt"), "3")
         ftp.appendFile("/wordappend.txt", File.openRead(path + "/123.txt"))
         @Assert(ftp.getSize("/wordappend.txt"), "3")
-        
+
         //创建唯一文件，如果文件已经存在，或者文件名未传入，则创建一个.tmp文件
         @Assert(ftp.storeUniqueFile("/wordunique.txt", File.openRead(path + "/123.txt")))
-        
+
         let files = ftp.listFiles()
         println(files.size)
         for (f in files) {
@@ -67,14 +67,14 @@ class FTPClientTest {
     func tests() {
         let ftp = FTPClient()
         ftp.connect(ip)
-        ftp.login("anonymous", "","")
+        ftp.login("anonymous", "", "")
 
-        ftp.storeFile("/word.txt", File.openRead(path + "/123.txt")) 
+        ftp.storeFile("/word.txt", File.openRead(path + "/123.txt"))
         ftp.getStatus()
         ftp.getStatus("/word.txt")
         @Assert(ftp.doCommand("SIZE", "/word.txt"))
         ftp.doCommandAsStrings("SIZE", "/word.txt")
-  
+
         ftp.setUseEPSVwithIPv4(true)
         @Assert(ftp.isUseEPSVwithIPv4())
         ftp.setReceieveDataSocketBufferSize(256)
@@ -88,11 +88,11 @@ class FTPClientTest {
         @Assert(ftp.getRestartOffset(), 52)
         @Assert(ftp.restart(52))
         @Assert(ftp.reinitialize())
-        
+
         ftp.deleteFile("/word.txt")
         @Assert(ftp.setFileStructure(FTP.FILE_STRUCTURE))
         @Assert(ftp.setFileTransferMode(FTP.STREAM_TRANSFER_MODE))
- 
+
         @Assert(ftp.logout())
         ftp.disconnect()
     }
@@ -116,7 +116,7 @@ class FTPClientTest {
         ftp.setListHiddenFiles(true)
         @Assert(ftp.getListHiddenFiles())
         ftp.getListArguments("/")
-        for (f in ftp.listFiles()) {     //隐藏文件也一同输出
+        for (f in ftp.listFiles()) { //隐藏文件也一同输出
             // println(f.toFormattedString())
         }
         ftp.disconnect()
@@ -128,11 +128,11 @@ class FTPClientTest {
         ftp.connect(ip)
         ftp.login("anonymous", "")
         @Assert(ftp.makeDirectory("/ftp"))
-        for (f in ftp.mlistDir()) {        
+        for (f in ftp.mlistDir()) {
             // println(f.toFormattedString())
         }
         ftp.storeFile("/wordmlist.txt", File.openRead(path + "/123.txt"))
-        ftp.mlistFile("/wordmlist.txt")     
+        ftp.mlistFile("/wordmlist.txt")
         @Assert(ftp.mdtmFile("wordmlist.txt").getOrThrow().toFormattedString().contains(ftp.mdtmDateTime("/wordmlist.txt").getOrThrow().toString("YYYY-MM-dd HH:mm:ss")))
         ftp.deleteFile("/wordmlist.txt")
         ftp.removeDirectory("/ftp")
@@ -146,7 +146,7 @@ class FTPClientTest {
         ftp.connect(ip)
         ftp.login("anonymous", "")
         ftp.enterLocalActiveMode()
-        ftp.storeFile("/word.txt",File.openRead(path + "/123.txt"))
+        ftp.storeFile("/word.txt", File.openRead(path + "/123.txt"))
         ftp.deleteFile("/word.txt")
         @Assert((ftp.getActivePort() >=0 ) && (ftp.getActivePort() <= 50))
         @Assert(ftp.getDataConnectionMode(), 0)
@@ -165,7 +165,7 @@ class FTPClientTest {
 
         // ftp2.addProtocolCommandListener(MyListener("ftp2"))
         ftp1.connect(ip)
-        ftp2.connect(ip,3000)
+        ftp2.connect(ip, 3000)
         ftp1.login("anonymous", "")
         ftp2.login("anonymous", "")
 
@@ -199,7 +199,7 @@ class FTPClientTest {
         @Assert(ftp2.remoteAppend("/word.txt"))
         ftp1.completePendingCommand()
         ftp2.completePendingCommand()
-        
+
         ftp1.setRemoteVerificationEnabled(true)
         @Assert(ftp1.isRemoteVerificationEnabled())
         @Assert(ftp1.rename("/word.txt", "/word2.txt"))
@@ -214,7 +214,6 @@ class FTPClientTest {
         ftp2.disconnect()
     }
 
-
     @TestCase
     func testallocateandTimeout() {
         let ftp = FTPClient()
@@ -222,20 +221,20 @@ class FTPClientTest {
         ftp.login("anonymous", "")
         @Assert(ftp.allocate(512))
         @Assert(ftp.allocate(512,512))
-        
+
         let t = Duration.second * 5
         ftp.setControlKeepAliveReplyTimeout(t)
         ftp.setControlKeepAliveTimeout(t)
         ftp.setDataTimeout(t)
         ftp.setConnectTimeout(t)
-        
+
         @Assert(ftp.getControlKeepAliveReplyTimeoutDuration(),ftp.getControlKeepAliveTimeoutDuration())
         @Assert(ftp.getDataTimeout(),ftp.getConnectTimeout())
 
         let _csl = CSL(ftp, t, t)
         ftp.setCopyStreamListener(_csl)
         ftp.getCopyStreamListener()
-        
+
         ftp.disconnect()
     }
 
@@ -245,51 +244,55 @@ class FTPClientTest {
         ftp.connect(ip)
         ftp.login("anonymous", "")
         ftp.enterLocalPassiveMode()
-        ftp.storeFile("/word.txt",File.openRead(path + "/123.txt"))
+        ftp.storeFile("/word.txt", File.openRead(path + "/123.txt"))
         ftp.deleteFile("/word.txt")
         @Assert(ftp.getDataConnectionMode(), 2)
         let _resolver = NatServerResolverImpl(ftp)
         ftp.setPassiveNatWorkaroundStrategy(_resolver)
         ftp.setPassiveLocalIPAddress(ipremote)
-        ftp.setPassiveLocalIPAddress(SocketAddress(ipremote,21))
+        ftp.setPassiveLocalIPAddress(SocketAddress(ipremote, 21))
         @Assert(ftp.getPassiveLocalIPAddress().isSome())
         ftp.disconnect()
     }
 
     @TestCase
     func teststream() {
-        var ftp = FTPClient()
+        let ftp = FTPClient()
         ftp.connect(ip)
         ftp.login("anonymous", "")
         ftp.setAutodetectUTF8(true)
 
-        ftp.storeFile("/words.txt",File.openRead(path + "/null.txt"))
-        var ostream = ftp.appendFileStream("/words.txt").getOrThrow()
-        ostream.write(b"123")
-        ostream.flush()
-        ftp.abor()
-        ftp.getReply()
-        var istream = ftp.retrieveFileStream("/words.txt").getOrThrow()
-        var buff = Array<Byte>(3, item:0)
-        istream.read(buff)
-        ftp.abor()
-        ftp.getReply()
+        if (let (Some(ostream), done) <- ftp.storeFileStream("/words.txt")) { //以覆盖方式写入words.txt，传输中断而导致words.txt删除
+            ostream.write(b"123")
+            done()
+            @Assert(ftp.completePendingCommand())
+        }
 
-        @Assert(buff == b"123")
+        if (let (Some(ostream), done) <- ftp.appendFileStream("/words.txt")) {
+            ostream.write(b"appendFileStream")
+            done()
+            @Assert(ftp.completePendingCommand())
+        }
 
-        ftp.storeUniqueFileStream("/wordstmp.txt")        //创建唯一的wordstmp.txt文件，以覆盖方式写入，传输中断而导致该文件删除
-        ftp.abort()
-        ftp.getReply()
+        if (let (Some(istream), done) <- ftp.retrieveFileStream("/words.txt")) {
+            let buff = Array<Byte>(3, item: 0)
+            istream.read(buff)
+            done()
+            @Assert(ftp.completePendingCommand())
+            @Assert(buff == b"123")
+        }
 
-        ftp.storeFileStream("/words.txt")          //以覆盖方式写入words.txt，传输中断而导致words.txt删除
-        ftp.abort()
-        ftp.getReply()
+        if (let (Some(ostream), done) <- ftp.storeUniqueFileStream("/wordstmp.txt")) { //创建唯一的wordstmp.txt文件，以覆盖方式写入
+            ostream.write(b"storeUniqueFileStream")
+            done()
+            @Assert(ftp.completePendingCommand())
+        }
 
-        ftp.storeUniqueFileStream()        
-        ftp.abort()
-        ftp.getReply()
-        
-        ftp.disconnect()
+        if (let (Some(ostream), done) <- ftp.storeUniqueFileStream()) {
+            ostream.write(b"storeUniqueFileStream")
+            done()
+            @Assert(ftp.completePendingCommand())
+        }
     }
 
     @TestCase
@@ -320,24 +323,17 @@ class FTPClientTest {
 
     @TestCase
     func testParsePathName() {
-        let  TESTS = ["257 /path/without/quotes", "/path/without/quotes",
-
-            "257 \"/path/with/delimiting/quotes/without/commentary\"", "/path/with/delimiting/quotes/without/commentary",
-
-            "257 \"/path/with/quotes\"\" /inside/but/without/commentary\"", "/path/with/quotes\" /inside/but/without/commentary",
-
-            "257 \"/path/with/quotes\"\" /inside/string\" and with commentary", "/path/with/quotes\" /inside/string",
-
-            "257 \"/path/with/quotes\"\" /inside/string\" and with commentary that also \"contains quotes\"", "/path/with/quotes\" /inside/string",
-
-            "257 \"/path/without/trailing/quote", // invalid syntax, return all after reply code prefix
+        let TESTS = ["257 /path/without/quotes", "/path/without/quotes",
+        "257 \"/path/with/delimiting/quotes/without/commentary\"", "/path/with/delimiting/quotes/without/commentary",
+        "257 \"/path/with/quotes\"\" /inside/but/without/commentary\"",
+        "/path/with/quotes\" /inside/but/without/commentary",
+        "257 \"/path/with/quotes\"\" /inside/string\" and with commentary", "/path/with/quotes\" /inside/string",
+        "257 \"/path/with/quotes\"\" /inside/string\" and with commentary that also \"contains quotes\"",
+        "/path/with/quotes\" /inside/string", "257 \"/path/without/trailing/quote", // invalid syntax, return all after reply code prefix
             "\"/path/without/trailing/quote",
-
-            "257 root is current directory.", // NET-442
-            "root is current directory.",
-
-            "257 \"/\"", // NET-502
-            "/" ]
+        "257 root is current directory.", // NET-442
+            "root is current directory.", "257 \"/\"", // NET-502
+            "/"]
         for (i in 0..16 where i % 2 == 0) {
             @Assert(TESTS[i + 1], FTPClient.parsePathname(TESTS[i]))
         }
@@ -358,7 +354,7 @@ class FTPClientTest {
         let entryParserSYST = client.getEntryParser()
         @Assert(entryParserSYST.isSome())
     }
- }
+}
 
 func downloadDir(dir: String, dest: String, ftp: FTPClient): Unit {
     if (!Directory.exists(dest)) {
@@ -378,14 +374,13 @@ func downloadDir(dir: String, dest: String, ftp: FTPClient): Unit {
 }
 
 class MyListener <: ProtocolCommandListener {
+    private let name: String
 
-    private let name:String
-
-    public init(){
+    public init() {
         this("client")
     }
 
-    public init(name:String){
+    public init(name: String) {
         this.name = name
     }
 

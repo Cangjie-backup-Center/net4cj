@@ -561,12 +561,12 @@ public open class FTPClient <: FTP & Configurable {
      * @param command 要发送的命令
      * @param remote 远程文件名
      *
-     * @return 用于读取文件的输入流
+     * @return 返回一个元组，第一个元素为用于读取数据的输入流，第二个元素为一个函数，读取完成时调用该函数关闭流
      *
      * @throws IOException 发生错误时抛出
      */
-    protected func _retrieveFileStream(command: String, remote: String): ?InputStream {
-        return if (let Some(socket: StreamingSocket) <- _openDataConnection_(command, remote)) {
+    protected func _retrieveFileStream(command: String, remote: String): (?InputStream, () -> Unit) {
+        if (let Some(socket: StreamingSocket) <- _openDataConnection_(command, remote)) {
             // We buffer ascii transfers because the buffering has to
             // be interposed between FromNetASCIIOutputSream and the underlying
             // socket input stream. We don't buffer binary transfers
@@ -574,13 +574,14 @@ public open class FTPClient <: FTP & Configurable {
             // programmer if possible. Programmers can decide on their
             // own if they want to wrap the SocketInputStream we return
             // for file types other than ASCII.
-            if (fileType == ASCII_FILE_TYPE) {
+            let stream: InputStream = if (fileType == ASCII_FILE_TYPE) {
                 FromNetAsciiInputStream(getBufferedInputStream(socket))
             } else {
                 socket
             }
+            return (stream, socket.close)
         } else {
-            None
+            return (None, {=>})
         }
     }
 
@@ -649,12 +650,12 @@ public open class FTPClient <: FTP & Configurable {
      * @param command 要发送的命令
      * @param remote 远程文件名
      *
-     * @return 用于写入的输出流
+     * @return 返回一个元组，第一个元素为用于写入数据的输出流，第二个元素为一个函数，写入完成时调用该函数关闭流
      *
      * @throws IOException 发生错误时抛出
      */
-    protected func _storeFileStream(command: String, remote: ?String): ?OutputStream {
-        return if (let Some(socket: StreamingSocket) <- _openDataConnection_(command, remote)) {
+    protected func _storeFileStream(command: String, remote: ?String): (?OutputStream, () -> Unit) {
+        if (let Some(socket: StreamingSocket) <- _openDataConnection_(command, remote)) {
             // We buffer ascii transfers because the buffering has to
             // be interposed between ToNetASCIIOutputSream and the underlying
             // socket output stream. We don't buffer binary transfers
@@ -662,13 +663,19 @@ public open class FTPClient <: FTP & Configurable {
             // programmer if possible. Programmers can decide on their
             // own if they want to wrap the SocketOutputStream we return
             // for file types other than ASCII.
-            if (fileType == ASCII_FILE_TYPE) {
+            let stream: OutputStream = if (fileType == ASCII_FILE_TYPE) {
                 ToNetAsciiOutputStream(getBufferedOutputStream(socket))
             } else {
                 socket
             }
+            let done = {
+                =>
+                stream.flush()
+                socket.close()
+            }
+            return (stream, done)
         } else {
-            None
+            return (None, {=>})
         }
     }
 
@@ -742,13 +749,15 @@ public open class FTPClient <: FTP & Configurable {
      *
      * @param remote 远程文件的名称
      *
-     * @return 一个可以通过它追加远程文件的 OutputStream 。如果无法打开数据连接（例如，文件不存在），则返回 None。在这种情况下，您可以检查回复代码以确定失败的确切原因。
+     * @return 返回一个元组。第一个元素为用于写入数据的输出流，通过它可以将数据写入服务器上使用给定名称的文件；
+     *         如果无法打开数据连接（例如文件不存在），则返回 None（在这种情况下，您可以检查回复代码以确定失败的确切原因）。
+     *         第二个元素为一个函数，写入完成时调用该函数关闭流。
      *
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
-    public func appendFileStream(remote: String): ?OutputStream {
+    public func appendFileStream(remote: String) {
         return storeFileStream(FTPCmd.APPE, remote);
     }
 
@@ -2275,13 +2284,15 @@ public open class FTPClient <: FTP & Configurable {
      *
      * @param remote 远程文件的名称
      *
-     * @return 可以从中读取远程文件的InputStream。如果无法打开数据连接（例如，文件不存在），则返回None（在这种情况下，您可以检查回复代码以确定失败的确切原因）。
+     * @return 返回一个元组，第一个元素为用于读取数据的输入流，可以从中读取远程文件的InputStream。
+     *         如果无法打开数据连接（例如，文件不存在），则返回None（在这种情况下，您可以检查回复代码以确定失败的确切原因）。
+     *         第二个元素为一个函数，读取完成时调用该函数关闭流。
      *
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
-    public func retrieveFileStream(remote: String): ?InputStream {
+    public func retrieveFileStream(remote: String) {
         return _retrieveFileStream(FTPCmd.RETR, remote)
     }
 
@@ -2718,13 +2729,15 @@ public open class FTPClient <: FTP & Configurable {
      * @param command 要执行的FTP命令
      * @param remote  给定的远程文件的名称
      *
-     * @return 如果成功打开数据连接，则返回一个 OutputStream ，通过它可以将数据写入服务器上使用给定名称的文件；如果无法打开数据连接（例如文件不存在），则返回 None 。
+     * @return 返回一个元组。第一个元素为用于写入数据的输出流，通过它可以将数据写入服务器上使用给定名称的文件；
+     *         如果无法打开数据连接（例如文件不存在），则返回 None（在这种情况下，您可以检查回复代码以确定失败的确切原因）。
+     *         第二个元素为一个函数，写入完成时调用该函数关闭流。
      *
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
-    private func storeFileStream(command: String, remote: ?String): ?OutputStream {
+    private func storeFileStream(command: String, remote: ?String) {
         return _storeFileStream(command, remote)
     }
 
@@ -2734,13 +2747,15 @@ public open class FTPClient <: FTP & Configurable {
      *
      * @param remote 给定的远程文件的名称
      *
-     * @return 如果成功打开数据连接，则返回一个 OutputStream ，通过它可以将数据写入服务器上使用给定名称的文件；如果无法打开数据连接（例如文件不存在），则返回 None 。
+     * @return 返回一个元组。第一个元素为用于写入数据的输出流，通过它可以将数据写入服务器上使用给定名称的文件；
+     *         如果无法打开数据连接（例如文件不存在），则返回 None（在这种情况下，您可以检查回复代码以确定失败的确切原因）。
+     *         第二个元素为一个函数，写入完成时调用该函数关闭流。
      *
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
-    public func storeFileStream(remote: String): ?OutputStream {
+    public func storeFileStream(remote: String) {
         return storeFileStream(FTPCmd.STOR, remote)
     }
 
@@ -2779,13 +2794,15 @@ public open class FTPClient <: FTP & Configurable {
      * 返回一个 OutputStream ，通过它可以将数据写入服务器上使用服务器分配的唯一名称的文件。如果当前文件类型为 ASCII ，返回的 OutputStream 将把文件中的行分隔符转换为 NETASCII 格式。在完成写入后，必须关闭 OutputStream 。 OutputStream 本身将在关闭时负责关闭父数据连接套接字。
      * 完成文件传输后，必须调用 {@link #completePendingCommand completePendingCommand} 并检查其返回值以验证成功。如果未完成此操作，后续命令可能会表现出意外的行为。
      *
-     * @return 返回一个 OutputStream 对象，通过它可以写入远程文件。如果无法打开数据连接（例如文件不存在），则返回 None（在这种情况下，您可以检查回复代码以确定失败的确切原因）。
+     * @return 返回一个元组。第一个元素为用于写入数据的输出流，通过它可以将数据写入服务器上使用给定名称的文件；
+     *         如果无法打开数据连接（例如文件不存在），则返回 None（在这种情况下，您可以检查回复代码以确定失败的确切原因）。
+     *         第二个元素为一个函数，写入完成时调用该函数关闭流。
      *
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
-    public func storeUniqueFileStream(): ?OutputStream {
+    public func storeUniqueFileStream() {
         return storeFileStream(FTPCmd.STOU, None)
     }
 
@@ -2795,13 +2812,15 @@ public open class FTPClient <: FTP & Configurable {
      *
      *  @param remote 要用于派生唯一名称的基础名称，用于给远程文件命名。
      *
-     * @return 返回一个 OutputStream 对象，通过它可以写入远程文件。如果无法打开数据连接（例如文件不存在），则返回 None（在这种情况下，您可以检查回复代码以确定失败的确切原因）。
+     * @return 返回一个元组。第一个元素为用于写入数据的输出流，通过它可以将数据写入服务器上使用给定名称的文件；
+     *         如果无法打开数据连接（例如文件不存在），则返回 None（在这种情况下，您可以检查回复代码以确定失败的确切原因）。
+     *         第二个元素为一个函数，写入完成时调用该函数关闭流。
      *
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
-    public func storeUniqueFileStream(remote: ?String): ?OutputStream {
+    public func storeUniqueFileStream(remote: ?String) {
         return storeFileStream(FTPCmd.STOU, remote)
     }
 
