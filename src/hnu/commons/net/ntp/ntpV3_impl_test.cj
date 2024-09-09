@@ -258,7 +258,7 @@ class NtpV3ImplTest {
 
         //version=4 stratum=0
         var refidstring: String = test1.getReferenceIdString()
-        println(refidstring) //只作了输出，函数将字节对应的unicode对应的字符传入
+        // println(refidstring) //只作了输出，函数将字节对应的unicode对应的字符传入
         test1.setStratum(2)
         refidstring = test1.getReferenceIdString()
         @Assert(refidstring,"e33d851e")

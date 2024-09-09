@@ -9,9 +9,9 @@ from std import time.*
 from std import sync.*
 
 
-const user = ""
-const user2 = ""
-const pass = ""
+const user = "3176586291@qq.com"
+const user2 = "3176586291@qq.com"
+const pass = "fmgyryjswfybdfhf"
 const server = "smtp.qq.com"
 
 @Test
@@ -156,13 +156,16 @@ class SMTPClientTest {
             let socket = server.accept()
             socket.write(b"220 xxxx.qq.com XMail Esmtp QQ Mail Server.\r\n")
             socket.write(b"250-2.1.5 xxxxx \r\n250 xxxx\r\n")
-            sleep(Duration.second * 10)
+            sleep(Duration.second * 1)
+            server.close()
         }
         // client.createCommandSupport()
         // client.addProtocolCommandListener(PrintCommandListener(Console.stdOut, true, None, true))
+        sleep(Duration.second * 1)
         client.connect("127.0.0.1", 12399)
         client.getReply()
         let re = client.getEnhancedReplyCode()
         @Assert(re==[2,1,5])
+        sleep(Duration.second * 2)
     }
 }

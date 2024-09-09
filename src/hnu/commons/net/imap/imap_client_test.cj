@@ -7,8 +7,8 @@ from std import unittest.testmacro.*
 from std import socket.TcpSocket
 from std import socket.SocketAddress
 
-const user = ""
-const pass = ""
+const user = "3176586291@qq.com"
+const pass = "fmgyryjswfybdfhf"
 const server = "imap.qq.com"
 
 @Test

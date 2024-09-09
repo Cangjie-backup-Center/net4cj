@@ -5,8 +5,8 @@ from std import socket.SocketAddress
 from std import unittest.*
 from std import unittest.testmacro.*
 
-let user = "...@qq.com"
-let password = "..."
+let user = "3176586291@qq.com"
+let password = "fmgyryjswfybdfhf"
 let mailhost = SocketAddress.resolve("pop.qq.com", 110).getOrThrow()
 
 @Test

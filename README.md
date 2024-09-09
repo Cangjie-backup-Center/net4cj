@@ -25,8 +25,7 @@ Commons-Net的核心是实现了各种网络协议的Client类。其中两个核
     ├─nntp                  # nntp包，NNTP客户端的主要实现
     ├─pop3                  # pop3包，POP3客户端的主要实现
     ├─smtp                  # smtp包，SMTP客户端的主要实现
-    ├─telnet                # telnet包，TELNET客户端的主要实现
-    └─util                  # util包，提供一些通用的工具
+    └─telnet                # telnet包，TELNET客户端的主要实现
 ```
 
 ### 接口说明

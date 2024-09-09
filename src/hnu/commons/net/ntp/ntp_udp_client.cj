@@ -43,8 +43,8 @@ public class NTPUDPClient <: DatagramSocketClient {
     public func getTime(host: String, port: UInt16): TimeInfo {
         // if not connected then open to next available UDP port
         if (!isOpen()) {
-            setDefaultTimeout(3)
-            open(NtpV3Impl.NTP_PORT)
+            setDefaultTimeout(3000)
+            open()
         }
 
         var sendmessage: NtpV3Impl = NtpV3Impl(_socket_.getOrThrow())
@@ -52,7 +52,7 @@ public class NTPUDPClient <: DatagramSocketClient {
         sendmessage.setMode(NtpV3Packet.MODE_CLIENT)
         sendmessage.setVersion(version)
 
-        _socket_.getOrThrow().connect(SocketAddress(host, port))
+        _socket_.getOrThrow().connect(SocketAddress.resolve(host, port).getOrThrow())
 
         var recMessage: NtpV3Impl = NtpV3Impl(_socket_.getOrThrow())
 

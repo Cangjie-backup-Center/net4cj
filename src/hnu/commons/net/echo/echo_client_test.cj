@@ -11,7 +11,7 @@ class EchoClientTest {
     @TestCase
     public func testEchoTcp(): Unit {
         var testechotcp: EchoTCPClient = EchoTCPClient()
-        testechotcp.connect("192.168.3.122") //找一个echo服务器端口
+        testechotcp.connect("192.168.3.97") //找一个echo服务器端口
         @Assert(testechotcp.getDefaultPort(),7)
         var localsocket: TcpSocket = testechotcp.getSocket().getOrThrow()
 
@@ -30,7 +30,7 @@ class EchoClientTest {
         testudp.setDefaultTimeout(Duration.second * 5)
         testudp.open()
         var senddata: Array<Byte> = "test udp echo".toArray()
-        testudp.echosend(senddata, "192.168.3.122")
+        testudp.echosend(senddata, "192.168.3.97")
         var getdata: Array<Byte> = Array<Byte>(32, item: 0)
         var number = testudp.receive(getdata)
         getdata = testudp.getreceivedata()
@@ -45,7 +45,7 @@ class EchoClientTest {
         testdiscard.setDefaultTimeout(Duration.second * 5)
         testdiscard.open()
         var senddata: Array<Byte> = "test udp discard send".toArray()
-        testdiscard.send(senddata, "192.168.3.122")
+        testdiscard.send(senddata, "192.168.3.97")
 
         //查看服务器端接受数据
         

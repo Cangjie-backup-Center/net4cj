@@ -104,7 +104,7 @@ class POP3ClientTest {
         p.connect(mailhost)
         @Assert(p.login(user, password))
 
-        var r = p.retrieveMessageTop(1, 10)
+        var r = p.retrieveMessageTop(2, 4)
         @Assert(POP3.TRANSACTION_STATE, p.getState())
         @Assert(r.isSome())
         r.getOrThrow().close()

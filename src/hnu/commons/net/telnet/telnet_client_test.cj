@@ -9,7 +9,7 @@ from std import regex.*
 from std import convert.*
 from std import fs.*
 
-let ip = SocketAddress("192.168.108.128", 23)
+let ip = SocketAddress("192.168.3.97", 23)
 
 @Test
 class telnetClientTest {

@@ -257,7 +257,7 @@ public open class POP3Client <: POP3 {
             return None
         }
         
-        return DotTerminatedMessageReader(StringReader(_socket_.getOrThrow()))
+        return DotTerminatedMessageReader(reader.getOrThrow())
     }
 
     /**
@@ -276,7 +276,7 @@ public open class POP3Client <: POP3 {
             return None
         }
 
-        return DotTerminatedMessageReader(StringReader(_socket_.getOrThrow()))
+        return DotTerminatedMessageReader(reader.getOrThrow())
     }
 
     /**
