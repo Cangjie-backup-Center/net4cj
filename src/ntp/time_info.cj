@@ -3,6 +3,7 @@ package commonsNet.ntp
 import std.socket.SocketAddress
 import std.collection.ArrayList
 import std.socket.UdpSocket
+import std.overflow.WrappingOp
 
 /**
  * 用于处理网络时间包消息（如 NTP 等），计算相关的计时信息和统计数据。
@@ -283,8 +284,8 @@ public class TimeInfo {
     public func hashCode(): Int32 { // TODO
         var prime: Int32 = 31
         var result: Int32 = NtpUtils.UInt32toInt32(UInt32(returnTimeMillis & 0xffffffff))
-        // result = prime.wrappingMul(result).wrappingAdd(Int32(message.hashCode()))
-        result = prime * result + Int32(message.hashCode())
+        result = prime.wrappingMul(result).wrappingAdd(Int32(message.hashCode()))
+        // result = prime * result + Int32(message.hashCode())
         return result;
     }
 }

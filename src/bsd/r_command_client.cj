@@ -4,6 +4,7 @@ import std.socket.IPV4_LOCAL_HOST
 import std.socket.SocketException
 import std.socket.ServerSocket
 import std.socket.SocketAddress
+import std.socket.TcpSocket
 import std.socket.StreamingSocket
 import std.io.IOException
 
@@ -62,6 +63,12 @@ public open class RCommandClient <: RExecClient {
         while (localPort >= MIN_CLIENT_PORT) {
             try {
                 _socket_ = _socketFactory_.createSocket(address, localAddress: SocketAddress(localAddress, localPort))
+                
+                match (_socket_) {
+                    case Some(socket: TcpSocket) => socket.connect(timeout: connectTimeout)
+                    case _ => ()
+                }
+
             } catch (e: SocketException) {
                 localPort--
                 continue

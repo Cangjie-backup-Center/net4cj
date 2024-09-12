@@ -45,7 +45,7 @@ public class NTPUDPClient <: DatagramSocketClient {
     public func getTime(host: String, port: UInt16): TimeInfo {
         // if not connected then open to next available UDP port
         if (!isOpen()) {
-            setDefaultTimeout(3000)
+            setDefaultTimeout(10000)
             open()
         }
 

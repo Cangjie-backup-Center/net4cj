@@ -149,7 +149,7 @@ class telnetClientTest {
 
         telnet.stopSpyStream()
         telnet.disconnect()
-        @Assert(!stream.length > 0)
+        @Assert(stream.length > 0)
         // unsafe {
         //     println(String.fromUtf8Unchecked(stream.bytes()))
         // }
