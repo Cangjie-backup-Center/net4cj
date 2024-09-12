@@ -18,7 +18,7 @@ Commons-Net的核心是实现了各种网络协议的Client类。其中两个核
 ```shell
 .
 ├─example                   # 部分使用示例
-└─src/hnu/commons/net       # 主要源代码
+└─src                       # 主要源代码
     ├─ftp                   # ftp包，FTP客户端的主要实现
     ├─imap                  # imap包，IMAP客户端的主要实现
     ├─io                    # io包，处理一些通用的io操作
@@ -50,7 +50,7 @@ cjpm build
 示例代码如下：
 
 ```cangjie
-from commonsNet import hnu.commons.net.ftp.FTPClient
+import commonsNet.FTPClient
 
 // 使用FTPClient进行操作
 let ftp = FTPClient()
