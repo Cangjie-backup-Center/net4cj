@@ -3,9 +3,9 @@ package sftp
 /**
  * @file 对输入输出流、字符串进行操作的相关工具。
  */
-
-from std import io.InputStream
-from std import io.OutputStream
+import std.io.InputStream
+import std.io.OutputStream
+import std.collection.ArrayList
 
 /**
  * 将buffer中的数据写入到输出流。

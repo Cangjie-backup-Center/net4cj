@@ -3,7 +3,7 @@ package sftp
 /**
  * @file 关于SFTP文件属性SftAttrs的声明。
  */
-from std import time.DateTime
+import std.time.DateTime
 
 /**
  * SFTP文件属性

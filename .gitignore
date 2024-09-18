@@ -13,5 +13,3 @@ unittest
 
 src/main.cj
 *.macrocall
-
-libssh2_adapter/main.c

@@ -1,4 +1,4 @@
-#include "libssh2_adapter.h"
+#include "ssh2adpt.h"
 
 // 创建 SFTP_CONTEXT
 void *malloc_sftp_ctx() {
@@ -45,23 +45,26 @@ void exit_libssh2() {
 
 // 连接 sftp 服务器
 int32_t sftp_connect(SFTP_CONTEXT *ctx, const char *hostname, uint16_t port) {
+    if(ctx == NULL) {
+        return LIBSSH2_ERROR_SOCKET_NONE;
+    }
 
     struct sockaddr_in sin;
     ctx->socket = socket(AF_INET, SOCK_STREAM, 0);
     if (ctx->socket == LIBSSH2_INVALID_SOCKET) {
-        return -1;
+        return LIBSSH2_ERROR_SOCKET_NONE;
     }
 
     sin.sin_family = AF_INET;
     sin.sin_port = htons(port);
     sin.sin_addr.s_addr = inet_addr(hostname);
     if (connect(ctx->socket, (struct sockaddr *) (&sin), sizeof(struct sockaddr_in)) != 0) {
-        return -1;
+        return LIBSSH2_ERROR_SOCKET_NONE;
     }
 
     ctx->session = libssh2_session_init();
     if (!ctx->session) {
-        return -1;
+        return LIBSSH2_ERROR_SOCKET_NONE;
     }
 
     libssh2_session_set_blocking(ctx->session, 1);
@@ -71,11 +74,18 @@ int32_t sftp_connect(SFTP_CONTEXT *ctx, const char *hostname, uint16_t port) {
 
 // 使用密码进行认证
 int32_t sftp_auth_pass(SFTP_CONTEXT *ctx, const char *username, const char *password) {
+    if(ctx == NULL) {
+        return LIBSSH2_ERROR_SOCKET_NONE;
+    }
+
     return libssh2_userauth_password(ctx->session, username, password);
 }
 
 // 初始化sftp session
 int32_t sftp_session_init(SFTP_CONTEXT *ctx) {
+    if(ctx == NULL) {
+        return LIBSSH2_ERROR_SOCKET_NONE;
+    }
     ctx->sftp_session = libssh2_sftp_init(ctx->session);
     if (!ctx->sftp_session) {
         return libssh2_last_error(ctx);
@@ -85,7 +95,7 @@ int32_t sftp_session_init(SFTP_CONTEXT *ctx) {
 
 // 关闭连接
 void sftp_disconnect(SFTP_CONTEXT *ctx) {
-    if(ctx == NULL){
+    if(ctx == NULL) {
         return ;
     }
     if (ctx->sftp_session) {
@@ -103,6 +113,9 @@ void sftp_disconnect(SFTP_CONTEXT *ctx) {
 
 // 打开目录
 LIBSSH2_SFTP_HANDLE *sftp_open_dir(SFTP_CONTEXT *ctx, const char *path) {
+    if(ctx == NULL) {
+        return NULL;
+    }
     return libssh2_sftp_opendir(ctx->sftp_session, path);
 }
 
@@ -122,11 +135,17 @@ int32_t sftp_read_dir(SFTP_CONTEXT *ctx,
                       char *buffer, uint64_t buffer_maxlen,
                       char *longentry, uint64_t longentry_maxlen,
                       LIBSSH2_SFTP_ATTRIBUTES *attrs) {
+    if(ctx == NULL) {
+        return LIBSSH2_ERROR_SOCKET_NONE;
+    }
     return libssh2_sftp_readdir_ex(hnd, buffer, buffer_maxlen, longentry, longentry_maxlen, attrs);
 }
 
 // 打开文件
 LIBSSH2_SFTP_HANDLE *sftp_open_file(SFTP_CONTEXT *ctx, const char *path, uint32_t flag, uint32_t mode) {
+    if(ctx == NULL) {
+        return NULL;
+    }
     return libssh2_sftp_open(ctx->sftp_session, path, flag, mode);
 }
 
@@ -147,31 +166,49 @@ int64_t sftp_write(LIBSSH2_SFTP_HANDLE *handle, char *buffer, uint64_t count) {
 
 // 删除文件
 int32_t sftp_del_file(SFTP_CONTEXT *ctx, const char *filename) {
+    if(ctx == NULL) {
+        return LIBSSH2_ERROR_SOCKET_NONE;
+    }
     return libssh2_sftp_unlink(ctx->sftp_session, filename);
 }
 
 // 删除目录
 int32_t sftp_del_dir(SFTP_CONTEXT *ctx, const char *path) {
+    if(ctx == NULL) {
+        return LIBSSH2_ERROR_SOCKET_NONE;
+    }
     return libssh2_sftp_rmdir(ctx->sftp_session, path);
 }
 
 // 创建目录
 int32_t sftp_mkdir(SFTP_CONTEXT *ctx, const char *path, uint32_t mode) {
+    if(ctx == NULL) {
+        return LIBSSH2_ERROR_SOCKET_NONE;
+    }
     return libssh2_sftp_mkdir(ctx->sftp_session, path, mode);
 }
 
 // 获取文件信息
 int32_t sftp_stat(SFTP_CONTEXT *ctx, const char *path, LIBSSH2_SFTP_ATTRIBUTES *attrs) {
+    if(ctx == NULL) {
+        return LIBSSH2_ERROR_SOCKET_NONE;
+    }
     return libssh2_sftp_stat(ctx->sftp_session, path, attrs);
 }
 
 // 获取sftp错误代码
 uint32_t sftp_last_error(SFTP_CONTEXT *ctx) {
+    if(ctx == NULL) {
+        return LIBSSH2_FX_OK;
+    }
     return libssh2_sftp_last_error(ctx->sftp_session);
 }
 
 // 获取libssh2错误代码
 int32_t libssh2_last_error(SFTP_CONTEXT *ctx) {
+    if(ctx == NULL) {
+        return LIBSSH2_ERROR_SOCKET_NONE;
+    }
     return libssh2_session_last_errno(ctx->session);
 }
 

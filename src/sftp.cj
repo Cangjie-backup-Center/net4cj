@@ -3,12 +3,15 @@ package sftp
 /**
  * @file SFTP客户端的定义。
  */
-from std import collection.ArrayList
-from std import collection.map
-from std import collection.collectArrayList
-from std import fs.Directory
-from std import fs.File
-from std import fs.OpenOption
+import std.collection.ArrayList
+import std.collection.map
+import std.collection.collectArrayList
+import std.fs.Directory
+import std.fs.File
+import std.fs.OpenOption
+import std.io.InputStream
+import std.io.OutputStream
+import std.socket.SocketAddress
 
 /**
  * SFTP提供了实现SFTP客户端的基本功能。\n
@@ -73,11 +76,12 @@ public class Sftp {
         if (!sftpCtx.isNull()) {
             return
         }
+        let addr = SocketAddress.resolve(host, port).getOrThrow()
 
         unsafe {
             sftpCtx = malloc_sftp_ctx()
 
-            let hostC = LibC.mallocCString(host)
+            let hostC = LibC.mallocCString(addr.hostAddress)
             var rc = sftp_connect(sftpCtx, hostC, port)
             LibC.free(hostC)
 
@@ -329,7 +333,7 @@ public class Sftp {
 
             let bufferSize = 512
             let buffer = LibC.malloc<Byte>(count: bufferSize)
-            let longEntry = LibC.malloc<Byte>(count: bufferSize)
+            let longEntry = LibC.malloc<Byte>(count: bufferSize * 2)
 
             let attrs = sftp_malloc_attr()
             try {
@@ -381,9 +385,12 @@ public class Sftp {
      * @throws IllegalArgumentException 获取的表示文件名或目录名的字符串编码不符合 utf-8 序列规则
      */
     public func lsDirs(path: String) {
-        return lsEntries(path, {
-            entry => return entry.attrs.isDir()
-        }) |> map {entry: LsEntry => entry.filename} |> collectArrayList
+        return lsEntries(
+            path,
+            {
+                entry => return entry.attrs.isDir()
+            }
+        ) |> map {entry: LsEntry => entry.filename} |> collectArrayList
     }
 
     /**
@@ -395,9 +402,12 @@ public class Sftp {
      * @throws IllegalArgumentException 获取的表示文件名或目录名的字符串编码不符合 utf-8 序列规则
      */
     public func lsFiles(path: String) {
-        return lsEntries(path, {
-            entry => return !entry.attrs.isDir()
-        }) |> map {entry: LsEntry => entry.filename} |> collectArrayList
+        return lsEntries(
+            path,
+            {
+                entry => return !entry.attrs.isDir()
+            }
+        ) |> map {entry: LsEntry => entry.filename} |> collectArrayList
     }
 
     /**

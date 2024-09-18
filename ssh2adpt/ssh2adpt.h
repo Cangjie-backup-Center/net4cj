@@ -1,5 +1,5 @@
-#ifndef LIBSSH2_ADAPTER_H
-#define LIBSSH2_ADAPTER_H
+#ifndef SSH2ADPT_H
+#define SSH2ADPT_H
 
 #include <libssh2.h>
 #include <libssh2_sftp.h>
@@ -113,4 +113,4 @@ uint32_t sftp_attrs_mtime(LIBSSH2_SFTP_ATTRIBUTES *attrs);
 // 将 filesize 返回为 int64
 int64_t sftp_attrs_filesize(LIBSSH2_SFTP_ATTRIBUTES *attrs);
 
-#endif // LIBSSH2_ADAPTER_H
+#endif // SSH2ADPT_H

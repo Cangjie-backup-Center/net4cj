@@ -1,7 +1,10 @@
 package sftp
 
-from std import unittest.*
-from std import unittest.testmacro.*
+import std.console.*
+import std.sync.*
+import std.time.*
+import std.unittest.*
+import std.unittest.testmacro.*
 
 @Test
 class Tests {
@@ -11,7 +14,7 @@ class Tests {
         _sftp.connect("ip地址", 22, "用户名", "用户密码")
         let path = "/home/zsz/sftp"
         _sftp.mkDir(path)
-        _sftp.put("D:\\code\\word.txt", path + "/word.txt")
+        _sftp.put("./cjpm.toml", path + "/cjpm_upload.toml")
 
         _sftp.ls(path)
         _sftp.lsDirs(path)
@@ -28,20 +31,18 @@ class Tests {
         @Assert(d[0].attrs.isSock(), false)
         @Assert(d[0].attrs.getPermissionsString(),"-rw-r--r--")
 
-        _sftp.get(path + "/word.txt", "D:\\code\\word.txt")
-        _sftp.delFile(path + "/word.txt")
+        _sftp.get(path + "/cjpm_upload.toml", "./cjpm_download.toml")
+        _sftp.delFile(path + "/cjpm_upload.toml")
         _sftp.mkDir(path + "/sftp2")
         d = _sftp.lsEntries(path)
         println(d)
         @Assert(d[0].attrs.isReg(), false)
         @Assert(d[0].attrs.isDir())
 
-        _sftp.recursiveDownloadFolder(path, "D:\\code")
+        _sftp.recursiveDownloadFolder(path, "./download_dir")
 
         _sftp.delDir(path)
         _sftp.disconnect()
         Sftp.cleanup()
     }
 }
-
-
