@@ -1,7 +1,7 @@
 package commonsNet.tftp
 
-import std.socket.UdpSocket
-import std.socket.SocketAddress
+import std.net.UdpSocket
+import std.net.IPSocketAddress
 
 /**
  * TFTPRequestPacket 是从 TFTPPacket 派生的类，定义了 TFTP 请求数据包类型。
@@ -45,8 +45,8 @@ public open class TFTPRequestPacket <: TFTPPacket {
      * @param remotesocket 远程套接字
      * @throws TFTPPacketException 如果数据报不是有效的TFTP请求数据包或类型不匹配。
      */
-    init(packettype: Int64, data: Array<Byte>, datagram: SocketAddress) {
-        super(packettype, datagram.hostAddress, datagram.port);
+    init(packettype: Int64, data: Array<Byte>, datagram: IPSocketAddress) {
+        super(packettype, datagram.address.toString(), datagram.port)
 
         if (this.packettype != Int64(data[1])) {
             throw TFTPPacketException("TFTP operator code does not match type.");
@@ -126,7 +126,7 @@ public open class TFTPRequestPacket <: TFTPPacket {
     public override func newData(): Array<Byte> {
         let fileLength: Int64 = fileName.size;
         let modeLength: Int64 = modeBytes[mode].size;
-        var data: Array<Byte> = Array<Byte>(fileLength + modeLength + 4, item: 0);
+        var data: Array<Byte> = Array<Byte>(fileLength + modeLength + 4, repeat: 0);
 
         data[0] = 0
         data[1] = UInt8(packettype)

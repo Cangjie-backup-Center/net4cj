@@ -55,18 +55,18 @@ public class TelnetInputStream<T> <: InputStream & Resource where T <: InputStre
         this.receiveState = DATA
         this._isClosed = true
         this.hasReachedEOF = false
-        this.queue = Array<Byte>(2049, item: 0)
+        this.queue = Array<Byte>(2049, repeat: 0)
         this.queueMonitor = Monitor()
         this.queueHead = 0
         this.queueTail = 0
-        this.suboption = Array<Int64>(client.maxSubnegotiationLength, item: 0)
+        this.suboption = Array<Int64>(client.maxSubnegotiationLength, repeat: 0)
         this.bytesAvailable = 0
         this.readIsWaiting = false
         this.threaded = false
         this.thread = None
         this.readerThread = readerThread
 
-        buffer = Array<Byte>(2048, item: 0)
+        buffer = Array<Byte>(2048, repeat: 0)
         bufferLength = 0
         bufferPointer = 0
     }

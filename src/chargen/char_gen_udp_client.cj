@@ -1,7 +1,9 @@
 package commonsNet.chargen
 
-import std.socket.SocketAddress
 import commonsNet.DatagramSocketClient
+import std.net.IPSocketAddress
+import std.net.IPAddress
+import std.net.SocketException
 
 /**
  * CharGenUDPClient类是RFC 864中描述的字符生成器协议的客户端的UDP实现。
@@ -31,7 +33,7 @@ public class CharGenUDPClient <: DatagramSocketClient {
      * CharGenUDPClient的默认构造函数
      */
     public init() {
-        receiveData = Array<Byte>(512, item: 0)
+        receiveData = Array<Byte>(512, repeat: 0)
     }
 
     /**
@@ -51,7 +53,12 @@ public class CharGenUDPClient <: DatagramSocketClient {
      * @param host 目标主机
      */
     public func send(host: String): Unit {
-        send(SocketAddress.resolve(host, DEFAULT_PORT).getOrThrow())
+        let ips = IPAddress.resolve(host)
+        if (!ips.isEmpty()) {
+            send(IPSocketAddress(host, DEFAULT_PORT))
+        } else {
+            throw SocketException("can't resolve host ${host}")
+        }
     }
 
     /**
@@ -59,7 +66,7 @@ public class CharGenUDPClient <: DatagramSocketClient {
      *
      * @param address 服务器地址
      */
-    public func send(address: SocketAddress) {
+    public func send(address: IPSocketAddress) {
         checkOpen().sendTo(address, []);
     }
 }

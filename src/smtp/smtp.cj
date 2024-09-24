@@ -8,7 +8,7 @@ import std.io.StringWriter
 import std.io.StringReader
 import std.collection.ArrayList
 import std.convert.Parsable
-import std.socket.StreamingSocket
+import std.net.StreamingSocket
 import commonsNet.SocketClient
 import commonsNet.ProtocolCommandSupport
 import commonsNet.ProtocolCommandListener

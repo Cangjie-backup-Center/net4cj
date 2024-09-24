@@ -57,7 +57,7 @@ public class TerminalTypeOptionHandler <: TelnetOptionHandler {
     public override func answerSubnegotiation(suboptionData: Array<Int64>, suboptionLength: Int64): ?Array<Int64> {
         if (!suboptionData.isEmpty() && suboptionLength > 1 && !termType.isEmpty()) {
             if (suboptionData[0] == TERMINAL_TYPE && suboptionData[1] == TERMINAL_TYPE_SEND) {
-                var response = Array<Int64>(termType.size + 2, item: 0)
+                var response = Array<Int64>(termType.size + 2, repeat: 0)
 
                 response[0] = TERMINAL_TYPE;
                 response[1] = TERMINAL_TYPE_IS;

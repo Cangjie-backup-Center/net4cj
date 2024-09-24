@@ -6,7 +6,7 @@ import commonsNet.io.CRLFLineReader
 import commonsNet.ProtocolCommandListener
 import std.collection.ArrayList
 import std.io.*
-import std.socket.StreamingSocket
+import std.net.StreamingSocket
 
 /**
  * POP3类本身并不打算使用，提供它只是为了方便您在需要时实现自己的POP3客户端。如果您不需要执行自己的实现，那么应该使用 pop3.POP3Client。

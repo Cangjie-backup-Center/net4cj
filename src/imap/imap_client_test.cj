@@ -3,8 +3,8 @@ package commonsNet.imap
 import commonsNet.PrintCommandListener
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.socket.SocketAddress
-import std.socket.TcpSocket
+import std.net.IPSocketAddress
+import std.net.TcpSocket
 import std.console.Console
 import net.tls.TlsClientConfig
 import net.tls.CertificateVerifyMode

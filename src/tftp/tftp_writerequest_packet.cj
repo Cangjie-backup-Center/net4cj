@@ -1,6 +1,6 @@
 package commonsNet.tftp
 
-import std.socket.SocketAddress
+import std.net.IPSocketAddress
 
 /**
  * TFTPWriteRequestPacket 是从 TFTPPacket 派生的类，定义了 TFTP 写请求数据包类型。
@@ -13,7 +13,7 @@ public class TFTPWriteRequestPacket <: TFTPRequestPacket {
      * @param datagram 包含接收到的请求的数据报。
      * @throws TFTPPacketException 如果数据报不是有效的TFTP请求数据包。
      */
-    init(data: Array<Byte>, datagram: SocketAddress) {
+    init(data: Array<Byte>, datagram: IPSocketAddress) {
         super(TFTPPacket.WRITE_REQUEST, data, datagram)
     }
 

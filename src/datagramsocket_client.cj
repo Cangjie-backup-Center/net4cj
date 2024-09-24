@@ -1,8 +1,7 @@
 package commonsNet
 
-import std.time.Duration
-import std.socket.UdpSocket
-import std.socket.SocketAddress
+import std.net.UdpSocket
+import std.net.IPSocketAddress
 
 public abstract class DatagramSocketClient {
 
@@ -94,7 +93,7 @@ public abstract class DatagramSocketClient {
      */
     public func getLocalAddress(): Array<UInt8> {
         if (this.isOpen()) {
-            return checkOpen().localAddress.address;
+            return checkOpen().localAddress.getAddressBytes();
         } else {
             throw NoneValueException("UdpSocket is not open")
         }
@@ -106,7 +105,7 @@ public abstract class DatagramSocketClient {
      */
     public func getLocalPort(): UInt16 {
         if (this.isOpen()) {
-            return checkOpen().localAddress.port;
+            return IPSocketAddress.parse(checkOpen().localAddress.toString()).port
         } else {
             throw NoneValueException("UdpSocket is not open")
         }
@@ -150,8 +149,8 @@ public abstract class DatagramSocketClient {
      * _socket_ 设置为新打开的套接字,Udpsocket需要调用bind()绑定
      * _isOpen_ 设置为 true，receiveTimeout和sendTimeout设置为默认超时
      */
-    public func open(socketaddress: SocketAddress) {
-        this._socket_ = _socketFactory_.createDatagramSocket(socketaddress: socketaddress)
+    public func open(IPSocketAddress: IPSocketAddress) {
+        this._socket_ = _socketFactory_.createDatagramSocket(IPSocketAddress: IPSocketAddress)
         this._socket_.getOrThrow().bind();
         this.receiveTimeout = Duration.millisecond * this._timeout_
         this.sendTimeout = Duration.millisecond * this._timeout_

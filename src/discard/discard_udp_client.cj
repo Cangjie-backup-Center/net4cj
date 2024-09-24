@@ -1,8 +1,8 @@
 package commonsNet.discard
 
 import commonsNet.DatagramSocketClient
-import std.socket.SocketAddress
-import std.socket.TcpSocket
+import std.net.IPSocketAddress
+import std.net.TcpSocket
 
 /**
  * DiscardUDPClient 类是实现了 RFC 863 中描述的 Discard 协议的 UDP 客户端。
@@ -64,6 +64,6 @@ public open class DiscardUDPClient <: DatagramSocketClient {
     public func send(data: Array<Byte>, length: Int64, host: String, port: UInt16): Unit {
         senddata = data.toArray()
         senddata = senddata.slice(0, length)
-        checkOpen().sendTo(SocketAddress(host, port), senddata)
+        checkOpen().sendTo(IPSocketAddress(host, port), senddata)
     }
 }

@@ -10,9 +10,9 @@ class NtpV3ImplTest {
     public func testequals(): Unit {
         var test1: NtpV3Impl = NtpV3Impl()
         var test2: NtpV3Impl = NtpV3Impl()
-        test2.buf = Array<Byte>(3, item: 0)
+        test2.buf = Array<Byte>(3, repeat: 0)
         var test3: NtpV3Impl = NtpV3Impl()
-        test3.buf = Array<Byte>(3, item: 0)
+        test3.buf = Array<Byte>(3, repeat: 0)
         var equalcompare: ArrayList<Int32> = ArrayList<Int32>();
         @Assert(!test1.equals(equalcompare))
         @Assert(!test1.equals(test2))

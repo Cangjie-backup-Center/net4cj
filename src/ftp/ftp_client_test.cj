@@ -1,5 +1,6 @@
 package commonsNet.ftp
 
+import commonsNet.PrintCommandListener
 import commonsNet.ProtocolCommandListener
 import commonsNet.ProtocolCommandEvent
 import std.unittest.*
@@ -9,8 +10,8 @@ import std.fs.File
 import std.fs.Path
 import std.fs.OpenOption
 import std.io.*
-import std.socket.SocketAddress
-import std.time.Duration
+import std.net.IPAddress
+import std.net.IPSocketAddress
 
 let ip = "192.168.3.8"
 let ipremote = "192.168.3.37"
@@ -21,7 +22,7 @@ class FTPClientTest {
     @TestCase
     func testclientfile() {
         let ftp = FTPClient()
-        ftp.addProtocolCommandListener(MyListener())
+        ftp.addProtocolCommandListener(PrintCommandListener())
         ftp.configure(FTPClientConfig("WINDOWS"))
         ftp.connect(ip)
         ftp.login("anonymous", "")
@@ -48,7 +49,6 @@ class FTPClientTest {
         ftp.deleteFile("/wordunique.txt")
         ftp.deleteFile("/wordappend.txt")
         ftp.deleteFile("/word.txt")
-        // downloadDir("/commons-net4cj", "D:\\FTPShared\\download_test", ftp)
         ftp.disconnect()
     }
 
@@ -175,28 +175,28 @@ class FTPClientTest {
         ftp1.storeFile("/wordunique.txt", File.openRead(path + "/123.txt"))
 
         @Assert(ftp1.enterRemotePassiveMode())
-        @Assert(ftp2.enterRemoteActiveMode(SocketAddress(ftp1.getPassiveHost(), ftp1.getPassivePort())))
+        @Assert(ftp2.enterRemoteActiveMode(IPSocketAddress(ftp1.getPassiveHost(), ftp1.getPassivePort())))
         @Assert(ftp1.remoteRetrieve("/word.txt"))
         @Assert(ftp2.remoteStore("/word.txt"))
         @Assert(ftp1.completePendingCommand())
         @Assert(ftp2.completePendingCommand())
 
         ftp1.enterRemotePassiveMode()
-        ftp2.enterRemoteActiveMode(SocketAddress(ftp1.getPassiveHost(), ftp1.getPassivePort()))
+        ftp2.enterRemoteActiveMode(IPSocketAddress(ftp1.getPassiveHost(), ftp1.getPassivePort()))
         ftp1.remoteRetrieve("/wordunique.txt")
         @Assert(ftp2.remoteStoreUnique())
         ftp1.completePendingCommand()
         ftp2.completePendingCommand()
 
         ftp1.enterRemotePassiveMode()
-        ftp2.enterRemoteActiveMode(SocketAddress(ftp1.getPassiveHost(), ftp1.getPassivePort()))
+        ftp2.enterRemoteActiveMode(IPSocketAddress(ftp1.getPassiveHost(), ftp1.getPassivePort()))
         ftp1.remoteRetrieve("/wordunique.txt")
         @Assert(ftp2.remoteStoreUnique("/wordunique2.txt"))
         ftp1.completePendingCommand()
         ftp2.completePendingCommand()
 
         ftp1.enterRemotePassiveMode()
-        ftp2.enterRemoteActiveMode(SocketAddress(ftp1.getPassiveHost(), ftp1.getPassivePort()))
+        ftp2.enterRemoteActiveMode(IPSocketAddress(ftp1.getPassiveHost(), ftp1.getPassivePort()))
         ftp1.remoteRetrieve("/word.txt")
         @Assert(ftp2.remoteAppend("/word.txt"))
         ftp1.completePendingCommand()
@@ -252,7 +252,7 @@ class FTPClientTest {
         let _resolver = NatServerResolverImpl(ftp)
         ftp.setPassiveNatWorkaroundStrategy(_resolver)
         ftp.setPassiveLocalIPAddress(ipremote)
-        ftp.setPassiveLocalIPAddress(SocketAddress(ipremote, 21))
+        ftp.setPassiveLocalIPAddress(IPAddress.parse(ipremote))
         @Assert(ftp.getPassiveLocalIPAddress().isSome())
         ftp.disconnect()
     }
@@ -277,7 +277,7 @@ class FTPClientTest {
         }
 
         if (let (Some(istream), done) <- ftp.retrieveFileStream("/words.txt")) {
-            let buff = Array<Byte>(3, item: 0)
+            let buff = Array<Byte>(3, repeat: 0)
             istream.read(buff)
             done()
             @Assert(ftp.completePendingCommand())
@@ -355,42 +355,5 @@ class FTPClientTest {
         client.createParser(FTPClientConfig.SYST_UNIX)
         let entryParserSYST = client.getEntryParser()
         @Assert(entryParserSYST.isSome())
-    }
-}
-
-func downloadDir(dir: String, dest: String, ftp: FTPClient): Unit {
-    if (!Directory.exists(dest)) {
-        Directory.create(dest, recursive: true)
-    }
-    let files = ftp.listFiles(dir)
-    for (f in files) {
-        if (f.isDirectory()) {
-            downloadDir(dir + "/" + f.getName(), dest + "/" + f.getName(), ftp)
-        } else {
-            let to = File(Path(dest).join(f.getName()), OpenOption.Create(false))
-            ftp.retrieveFile(dir + "/" + f.getName(), to)
-            println(dir + "/" + f.getName())
-            to.close()
-        }
-    }
-}
-
-class MyListener <: ProtocolCommandListener {
-    private let name: String
-
-    public init() {
-        this("client")
-    }
-
-    public init(name: String) {
-        this.name = name
-    }
-
-    public func protocolCommandSent(event: ProtocolCommandEvent): Unit {
-        print("[${name}]--->${event.message}")
-    }
-
-    public func protocolReplyReceived(event: ProtocolCommandEvent): Unit {
-        print("[${name}]<---${event.message}")
     }
 }

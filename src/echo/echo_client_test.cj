@@ -3,8 +3,7 @@ package commonsNet.echo
 import commonsNet.discard.DiscardUDPClient
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.socket.TcpSocket
-import std.time.Duration
+import std.net.TcpSocket
 
 //将 echo 和 discard 一起测试
 @Test
@@ -18,7 +17,7 @@ class EchoClientTest {
 
         var senddata: Array<Byte> = "hello world!test tcp echo".toArray()
         localsocket.write(senddata)
-        var getdata: Array<Byte> = Array<Byte>(128, item: 0)
+        var getdata: Array<Byte> = Array<Byte>(128, repeat: 0)
         var number: Int64 = localsocket.read(getdata)
         @Assert(senddata.size,number)
         @Assert(senddata,getdata[0..number])
@@ -32,7 +31,7 @@ class EchoClientTest {
         testudp.open()
         var senddata: Array<Byte> = "test udp echo".toArray()
         testudp.echosend(senddata, "192.168.3.97")
-        var getdata: Array<Byte> = Array<Byte>(32, item: 0)
+        var getdata: Array<Byte> = Array<Byte>(32, repeat: 0)
         var number = testudp.receive(getdata)
         getdata = testudp.getreceivedata()
         @Assert(senddata.size,number)

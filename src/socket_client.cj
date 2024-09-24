@@ -1,16 +1,17 @@
 package commonsNet
 
-import std.time.Duration
 import std.io.InputStream
 import std.io.OutputStream
 import std.io.IOStream
 import std.io.IOException
-import std.socket.StreamingSocket
-import std.socket.SocketAddress
-import std.socket.SocketException
-import std.socket.TcpSocket
+import std.net.StreamingSocket
+import std.net.IPSocketAddress
+import std.net.SocketException
+import std.net.TcpSocket
+import std.net.SocketAddress
+import std.net.IPAddress
 
-// type SocketCreator = (address: SocketAddress, localAddress: ?SocketAddress) -> (StreamingSocket, (timeout: ?Duration) -> Unit)
+// type SocketCreator = (address: IPSocketAddress, localAddress: ?IPSocketAddress) -> (StreamingSocket, (timeout: ?Duration) -> Unit)
 
 // let DEFAULT_SOCKET_CREATOR: SocketCreator = {
 //     address, localAddress =>
@@ -18,7 +19,7 @@ import std.socket.TcpSocket
 //     return (socket, {timeout: ?Duration => socket.connect(timeout: timeout)})
 // }
 
-// type ServerSocketCreator = (bindAt: ?SocketAddress) -> ServerSocket
+// type ServerSocketCreator = (bindAt: ?IPSocketAddress) -> ServerSocket
 
 // let DEFAULT_SERVER_SOCKET_CREATOR: ServerSocketCreator = {
 //     bindAt => return match (bindAt) {
@@ -107,9 +108,9 @@ public abstract class SocketClient {
     /**
      * 客户端连接到的远程地址。委托给{@link StreamingSocket#remoteAddress}
      */
-    public prop remoteAddress: SocketAddress {
+    public prop remoteAddress: IPAddress {
         get() {
-            _socket_.getOrThrow().remoteAddress
+            IPSocketAddress.parse(_socket_.getOrThrow().remoteAddress.toString()).address
         }
     }
 
@@ -125,7 +126,7 @@ public abstract class SocketClient {
      */
     public prop remotePort: UInt16 {
         get() {
-            _socket_.getOrThrow().remoteAddress.port
+            IPSocketAddress.parse(_socket_.getOrThrow().remoteAddress.toString()).port
         }
     }
 
@@ -141,9 +142,9 @@ public abstract class SocketClient {
     /**
      * 客户端套接字绑定到的本地地址。委托给{@link StreamingSocket#localAddress}
      */
-    public prop localAddress: SocketAddress {
+    public prop localAddress: IPAddress {
         get() {
-            _socket_.getOrThrow().localAddress
+            IPSocketAddress.parse(_socket_.getOrThrow().localAddress.toString()).address
         }
     }
 
@@ -154,6 +155,24 @@ public abstract class SocketClient {
      */
     public func getLocalAddress() {
         return localAddress
+    }
+
+    /**
+     * 客户端绑定到的本地端口号
+     */
+    public prop localPort: UInt16 {
+        get() {
+            IPSocketAddress.parse(_socket_.getOrThrow().localAddress.toString()).port
+        }
+    }
+
+    /**
+     * 客户端绑定到的本地端口号
+     *
+     * @return 客户端绑定到的本地端口号
+     */
+    public func getLocalPort() {
+        return localPort
     }
 
     /** 客户端应连接的默认端口。 */
@@ -256,9 +275,10 @@ public abstract class SocketClient {
      * @param localAddress 绑定的本地地址
      */
     public open func connect(address: String, port: UInt16, localAddress!: Option<SocketAddress>): Unit {
-        if (let Some(sa) <- SocketAddress.resolve(address, port)) {
+        let ips = IPAddress.resolve(address)
+        if (!ips.isEmpty()) {
             _hostname_ = address
-            _connect(sa, localAddress: localAddress)
+            _connect(IPSocketAddress(ips[0], port), localAddress: localAddress)
         } else {
             throw SocketException("resolve address faild.")
         }
@@ -344,7 +364,7 @@ public abstract class SocketClient {
      * @return 如果远程主机相同，则为true，否则为false。
      */
     public func verifyRemote(socket: StreamingSocket) {
-        return socket.remoteAddress.hostAddress == this.remoteAddress.hostAddress
+        return IPSocketAddress.parse(socket.remoteAddress.toString()).address == this.remoteAddress
     }
 
     /**

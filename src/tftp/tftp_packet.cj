@@ -1,6 +1,6 @@
 package commonsNet.tftp
 
-import std.socket.SocketAddress
+import std.net.IPSocketAddress
 
 /**
  * TFTPPacket 是一个抽象类，封装了五种类型的 TFTP 数据包共有的功能。它还提供了一个静态工厂方法，用于根据数据报创建正确的 TFTP 数据包实例。
@@ -71,20 +71,20 @@ public abstract class TFTPPacket {
             throw TFTPPacketException("Bad packet. Datagram data length is too short.");
         }
 
-        let usesocketAddress = SocketAddress(address, port)
+        let useIPSocketAddress = IPSocketAddress(address, port)
 
         var temppackettype: Int64 = Int64(datagram[1])
 
         if (temppackettype == READ_REQUEST) {
-            packet = TFTPReadRequestPacket(datagram, usesocketAddress)
+            packet = TFTPReadRequestPacket(datagram, useIPSocketAddress)
         } else if (temppackettype == WRITE_REQUEST) {
-            packet = TFTPWriteRequestPacket(datagram, usesocketAddress)
+            packet = TFTPWriteRequestPacket(datagram, useIPSocketAddress)
         } else if (temppackettype == DATA) {
-            packet = TFTPDataPacket(datagram, usesocketAddress)
+            packet = TFTPDataPacket(datagram, useIPSocketAddress)
         } else if (temppackettype == ACKNOWLEDGEMENT) {
-            packet = TFTPAckPacket(datagram, usesocketAddress)
+            packet = TFTPAckPacket(datagram, useIPSocketAddress)
         } else if (temppackettype == ERROR) {
-            packet = TFTPErrorPacket(datagram, usesocketAddress)
+            packet = TFTPErrorPacket(datagram, useIPSocketAddress)
         } else {
             throw TFTPPacketException("Bad packet. Invalid TFTP operator code.")
         }

@@ -3,7 +3,9 @@ package commonsNet.ntp
 import commonsNet.DatagramSocketClient
 import std.io.IOException
 import std.time.DateTime
-import std.socket.SocketAddress
+import std.net.IPSocketAddress
+import std.net.IPAddress
+import std.net.SocketException
 
 /**
  * NTPUDPClient 类是基于UDP协议的 Network Time Protocol (NTP) 客户端实现，
@@ -45,7 +47,7 @@ public class NTPUDPClient <: DatagramSocketClient {
     public func getTime(host: String, port: UInt16): TimeInfo {
         // if not connected then open to next available UDP port
         if (!isOpen()) {
-            setDefaultTimeout(10000)
+            setDefaultTimeout(100000)
             open()
         }
 
@@ -54,7 +56,12 @@ public class NTPUDPClient <: DatagramSocketClient {
         sendmessage.setMode(NtpV3Packet.MODE_CLIENT)
         sendmessage.setVersion(version)
 
-        _socket_.getOrThrow().connect(SocketAddress.resolve(host, port).getOrThrow())
+        let ip = IPAddress.resolve(host)
+        if (!ip.isEmpty()) {
+            _socket_.getOrThrow().connect(IPSocketAddress(ip[0], port))
+        } else {
+            throw SocketException("can not resolve address ${host}")
+        }
 
         var recMessage: NtpV3Impl = NtpV3Impl(_socket_.getOrThrow())
 

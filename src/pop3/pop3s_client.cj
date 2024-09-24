@@ -6,7 +6,7 @@ import net.tls.TlsSocket
 import net.tls.CertificateVerifyMode
 import std.io.StringReader
 import std.io.StringWriter
-import std.socket.StreamingSocket
+import std.net.StreamingSocket
 
 public open class POP3SClient <: POP3Client {
     private static let DEFAULT_POP3S_PORT: UInt16 = 995

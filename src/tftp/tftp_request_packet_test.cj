@@ -2,7 +2,7 @@ package commonsNet.tftp
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.socket.SocketAddress
+import std.net.IPSocketAddress
 
 @Test
 class TFTPRequestPacketTest {
@@ -21,7 +21,7 @@ class TFTPRequestPacketTest {
         @Assert(readrequestpacket.getPacketType(),1)
 
         var newdata: Array<Byte> = readrequestpacket.newData()
-        var newsocket: SocketAddress = SocketAddress("192.168.234.142", 34)
+        var newsocket: IPSocketAddress = IPSocketAddress("192.168.234.142", 34)
         var newreadrequest: TFTPReadRequestPacket = TFTPReadRequestPacket(newdata, newsocket)
         @Assert(newreadrequest.getFilename(),"testReadRequestPacket.txt")
         @Assert(newreadrequest.getMode(),1)
@@ -54,7 +54,7 @@ class TFTPRequestPacketTest {
         @Assert(writerequestpacket.getPacketType(),2)
 
         var newdata: Array<Byte> = writerequestpacket.newData()
-        var newsocket: SocketAddress = SocketAddress("192.168.234.142", 34)
+        var newsocket: IPSocketAddress = IPSocketAddress("192.168.234.142", 34)
         var newreadrequest: TFTPWriteRequestPacket = TFTPWriteRequestPacket(newdata, newsocket)
         @Assert(newreadrequest.getFilename(),"testWriteRequestPacket.txt")
         @Assert(newreadrequest.getMode(),0)

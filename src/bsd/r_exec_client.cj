@@ -3,8 +3,8 @@ package commonsNet.bsd
 import std.io.InputStream
 import std.io.OutputStream
 import std.io.IOException
-import std.socket.StreamingSocket
-import std.socket.SocketAddress
+import std.net.StreamingSocket
+import std.net.IPSocketAddress
 import commonsNet.SocketClient
 
 /**
@@ -47,11 +47,12 @@ public open class RExecClient <: SocketClient {
     // This can be overridden in local package to implement port range
     // limitations of rcmd and rlogin
     protected open func createErrorStream(): StreamingSocket {
-        var socket = None< StreamingSocket>
+        var socket = None<StreamingSocket>
         let _output_ = _socket_.getOrThrow()
 
-        try (server = _serverSocketFactory_.createServerSocket(SocketAddress(getLocalAddress().hostAddress, 0))) {
-            _output_.write(server.localAddress.port.toString().toArray()) // $NON-NLS-1$
+        try (server = _serverSocketFactory_.createServerSocket(IPSocketAddress(getLocalAddress(), 0))) {
+            let port = IPSocketAddress.parse(server.localAddress.toString()).port
+            _output_.write(port.toString().toArray()) // $NON-NLS-1$
             _output_.write(NULL_CHAR)
             _output_.flush()
             socket = server.accept()
@@ -59,7 +60,8 @@ public open class RExecClient <: SocketClient {
 
         if (remoteVerificationEnabled && !verifyRemote(socket.getOrThrow())) {
             socket.getOrThrow().close()
-            throw IOException("Security violation: unexpected connection attempt by " + socket.getOrThrow().localAddress.hostAddress)
+            throw IOException(
+                "Security violation: unexpected connection attempt by " + socket.getOrThrow().remoteAddress.toString())
         }
 
         return socket.getOrThrow()

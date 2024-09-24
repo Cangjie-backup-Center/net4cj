@@ -3,8 +3,6 @@ package commonsNet.bsd
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.io.StringReader
-import std.sync.sleep
-import std.time.Duration
 
 @Test
 class rcmdTest {

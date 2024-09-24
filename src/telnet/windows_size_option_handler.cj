@@ -80,7 +80,7 @@ public class WindowSizeOptionHandler <: TelnetOptionHandler {
         }
 
         // 分配响应数组
-        var response = Array<Int64>(nResponseSize, item: 0)
+        var response = Array<Int64>(nResponseSize, repeat: 0)
 
         // 构建响应数组。
         // 1. 输入选项名称。

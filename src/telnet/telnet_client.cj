@@ -1,7 +1,6 @@
 package commonsNet.telnet
 
 import std.io.*
-import std.time.Duration
 
 /**
  * 该类可以通过首先使用SocketClient方法连接到服务器来使用。

@@ -20,7 +20,7 @@ public open class FingerClient <: SocketClient {
     /** 结束标志 */
     private static let LONG_FLAG: String = "/W "
     /** 缓冲 */
-    private let buffer = Array<Byte>(1024, item: 0)
+    private let buffer = Array<Byte>(1024, repeat: 0)
 
     /**
      * 无参构造，设置默认端口为 DEFAULT_PORT

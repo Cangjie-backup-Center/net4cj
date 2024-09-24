@@ -1,6 +1,6 @@
 package commonsNet.tftp
 
-import std.socket.SocketAddress
+import std.net.IPSocketAddress
 
 /**
  * TFTPAckPacket 是从 TFTPPacket 派生的类，定义了 TFTP 确认数据包类型。
@@ -16,10 +16,10 @@ public class TFTPAckPacket <: TFTPPacket {
      * @para address 数据报文来源的远程地址
      * @throws TFTPPacketException 如果数据报文不是有效的TFTP确认数据包
      */
-    public init(data: Array<Byte>, address: SocketAddress) {
+    public init(data: Array<Byte>, address: IPSocketAddress) {
         //原函数声明： TFTPAckPacket(final DatagramPacket datagram) throws TFTPPacketException 
         //用获取到的数组和远程地址(remoteAddress)来代替
-        super(TFTPPacket.ACKNOWLEDGEMENT, address.hostAddress, address.port);
+        super(TFTPPacket.ACKNOWLEDGEMENT, address.address.toString(), address.port);
 
         if (getPacketType() != Int64(data[1])) {
             throw TFTPPacketException("TFTP operator code does not match type.");
@@ -56,7 +56,7 @@ public class TFTPAckPacket <: TFTPPacket {
      */
     public override func newData(): Array<Byte> {
         //原函数声明： public DatagramPacket newDatagram() {
-        var data: Array<Byte> = Array<Byte>(4, item: 0);
+        var data: Array<Byte> = Array<Byte>(4, repeat: 0);
         data[0] = 0
         data[1] = UInt8(packettype)
         data[2] = UInt8((blockNumber & 0xffff) >> 8)

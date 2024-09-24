@@ -9,15 +9,15 @@ import commonsNet.io.ToNetAsciiOutputStream
 import commonsNet.io.CopyStreamListener
 import commonsNet.io.CopyStreamEvent
 import commonsNet.MalformedServerReplyException
-import std.socket.StreamingSocket
-import std.socket.ServerSocket
-import std.socket.TcpServerSocket
-import std.socket.TcpSocket
-import std.socket.UnixSocket
-import std.socket.SocketAddress
-import std.socket.SocketAddressKind
-import std.socket.SocketException
-import std.socket.SocketTimeoutException
+import std.net.StreamingSocket
+import std.net.ServerSocket
+import std.net.TcpServerSocket
+import std.net.TcpSocket
+import std.net.UnixSocket
+import std.net.IPSocketAddress
+import std.net.IPAddress
+import std.net.SocketException
+import std.net.SocketTimeoutException
 import std.regex.Regex
 import std.io.StringReader
 import std.io.StringWriter
@@ -33,7 +33,6 @@ import std.collection.HashSet
 import std.collection.map
 import std.collection.collectArray
 import std.convert.Parsable
-import std.time.Duration
 import std.time.DateTime
 import std.random.Random
 
@@ -308,13 +307,14 @@ public open class FTPClient <: FTP & Configurable {
      */
     protected open func _openDataConnection_(command: String, arg: ?String): ?StreamingSocket {
         var socket: ?StreamingSocket = None
-        let isIPv6 = super.remoteAddress.kind == SocketAddressKind.IPv6
+        let isIPv6 = super.remoteAddress.isIPv6()
 
         if (dataConnectionMode == ACTIVE_LOCAL_DATA_CONNECTION_MODE) {
             try (server = super._serverSocketFactory_.createServerSocket()) {
                 server.bind()
 
-                let address = SocketAddress(getReportHostAddress(), server.localAddress.port)
+                let address = IPSocketAddress(getReportHostAddress(),
+                    IPSocketAddress.parse(server.localAddress.toString()).port)
 
                 if (isIPv6) {
                     if (!FTPReply.isPositiveCompletion(eprt(address))) {
@@ -370,9 +370,9 @@ public open class FTPClient <: FTP & Configurable {
             }
 
             socket = super._socketFactory_.createSocket(
-                SocketAddress(passiveHost, passivePort),
+                IPSocketAddress(passiveHost, passivePort),
                 localAddress: if (let Some(local) <- passiveLocalHost) {
-                    SocketAddress(local, 0)
+                    IPSocketAddress(local, 0)
                 } else {
                     None
                 }
@@ -411,14 +411,11 @@ public open class FTPClient <: FTP & Configurable {
 
         match (socket) {
             case Some(socket) => if (remoteVerificationEnabled && !verifyRemote(socket)) {
-                // Grab the host before we close the socket to avoid NET-663
-                let socketHost = socket.remoteAddress
-
+                let socketHost = IPSocketAddress.parse(socket.remoteAddress.toString())
                 socket.close()
-
                 throw IOException(
-                    "Host attempting data connection " + socketHost.hostAddress + " is not same as server " + super.
-                    remoteAddress.hostAddress)
+                    "Host attempting data connection " + socketHost.address.toString() + " is not same as server " +
+                    super.remoteAddress.toString())
             }
             case None => return None
         }
@@ -457,7 +454,7 @@ public open class FTPClient <: FTP & Configurable {
         }
 
         // in EPSV mode, the passive host address is implicit
-        this.passiveHost = remoteAddress.hostAddress
+        this.passiveHost = remoteAddress.toString()
         this.passivePort = port
     }
 
@@ -475,7 +472,7 @@ public open class FTPClient <: FTP & Configurable {
             let h = data.matchStr(1)
 
             var pasvHost = if (h == "0.0.0.0") {
-                _socket_.getOrThrow().remoteAddress.hostAddress
+                super.remoteAddress.toString()
             } else {
                 h.replace(",", ".")
             }
@@ -501,7 +498,7 @@ public open class FTPClient <: FTP & Configurable {
                     }
                 }
             } else {
-                pasvHost = _socket_.getOrThrow().remoteAddress.hostAddress
+                pasvHost = super.remoteAddress.toString()
             }
 
             this.passiveHost = pasvHost
@@ -963,7 +960,7 @@ public open class FTPClient <: FTP & Configurable {
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
      */
-    public func enterRemoteActiveMode(address: SocketAddress): Bool {
+    public func enterRemoteActiveMode(address: IPSocketAddress): Bool {
         if (FTPReply.isPositiveCompletion(port(address))) {
             dataConnectionMode = ACTIVE_REMOTE_DATA_CONNECTION_MODE
             passiveHost = ""
@@ -1175,7 +1172,7 @@ public open class FTPClient <: FTP & Configurable {
             return activeExternalHost.getOrThrow()
         }
         // default local address
-        return super.localAddress.hostAddress
+        return super.localAddress.toString()
     }
 
     /**
@@ -2064,7 +2061,7 @@ public open class FTPClient <: FTP & Configurable {
                 throw MalformedServerReplyException("Invalid server reply (MLST): '" + reply + "'")
             }
             // some FTP server reply contains more than one space before fact(s)
-            let entry: String = reply.trimAsciiLeft() // skip leading space for parser
+            let entry: String = reply.trimAsciiStart() // skip leading space for parser
             return MLSxEntryParser.parseEntry(entry)
         }
         return None
@@ -2598,8 +2595,8 @@ public open class FTPClient <: FTP & Configurable {
      *
      * @param inetAddress 本机使用的数据套接字地址
      */
-    public func setPassiveLocalIPAddress(inetAddress: SocketAddress): Unit {
-        this.passiveLocalHost = inetAddress.hostAddress
+    public func setPassiveLocalIPAddress(inetAddress: IPAddress): Unit {
+        this.passiveLocalHost = inetAddress.toString()
     }
 
     /**
@@ -3010,10 +3007,9 @@ public class NatServerResolverImpl <: HostnameResolver {
      * @return 更新后的主机名
      */
     public func resolve(hostname: String): String {
-        if (let Some(host) <- SocketAddress.resolve(hostname, 0)) {
-            if (isSiteLocalAddress(host) && !isSiteLocalAddress(this.client.remoteAddress)) {
-                return this.client.remoteAddress.hostAddress
-            }
+        let ips = IPAddress.resolve(hostname)
+        if(!ips.isEmpty() && isSiteLocalAddress(ips[0]) && !isSiteLocalAddress(this.client.remoteAddress)){
+                return this.client.remoteAddress.toString()
         }
         return hostname
     }
@@ -3023,11 +3019,11 @@ public class NatServerResolverImpl <: HostnameResolver {
      *
      * @return 如果是站点本地地址，则返回 true；否则返回 false
      */
-    private func isSiteLocalAddress(host: SocketAddress): Bool {
-        let addr = host.address
-        return match (host.kind) {
-            case IPv4 => addr[0] == 10 || addr[0] == 172 && (addr[1] & 0xf0) == 16 || addr[0] == 192 && addr[1] == 168
-            case IPv6 => (addr[0] & 0xff) == 0xfe && (addr[1] & 0xc0) == 0xc0
+    private func isSiteLocalAddress(host: IPAddress): Bool {
+        let addr = host.getAddressBytes()
+        return match{
+            case host.isIPv4() => addr[0] == 10 || addr[0] == 172 && (addr[1] & 0xf0) == 16 || addr[0] == 192 && addr[1] == 168
+            case host.isIPv6() => (addr[0] & 0xff) == 0xfe && (addr[1] & 0xc0) == 0xc0
             case _ => false
         }
     }

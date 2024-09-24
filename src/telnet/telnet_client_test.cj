@@ -1,6 +1,6 @@
 package commonsNet.telnet
 
-import std.socket.SocketAddress
+import std.net.IPSocketAddress
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.time.*
@@ -10,7 +10,7 @@ import std.convert.*
 import std.fs.*
 import std.io.*
 
-let ip = SocketAddress("192.168.3.97", 23)
+let ip = IPSocketAddress("192.168.3.97", 23)
 
 @Test
 class telnetClientTest {

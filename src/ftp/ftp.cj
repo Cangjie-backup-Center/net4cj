@@ -8,9 +8,8 @@ import std.io.InputStream
 import std.io.OutputStream
 import std.io.StringWriter
 import std.io.StringReader
-import std.socket.StreamingSocket
-import std.socket.SocketAddress
-import std.socket.SocketAddressKind
+import std.net.StreamingSocket
+import std.net.IPSocketAddress
 import std.collection.ArrayList
 import std.convert.Parsable
 
@@ -486,20 +485,20 @@ public open class FTP <: SocketClient {
     /**
      * 发送 FTP EPRT 命令到服务器，接收回复并返回回复代码。更多信息参阅(http://www.faqs.org/rfcs/rfc2428.html)
      *
-     * @param SocketAddress 使用的套接字地址
+     * @param IPSocketAddress 使用的套接字地址
      *
      * @return 从服务器接收到的回复代码
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      */
-    public func eprt(address: SocketAddress) {
-        var h = address.hostAddress
+    public func eprt(address: IPSocketAddress) {
+        var h = address.address.toString()
         if (let Some(idx) <- h.indexOf(b'%')) {
             h = h[..idx]
         }
-        let t = if (address.kind == SocketAddressKind.IPv4) {
+        let t = if (address.address.isIPv4()) {
             "1"
-        } else if (address.kind == SocketAddressKind.IPv6) {
+        } else if (address.address.isIPv6()) {
             "2"
         } else {
             ""
@@ -728,8 +727,8 @@ public open class FTP <: SocketClient {
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      */
-    public func port(address: SocketAddress) {
-        let h = address.hostAddress.replace(".", ",")
+    public func port(address: IPSocketAddress) {
+        let h = address.address.toString().replace(".", ",")
         let hp = address.port >> 8
         let lp = address.port & 0xff
         return sendCommand(

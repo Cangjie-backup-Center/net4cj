@@ -1,10 +1,11 @@
 package commonsNet
 
-import std.socket.ServerSocket
-import std.socket.StreamingSocket
-import std.socket.SocketAddress
-import std.socket.TcpSocket
-import std.socket.TcpServerSocket
+import std.net.ServerSocket
+import std.net.StreamingSocket
+import std.net.IPSocketAddress
+import std.net.TcpSocket
+import std.net.TcpServerSocket
+import std.net.SocketAddress
 
 public abstract class SocketFactory {
     public func createSocket(address: String, port: UInt16): StreamingSocket
@@ -14,7 +15,7 @@ public abstract class SocketFactory {
 
 public class DefalutSocketFactory <: SocketFactory {
     public func createSocket(address: String, port: UInt16): StreamingSocket {
-        return createSocket(SocketAddress(address, port))
+        return createSocket(IPSocketAddress(address, port))
     }
     public func createSocket(address: SocketAddress): StreamingSocket {
         return createSocket(address, localAddress: None)

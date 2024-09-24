@@ -1,6 +1,6 @@
 package commonsNet.daytime
 
-import std.socket.*
+import std.net.*
 import commonsNet.DatagramSocketClient
 
 /**
@@ -17,10 +17,10 @@ public class DaytimeUDPClient <: DatagramSocketClient {
     public static var DEFAULT_PORT: UInt16 = 13
 
     /**向 Daytime 服务器发送的数据，用于请求时间。*/
-    private let dummyData = Array<Byte>(1, item: 0)
+    private let dummyData = Array<Byte>(1, repeat: 0)
 
     /**接收日期数据时使用的临时缓冲区，不多于256个字节。*/
-    private let timeData = Array<Byte>(256, item: 0)
+    private let timeData = Array<Byte>(256, repeat: 0)
 
     /**
      * 与 getTime(host, DaytimeUDPClient.DEFAULT_PORT) 相同。
@@ -41,10 +41,10 @@ public class DaytimeUDPClient <: DatagramSocketClient {
      */
     public func getTime(host: String, port: UInt16): String {
         //向指定地址和端口发送请求，并接受数据
-        checkOpen().sendTo(SocketAddress(host, port), dummyData)
+        checkOpen().sendTo(IPSocketAddress(host, port), dummyData)
         checkOpen().receiveFrom(timeData)
 
-        var timeData_char = Array<Rune>(256, item: r' ')
+        var timeData_char = Array<Rune>(256, repeat: r' ')
         let len: Int64 = timeData.size
         for (i in 0..len) {
             timeData_char[i] = Rune(timeData[i])

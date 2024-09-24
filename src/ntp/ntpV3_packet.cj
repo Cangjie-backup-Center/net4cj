@@ -1,6 +1,6 @@
 package commonsNet.ntp
 
-import std.socket.UdpSocket
+import std.net.UdpSocket
 
 /**
  * RFC 1305 中描述的 NTP 数据消息头的接口，包含了对应字段的获取和设置方法。

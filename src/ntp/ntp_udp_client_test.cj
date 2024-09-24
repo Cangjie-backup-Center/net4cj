@@ -3,7 +3,6 @@ package commonsNet.ntp
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.time.DateTime
-import std.time.Duration
 
 @Test
 class NTPUDPClientTest {

@@ -2,7 +2,7 @@ package commonsNet.nntp
 
 import commonsNet.ProtocolCommandListener
 import commonsNet.ProtocolCommandEvent
-import std.socket.SocketAddress
+import std.net.IPSocketAddress
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.time.DateTime

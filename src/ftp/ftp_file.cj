@@ -80,7 +80,7 @@ public class FTPFile <: ToString {
     /**构造函数，创建一个空的 FTPFile 对象，权限都设置为无。*/
     public init() {
         this.rawListing = ""
-        this.permissions = Array<Array<Bool>>(3, {_ => Array<Bool>(3, item: false)})
+        this.permissions = Array<Array<Bool>>(3, {_ => Array<Bool>(3, repeat: false)})
     }
 
     /**
@@ -404,9 +404,9 @@ public class FTPFile <: ToString {
             sb.append(' ')
             sb.append(getHardLinkCount().format("4"))
             sb.append(' ')
-            sb.append(getUser().padRight(8))
+            sb.append(getUser().padEnd(8))
             sb.append(' ')
-            sb.append(getGroup().padRight(8))
+            sb.append(getGroup().padEnd(8))
             sb.append(' ')
             sb.append(getSize().format("8"))
 

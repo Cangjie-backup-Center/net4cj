@@ -1,8 +1,9 @@
 package commonsNet.ntp
 
-import std.socket.SocketAddress
+import std.net.IPSocketAddress
+import std.net.IPAddress
 import std.collection.ArrayList
-import std.socket.UdpSocket
+import std.net.UdpSocket
 import std.overflow.WrappingOp
 
 /**
@@ -208,12 +209,12 @@ public class TimeInfo {
      *
      * @return 如果可用，则返回本地主机地址，否则为 None
      */
-    public func getlocalAddress(): ?SocketAddress {
+    public func getlocalAddress(): ?IPSocketAddress {
         let usesocket: ?UdpSocket = message.getUdpSocket()
         if (usesocket.isNone()) {
             return None
         } else {
-            return usesocket.getOrThrow().localAddress
+            return IPSocketAddress.parse(usesocket.getOrThrow().localAddress.toString())
         }
     }
 
@@ -222,12 +223,12 @@ public class TimeInfo {
      *
      * @return 如果可用，则返回远程主机地址，否则为 None
      */
-    public func getremoteAddress(): ?SocketAddress {
+    public func getremoteAddress(): ?IPSocketAddress {
         let usesocket: ?UdpSocket = message.getUdpSocket()
         if (usesocket.isNone()) {
             return None
         } else {
-            return usesocket.getOrThrow().remoteAddress
+            return IPSocketAddress.parse(usesocket.getOrThrow().remoteAddress.getOrThrow().toString())
         }
     }
 

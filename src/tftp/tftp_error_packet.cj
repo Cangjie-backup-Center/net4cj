@@ -1,6 +1,6 @@
 package commonsNet.tftp
 
-import std.socket.SocketAddress
+import std.net.IPSocketAddress
 
 /**
  * TFTPErrorPacket 是从 TFTPPacket 派生的类，定义了 TFTP 错误包类型。
@@ -42,8 +42,8 @@ public class TFTPErrorPacket <: TFTPPacket {
      * @param datagram 包含接收到的错误的数据报。
      * @throws TFTPPacketException 如果数据报不是有效的TFTP错误数据包。
      */
-    init(data: Array<Byte>, address: SocketAddress) {
-        super(TFTPPacket.ERROR, address.hostAddress, address.port);
+    init(data: Array<Byte>, address: IPSocketAddress) {
+        super(TFTPPacket.ERROR, address.address.toString(), address.port);
 
         let length: Int64 = data.size;
 
@@ -108,7 +108,7 @@ public class TFTPErrorPacket <: TFTPPacket {
      */
     public override func newData(): Array<Byte> {
         var length = message.size;
-        var data: Array<Byte> = Array<Byte>(length + 5, item: 0)
+        var data: Array<Byte> = Array<Byte>(length + 5, repeat: 0)
 
         data[0] = 0
         data[1] = UInt8(packettype)

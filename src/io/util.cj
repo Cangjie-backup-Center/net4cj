@@ -3,7 +3,7 @@ package commonsNet.io
 import std.io.IOException
 import std.io.InputStream
 import std.io.OutputStream
-import std.socket.StreamingSocket
+import std.net.StreamingSocket
 
 /**
  * Closes the object quietly, catching rather than throwing IOException. Intended for use from finally blocks.
@@ -56,7 +56,7 @@ public func copyStream(
         } else {
             DEFAULT_COPY_BUFFER_SIZE
         },
-        item: 0
+        repeat: 0
     )
     var len = source.read(buffer)
     while (len > 0) {

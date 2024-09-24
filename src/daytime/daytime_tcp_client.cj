@@ -18,7 +18,7 @@ public class DaytimeTCPClient <: SocketClient {
     public static var DEFAULT_PORT: UInt16 = 13
 
     /**接收数据时使用的临时缓冲区，不多于64个字符。*/
-    private let buffer_byte = Array<Byte>(64, item: 0x00)
+    private let buffer_byte = Array<Byte>(64, repeat: 0x00)
 
     /** 
      * 构造一个默认的 DaytimeTCPClient 对象，仅将默认端口设置为 DaytimeTCPClient.DEFAULT_PORT 。
@@ -36,7 +36,7 @@ public class DaytimeTCPClient <: SocketClient {
     public func getTime(): String {
         var read: Int64
 
-        var buffer_char = Array<Rune>(64, item: r' ')
+        var buffer_char = Array<Rune>(64, repeat: r' ')
         //通过 Array<Char> 创建一个 StringBuilder 对象 
         let result = StringBuilder(buffer_char)
 

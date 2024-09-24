@@ -2,15 +2,14 @@ package commonsNet.time
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.socket.SocketAddress
+import std.net.IPSocketAddress
 
 @Test
 class TimeTcpClientTest {
     @TestCase
     public func testTimeTcp(): Unit {
         var testTimetcp: TimeTCPClient = TimeTCPClient()
-        var remote = SocketAddress.resolve("time.nist.gov", 13)
-        testTimetcp.connect(remote.getOrThrow().hostAddress)
+        testTimetcp.connect("time.nist.gov")
         var tcpdatetime = testTimetcp.getDateTime()
         var tcptime = testTimetcp.getTime()
 

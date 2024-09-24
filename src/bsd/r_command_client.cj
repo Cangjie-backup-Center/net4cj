@@ -1,11 +1,12 @@
 package commonsNet.bsd
 
-import std.socket.IPV4_LOCAL_HOST
-import std.socket.SocketException
-import std.socket.ServerSocket
-import std.socket.SocketAddress
-import std.socket.TcpSocket
-import std.socket.StreamingSocket
+import std.net.SocketException
+import std.net.ServerSocket
+import std.net.SocketAddress
+import std.net.IPSocketAddress
+import std.net.IPAddress
+import std.net.TcpSocket
+import std.net.StreamingSocket
 import std.io.IOException
 
 /**
@@ -62,13 +63,12 @@ public open class RCommandClient <: RExecClient {
         var localPort = MAX_CLIENT_PORT
         while (localPort >= MIN_CLIENT_PORT) {
             try {
-                _socket_ = _socketFactory_.createSocket(address, localAddress: SocketAddress(localAddress, localPort))
-                
+                _socket_ = _socketFactory_.createSocket(address, localAddress: IPSocketAddress(localAddress, localPort))
+
                 match (_socket_) {
                     case Some(socket: TcpSocket) => socket.connect(timeout: connectTimeout)
                     case _ => ()
                 }
-
             } catch (e: SocketException) {
                 localPort--
                 continue
@@ -90,7 +90,7 @@ public open class RCommandClient <: RExecClient {
      * @param address 远端地址
      */
     public override func connect(address: SocketAddress): Unit {
-        connect(address, "${IPV4_LOCAL_HOST[0]}.${IPV4_LOCAL_HOST[1]}.${IPV4_LOCAL_HOST[2]}.${IPV4_LOCAL_HOST[3]}")
+        connect(address, "0.0.0.0")
     }
 
     /**
@@ -103,8 +103,9 @@ public open class RCommandClient <: RExecClient {
      */
     public override func connect(address: SocketAddress, localAddress!: Option<SocketAddress>): Unit {
         if (let Some(local) <- localAddress) {
-            if (local.port < MIN_CLIENT_PORT || local.port > MAX_CLIENT_PORT) {
-                throw IllegalArgumentException("Invalid port number ${local.port}")
+            let ipsa = IPSocketAddress.parse(local.toString())
+            if (ipsa.port < MIN_CLIENT_PORT || ipsa.port > MAX_CLIENT_PORT) {
+                throw IllegalArgumentException("Invalid port number ${ipsa.port}")
             }
             super.connect(address, localAddress: localAddress)
         } else {
@@ -120,7 +121,12 @@ public open class RCommandClient <: RExecClient {
      * @param port    远端端口
      */
     public override func connect(address: String, port: UInt16): Unit {
-        connect(SocketAddress.resolve(address, port).getOrThrow())
+        let ips = IPAddress.resolve(address)
+        if (!ips.isEmpty()) {
+            connect(IPSocketAddress(ips[0], port))
+        } else {
+            throw SocketException("resolve address faild.")
+        }
     }
 
     /**
@@ -134,9 +140,11 @@ public open class RCommandClient <: RExecClient {
      */
     public override func connect(address: String, port: UInt16, localAddress!: Option<SocketAddress>): Unit {
         if (let Some(local) <- localAddress) {
-            if (local.port < MIN_CLIENT_PORT || local.port > MAX_CLIENT_PORT) {
-                throw IllegalArgumentException("Invalid port number ${local.port}")
+            let ipsa = IPSocketAddress.parse(local.toString())
+            if (ipsa.port < MIN_CLIENT_PORT || ipsa.port > MAX_CLIENT_PORT) {
+                throw IllegalArgumentException("Invalid port number ${ipsa.port}")
             }
+
             super.connect(address, port, localAddress: localAddress)
         } else {
             connect(address, port)
@@ -147,7 +155,7 @@ public open class RCommandClient <: RExecClient {
         var localPort = MAX_CLIENT_PORT
         while (localPort >= MIN_CLIENT_PORT) {
             try {
-                return _serverSocketFactory_.createServerSocket(SocketAddress(getLocalAddress().hostAddress, localPort))
+                return _serverSocketFactory_.createServerSocket(IPSocketAddress(getLocalAddress(), localPort))
             } catch (_: SocketException) {
                 localPort--
                 continue
@@ -163,7 +171,8 @@ public open class RCommandClient <: RExecClient {
         let _output_ = _socket_.getOrThrow()
 
         try (server = createServer()) {
-            _output_.write(server.localAddress.port.toString().toArray())
+            let ipsa = IPSocketAddress.parse(server.localAddress.toString())
+            _output_.write(ipsa.port.toString().toArray())
             _output_.write(NULL_CHAR)
             _output_.flush()
             socket = server.accept()
@@ -171,8 +180,8 @@ public open class RCommandClient <: RExecClient {
 
         if (isRemoteVerificationEnabled() && !verifyRemote(socket.getOrThrow())) {
             socket.getOrThrow().close()
-            throw IOException("Security violation: unexpected connection attempt by " + socket.getOrThrow().remoteAddress.hostAddress
-            )
+            throw IOException(
+                "Security violation: unexpected connection attempt by " + socket.getOrThrow().remoteAddress.toString())
         }
 
         return socket.getOrThrow()

@@ -70,7 +70,7 @@ public abstract class FTPFileEntryParserImpl <: FTPFileEntryParser {
      */
     public open override func readNextEntry(reader: StringReader<InputStream>): ?String {
         return match (reader.readln()) {
-            case Some(line) => line.trimRight("\r")
+            case Some(line) => line.trimEnd("\r")
             case None => None
         }
     }

@@ -1,6 +1,5 @@
 package commonsNet.telnet
 
-import std.time.Duration
 import std.io.IOException
 import std.io.OutputStream
 import std.io.BufferedOutputStream
@@ -102,11 +101,11 @@ public open class Telnet <: SocketClient {
      */
     public init(termtype: String) {
         _defaultPort_ = DEFAULT_PORT
-        doResponse = Array<Int64>(TelnetOption.MAX_OPTION_VALUE + 1, item: 0)
-        willResponse = Array<Int64>(TelnetOption.MAX_OPTION_VALUE + 1, item: 0)
-        options = Array<Int64>(TelnetOption.MAX_OPTION_VALUE + 1, item: 0)
+        doResponse = Array<Int64>(TelnetOption.MAX_OPTION_VALUE + 1, repeat: 0)
+        willResponse = Array<Int64>(TelnetOption.MAX_OPTION_VALUE + 1, repeat: 0)
+        options = Array<Int64>(TelnetOption.MAX_OPTION_VALUE + 1, repeat: 0)
         terminalType = termtype
-        optionHandlers = Array<?TelnetOptionHandler>(TelnetOption.MAX_OPTION_VALUE + 1, item: None)
+        optionHandlers = Array<?TelnetOptionHandler>(TelnetOption.MAX_OPTION_VALUE + 1, repeat: None)
         notifhand = None
         spyStream = None
     }

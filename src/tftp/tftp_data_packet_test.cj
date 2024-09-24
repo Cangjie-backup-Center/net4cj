@@ -2,7 +2,7 @@ package commonsNet.tftp
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.socket.SocketAddress
+import std.net.IPSocketAddress
 
 @Test
 class TFTPDataPacketTest {
@@ -42,7 +42,7 @@ class TFTPDataPacketTest {
         testdataPacket.setBlockNumber(-877876623)
         @Assert(testdataPacket.getBlockNumber(),-877876623)
 
-        var byteArray: Array<Byte> = Array<Byte>(600, item: 0)
+        var byteArray: Array<Byte> = Array<Byte>(600, repeat: 0)
         for (i in 0..600) {
             byteArray[i] = UInt8(i % 256)
         }
@@ -55,7 +55,7 @@ class TFTPDataPacketTest {
         @Assert(testdataPacket.getData()[516],4)
 
         var newdata: Array<Byte> = testdataPacket.newData()
-        var datasocket: SocketAddress = SocketAddress("192.168.234.142", 69)
+        var datasocket: IPSocketAddress = IPSocketAddress("192.168.234.142", 69)
         var newdataPacket: TFTPDataPacket = TFTPDataPacket(newdata, datasocket)
 
         @Assert(newdataPacket.toString(),"192.168.234.142 69 3 DATA 43633 512")

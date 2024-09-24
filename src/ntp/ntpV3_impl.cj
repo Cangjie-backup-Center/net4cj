@@ -5,8 +5,8 @@ import encoding.hex.*
 import std.format.*
 import std.overflow.*
 import std.math.*
-import std.socket.UdpSocket
-import std.socket.SocketAddress
+import std.net.UdpSocket
+import std.net.IPSocketAddress
 
 /**
  * NtpV3Packet 的实现类，包含将其他类型对象与 NtpV3Impl 相互转换的方法。
@@ -54,13 +54,13 @@ public class NtpV3Impl <: NtpV3Packet {
 
     //要发送的数据
     /** 缓冲区，用于保存 NTP 数据包的数据*/
-    public var buf = Array<UInt8>(48, item: 0)
+    public var buf = Array<UInt8>(48, repeat: 0)
 
     /**NTP 客户端使用的套接字。*/
     private var dp: ?UdpSocket = None;
 
     /**要连接的远程端口。*/
-    public var remote: ?SocketAddress = None
+    public var remote: ?IPSocketAddress = None
 
     /**构造一个默认的 NtpV3Impl 对象。*/
     public init() {
@@ -412,11 +412,12 @@ public class NtpV3Impl <: NtpV3Packet {
         incomingBuf.copyTo(buf, 0, 0, len)
 
         var newport: UInt16 = NTP_PORT
-        if (srcDp.getOrThrow().remoteAddress.getOrThrow().port > 0) {
-            newport = srcDp.getOrThrow().remoteAddress.getOrThrow().port
+        let ra = IPSocketAddress.parse(srcDp.getOrThrow().remoteAddress.getOrThrow().toString())
+        if (ra.port > 0) {
+            newport = ra.port
         }
-        var newhostAddress = srcDp.getOrThrow().remoteAddress.getOrThrow().hostAddress
-        var newAddress: SocketAddress = SocketAddress(newhostAddress, newport)
+        var newhostAddress = ra.address.toString()
+        var newAddress: IPSocketAddress = IPSocketAddress(newhostAddress, newport)
         remote = newAddress
     }
 

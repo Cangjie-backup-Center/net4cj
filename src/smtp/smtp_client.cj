@@ -1,7 +1,7 @@
 package commonsNet.smtp
 
 import commonsNet.io.DotTerminatedMessageWriter
-import std.socket.StreamingSocket
+import std.net.StreamingSocket
 
 /**
  *
@@ -61,11 +61,12 @@ public open class SMTPClient <: SMTP {
      */
     public func login(): Bool {
         var host = this.getLocalAddress()
-        var name = host.hostName
-        if (name.isNone()) {
-            name = host.hostAddress
-        }
-        return SMTPReply.isPositiveCompletion(this.helo(name.getOrThrow()))
+        // var name = host.hostName
+        // if (name.isNone()) {
+        //     name = host.toString()
+        // }
+        var name = host.toString()
+        return SMTPReply.isPositiveCompletion(this.helo(name))
     }
 
     /**

@@ -21,7 +21,7 @@ public class TimeTCPClient <: SocketClient {
     public static let SECONDS_1900_TO_1970: UInt64 = 2208988800
 
     /**放置从服务器对区数据的缓冲区。*/
-    private let buffer_byte = Array<Byte>(4, item: 0x00)
+    private let buffer_byte = Array<Byte>(4, repeat: 0x00)
 
     /**
      * 默认的 TimeTCPClient 构造函数。它仅将默认端口设置为 DEFAULT_PORT 。

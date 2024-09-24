@@ -3,7 +3,6 @@ package commonsNet.ntp
 import serialization.serialization.*
 import std.convert.*
 import std.time.DateTime
-import std.time.Duration
 import std.math.round
 import std.format.Formatter
 

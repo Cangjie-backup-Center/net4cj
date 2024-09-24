@@ -1,6 +1,6 @@
 package commonsNet.time
 
-import std.socket.*
+import std.net.*
 import std.time.*
 import std.io.IOException
 import commonsNet.DatagramSocketClient
@@ -21,10 +21,10 @@ public class TimeUDPClient <: DatagramSocketClient {
     public static let SECONDS_1900_TO_1970: UInt64 = 2208988800
 
     /**用于发送的虚拟数据包。*/
-    private let dummyData = Array<Byte>(1, item: 0)
+    private let dummyData = Array<Byte>(1, repeat: 0)
 
     /**用于接收时间数据的字节数组。*/
-    private let timeData = Array<Byte>(4, item: 0)
+    private let timeData = Array<Byte>(4, repeat: 0)
 
     /**
      * 与 getDateTime(host, DEFAULT_PORT) 等效。
@@ -70,8 +70,13 @@ public class TimeUDPClient <: DatagramSocketClient {
      * @return      从服务器获取的时间值（秒数）
      */
     public func getTime(host: String, port: UInt16): UInt64 {
+
+        let ips = IPAddress.resolve(host)
+        if (ips.isEmpty()) {
+            throw SocketException("resolve address faild.")
+        }
         //向指定地址和端口发送请求，并接受数据
-        checkOpen().sendTo(SocketAddress(host, port), dummyData)
+        checkOpen().sendTo(IPSocketAddress(ips[0], port), dummyData)
         checkOpen().receiveFrom(timeData)
 
         //将Array<Byte>中存储的时间转换成无符号整数

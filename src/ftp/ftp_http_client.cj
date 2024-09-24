@@ -3,10 +3,9 @@ package commonsNet.ftp
 import encoding.base64.*
 import std.io.IOException
 import std.collection.ArrayList
-import std.socket.StreamingSocket
-import std.socket.TcpSocket
-import std.socket.SocketAddress
-import std.socket.SocketAddressKind
+import std.net.StreamingSocket
+import std.net.TcpSocket
+import std.net.IPSocketAddress
 import std.io.StringReader
 
 /**
@@ -72,7 +71,7 @@ public class FTPHTTPClient <: FTPClient {
             throw IllegalStateException("Only passive connection mode supported");
         }
 
-        let isIPv6: Bool = super.remoteAddress.kind == SocketAddressKind.IPv6;
+        let isIPv6: Bool = super.remoteAddress.isIPv6()
         var passiveHost: String
 
         let attemptEPSV: Bool = isUseEPSVwithIPv4() || isIPv6;
@@ -164,7 +163,7 @@ public class FTPHTTPClient <: FTPClient {
 
         while (true) {
             if (let Some(line) <- input.readln()) {
-                let ln = line.trimAsciiRight()
+                let ln = line.trimAsciiEnd()
                 if (ln.isEmpty()) {
                     break
                 }

@@ -7,7 +7,7 @@ import net.tls.TlsSocket
 import net.tls.TlsException
 import encoding.base64.toBase64String
 import encoding.base64.fromBase64String
-import std.socket.StreamingSocket
+import std.net.StreamingSocket
 import std.io.StringReader
 import std.io.StringWriter
 import std.convert.Parsable

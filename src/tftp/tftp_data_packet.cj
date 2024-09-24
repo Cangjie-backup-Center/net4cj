@@ -1,6 +1,6 @@
 package commonsNet.tftp
-import std.math.min
-import std.socket.SocketAddress
+
+import std.net.IPSocketAddress
 
 /**
  * TFTPAckPacket 是从 TFTPPacket 派生的类，定义了 TFTP 数据数据包类型。
@@ -31,8 +31,8 @@ public class TFTPDataPacket <: TFTPPacket {
      * @para address 数据报文来源的远程地址
      * @throws TFTPPacketException 如果数据报文不是有效的 TFTP 数据数据包
      */
-    init(data: Array<Byte>, address: SocketAddress) {
-        super(TFTPPacket.DATA, address.hostAddress, address.port);
+    init(data: Array<Byte>, address: IPSocketAddress) {
+        super(TFTPPacket.DATA, address.address.toString(), address.port);
 
         this.data = data
         this.offset = 4
@@ -122,7 +122,7 @@ public class TFTPDataPacket <: TFTPPacket {
      * @return 包含 TFTP 数据数据包的 UDP 数据报文
      */
     public override func newData(): Array<Byte> {
-        var data: Array<Byte> = Array<Byte>(length + 4, item: 0)
+        var data: Array<Byte> = Array<Byte>(length + 4, repeat: 0)
 
         data[0] = 0
         data[1] = UInt8(packettype)

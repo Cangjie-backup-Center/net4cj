@@ -2,7 +2,7 @@ package commonsNet.tftp
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.socket.SocketAddress
+import std.net.IPSocketAddress
 
 @Test
 class TFTPErrorPacketTest {
@@ -14,7 +14,7 @@ class TFTPErrorPacketTest {
         @Assert(errorpacket.toString(),"192.168.234.142 32 5 ERR 5 test error message")
         @Assert(errorpacket.getPacketType(),5)
 
-        var newSocket: SocketAddress = SocketAddress("192.168.234.142", 32)
+        var newSocket: IPSocketAddress = IPSocketAddress("192.168.234.142", 32)
         var newdata0: Array<Byte> = errorpacket.newData()
         var newpacket: TFTPErrorPacket = TFTPErrorPacket(newdata0, newSocket)
         @Assert(newpacket.getAddress(),"192.168.234.142")

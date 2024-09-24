@@ -1,7 +1,7 @@
 package commonsNet
 
-import std.socket.UdpSocket
-import std.socket.SocketAddress
+import std.net.UdpSocket
+import std.net.IPSocketAddress
 
 public class DefaultDatagramSocketFactory <: DatagramSocketFactory {
     public static let DEFAULT = DefaultDatagramSocketFactory()
@@ -14,7 +14,7 @@ public class DefaultDatagramSocketFactory <: DatagramSocketFactory {
         return UdpSocket(bindAt: port)
     }
 
-    public override func createDatagramSocket(socketaddress!: SocketAddress): UdpSocket {
-        return UdpSocket(bindAt: socketaddress)
+    public override func createDatagramSocket(IPSocketAddress!: IPSocketAddress): UdpSocket {
+        return UdpSocket(bindAt: IPSocketAddress)
     }
 }

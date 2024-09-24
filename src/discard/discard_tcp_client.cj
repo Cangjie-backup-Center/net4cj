@@ -2,7 +2,7 @@ package commonsNet.discard
 
 import commonsNet.SocketClient
 
-import std.socket.TcpSocket
+import std.net.TcpSocket
 
 /**
  * DiscardTCPClient 类是实现了 RFC 863 中描述的 Discard 协议的 TCP 客户端。

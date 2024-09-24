@@ -2,7 +2,7 @@ package commonsNet.nntp
 
 import std.io.StringReader
 import std.io.StringWriter
-import std.socket.StreamingSocket
+import std.net.StreamingSocket
 import std.convert.Parsable
 import commonsNet.SocketClient
 import commonsNet.ProtocolCommandSupport

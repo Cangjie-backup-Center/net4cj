@@ -1,10 +1,10 @@
 package commonsNet.tftp
+
 import std.io.OutputStream
 import std.io.InputStream
 import std.io.IOException
-import std.math.max
-import std.socket.SocketException
-import std.socket.SocketTimeoutException
+import std.net.SocketException
+import std.net.SocketTimeoutException
 
 /**
  * TFTPClient类封装了通过 TFTP 接收和发送文件所需的所有 TFTP 协议方面的细节。
@@ -339,8 +339,8 @@ public class TFTPClient <: TFTP {
 
                 var dataLength = TFTPPacket.SEGMENT_SIZE;
                 var offset = 4;
-                var databuffer: Array<Byte> = Array<Byte>(dataLength + offset, item: 0)
-                var receivebuffer: Array<Byte> = Array<Byte>(dataLength, item: 0)
+                var databuffer: Array<Byte> = Array<Byte>(dataLength + offset, repeat: 0)
+                var receivebuffer: Array<Byte> = Array<Byte>(dataLength, repeat: 0)
                 var totalThisPacket = input.read(receivebuffer)
 
                 for (i in 0..totalThisPacket) {

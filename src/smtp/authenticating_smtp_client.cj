@@ -76,11 +76,12 @@ public class AuthenticatingSMTPClient <: SMTPSClient {
      */
     public func elogin(): Bool {
         var host = this.getLocalAddress()
-        var name = host.hostName
-        if (name.isNone()) {
-            name = host.hostAddress
-        }
-        return SMTPReply.isPositiveCompletion(this.ehlo(name.getOrThrow()))
+        // var name = host.hostName
+        // if (name.isNone()) {
+        //     name = host.toString()
+        // }
+        var name = host.toString()
+        return SMTPReply.isPositiveCompletion(this.ehlo(name))
     }
 
     /**
@@ -91,7 +92,7 @@ public class AuthenticatingSMTPClient <: SMTPSClient {
     public func getEnhancedReplyCode(): Array<Int64> {
         var reply = this.getReplyString()[4..]
         let parts = reply[0..(reply.indexOf(b' ').getOrThrow())].split(".")
-        let res = Array<Int64>(parts.size, item: 0)
+        let res = Array<Int64>(parts.size, repeat: 0)
         for (i in 0..parts.size) {
             res[i] = Int64.parse(parts[i].trimAscii())
         }

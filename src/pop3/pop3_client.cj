@@ -3,7 +3,7 @@ package commonsNet.pop3
 import std.convert.*
 import std.regex.*
 import std.crypto.digest.*
-import std.socket.StreamingSocket
+import std.net.StreamingSocket
 import crypto.digest.*
 import encoding.hex.*
 import commonsNet.io.DotTerminatedMessageReader
@@ -121,9 +121,9 @@ public open class POP3Client <: POP3 {
 
         // 如果不存在消息，这可能是一个零长度数组
         // 跳过第一行和最后一行
-        var messages = Array<?POP3MessageInfo>(replyLines.size - 2, item: POP3MessageInfo())
+        var messages = Array<?POP3MessageInfo>(replyLines.size - 2, repeat: POP3MessageInfo())
         for (i in 0..messages.size) {
-            messages.set(i, parseStatus(replyLines[i + 1]))
+            messages[i] = parseStatus(replyLines[i + 1])
         }
 
         return messages
@@ -163,9 +163,9 @@ public open class POP3Client <: POP3 {
 
         // 如果不存在消息，这可能是一个零长度数组
         // 跳过第一行和最后一行
-        var messages = Array<?POP3MessageInfo>(replyLines.size - 2, item: POP3MessageInfo())
+        var messages = Array<?POP3MessageInfo>(replyLines.size - 2, repeat: POP3MessageInfo())
         for (i in 0..messages.size) {
-            messages.set(i, parseUID(replyLines[i + 1]))
+            messages[i] = parseUID(replyLines[i + 1])
         }
         return messages
     }

@@ -6,7 +6,7 @@ import commonsNet.MalformedServerReplyException
 
 import std.io.IOException
 import std.io.StringWriter
-import std.socket.StreamingSocket
+import std.net.StreamingSocket
 import std.convert.Parsable
 import std.collection.ArrayList
 

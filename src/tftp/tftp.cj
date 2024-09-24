@@ -1,9 +1,8 @@
 package commonsNet.tftp
 
-import std.time.Duration
-import std.socket.SocketTimeoutException
-import std.socket.SocketException
-import std.socket.SocketAddress
+import std.net.SocketTimeoutException
+import std.net.SocketException
+import std.net.IPSocketAddress
 import std.collection.ArrayList
 import commonsNet.DatagramSocketClient
 
@@ -84,7 +83,7 @@ public open class TFTP <: DatagramSocketClient {
      */
     public func discardPackets(): Unit {
         // let DatagramPacket datagram = new DatagramPacket(new byte[PACKET_SIZE], PACKET_SIZE);
-        var receivedata: Array<Byte> = Array<Byte>(PACKET_SIZE, item: 0)
+        var receivedata: Array<Byte> = Array<Byte>(PACKET_SIZE, repeat: 0)
         let to: Duration = receiveTimeout.getOrThrow();
         receiveTimeout = Duration.millisecond * 1
         try {
@@ -107,12 +106,13 @@ public open class TFTP <: DatagramSocketClient {
      * @throws TFTPPacketException 接收到的TFTP数据包无效
      */
     public func receive() {
-        var receivedate: Array<Byte> = Array<Byte>(PACKET_SIZE, item: 0)
+        var receivedate: Array<Byte> = Array<Byte>(PACKET_SIZE, repeat: 0)
         let (remoteAddr, count) = checkOpen().receiveFrom(receivedate)
+        let ipsa = IPSocketAddress.parse(remoteAddr.toString())
         let newTFTPPacket = TFTPPacket.newTFTPPacket(
             receivedate[0..count],
-            remoteAddr.hostAddress,
-            remoteAddr.port
+            ipsa.address.toString(),
+            ipsa.port
         )
         trace("<", newTFTPPacket);
         return newTFTPPacket;
@@ -127,7 +127,7 @@ public open class TFTP <: DatagramSocketClient {
      */
     public func send(packet: TFTPPacket): Unit {
         trace(">", packet);
-        var remote: SocketAddress = SocketAddress(packet.address, packet.port)
+        var remote: IPSocketAddress = IPSocketAddress(packet.address, packet.port)
         checkOpen().sendTo(remote, packet.newData())
     }
 

@@ -1,13 +1,13 @@
 package commonsNet.pop3
 
-import std.socket.SocketAddress
+import std.net.IPSocketAddress
 
 import std.unittest.*
 import std.unittest.testmacro.*
 
 let user = "3176586291@qq.com"
 let password = "fmgyryjswfybdfhf"
-let mailhost = SocketAddress.resolve("pop.qq.com", 110).getOrThrow()
+let mailhost = "pop.qq.com"
 
 @Test
 class POP3constructorTest {
