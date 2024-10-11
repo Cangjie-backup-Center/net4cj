@@ -1,0 +1,1259 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>HNU-CJ-COMMONS-NET: commonsNet.SocketClient类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">HNU-CJ-COMMONS-NET
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1SocketClient.html">SocketClient</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="#pro-methods">Protected 成员函数</a> &#124;
+<a href="#pro-attribs">Protected 属性</a> &#124;
+<a href="#pri-methods">Private 成员函数</a> &#124;
+<a href="#pri-attribs">Private 属性</a> &#124;
+<a href="classcommonsNet_1_1SocketClient-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">commonsNet.SocketClient类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+类 commonsNet.SocketClient 继承关系图:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classcommonsNet_1_1SocketClient.png" usemap="#commonsNet.SocketClient_map" alt=""/>
+  <map id="commonsNet.SocketClient_map" name="commonsNet.SocketClient_map">
+<area href="classcommonsNet_1_1bsd_1_1RExecClient.html" alt="commonsNet.bsd.RExecClient" shape="rect" coords="255,56,500,80"/>
+<area href="classcommonsNet_1_1chargen_1_1CharGenTCPClient.html" alt="commonsNet.chargen.CharGenTCPClient" shape="rect" coords="255,112,500,136"/>
+<area href="classcommonsNet_1_1daytime_1_1DaytimeTCPClient.html" alt="commonsNet.daytime.DaytimeTCPClient" shape="rect" coords="255,168,500,192"/>
+<area href="classcommonsNet_1_1discard_1_1DiscardTCPClient.html" alt="commonsNet.discard.DiscardTCPClient" shape="rect" coords="255,224,500,248"/>
+<area href="classcommonsNet_1_1finger_1_1FingerClient.html" alt="commonsNet.finger.FingerClient" shape="rect" coords="255,280,500,304"/>
+<area href="classcommonsNet_1_1ftp_1_1FTP.html" alt="commonsNet.ftp.FTP" shape="rect" coords="255,336,500,360"/>
+<area href="classcommonsNet_1_1imap_1_1IMAP.html" alt="commonsNet.imap.IMAP" shape="rect" coords="255,392,500,416"/>
+<area href="classcommonsNet_1_1nntp_1_1NNTP.html" alt="commonsNet.nntp.NNTP" shape="rect" coords="255,448,500,472"/>
+<area href="classcommonsNet_1_1pop3_1_1POP3.html" alt="commonsNet.pop3.POP3" shape="rect" coords="255,504,500,528"/>
+<area href="classcommonsNet_1_1smtp_1_1SMTP.html" alt="commonsNet.smtp.SMTP" shape="rect" coords="255,560,500,584"/>
+<area href="classcommonsNet_1_1telnet_1_1Telnet.html" alt="commonsNet.telnet.Telnet" shape="rect" coords="255,616,500,640"/>
+<area href="classcommonsNet_1_1time_1_1TimeTCPClient.html" alt="commonsNet.time.TimeTCPClient" shape="rect" coords="255,672,500,696"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a1bb898df45d7b393d6c2814753b05be3"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1bb898df45d7b393d6c2814753b05be3">init</a> ()</td></tr>
+<tr class="separator:a1bb898df45d7b393d6c2814753b05be3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a786cc1c001634a27f2699caa435eec3b"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a786cc1c001634a27f2699caa435eec3b">readTimeout</a> :?Duration</td></tr>
+<tr class="separator:a786cc1c001634a27f2699caa435eec3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabc411217fbd6c8199892910154aab53"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aabc411217fbd6c8199892910154aab53">writeTimeout</a> :?Duration</td></tr>
+<tr class="separator:aabc411217fbd6c8199892910154aab53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0a4613407f5f8a0fd90cf6111ec9676"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ac0a4613407f5f8a0fd90cf6111ec9676">remoteAddress</a> :IPAddress</td></tr>
+<tr class="separator:ac0a4613407f5f8a0fd90cf6111ec9676"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2b451d31fbe249837175bfec6e4f832"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ae2b451d31fbe249837175bfec6e4f832">getRemoteAddress</a> ()</td></tr>
+<tr class="separator:ae2b451d31fbe249837175bfec6e4f832"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb4ec53c488f830bfcaf48440e97e6a6"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#abb4ec53c488f830bfcaf48440e97e6a6">remotePort</a> :UInt16</td></tr>
+<tr class="separator:abb4ec53c488f830bfcaf48440e97e6a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca9a3c8e7e533adc3412e464be2cc281"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aca9a3c8e7e533adc3412e464be2cc281">getRemotePort</a> ()</td></tr>
+<tr class="separator:aca9a3c8e7e533adc3412e464be2cc281"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4bb0be69e4e9ee7f294b300e81433fcb"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a> :IPAddress</td></tr>
+<tr class="separator:a4bb0be69e4e9ee7f294b300e81433fcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7bf4f8824d5263e3f1c3beb7d682981"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa7bf4f8824d5263e3f1c3beb7d682981">getLocalAddress</a> ()</td></tr>
+<tr class="separator:aa7bf4f8824d5263e3f1c3beb7d682981"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e65536c274a9511d7c58f42cfa17742"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0e65536c274a9511d7c58f42cfa17742">localPort</a> :UInt16</td></tr>
+<tr class="separator:a0e65536c274a9511d7c58f42cfa17742"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06939ea59010b5d455a679d1754a58ba"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a06939ea59010b5d455a679d1754a58ba">getLocalPort</a> ()</td></tr>
+<tr class="separator:a06939ea59010b5d455a679d1754a58ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88466d72e4aed775ac6b14a439b8f05a"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a88466d72e4aed775ac6b14a439b8f05a">defaultPort</a> :UInt16</td></tr>
+<tr class="separator:a88466d72e4aed775ac6b14a439b8f05a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab98273101b9f7a8d3f6c7a522f98551d"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ab98273101b9f7a8d3f6c7a522f98551d">getDefaultPort</a> ()</td></tr>
+<tr class="separator:ab98273101b9f7a8d3f6c7a522f98551d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca89bc31169a8947c296040d47209fff"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aca89bc31169a8947c296040d47209fff">setDefaultPort</a> (UInt16 port)</td></tr>
+<tr class="separator:aca89bc31169a8947c296040d47209fff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fcc73ebeaf580c684b32f4498a2b769"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a4fcc73ebeaf580c684b32f4498a2b769">connectTimeout</a> :Duration</td></tr>
+<tr class="separator:a4fcc73ebeaf580c684b32f4498a2b769"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1780048f348c1e4915c6a528f286b5dd"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1780048f348c1e4915c6a528f286b5dd">getConnectTimeout</a> ()</td></tr>
+<tr class="separator:a1780048f348c1e4915c6a528f286b5dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2f07043d7a9c7741692a99df4c22f5f"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ad2f07043d7a9c7741692a99df4c22f5f">setConnectTimeout</a> (Duration <a class="el" href="classcommonsNet_1_1SocketClient.html#a4fcc73ebeaf580c684b32f4498a2b769">connectTimeout</a>)</td></tr>
+<tr class="separator:ad2f07043d7a9c7741692a99df4c22f5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6086a29ab080e0a204a01b097a5fb788"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a6086a29ab080e0a204a01b097a5fb788">isConnected</a> ():Bool</td></tr>
+<tr class="separator:a6086a29ab080e0a204a01b097a5fb788"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf3b8a6c80da3d81db74030d55e47f85"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aaf3b8a6c80da3d81db74030d55e47f85">setSocketFactory</a> (?<a class="el" href="classcommonsNet_1_1SocketFactory.html">SocketFactory</a> socketFactory):Unit</td></tr>
+<tr class="separator:aaf3b8a6c80da3d81db74030d55e47f85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae55739cf193bd358b71ea984c965dcea"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ae55739cf193bd358b71ea984c965dcea">setServerSocketFactory</a> (?<a class="el" href="classcommonsNet_1_1ServerSocketFactory.html">ServerSocketFactory</a> serverSocketFactory):Unit</td></tr>
+<tr class="separator:ae55739cf193bd358b71ea984c965dcea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af17c70b833fcb730694a1930b78ef283"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#af17c70b833fcb730694a1930b78ef283">connect</a> (String address):Unit</td></tr>
+<tr class="separator:af17c70b833fcb730694a1930b78ef283"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04cc9d776d63f7fea542547be78fd3ab"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a04cc9d776d63f7fea542547be78fd3ab">connect</a> (String address, UInt16 port):Unit</td></tr>
+<tr class="separator:a04cc9d776d63f7fea542547be78fd3ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d7d97a893b7bc5b0319a5fbceeee2fc"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a7d7d97a893b7bc5b0319a5fbceeee2fc">connect</a> (String address, UInt16 port, Option&lt; SocketAddress &gt; <a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a>):Unit</td></tr>
+<tr class="separator:a7d7d97a893b7bc5b0319a5fbceeee2fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf3060857f9cc383ef307807c07b634a"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aaf3060857f9cc383ef307807c07b634a">connect</a> (SocketAddress address):Unit</td></tr>
+<tr class="separator:aaf3060857f9cc383ef307807c07b634a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa582d2ecf64e2a0b346aca4c1dd768b3"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa582d2ecf64e2a0b346aca4c1dd768b3">connect</a> (SocketAddress address, Option&lt; SocketAddress &gt; <a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a>):Unit</td></tr>
+<tr class="separator:aa582d2ecf64e2a0b346aca4c1dd768b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa04eb1e37dfe60360f2ed9976befe490"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa04eb1e37dfe60360f2ed9976befe490">addProtocolCommandListener</a> (<a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html">ProtocolCommandListener</a> listener):Unit</td></tr>
+<tr class="separator:aa04eb1e37dfe60360f2ed9976befe490"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92d47c324cf7dceabcf744184033a10e"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a92d47c324cf7dceabcf744184033a10e">removeProtocolCommandListener</a> (<a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html">ProtocolCommandListener</a> listener):Unit</td></tr>
+<tr class="separator:a92d47c324cf7dceabcf744184033a10e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9888ffd991dba649e0a80e8fd4dbf62e"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a9888ffd991dba649e0a80e8fd4dbf62e">disconnect</a> ():Unit</td></tr>
+<tr class="separator:a9888ffd991dba649e0a80e8fd4dbf62e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac31e706897a0faabd209976c39c3cad4"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ac31e706897a0faabd209976c39c3cad4">verifyRemote</a> (StreamingSocket socket)</td></tr>
+<tr class="separator:ac31e706897a0faabd209976c39c3cad4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:acf063b8bd9929825dc931fa75918df33"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#acf063b8bd9929825dc931fa75918df33">static let NETASCII_EOL</a> : String = &quot;\r\n&quot;</td></tr>
+<tr class="separator:acf063b8bd9929825dc931fa75918df33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected 成员函数</h2></td></tr>
+<tr class="memitem:a382a3d548051f2d7eb10ec600cde28e3"><td class="memItemLeft" align="right" valign="top">protected func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a382a3d548051f2d7eb10ec600cde28e3">fireCommandSent</a> (String command, String message)</td></tr>
+<tr class="separator:a382a3d548051f2d7eb10ec600cde28e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa32a3af05a1bdeda9f272d03a2a7340b"><td class="memItemLeft" align="right" valign="top">protected open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa32a3af05a1bdeda9f272d03a2a7340b">fireReplyReceived</a> (Int64 replyCode, String reply)</td></tr>
+<tr class="separator:aa32a3af05a1bdeda9f272d03a2a7340b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5133836949f8b27b41a31473654c881"><td class="memItemLeft" align="right" valign="top">protected open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ab5133836949f8b27b41a31473654c881">_connectAction_</a> ()</td></tr>
+<tr class="separator:ab5133836949f8b27b41a31473654c881"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
+Protected 属性</h2></td></tr>
+<tr class="memitem:a3da898c3d3f8488cf8a498ce1147eaf7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a3da898c3d3f8488cf8a498ce1147eaf7">var _socket_</a> : ?StreamingSocket</td></tr>
+<tr class="separator:a3da898c3d3f8488cf8a498ce1147eaf7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7610863136db5773a465f7a4feb10cd5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a7610863136db5773a465f7a4feb10cd5">var _input_</a> : ?InputStream = None</td></tr>
+<tr class="separator:a7610863136db5773a465f7a4feb10cd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60f2dfec175bdbd8f243aea7a7dae5ec"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a60f2dfec175bdbd8f243aea7a7dae5ec">var _output_</a> : ?OutputStream = None</td></tr>
+<tr class="separator:a60f2dfec175bdbd8f243aea7a7dae5ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ae2f2d89af96526257357b68009b196"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1ae2f2d89af96526257357b68009b196">var _hostname_</a> : ?String</td></tr>
+<tr class="separator:a1ae2f2d89af96526257357b68009b196"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0eeb213da3426f5b5fe3b0341f628106"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0eeb213da3426f5b5fe3b0341f628106">var _remoteSocketAddress_</a> : ?SocketAddress</td></tr>
+<tr class="separator:a0eeb213da3426f5b5fe3b0341f628106"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a222ed7ff95066135d7427671c17cbb51"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a222ed7ff95066135d7427671c17cbb51">var _defaultPort_</a> : UInt16</td></tr>
+<tr class="separator:a222ed7ff95066135d7427671c17cbb51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45e24f8b9f78f96b0e42499f5224c42a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a45e24f8b9f78f96b0e42499f5224c42a">var _socketFactory_</a> : <a class="el" href="classcommonsNet_1_1SocketFactory.html">SocketFactory</a></td></tr>
+<tr class="separator:a45e24f8b9f78f96b0e42499f5224c42a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa278799518e05c3b7aeb28bcebb23375"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa278799518e05c3b7aeb28bcebb23375">var _serverSocketFactory_</a> : <a class="el" href="classcommonsNet_1_1ServerSocketFactory.html">ServerSocketFactory</a></td></tr>
+<tr class="separator:aa278799518e05c3b7aeb28bcebb23375"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a839d81898a2aacfcf9bfd3b7b6f0ffb8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a839d81898a2aacfcf9bfd3b7b6f0ffb8">var _connectTimeout_</a> : Duration = DEFAULT_CONNECT_TIMEOUT</td></tr>
+<tr class="separator:a839d81898a2aacfcf9bfd3b7b6f0ffb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57b01a4fe6374778b227c41a8a45b0e1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a57b01a4fe6374778b227c41a8a45b0e1">let _commandSupport</a> : <a class="el" href="classcommonsNet_1_1ProtocolCommandSupport.html">ProtocolCommandSupport</a></td></tr>
+<tr class="separator:a57b01a4fe6374778b227c41a8a45b0e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Private 成员函数</h2></td></tr>
+<tr class="memitem:aab73d2bd812ba3eb1a90e8f9309e6058"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aab73d2bd812ba3eb1a90e8f9309e6058">_connect</a> (SocketAddress address, Option&lt; SocketAddress &gt; <a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a>)</td></tr>
+<tr class="separator:aab73d2bd812ba3eb1a90e8f9309e6058"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Private 属性</h2></td></tr>
+<tr class="memitem:a01ba27a51dc2f5c803efa649ad03d444"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a01ba27a51dc2f5c803efa649ad03d444">static let DEFAULT_CONNECT_TIMEOUT</a> : Duration = Duration.millisecond * 60000</td></tr>
+<tr class="separator:a01ba27a51dc2f5c803efa649ad03d444"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>SocketClient类提供客户端对象访问套接字所需的基本操作。打开套接字、关闭套接字、设置超时等。 </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="a1bb898df45d7b393d6c2814753b05be3" name="a1bb898df45d7b393d6c2814753b05be3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bb898df45d7b393d6c2814753b05be3">&#9670;&#160;</a></span>init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public commonsNet.SocketClient.init </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>默认构造函数 </p>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="aab73d2bd812ba3eb1a90e8f9309e6058" name="aab73d2bd812ba3eb1a90e8f9309e6058"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab73d2bd812ba3eb1a90e8f9309e6058">&#9670;&#160;</a></span>_connect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">private func commonsNet.SocketClient._connect </td>
+          <td>(</td>
+          <td class="paramname"><em>address</em>:&#160;</td>
+          <td class="paramtype">SocketAddress, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em><a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a></em>:&#160;</td>
+          <td class="paramtype">Option&lt;SocketAddress&gt;&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab5133836949f8b27b41a31473654c881" name="ab5133836949f8b27b41a31473654c881"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5133836949f8b27b41a31473654c881">&#9670;&#160;</a></span>_connectAction_()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">protected open func commonsNet.SocketClient._connectAction_ </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>由于存在较多的connect方法，因此提供_connectAction_方法作为在建立连接后立即执行某些操作的手段，而不是重新实现所有connect方法。 </p>
+
+</div>
+</div>
+<a id="aa04eb1e37dfe60360f2ed9976befe490" name="aa04eb1e37dfe60360f2ed9976befe490"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa04eb1e37dfe60360f2ed9976befe490">&#9670;&#160;</a></span>addProtocolCommandListener()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.addProtocolCommandListener </td>
+          <td>(</td>
+          <td class="paramname"><em>listener</em>:&#160;</td>
+          <td class="paramtype">ProtocolCommandListener</td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>添加一个ProtocolCommandListener</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">listener</td><td>要添加的ProtocolCommandListener </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aaf3060857f9cc383ef307807c07b634a" name="aaf3060857f9cc383ef307807c07b634a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf3060857f9cc383ef307807c07b634a">&#9670;&#160;</a></span>connect() <span class="overload">[1/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public open func commonsNet.SocketClient.connect </td>
+          <td>(</td>
+          <td class="paramname"><em>address</em>:&#160;</td>
+          <td class="paramtype">SocketAddress</td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>连接到远程主机</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">address</td><td>远端地址 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa582d2ecf64e2a0b346aca4c1dd768b3" name="aa582d2ecf64e2a0b346aca4c1dd768b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa582d2ecf64e2a0b346aca4c1dd768b3">&#9670;&#160;</a></span>connect() <span class="overload">[2/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public open func commonsNet.SocketClient.connect </td>
+          <td>(</td>
+          <td class="paramname"><em>address</em>:&#160;</td>
+          <td class="paramtype">SocketAddress, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em><a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a></em>:&#160;</td>
+          <td class="paramtype">Option&lt;SocketAddress&gt;&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>连接到远程主机</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">address</td><td>远端地址 </td></tr>
+    <tr><td class="paramname">localAddress</td><td>绑定的本地地址 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af17c70b833fcb730694a1930b78ef283" name="af17c70b833fcb730694a1930b78ef283"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af17c70b833fcb730694a1930b78ef283">&#9670;&#160;</a></span>connect() <span class="overload">[3/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public open func commonsNet.SocketClient.connect </td>
+          <td>(</td>
+          <td class="paramname"><em>address</em>:&#160;</td>
+          <td class="paramtype">String</td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>连接到远程主机</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">address</td><td>远程主机地址 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a04cc9d776d63f7fea542547be78fd3ab" name="a04cc9d776d63f7fea542547be78fd3ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04cc9d776d63f7fea542547be78fd3ab">&#9670;&#160;</a></span>connect() <span class="overload">[4/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public open func commonsNet.SocketClient.connect </td>
+          <td>(</td>
+          <td class="paramname"><em>address</em>:&#160;</td>
+          <td class="paramtype">String, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>port</em>:&#160;</td>
+          <td class="paramtype">UInt16&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>连接到远程主机</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">address</td><td>远程主机地址 </td></tr>
+    <tr><td class="paramname">port</td><td>远程主机端口 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7d7d97a893b7bc5b0319a5fbceeee2fc" name="a7d7d97a893b7bc5b0319a5fbceeee2fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d7d97a893b7bc5b0319a5fbceeee2fc">&#9670;&#160;</a></span>connect() <span class="overload">[5/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public open func commonsNet.SocketClient.connect </td>
+          <td>(</td>
+          <td class="paramname"><em>address</em>:&#160;</td>
+          <td class="paramtype">String, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>port</em>:&#160;</td>
+          <td class="paramtype">UInt16, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em><a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a></em>:&#160;</td>
+          <td class="paramtype">Option&lt;SocketAddress&gt;&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>连接到远程主机</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">address</td><td>远程主机地址 </td></tr>
+    <tr><td class="paramname">port</td><td>远程主机端口 </td></tr>
+    <tr><td class="paramname">localAddress</td><td>绑定的本地地址 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4fcc73ebeaf580c684b32f4498a2b769" name="a4fcc73ebeaf580c684b32f4498a2b769"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fcc73ebeaf580c684b32f4498a2b769">&#9670;&#160;</a></span>connectTimeout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public mut prop commonsNet.SocketClient.connectTimeout</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>连接超时时间，将传递给socket对象的connect方法。 </p>
+
+</div>
+</div>
+<a id="a88466d72e4aed775ac6b14a439b8f05a" name="a88466d72e4aed775ac6b14a439b8f05a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88466d72e4aed775ac6b14a439b8f05a">&#9670;&#160;</a></span>defaultPort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public mut prop commonsNet.SocketClient.defaultPort</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>客户端应连接的默认端口。 </p>
+
+</div>
+</div>
+<a id="a9888ffd991dba649e0a80e8fd4dbf62e" name="a9888ffd991dba649e0a80e8fd4dbf62e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9888ffd991dba649e0a80e8fd4dbf62e">&#9670;&#160;</a></span>disconnect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public open func commonsNet.SocketClient.disconnect </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>端口socket连接。应该在完成使用后以及再次连接之前调用此方法。_socket_将设为None </p>
+
+</div>
+</div>
+<a id="a382a3d548051f2d7eb10ec600cde28e3" name="a382a3d548051f2d7eb10ec600cde28e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a382a3d548051f2d7eb10ec600cde28e3">&#9670;&#160;</a></span>fireCommandSent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">protected func commonsNet.SocketClient.fireCommandSent </td>
+          <td>(</td>
+          <td class="paramname"><em>command</em>:&#160;</td>
+          <td class="paramtype">String, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>message</em>:&#160;</td>
+          <td class="paramtype">String&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>如果有任何监听器，则向他们发送命令的详细信息。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">command</td><td>命令名称 </td></tr>
+    <tr><td class="paramname">message</td><td>完整的消息，包含命令名称 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa32a3af05a1bdeda9f272d03a2a7340b" name="aa32a3af05a1bdeda9f272d03a2a7340b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa32a3af05a1bdeda9f272d03a2a7340b">&#9670;&#160;</a></span>fireReplyReceived()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">protected open func commonsNet.SocketClient.fireReplyReceived </td>
+          <td>(</td>
+          <td class="paramname"><em>replyCode</em>:&#160;</td>
+          <td class="paramtype">Int64, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>reply</em>:&#160;</td>
+          <td class="paramtype">String&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>如果有任何监听器，则向他们发送回复的详细信息。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">replyCode</td><td>从回复中提取的代码 </td></tr>
+    <tr><td class="paramname">reply</td><td>完整的回复文本 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1780048f348c1e4915c6a528f286b5dd" name="a1780048f348c1e4915c6a528f286b5dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1780048f348c1e4915c6a528f286b5dd">&#9670;&#160;</a></span>getConnectTimeout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.getConnectTimeout </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>获取连接超时时间</p>
+<dl class="section return"><dt>返回</dt><dd>timeout </dd></dl>
+
+</div>
+</div>
+<a id="ab98273101b9f7a8d3f6c7a522f98551d" name="ab98273101b9f7a8d3f6c7a522f98551d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab98273101b9f7a8d3f6c7a522f98551d">&#9670;&#160;</a></span>getDefaultPort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.getDefaultPort </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>获取当前记录的默认端口号</p>
+<dl class="section return"><dt>返回</dt><dd>当前记录的默认端口号 </dd></dl>
+
+</div>
+</div>
+<a id="aa7bf4f8824d5263e3f1c3beb7d682981" name="aa7bf4f8824d5263e3f1c3beb7d682981"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7bf4f8824d5263e3f1c3beb7d682981">&#9670;&#160;</a></span>getLocalAddress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.getLocalAddress </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>客户端套接字绑定到的本地地址。委托给<code><a class="el" href="">StreamingSocket#localAddress</a></code></p>
+<dl class="section return"><dt>返回</dt><dd>客户端套接字绑定到的本地地址 </dd></dl>
+
+</div>
+</div>
+<a id="a06939ea59010b5d455a679d1754a58ba" name="a06939ea59010b5d455a679d1754a58ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06939ea59010b5d455a679d1754a58ba">&#9670;&#160;</a></span>getLocalPort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.getLocalPort </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>客户端绑定到的本地端口号</p>
+<dl class="section return"><dt>返回</dt><dd>客户端绑定到的本地端口号 </dd></dl>
+
+</div>
+</div>
+<a id="ae2b451d31fbe249837175bfec6e4f832" name="ae2b451d31fbe249837175bfec6e4f832"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2b451d31fbe249837175bfec6e4f832">&#9670;&#160;</a></span>getRemoteAddress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.getRemoteAddress </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="section return"><dt>返回</dt><dd>客户端连接到的远程地址。委托给<code><a class="el" href="">StreamingSocket#remoteAddress</a></code> </dd></dl>
+
+</div>
+</div>
+<a id="aca9a3c8e7e533adc3412e464be2cc281" name="aca9a3c8e7e533adc3412e464be2cc281"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca9a3c8e7e533adc3412e464be2cc281">&#9670;&#160;</a></span>getRemotePort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.getRemotePort </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>客户端连接到的远程主机的端口号</p>
+<dl class="section return"><dt>返回</dt><dd>客户端连接到的远程主机的端口号 </dd></dl>
+
+</div>
+</div>
+<a id="a6086a29ab080e0a204a01b097a5fb788" name="a6086a29ab080e0a204a01b097a5fb788"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6086a29ab080e0a204a01b097a5fb788">&#9670;&#160;</a></span>isConnected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.isConnected </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>如果套接字不是None，则返回true。</p>
+<dl class="section return"><dt>返回</dt><dd>如果套接字不是None，则返回true。 </dd></dl>
+
+</div>
+</div>
+<a id="a4bb0be69e4e9ee7f294b300e81433fcb" name="a4bb0be69e4e9ee7f294b300e81433fcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bb0be69e4e9ee7f294b300e81433fcb">&#9670;&#160;</a></span>localAddress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public prop commonsNet.SocketClient.localAddress</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>客户端套接字绑定到的本地地址。委托给<code><a class="el" href="">StreamingSocket#localAddress</a></code> </p>
+
+</div>
+</div>
+<a id="a0e65536c274a9511d7c58f42cfa17742" name="a0e65536c274a9511d7c58f42cfa17742"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e65536c274a9511d7c58f42cfa17742">&#9670;&#160;</a></span>localPort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public prop commonsNet.SocketClient.localPort</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>客户端绑定到的本地端口号 </p>
+
+</div>
+</div>
+<a id="a786cc1c001634a27f2699caa435eec3b" name="a786cc1c001634a27f2699caa435eec3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a786cc1c001634a27f2699caa435eec3b">&#9670;&#160;</a></span>readTimeout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public mut prop commonsNet.SocketClient.readTimeout</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac0a4613407f5f8a0fd90cf6111ec9676" name="ac0a4613407f5f8a0fd90cf6111ec9676"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0a4613407f5f8a0fd90cf6111ec9676">&#9670;&#160;</a></span>remoteAddress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public prop commonsNet.SocketClient.remoteAddress</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>客户端连接到的远程地址。委托给<code><a class="el" href="">StreamingSocket#remoteAddress</a></code> </p>
+
+</div>
+</div>
+<a id="abb4ec53c488f830bfcaf48440e97e6a6" name="abb4ec53c488f830bfcaf48440e97e6a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb4ec53c488f830bfcaf48440e97e6a6">&#9670;&#160;</a></span>remotePort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public prop commonsNet.SocketClient.remotePort</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>客户端连接到的远程主机的端口号 </p>
+
+</div>
+</div>
+<a id="a92d47c324cf7dceabcf744184033a10e" name="a92d47c324cf7dceabcf744184033a10e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92d47c324cf7dceabcf744184033a10e">&#9670;&#160;</a></span>removeProtocolCommandListener()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.removeProtocolCommandListener </td>
+          <td>(</td>
+          <td class="paramname"><em>listener</em>:&#160;</td>
+          <td class="paramtype">ProtocolCommandListener</td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>移除一个ProtocolCommandListener</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">listener</td><td>要移除的ProtocolCommandListener </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad2f07043d7a9c7741692a99df4c22f5f" name="ad2f07043d7a9c7741692a99df4c22f5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2f07043d7a9c7741692a99df4c22f5f">&#9670;&#160;</a></span>setConnectTimeout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.setConnectTimeout </td>
+          <td>(</td>
+          <td class="paramname"><em><a class="el" href="classcommonsNet_1_1SocketClient.html#a4fcc73ebeaf580c684b32f4498a2b769">connectTimeout</a></em>:&#160;</td>
+          <td class="paramtype">Duration</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>设置连接超时时间</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">connectTimeout</td><td>连接超时时间 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aca89bc31169a8947c296040d47209fff" name="aca89bc31169a8947c296040d47209fff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca89bc31169a8947c296040d47209fff">&#9670;&#160;</a></span>setDefaultPort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.setDefaultPort </td>
+          <td>(</td>
+          <td class="paramname"><em>port</em>:&#160;</td>
+          <td class="paramtype">UInt16</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>设置客户端应该连接的默认端口号</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">port</td><td>默认端口号 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae55739cf193bd358b71ea984c965dcea" name="ae55739cf193bd358b71ea984c965dcea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae55739cf193bd358b71ea984c965dcea">&#9670;&#160;</a></span>setServerSocketFactory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.setServerSocketFactory </td>
+          <td>(</td>
+          <td class="paramname"><em>serverSocketFactory</em>:&#160;</td>
+          <td class="paramtype">?ServerSocketFactory</td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaf3b8a6c80da3d81db74030d55e47f85" name="aaf3b8a6c80da3d81db74030d55e47f85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf3b8a6c80da3d81db74030d55e47f85">&#9670;&#160;</a></span>setSocketFactory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.setSocketFactory </td>
+          <td>(</td>
+          <td class="paramname"><em>socketFactory</em>:&#160;</td>
+          <td class="paramtype">?SocketFactory</td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac31e706897a0faabd209976c39c3cad4" name="ac31e706897a0faabd209976c39c3cad4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac31e706897a0faabd209976c39c3cad4">&#9670;&#160;</a></span>verifyRemote()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.SocketClient.verifyRemote </td>
+          <td>(</td>
+          <td class="paramname"><em>socket</em>:&#160;</td>
+          <td class="paramtype">StreamingSocket</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>验证给定套接字的远端是否为当前SocketClient连接的同一主机。这对于在客户端需要接受来自服务器的连接时进行快速安全检查非常有用，例如FTP数据连接或BSD R command标准错误流。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">socket</td><td>要检查的socket </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>如果远程主机相同，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="aabc411217fbd6c8199892910154aab53" name="aabc411217fbd6c8199892910154aab53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabc411217fbd6c8199892910154aab53">&#9670;&#160;</a></span>writeTimeout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public mut prop commonsNet.SocketClient.writeTimeout</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="a57b01a4fe6374778b227c41a8a45b0e1" name="a57b01a4fe6374778b227c41a8a45b0e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57b01a4fe6374778b227c41a8a45b0e1">&#9670;&#160;</a></span>let _commandSupport</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.SocketClient.let _commandSupport : <a class="el" href="classcommonsNet_1_1ProtocolCommandSupport.html">ProtocolCommandSupport</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>ProtocolCommandSupport对象，用于管理ProtocolCommandListeners的注册和ProtocolCommandEvents的触发。 </p>
+
+</div>
+</div>
+<a id="a01ba27a51dc2f5c803efa649ad03d444" name="a01ba27a51dc2f5c803efa649ad03d444"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01ba27a51dc2f5c803efa649ad03d444">&#9670;&#160;</a></span>static let DEFAULT_CONNECT_TIMEOUT</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.SocketClient.static let DEFAULT_CONNECT_TIMEOUT : Duration = Duration.millisecond * 60000</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>套接字的默认连接超时时间 </p>
+
+</div>
+</div>
+<a id="acf063b8bd9929825dc931fa75918df33" name="acf063b8bd9929825dc931fa75918df33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf063b8bd9929825dc931fa75918df33">&#9670;&#160;</a></span>static let NETASCII_EOL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.SocketClient.static let NETASCII_EOL : String = &quot;\r\n&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>大多数IETF协议使用的换行符，CRLF </p>
+
+</div>
+</div>
+<a id="a839d81898a2aacfcf9bfd3b7b6f0ffb8" name="a839d81898a2aacfcf9bfd3b7b6f0ffb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a839d81898a2aacfcf9bfd3b7b6f0ffb8">&#9670;&#160;</a></span>var _connectTimeout_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.SocketClient.var _connectTimeout_ : Duration = DEFAULT_CONNECT_TIMEOUT</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>连接超时时间 </p>
+
+</div>
+</div>
+<a id="a222ed7ff95066135d7427671c17cbb51" name="a222ed7ff95066135d7427671c17cbb51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a222ed7ff95066135d7427671c17cbb51">&#9670;&#160;</a></span>var _defaultPort_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.SocketClient.var _defaultPort_ : UInt16</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>客户端应连接的默认端口。 </p>
+
+</div>
+</div>
+<a id="a1ae2f2d89af96526257357b68009b196" name="a1ae2f2d89af96526257357b68009b196"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ae2f2d89af96526257357b68009b196">&#9670;&#160;</a></span>var _hostname_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.SocketClient.var _hostname_ : ?String</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>用于连接的主机名 </p>
+
+</div>
+</div>
+<a id="a7610863136db5773a465f7a4feb10cd5" name="a7610863136db5773a465f7a4feb10cd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7610863136db5773a465f7a4feb10cd5">&#9670;&#160;</a></span>var _input_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.SocketClient.var _input_ : ?InputStream = None</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>socket输入流 </p>
+
+</div>
+</div>
+<a id="a60f2dfec175bdbd8f243aea7a7dae5ec" name="a60f2dfec175bdbd8f243aea7a7dae5ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60f2dfec175bdbd8f243aea7a7dae5ec">&#9670;&#160;</a></span>var _output_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.SocketClient.var _output_ : ?OutputStream = None</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>socket输出流 </p>
+
+</div>
+</div>
+<a id="a0eeb213da3426f5b5fe3b0341f628106" name="a0eeb213da3426f5b5fe3b0341f628106"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0eeb213da3426f5b5fe3b0341f628106">&#9670;&#160;</a></span>var _remoteSocketAddress_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.SocketClient.var _remoteSocketAddress_ : ?SocketAddress</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>用于连接的远程套接字地址。 </p>
+
+</div>
+</div>
+<a id="aa278799518e05c3b7aeb28bcebb23375" name="aa278799518e05c3b7aeb28bcebb23375"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa278799518e05c3b7aeb28bcebb23375">&#9670;&#160;</a></span>var _serverSocketFactory_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.SocketClient.var _serverSocketFactory_ : <a class="el" href="classcommonsNet_1_1ServerSocketFactory.html">ServerSocketFactory</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3da898c3d3f8488cf8a498ce1147eaf7" name="a3da898c3d3f8488cf8a498ce1147eaf7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3da898c3d3f8488cf8a498ce1147eaf7">&#9670;&#160;</a></span>var _socket_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.SocketClient.var _socket_ : ?StreamingSocket</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>连接使用的socket </p>
+
+</div>
+</div>
+<a id="a45e24f8b9f78f96b0e42499f5224c42a" name="a45e24f8b9f78f96b0e42499f5224c42a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45e24f8b9f78f96b0e42499f5224c42a">&#9670;&#160;</a></span>var _socketFactory_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.SocketClient.var _socketFactory_ : <a class="el" href="classcommonsNet_1_1SocketFactory.html">SocketFactory</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/<a class="el" href="socket__client_8cj.html">socket_client.cj</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
+</small></address>
+</body>
+</html>

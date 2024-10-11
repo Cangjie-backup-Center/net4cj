@@ -64,18 +64,6 @@ public class FTPSClient <: FTPClient {
     /** 套接字对象。*/
     private var plainSocket: ?StreamingSocket = None
 
-    // /** Controls whether a new SSL session may be established by this socket. Default true. */
-    // private var isCreation = true
-
-    // /** The use client mode flag. */
-    // private var isClientMode = true
-
-    // /** The need client auth flag. */
-    // private var isNeedClientAuth = false
-
-    // /** The want client auth flag. */
-    // private var isWantClientAuth = false
-
     /** 客户端使用的 TLS 配置。*/
     private var tlsClientConfig = TlsClientConfig()
 

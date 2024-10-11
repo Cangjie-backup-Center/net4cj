@@ -1,0 +1,733 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>HNU-CJ-COMMONS-NET: commonsNet.smtp.SMTPClient类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">HNU-CJ-COMMONS-NET
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1smtp.html">smtp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html">SMTPClient</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="classcommonsNet_1_1smtp_1_1SMTPClient-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">commonsNet.smtp.SMTPClient类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+类 commonsNet.smtp.SMTPClient 继承关系图:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classcommonsNet_1_1smtp_1_1SMTPClient.png" usemap="#commonsNet.smtp.SMTPClient_map" alt=""/>
+  <map id="commonsNet.smtp.SMTPClient_map" name="commonsNet.smtp.SMTPClient_map">
+<area href="classcommonsNet_1_1smtp_1_1SMTP.html" alt="commonsNet.smtp.SMTP" shape="rect" coords="0,56,262,80"/>
+<area href="classcommonsNet_1_1SocketClient.html" alt="commonsNet.SocketClient" shape="rect" coords="0,0,262,24"/>
+<area href="classcommonsNet_1_1smtp_1_1SMTPSClient.html" alt="commonsNet.smtp.SMTPSClient" shape="rect" coords="0,168,262,192"/>
+<area href="classcommonsNet_1_1smtp_1_1AuthenticatingSMTPClient.html" alt="commonsNet.smtp.AuthenticatingSMTPClient" shape="rect" coords="0,224,262,248"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:abc4de5f5632beb1256e037c069152b3e"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#abc4de5f5632beb1256e037c069152b3e">completePendingCommand</a> ():Bool</td></tr>
+<tr class="separator:abc4de5f5632beb1256e037c069152b3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cff737f2ccf349cd7cf3816536c925b"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#a5cff737f2ccf349cd7cf3816536c925b">login</a> (String hostname):Bool</td></tr>
+<tr class="separator:a5cff737f2ccf349cd7cf3816536c925b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8d5b3fc8e2cec297eeb5ac79155bbe9"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#ab8d5b3fc8e2cec297eeb5ac79155bbe9">login</a> ():Bool</td></tr>
+<tr class="separator:ab8d5b3fc8e2cec297eeb5ac79155bbe9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5cfd6788cdf25b2982a264f46d4ff72"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#aa5cfd6788cdf25b2982a264f46d4ff72">setSender</a> (<a class="el" href="classcommonsNet_1_1smtp_1_1RelayPath.html">RelayPath</a> path):Bool</td></tr>
+<tr class="separator:aa5cfd6788cdf25b2982a264f46d4ff72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15d8b7f4949f4ede0045d6288f176366"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#a15d8b7f4949f4ede0045d6288f176366">setSender</a> (String address):Bool</td></tr>
+<tr class="separator:a15d8b7f4949f4ede0045d6288f176366"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad7f02c460cb1800c53082ee47db66b88"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#ad7f02c460cb1800c53082ee47db66b88">addRecipient</a> (<a class="el" href="classcommonsNet_1_1smtp_1_1RelayPath.html">RelayPath</a> path):Bool</td></tr>
+<tr class="separator:ad7f02c460cb1800c53082ee47db66b88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66297c289e2810f4a810f2db2fc8f246"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#a66297c289e2810f4a810f2db2fc8f246">addRecipient</a> (String address):Bool</td></tr>
+<tr class="separator:a66297c289e2810f4a810f2db2fc8f246"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a4bc6a8ac15b2f1ed37cb91a96f16a6"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#a4a4bc6a8ac15b2f1ed37cb91a96f16a6">sendMessageData</a> ():?<a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">DotTerminatedMessageWriter</a>&lt; StreamingSocket &gt;</td></tr>
+<tr class="separator:a4a4bc6a8ac15b2f1ed37cb91a96f16a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab079e9a5721f4048bbd935e5d423f380"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#ab079e9a5721f4048bbd935e5d423f380">sendShortMessageData</a> (String message):Bool</td></tr>
+<tr class="separator:ab079e9a5721f4048bbd935e5d423f380"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a618e9afdaed1f53d01e2eba93f236a11"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#a618e9afdaed1f53d01e2eba93f236a11">sendSimpleMessage</a> (String sender, String recipient, String message):Bool</td></tr>
+<tr class="separator:a618e9afdaed1f53d01e2eba93f236a11"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b501c2ea911093de464a8895ecc27b0"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#a6b501c2ea911093de464a8895ecc27b0">sendSimpleMessage</a> (String sender, Array&lt; String &gt; recipients, String message):Bool</td></tr>
+<tr class="separator:a6b501c2ea911093de464a8895ecc27b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8b62eb0e2ac81e67c381618e707b2c2"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#ac8b62eb0e2ac81e67c381618e707b2c2">logout</a> ():Bool</td></tr>
+<tr class="separator:ac8b62eb0e2ac81e67c381618e707b2c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5c3584b9b7532a72c0f30425deb929d"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#ab5c3584b9b7532a72c0f30425deb929d">reset</a> ():Bool</td></tr>
+<tr class="separator:ab5c3584b9b7532a72c0f30425deb929d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a801acea5f0ab8a158e5b6234a69b4bd0"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#a801acea5f0ab8a158e5b6234a69b4bd0">verify</a> (String username):Bool</td></tr>
+<tr class="separator:a801acea5f0ab8a158e5b6234a69b4bd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4441e2af9c7050ecacfc5fc20c303e9"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#ab4441e2af9c7050ecacfc5fc20c303e9">listHelp</a> ():?String</td></tr>
+<tr class="separator:ab4441e2af9c7050ecacfc5fc20c303e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afd8c25eb91e2b51ad8767a2f42672e86"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#afd8c25eb91e2b51ad8767a2f42672e86">listHelp</a> (String command):?String</td></tr>
+<tr class="separator:afd8c25eb91e2b51ad8767a2f42672e86"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3613f8417e5c38bb2b03538a9532b610"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#a3613f8417e5c38bb2b03538a9532b610">sendNoop</a> ():Bool</td></tr>
+<tr class="separator:a3613f8417e5c38bb2b03538a9532b610"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcommonsNet_1_1smtp_1_1SMTP')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html">commonsNet.smtp.SMTP</a></td></tr>
+<tr class="memitem:ade17ed27b3942733173884095b37fab5 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#ade17ed27b3942733173884095b37fab5">init</a> ()</td></tr>
+<tr class="separator:ade17ed27b3942733173884095b37fab5 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af812084eb703c0a01b65c8b330145f56 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#af812084eb703c0a01b65c8b330145f56">disconnect</a> ()</td></tr>
+<tr class="separator:af812084eb703c0a01b65c8b330145f56 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4acffa4c89fd13f0cd999ffbb5eb6f03 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a4acffa4c89fd13f0cd999ffbb5eb6f03">sendCommand</a> (Int64 command):Int64</td></tr>
+<tr class="separator:a4acffa4c89fd13f0cd999ffbb5eb6f03 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc01398130ce35ee9cdbf809009b87ed inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#acc01398130ce35ee9cdbf809009b87ed">sendCommand</a> (Int64 command, ?String args):Int64</td></tr>
+<tr class="separator:acc01398130ce35ee9cdbf809009b87ed inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f84573fa88e646f8dcc8a7f344457fc inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a4f84573fa88e646f8dcc8a7f344457fc">sendCommand</a> (String command):Int64</td></tr>
+<tr class="separator:a4f84573fa88e646f8dcc8a7f344457fc inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a239ae28c1dfc7f163b18d149c037406b inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a239ae28c1dfc7f163b18d149c037406b">sendCommand</a> (String command, ?String args):Int64</td></tr>
+<tr class="separator:a239ae28c1dfc7f163b18d149c037406b inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53a96ade3ecacda4c728d58bd42b2747 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a53a96ade3ecacda4c728d58bd42b2747">getReply</a> ():Int64</td></tr>
+<tr class="separator:a53a96ade3ecacda4c728d58bd42b2747 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa646a8bfdf9fccf957fdb0d72842dad5 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#aa646a8bfdf9fccf957fdb0d72842dad5">getReplyCode</a> ():Int64</td></tr>
+<tr class="separator:aa646a8bfdf9fccf957fdb0d72842dad5 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35d5bdb51ce0972a5816cd90f7751dcc inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a35d5bdb51ce0972a5816cd90f7751dcc">getReplyStrings</a> ():Array&lt; String &gt;</td></tr>
+<tr class="separator:a35d5bdb51ce0972a5816cd90f7751dcc inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd23b2bddc06d38b3b1f03eb4426cc42 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#abd23b2bddc06d38b3b1f03eb4426cc42">getReplyString</a> ():String</td></tr>
+<tr class="separator:abd23b2bddc06d38b3b1f03eb4426cc42 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac4228dde65a4d04f7eeb94a36b87e999 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#ac4228dde65a4d04f7eeb94a36b87e999">data</a> ()</td></tr>
+<tr class="separator:ac4228dde65a4d04f7eeb94a36b87e999 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae869d00614c4742afff9000318bcb95f inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#ae869d00614c4742afff9000318bcb95f">expn</a> (String name)</td></tr>
+<tr class="separator:ae869d00614c4742afff9000318bcb95f inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a22ea389fe997910113bc3a409ac0e628 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a22ea389fe997910113bc3a409ac0e628">helo</a> (String hostname)</td></tr>
+<tr class="separator:a22ea389fe997910113bc3a409ac0e628 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72acd12f8d7f594c1d1210f416f23343 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a72acd12f8d7f594c1d1210f416f23343">help</a> ()</td></tr>
+<tr class="separator:a72acd12f8d7f594c1d1210f416f23343 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad14be7edf56d8b7e600b64240d5f9389 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#ad14be7edf56d8b7e600b64240d5f9389">help</a> (String command)</td></tr>
+<tr class="separator:ad14be7edf56d8b7e600b64240d5f9389 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a624f6ed8b407988fd66139d4cd17d119 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a624f6ed8b407988fd66139d4cd17d119">mail</a> (String reversePath)</td></tr>
+<tr class="separator:a624f6ed8b407988fd66139d4cd17d119 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5498b4fc82747cf8c16cfff3cdd2b75 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#aa5498b4fc82747cf8c16cfff3cdd2b75">noop</a> ()</td></tr>
+<tr class="separator:aa5498b4fc82747cf8c16cfff3cdd2b75 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf714f812848c9b79007b91dca968cba inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#acf714f812848c9b79007b91dca968cba">quit</a> ()</td></tr>
+<tr class="separator:acf714f812848c9b79007b91dca968cba inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5409ae377421d4fda06236b5ed8dadaf inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a5409ae377421d4fda06236b5ed8dadaf">rcpt</a> (String forwardPath)</td></tr>
+<tr class="separator:a5409ae377421d4fda06236b5ed8dadaf inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab84fbb52a515aa4ad6394726926499a3 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#ab84fbb52a515aa4ad6394726926499a3">rset</a> ()</td></tr>
+<tr class="separator:ab84fbb52a515aa4ad6394726926499a3 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3b09f552851a7c501861f8cb47ff9807 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a3b09f552851a7c501861f8cb47ff9807">saml</a> (String reversePath)</td></tr>
+<tr class="separator:a3b09f552851a7c501861f8cb47ff9807 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66e3bebe3a61a85e11b380cb8c236cd0 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a66e3bebe3a61a85e11b380cb8c236cd0">send</a> (String reversePath)</td></tr>
+<tr class="separator:a66e3bebe3a61a85e11b380cb8c236cd0 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e8313409a3d143c45211b72627094db inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a0e8313409a3d143c45211b72627094db">soml</a> (String reversePath)</td></tr>
+<tr class="separator:a0e8313409a3d143c45211b72627094db inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c0852bb03b327dd245c804fec4018b9 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a8c0852bb03b327dd245c804fec4018b9">turn</a> ()</td></tr>
+<tr class="separator:a8c0852bb03b327dd245c804fec4018b9 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7983d16b9a047354d95b25cb4fa90634 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a7983d16b9a047354d95b25cb4fa90634">vrfy</a> (String user)</td></tr>
+<tr class="separator:a7983d16b9a047354d95b25cb4fa90634 inherit pub_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classcommonsNet_1_1SocketClient"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcommonsNet_1_1SocketClient')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td></tr>
+<tr class="memitem:a1bb898df45d7b393d6c2814753b05be3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1bb898df45d7b393d6c2814753b05be3">init</a> ()</td></tr>
+<tr class="separator:a1bb898df45d7b393d6c2814753b05be3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a786cc1c001634a27f2699caa435eec3b inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a786cc1c001634a27f2699caa435eec3b">readTimeout</a> :?Duration</td></tr>
+<tr class="separator:a786cc1c001634a27f2699caa435eec3b inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabc411217fbd6c8199892910154aab53 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aabc411217fbd6c8199892910154aab53">writeTimeout</a> :?Duration</td></tr>
+<tr class="separator:aabc411217fbd6c8199892910154aab53 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0a4613407f5f8a0fd90cf6111ec9676 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ac0a4613407f5f8a0fd90cf6111ec9676">remoteAddress</a> :IPAddress</td></tr>
+<tr class="separator:ac0a4613407f5f8a0fd90cf6111ec9676 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2b451d31fbe249837175bfec6e4f832 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ae2b451d31fbe249837175bfec6e4f832">getRemoteAddress</a> ()</td></tr>
+<tr class="separator:ae2b451d31fbe249837175bfec6e4f832 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb4ec53c488f830bfcaf48440e97e6a6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#abb4ec53c488f830bfcaf48440e97e6a6">remotePort</a> :UInt16</td></tr>
+<tr class="separator:abb4ec53c488f830bfcaf48440e97e6a6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca9a3c8e7e533adc3412e464be2cc281 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aca9a3c8e7e533adc3412e464be2cc281">getRemotePort</a> ()</td></tr>
+<tr class="separator:aca9a3c8e7e533adc3412e464be2cc281 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4bb0be69e4e9ee7f294b300e81433fcb inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a> :IPAddress</td></tr>
+<tr class="separator:a4bb0be69e4e9ee7f294b300e81433fcb inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7bf4f8824d5263e3f1c3beb7d682981 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa7bf4f8824d5263e3f1c3beb7d682981">getLocalAddress</a> ()</td></tr>
+<tr class="separator:aa7bf4f8824d5263e3f1c3beb7d682981 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e65536c274a9511d7c58f42cfa17742 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0e65536c274a9511d7c58f42cfa17742">localPort</a> :UInt16</td></tr>
+<tr class="separator:a0e65536c274a9511d7c58f42cfa17742 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06939ea59010b5d455a679d1754a58ba inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a06939ea59010b5d455a679d1754a58ba">getLocalPort</a> ()</td></tr>
+<tr class="separator:a06939ea59010b5d455a679d1754a58ba inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88466d72e4aed775ac6b14a439b8f05a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a88466d72e4aed775ac6b14a439b8f05a">defaultPort</a> :UInt16</td></tr>
+<tr class="separator:a88466d72e4aed775ac6b14a439b8f05a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab98273101b9f7a8d3f6c7a522f98551d inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ab98273101b9f7a8d3f6c7a522f98551d">getDefaultPort</a> ()</td></tr>
+<tr class="separator:ab98273101b9f7a8d3f6c7a522f98551d inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca89bc31169a8947c296040d47209fff inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aca89bc31169a8947c296040d47209fff">setDefaultPort</a> (UInt16 port)</td></tr>
+<tr class="separator:aca89bc31169a8947c296040d47209fff inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fcc73ebeaf580c684b32f4498a2b769 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a4fcc73ebeaf580c684b32f4498a2b769">connectTimeout</a> :Duration</td></tr>
+<tr class="separator:a4fcc73ebeaf580c684b32f4498a2b769 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1780048f348c1e4915c6a528f286b5dd inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1780048f348c1e4915c6a528f286b5dd">getConnectTimeout</a> ()</td></tr>
+<tr class="separator:a1780048f348c1e4915c6a528f286b5dd inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2f07043d7a9c7741692a99df4c22f5f inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ad2f07043d7a9c7741692a99df4c22f5f">setConnectTimeout</a> (Duration <a class="el" href="classcommonsNet_1_1SocketClient.html#a4fcc73ebeaf580c684b32f4498a2b769">connectTimeout</a>)</td></tr>
+<tr class="separator:ad2f07043d7a9c7741692a99df4c22f5f inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6086a29ab080e0a204a01b097a5fb788 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a6086a29ab080e0a204a01b097a5fb788">isConnected</a> ():Bool</td></tr>
+<tr class="separator:a6086a29ab080e0a204a01b097a5fb788 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf3b8a6c80da3d81db74030d55e47f85 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aaf3b8a6c80da3d81db74030d55e47f85">setSocketFactory</a> (?<a class="el" href="classcommonsNet_1_1SocketFactory.html">SocketFactory</a> socketFactory):Unit</td></tr>
+<tr class="separator:aaf3b8a6c80da3d81db74030d55e47f85 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae55739cf193bd358b71ea984c965dcea inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ae55739cf193bd358b71ea984c965dcea">setServerSocketFactory</a> (?<a class="el" href="classcommonsNet_1_1ServerSocketFactory.html">ServerSocketFactory</a> serverSocketFactory):Unit</td></tr>
+<tr class="separator:ae55739cf193bd358b71ea984c965dcea inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af17c70b833fcb730694a1930b78ef283 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#af17c70b833fcb730694a1930b78ef283">connect</a> (String address):Unit</td></tr>
+<tr class="separator:af17c70b833fcb730694a1930b78ef283 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04cc9d776d63f7fea542547be78fd3ab inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a04cc9d776d63f7fea542547be78fd3ab">connect</a> (String address, UInt16 port):Unit</td></tr>
+<tr class="separator:a04cc9d776d63f7fea542547be78fd3ab inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7d7d97a893b7bc5b0319a5fbceeee2fc inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a7d7d97a893b7bc5b0319a5fbceeee2fc">connect</a> (String address, UInt16 port, Option&lt; SocketAddress &gt; <a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a>):Unit</td></tr>
+<tr class="separator:a7d7d97a893b7bc5b0319a5fbceeee2fc inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf3060857f9cc383ef307807c07b634a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aaf3060857f9cc383ef307807c07b634a">connect</a> (SocketAddress address):Unit</td></tr>
+<tr class="separator:aaf3060857f9cc383ef307807c07b634a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa582d2ecf64e2a0b346aca4c1dd768b3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa582d2ecf64e2a0b346aca4c1dd768b3">connect</a> (SocketAddress address, Option&lt; SocketAddress &gt; <a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a>):Unit</td></tr>
+<tr class="separator:aa582d2ecf64e2a0b346aca4c1dd768b3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa04eb1e37dfe60360f2ed9976befe490 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa04eb1e37dfe60360f2ed9976befe490">addProtocolCommandListener</a> (<a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html">ProtocolCommandListener</a> listener):Unit</td></tr>
+<tr class="separator:aa04eb1e37dfe60360f2ed9976befe490 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92d47c324cf7dceabcf744184033a10e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a92d47c324cf7dceabcf744184033a10e">removeProtocolCommandListener</a> (<a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html">ProtocolCommandListener</a> listener):Unit</td></tr>
+<tr class="separator:a92d47c324cf7dceabcf744184033a10e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9888ffd991dba649e0a80e8fd4dbf62e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a9888ffd991dba649e0a80e8fd4dbf62e">disconnect</a> ():Unit</td></tr>
+<tr class="separator:a9888ffd991dba649e0a80e8fd4dbf62e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac31e706897a0faabd209976c39c3cad4 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ac31e706897a0faabd209976c39c3cad4">verifyRemote</a> (StreamingSocket socket)</td></tr>
+<tr class="separator:ac31e706897a0faabd209976c39c3cad4 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
+额外继承的成员函数</h2></td></tr>
+<tr class="inherit_header pub_attribs_classcommonsNet_1_1smtp_1_1SMTP"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classcommonsNet_1_1smtp_1_1SMTP')"><img src="closed.png" alt="-"/>&#160;Public 属性 继承自 <a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html">commonsNet.smtp.SMTP</a></td></tr>
+<tr class="memitem:a9f204e24d43ec9b25335fdcbe2407c48 inherit pub_attribs_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a9f204e24d43ec9b25335fdcbe2407c48">static let DEFAULT_PORT</a> = 25</td></tr>
+<tr class="separator:a9f204e24d43ec9b25335fdcbe2407c48 inherit pub_attribs_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_attribs_classcommonsNet_1_1SocketClient"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classcommonsNet_1_1SocketClient')"><img src="closed.png" alt="-"/>&#160;Public 属性 继承自 <a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td></tr>
+<tr class="memitem:acf063b8bd9929825dc931fa75918df33 inherit pub_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#acf063b8bd9929825dc931fa75918df33">static let NETASCII_EOL</a> : String = &quot;\r\n&quot;</td></tr>
+<tr class="separator:acf063b8bd9929825dc931fa75918df33 inherit pub_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pro_methods_classcommonsNet_1_1smtp_1_1SMTP"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classcommonsNet_1_1smtp_1_1SMTP')"><img src="closed.png" alt="-"/>&#160;Protected 成员函数 继承自 <a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html">commonsNet.smtp.SMTP</a></td></tr>
+<tr class="memitem:a0fcc3f135f0e7e5ada7b78bc0c3f36c0 inherit pro_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memItemLeft" align="right" valign="top">protected open override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a0fcc3f135f0e7e5ada7b78bc0c3f36c0">_connectAction_</a> ():Unit</td></tr>
+<tr class="separator:a0fcc3f135f0e7e5ada7b78bc0c3f36c0 inherit pro_methods_classcommonsNet_1_1smtp_1_1SMTP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pro_methods_classcommonsNet_1_1SocketClient"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classcommonsNet_1_1SocketClient')"><img src="closed.png" alt="-"/>&#160;Protected 成员函数 继承自 <a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td></tr>
+<tr class="memitem:a382a3d548051f2d7eb10ec600cde28e3 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">protected func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a382a3d548051f2d7eb10ec600cde28e3">fireCommandSent</a> (String command, String message)</td></tr>
+<tr class="separator:a382a3d548051f2d7eb10ec600cde28e3 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa32a3af05a1bdeda9f272d03a2a7340b inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">protected open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa32a3af05a1bdeda9f272d03a2a7340b">fireReplyReceived</a> (Int64 replyCode, String reply)</td></tr>
+<tr class="separator:aa32a3af05a1bdeda9f272d03a2a7340b inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5133836949f8b27b41a31473654c881 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">protected open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ab5133836949f8b27b41a31473654c881">_connectAction_</a> ()</td></tr>
+<tr class="separator:ab5133836949f8b27b41a31473654c881 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pro_attribs_classcommonsNet_1_1SocketClient"><td colspan="2" onclick="javascript:toggleInherit('pro_attribs_classcommonsNet_1_1SocketClient')"><img src="closed.png" alt="-"/>&#160;Protected 属性 继承自 <a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td></tr>
+<tr class="memitem:a3da898c3d3f8488cf8a498ce1147eaf7 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a3da898c3d3f8488cf8a498ce1147eaf7">var _socket_</a> : ?StreamingSocket</td></tr>
+<tr class="separator:a3da898c3d3f8488cf8a498ce1147eaf7 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7610863136db5773a465f7a4feb10cd5 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a7610863136db5773a465f7a4feb10cd5">var _input_</a> : ?InputStream = None</td></tr>
+<tr class="separator:a7610863136db5773a465f7a4feb10cd5 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a60f2dfec175bdbd8f243aea7a7dae5ec inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a60f2dfec175bdbd8f243aea7a7dae5ec">var _output_</a> : ?OutputStream = None</td></tr>
+<tr class="separator:a60f2dfec175bdbd8f243aea7a7dae5ec inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ae2f2d89af96526257357b68009b196 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1ae2f2d89af96526257357b68009b196">var _hostname_</a> : ?String</td></tr>
+<tr class="separator:a1ae2f2d89af96526257357b68009b196 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0eeb213da3426f5b5fe3b0341f628106 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0eeb213da3426f5b5fe3b0341f628106">var _remoteSocketAddress_</a> : ?SocketAddress</td></tr>
+<tr class="separator:a0eeb213da3426f5b5fe3b0341f628106 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a222ed7ff95066135d7427671c17cbb51 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a222ed7ff95066135d7427671c17cbb51">var _defaultPort_</a> : UInt16</td></tr>
+<tr class="separator:a222ed7ff95066135d7427671c17cbb51 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45e24f8b9f78f96b0e42499f5224c42a inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a45e24f8b9f78f96b0e42499f5224c42a">var _socketFactory_</a> : <a class="el" href="classcommonsNet_1_1SocketFactory.html">SocketFactory</a></td></tr>
+<tr class="separator:a45e24f8b9f78f96b0e42499f5224c42a inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa278799518e05c3b7aeb28bcebb23375 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa278799518e05c3b7aeb28bcebb23375">var _serverSocketFactory_</a> : <a class="el" href="classcommonsNet_1_1ServerSocketFactory.html">ServerSocketFactory</a></td></tr>
+<tr class="separator:aa278799518e05c3b7aeb28bcebb23375 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a839d81898a2aacfcf9bfd3b7b6f0ffb8 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a839d81898a2aacfcf9bfd3b7b6f0ffb8">var _connectTimeout_</a> : Duration = DEFAULT_CONNECT_TIMEOUT</td></tr>
+<tr class="separator:a839d81898a2aacfcf9bfd3b7b6f0ffb8 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57b01a4fe6374778b227c41a8a45b0e1 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a57b01a4fe6374778b227c41a8a45b0e1">let _commandSupport</a> : <a class="el" href="classcommonsNet_1_1ProtocolCommandSupport.html">ProtocolCommandSupport</a></td></tr>
+<tr class="separator:a57b01a4fe6374778b227c41a8a45b0e1 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>SMTPClient封装了通过SMTP服务器发送文件所需的功能。此类处理与SMTP服务器交互的所有低级细节，并提供方便的高级接口。 与所有从SocketClient派生的类一样，在执行任何操作之前，必须首先使用connect连接到服务器，并在与服务器完全交互后断开连接。 连接后，您需要检查SMTP回复代码，以查看连接是否成功。<br  />
+ SMTPClient中方法的约定是，要么返回布尔值，要么返回其他值。 布尔方法在SMTP服务器成功完成回复时返回true，在导致错误或失败的回复时返回false。 返回布尔值以外的值的方法返回一个包含SMTP命令生成的更高级别数据的值，如果回复导致错误或失败，则返回None。 如果要访问导致成功或失败的确切SMTP回复代码，则必须在成功或失败后调用getReplyCode。<br  />
+ SMTP服务器可能会因各种原因选择提前关闭连接。 当SMTPClient类接收到服务器连接对命令响应的SMTPReply.SERVICE_NOT_AVAILABLE时，将检测到提前关闭的SMTP连接，遇到该回复方法将抛出SMTPConnectionClosedException。 当遇到SMTPConnectionClosedException时，必须使用disconnect()断开连接，以正确清理SMTPClient使用的系统资源。在断开连接之前，您可以使用getReplyCode和getReplyString检查最后的回复代码和文本。<br  />
+ 当从服务器接收到的回复与协议规范的偏离程度足以使其无法以有用的方式进行解释时，将抛出MalformedServerReplyException。 </p>
+</div><h2 class="groupheader">成员函数说明</h2>
+<a id="ad7f02c460cb1800c53082ee47db66b88" name="ad7f02c460cb1800c53082ee47db66b88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7f02c460cb1800c53082ee47db66b88">&#9670;&#160;</a></span>addRecipient() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.addRecipient </td>
+          <td>(</td>
+          <td class="paramname"><em>path</em>:&#160;</td>
+          <td class="paramtype">RelayPath</td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>使用SMTP RCPT命令为邮件添加收件人，指定转发路径。在指定任何收件人之前，必须先设置发件人，否则邮件服务器将拒绝您的命令。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>指向收件人的转发路径。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>如果成功完成，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="a66297c289e2810f4a810f2db2fc8f246" name="a66297c289e2810f4a810f2db2fc8f246"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66297c289e2810f4a810f2db2fc8f246">&#9670;&#160;</a></span>addRecipient() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.addRecipient </td>
+          <td>(</td>
+          <td class="paramname"><em>address</em>:&#160;</td>
+          <td class="paramtype">String</td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>使用SMTP RCPT命令为邮件添加收件人，即收件人的电子邮件地址。在指定任何收件人之前，必须先设置发件人，否则邮件服务器将拒绝您的命令。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">address</td><td>收件人的电子邮件地址。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>如果成功完成，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="abc4de5f5632beb1256e037c069152b3e" name="abc4de5f5632beb1256e037c069152b3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc4de5f5632beb1256e037c069152b3e">&#9670;&#160;</a></span>completePendingCommand()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.completePendingCommand </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>至少有一个SMTPClient方法（sendMessageData）没有完成整个SMTP命令序列以完成事务。 这些类型的命令需要程序员在收到肯定的中间命令后采取一些行动。在程序员代码完成其操作后，必须调用此方法来接收来自服务器的完成回复，并验证整个事务的成功。<br  />
+ 例如：<br  />
+ </p><pre>
+ if (let Some(writer) &lt;- client.sendMessageData()) {
+     let header = SimpleSMTPHeader("foobar@foo.com", "foo@foobar.com", "Re: Foo")
+     writer.write(header.toString())
+     writer.write("This is just a test")
+     writer.close()
+     if (!client.completePendingCommand()) 
+         return false
+ } else {     
+     return false
+ }
+ </pre><dl class="section return"><dt>返回</dt><dd>如果成功完成，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="ab4441e2af9c7050ecacfc5fc20c303e9" name="ab4441e2af9c7050ecacfc5fc20c303e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4441e2af9c7050ecacfc5fc20c303e9">&#9670;&#160;</a></span>listHelp() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.listHelp </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: ?String </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>从服务器获取系统帮助信息并返回完整字符串。</p>
+<dl class="section return"><dt>返回</dt><dd>从服务器获取的系统帮助字符串。如果无法获得信息，则为None。 </dd></dl>
+
+</div>
+</div>
+<a id="afd8c25eb91e2b51ad8767a2f42672e86" name="afd8c25eb91e2b51ad8767a2f42672e86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd8c25eb91e2b51ad8767a2f42672e86">&#9670;&#160;</a></span>listHelp() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.listHelp </td>
+          <td>(</td>
+          <td class="paramname"><em>command</em>:&#160;</td>
+          <td class="paramtype">String</td><td>)</td>
+          <td>: ?String </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>从服务器获取给定命令的帮助信息，并返回完整字符串。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">command</td><td>请求帮助的命令。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>从服务器获取的系统帮助字符串。如果无法获得信息，则为None。 </dd></dl>
+
+</div>
+</div>
+<a id="ab8d5b3fc8e2cec297eeb5ac79155bbe9" name="ab8d5b3fc8e2cec297eeb5ac79155bbe9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8d5b3fc8e2cec297eeb5ac79155bbe9">&#9670;&#160;</a></span>login() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.login </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>通过发送HELO命令并将客户端主机名作为参数登录到SMTP服务器。在执行任何邮件命令之前，您必须先登录。</p>
+<dl class="section return"><dt>返回</dt><dd>如果成功完成，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="a5cff737f2ccf349cd7cf3816536c925b" name="a5cff737f2ccf349cd7cf3816536c925b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cff737f2ccf349cd7cf3816536c925b">&#9670;&#160;</a></span>login() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.login </td>
+          <td>(</td>
+          <td class="paramname"><em>hostname</em>:&#160;</td>
+          <td class="paramtype">String</td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>通过发送带有给定主机名作为参数的HELO命令登录SMTP服务器。在执行任何邮件命令之前，您必须先登录。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hostname</td><td>用来访问SMTP服务器的主机名。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>如果成功完成，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="ac8b62eb0e2ac81e67c381618e707b2c2" name="ac8b62eb0e2ac81e67c381618e707b2c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8b62eb0e2ac81e67c381618e707b2c2">&#9670;&#160;</a></span>logout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.logout </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>通过发送QUIT命令退出SMTP服务器。</p>
+<dl class="section return"><dt>返回</dt><dd>如果成功完成，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="ab5c3584b9b7532a72c0f30425deb929d" name="ab5c3584b9b7532a72c0f30425deb929d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5c3584b9b7532a72c0f30425deb929d">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.reset </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>中止当前邮件事务，重置所有服务器存储的发件人、收件人和邮件数据，清理所有缓冲区和表。</p>
+<dl class="section return"><dt>返回</dt><dd>如果成功完成，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="a4a4bc6a8ac15b2f1ed37cb91a96f16a6" name="a4a4bc6a8ac15b2f1ed37cb91a96f16a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a4bc6a8ac15b2f1ed37cb91a96f16a6">&#9670;&#160;</a></span>sendMessageData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.sendMessageData </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: ?<a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">DotTerminatedMessageWriter</a>&lt;StreamingSocket&gt; </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>发送SMTP DATA命令以准备发送电子邮件。 此方法返回一个可以写入消息的DotTerminatedMessageWriter实例。如果DATA命令失败，则返回None。<br  />
+ 在完成对返回的writer实例的写入并关闭它之前，不得向SMTP服务器发出任何命令（即调用任何其他方法）。SMTP协议使用与返回结果相同的流来发出命令。 因此，返回的writer实际上直接写入SMTP连接。关闭写入程序后，可以执行新命令。如果你不遵守这些要求，你的程序将无法正常工作。<br  />
+ 您可以使用提供的SimpleSMTPHeader类来构造一个简单的标头。要构造更复杂的标头，您应该参考RFC 5322。 DotTerminatedMessageWriter负责将行首的点加倍，并在关闭时用一个点结束消息，所以你所要担心的就是写标题和消息。 关闭返回的Writer后，您需要调用completePendingCommand()来完成事务，并从服务器回复中验证其成功或失败。</p>
+<dl class="section return"><dt>返回</dt><dd>可以写入消息（包括标头）的DotTerminatedMessageWriter。如果命令失败，则返回None。 </dd></dl>
+
+</div>
+</div>
+<a id="a3613f8417e5c38bb2b03538a9532b610" name="a3613f8417e5c38bb2b03538a9532b610"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3613f8417e5c38bb2b03538a9532b610">&#9670;&#160;</a></span>sendNoop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.sendNoop </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>向SMTP服务器发送NOOP命令。这对于防止服务器超时非常有用。</p>
+<dl class="section return"><dt>返回</dt><dd>如果成功完成，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="ab079e9a5721f4048bbd935e5d423f380" name="ab079e9a5721f4048bbd935e5d423f380"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab079e9a5721f4048bbd935e5d423f380">&#9670;&#160;</a></span>sendShortMessageData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.sendShortMessageData </td>
+          <td>(</td>
+          <td class="paramname"><em>message</em>:&#160;</td>
+          <td class="paramtype">String</td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>发送短消息的便捷方法。此方法获取sendMessageData()返回的Writer，并将指定的String写入其中。写入消息后，此方法调用completePendingCommand()来完成事务并返回其成功或失败。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>要发送的短电子邮件。必须包括标头和正文，但不包括末尾的"." </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>如果成功完成，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="a6b501c2ea911093de464a8895ecc27b0" name="a6b501c2ea911093de464a8895ecc27b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b501c2ea911093de464a8895ecc27b0">&#9670;&#160;</a></span>sendSimpleMessage() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.sendSimpleMessage </td>
+          <td>(</td>
+          <td class="paramname"><em>sender</em>:&#160;</td>
+          <td class="paramtype">String, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>recipients</em>:&#160;</td>
+          <td class="paramtype">Array&lt;String&gt;, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>message</em>:&#160;</td>
+          <td class="paramtype">String&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>发送短电子邮件的便捷方法，无需明确设置发件人和收件人。此方法使用setSender和addRecipient设置发件人和收件人，然后使用sendShortMessageData发送消息。<br  />
+ 请注意，只要至少有一个addRecipient调用成功，该方法就会忽略调用addRecipient中的失败。如果无法成功添加收件人，则该方法将失败（并且不会尝试发送消息）</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sender</td><td>发件人的电子邮件地址。 </td></tr>
+    <tr><td class="paramname">recipients</td><td>收件人电子邮件地址数组。 </td></tr>
+    <tr><td class="paramname">message</td><td>要发送的短电子邮件。必须包括标头和正文，但不包括末尾的"." </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>如果成功完成，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="a618e9afdaed1f53d01e2eba93f236a11" name="a618e9afdaed1f53d01e2eba93f236a11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a618e9afdaed1f53d01e2eba93f236a11">&#9670;&#160;</a></span>sendSimpleMessage() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.sendSimpleMessage </td>
+          <td>(</td>
+          <td class="paramname"><em>sender</em>:&#160;</td>
+          <td class="paramtype">String, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>recipient</em>:&#160;</td>
+          <td class="paramtype">String, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>message</em>:&#160;</td>
+          <td class="paramtype">String&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>发送短电子邮件的便捷方法，无需明确设置发件人和收件人。此方法使用setSender和addRecipient设置发件人和收件人，然后使用sendShortMessageData发送消息。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sender</td><td>发件人的电子邮件地址。 </td></tr>
+    <tr><td class="paramname">recipient</td><td>收件人的电子邮件地址。 </td></tr>
+    <tr><td class="paramname">message</td><td>要发送的短电子邮件。必须包括标头和正文，但不包括末尾的"." </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>如果成功完成，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="aa5cfd6788cdf25b2982a264f46d4ff72" name="aa5cfd6788cdf25b2982a264f46d4ff72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5cfd6788cdf25b2982a264f46d4ff72">&#9670;&#160;</a></span>setSender() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.setSender </td>
+          <td>(</td>
+          <td class="paramname"><em>path</em>:&#160;</td>
+          <td class="paramtype">RelayPath</td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>使用SMTP MAIL命令设置邮件的发件人，指定反向转发路径。在指定任何收件人之前，必须先设置发件人，否则邮件服务器将拒绝您的命令。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>指向发送方的反向转发路径。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>如果成功完成，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="a15d8b7f4949f4ede0045d6288f176366" name="a15d8b7f4949f4ede0045d6288f176366"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15d8b7f4949f4ede0045d6288f176366">&#9670;&#160;</a></span>setSender() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.setSender </td>
+          <td>(</td>
+          <td class="paramname"><em>address</em>:&#160;</td>
+          <td class="paramtype">String</td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>使用SMTP MAIL命令设置邮件的发件人，指定发件人的电子邮件地址。在指定任何收件人之前，必须先设置发件人，否则邮件服务器将拒绝您的命令。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">address</td><td>发件人的电子邮件地址。 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>如果成功完成，则为true，否则为false。 </dd></dl>
+
+</div>
+</div>
+<a id="a801acea5f0ab8a158e5b6234a69b4bd0" name="a801acea5f0ab8a158e5b6234a69b4bd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a801acea5f0ab8a158e5b6234a69b4bd0">&#9670;&#160;</a></span>verify()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.smtp.SMTPClient.verify </td>
+          <td>(</td>
+          <td class="paramname"><em>username</em>:&#160;</td>
+          <td class="paramtype">String</td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/smtp/<a class="el" href="smtp__client_8cj.html">smtp_client.cj</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
+</small></address>
+</body>
+</html>

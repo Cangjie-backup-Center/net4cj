@@ -1,0 +1,213 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>HNU-CJ-COMMONS-NET: commonsNet.ftp.FTPFileEntryParser接口 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">HNU-CJ-COMMONS-NET
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1ftp.html">ftp</a></li><li class="navelem"><a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html">FTPFileEntryParser</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">commonsNet.ftp.FTPFileEntryParser接口 参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+类 commonsNet.ftp.FTPFileEntryParser 继承关系图:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.png" usemap="#commonsNet.ftp.FTPFileEntryParser_map" alt=""/>
+  <map id="commonsNet.ftp.FTPFileEntryParser_map" name="commonsNet.ftp.FTPFileEntryParser_map">
+<area href="classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl.html" alt="commonsNet.ftp.FTPFileEntryParserImpl" shape="rect" coords="322,56,634,80"/>
+<area href="classcommonsNet_1_1ftp_1_1CompositeFileEntryParser.html" alt="commonsNet.ftp.CompositeFileEntryParser" shape="rect" coords="0,112,312,136"/>
+<area href="classcommonsNet_1_1ftp_1_1MLSxEntryParser.html" alt="commonsNet.ftp.MLSxEntryParser" shape="rect" coords="322,112,634,136"/>
+<area href="classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl.html" alt="commonsNet.ftp.RegexFTPFileEntryParserImpl" shape="rect" coords="644,112,956,136"/>
+<area href="classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl.html" alt="commonsNet.ftp.ConfigurableFTPFileEntryParserImpl" shape="rect" coords="483,168,795,192"/>
+<area href="classcommonsNet_1_1ftp_1_1EnterpriseUnixFTPEntryParser.html" alt="commonsNet.ftp.EnterpriseUnixFTPEntryParser" shape="rect" coords="805,168,1117,192"/>
+<area href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html" alt="commonsNet.ftp.MVSFTPEntryParser" shape="rect" coords="805,224,1117,248"/>
+<area href="classcommonsNet_1_1ftp_1_1MacOsPeterFTPEntryParser.html" alt="commonsNet.ftp.MacOsPeterFTPEntryParser" shape="rect" coords="805,280,1117,304"/>
+<area href="classcommonsNet_1_1ftp_1_1NTFTPEntryParser.html" alt="commonsNet.ftp.NTFTPEntryParser" shape="rect" coords="805,336,1117,360"/>
+<area href="classcommonsNet_1_1ftp_1_1NetwareFTPEntryParser.html" alt="commonsNet.ftp.NetwareFTPEntryParser" shape="rect" coords="805,392,1117,416"/>
+<area href="classcommonsNet_1_1ftp_1_1OS2FTPEntryParser.html" alt="commonsNet.ftp.OS2FTPEntryParser" shape="rect" coords="805,448,1117,472"/>
+<area href="classcommonsNet_1_1ftp_1_1OS400FTPEntryParser.html" alt="commonsNet.ftp.OS400FTPEntryParser" shape="rect" coords="805,504,1117,528"/>
+<area href="classcommonsNet_1_1ftp_1_1UnixFTPEntryParser.html" alt="commonsNet.ftp.UnixFTPEntryParser" shape="rect" coords="805,560,1117,584"/>
+<area href="classcommonsNet_1_1ftp_1_1VMSFTPEntryParser.html" alt="commonsNet.ftp.VMSFTPEntryParser" shape="rect" coords="805,616,1117,640"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:a15ffa959b5bebb8bccddf11e53f3f210"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html#a15ffa959b5bebb8bccddf11e53f3f210">parseFTPEntry</a> (String listEntry):?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a></td></tr>
+<tr class="separator:a15ffa959b5bebb8bccddf11e53f3f210"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c68ff6196f3def27bab4f562e29aada"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html#a8c68ff6196f3def27bab4f562e29aada">preParse</a> (LinkedList&lt; String &gt; original):LinkedList&lt; String &gt;</td></tr>
+<tr class="separator:a8c68ff6196f3def27bab4f562e29aada"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad82f4ef9cae5a11a043e17c0fb85d5e6"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html#ad82f4ef9cae5a11a043e17c0fb85d5e6">readNextEntry</a> (StringReader&lt; InputStream &gt; reader):?String</td></tr>
+<tr class="separator:ad82f4ef9cae5a11a043e17c0fb85d5e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>FTP文件条目解析器。 </p>
+</div><h2 class="groupheader">成员函数说明</h2>
+<a id="a15ffa959b5bebb8bccddf11e53f3f210" name="a15ffa959b5bebb8bccddf11e53f3f210"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15ffa959b5bebb8bccddf11e53f3f210">&#9670;&#160;</a></span>parseFTPEntry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">func commonsNet.ftp.FTPFileEntryParser.parseFTPEntry </td>
+          <td>(</td>
+          <td class="paramname"><em>listEntry</em>:&#160;</td>
+          <td class="paramtype">String</td><td>)</td>
+          <td>: ?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>解析FTP服务器文件列表的一行，并将其转换为 FTPFile 实例形式。<br  />
+ 如果文件列表行描述的不是一个文件，则应返回 None ，否则将返回表示文本行描述对应的 FTPFile 实例。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">listEntry</td><td>来自文件列表的文本行</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>与提供的条目对应的 FTPFile 实例 </dd></dl>
+
+<p>在 <a class="el" href="classcommonsNet_1_1ftp_1_1EnterpriseUnixFTPEntryParser.html#a636a93162d492a33adcd50adc042f452">commonsNet.ftp.EnterpriseUnixFTPEntryParser</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1MacOsPeterFTPEntryParser.html#aa7f356a9e7c3b682f1eb6e61553c0ee2">commonsNet.ftp.MacOsPeterFTPEntryParser</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1MLSxEntryParser.html#aee80cd784aa948bd64f6db41a4ffd496">commonsNet.ftp.MLSxEntryParser</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a898982e2ab08522e79260e2312c85040">commonsNet.ftp.MVSFTPEntryParser</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1NetwareFTPEntryParser.html#a800f240e8eefb05bc6fed66f4dae5904">commonsNet.ftp.NetwareFTPEntryParser</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1NTFTPEntryParser.html#af4711dbcb04ed8c8de1552ad7da93518">commonsNet.ftp.NTFTPEntryParser</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1OS2FTPEntryParser.html#a5a0e894a4a6fa2a0b2c2b5ea8d05b06a">commonsNet.ftp.OS2FTPEntryParser</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1OS400FTPEntryParser.html#a54df33cabb56ba95618a2a569d7cc441">commonsNet.ftp.OS400FTPEntryParser</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1UnixFTPEntryParser.html#a3580ea6b0f408b0b556cef996709232e">commonsNet.ftp.UnixFTPEntryParser</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1VMSFTPEntryParser.html#a56feb73be85bd451ab9f4544c3b71d29">commonsNet.ftp.VMSFTPEntryParser</a> , 以及 <a class="el" href="classcommonsNet_1_1ftp_1_1CompositeFileEntryParser.html#a3a01f82de6e03b41fd930d59f5bf4bff">commonsNet.ftp.CompositeFileEntryParser</a> 内被实现.</p>
+
+</div>
+</div>
+<a id="a8c68ff6196f3def27bab4f562e29aada" name="a8c68ff6196f3def27bab4f562e29aada"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c68ff6196f3def27bab4f562e29aada">&#9670;&#160;</a></span>preParse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">func commonsNet.ftp.FTPFileEntryParser.preParse </td>
+          <td>(</td>
+          <td class="paramname"><em>original</em>:&#160;</td>
+          <td class="paramtype">LinkedList&lt;String&gt;</td><td>)</td>
+          <td>: LinkedList&lt;String&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>为接口的实现者（如 VMSVersioningFTPEntryParser ，或其他实现）提供钩子。<br  />
+ 可以执行一些操作，这些操作作用于从服务器流创建 <code><a class="el" href="">FTPFileList</a></code> 后，但在任何客户端看到 FTPFileList 之前。<br  />
+ 默认实现为空。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">original</td><td>从服务器流创建的原始 FTPFileList </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>经过此方法处理后的 FTPFileList </dd></dl>
+
+<p>在 <a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a93c1e1f2673d4226e43b9bd8ce78b5f2">commonsNet.ftp.MVSFTPEntryParser</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl.html#a6604cf6fbf162fd92e40245d4bc17994">commonsNet.ftp.FTPFileEntryParserImpl</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1UnixFTPEntryParser.html#a23eb4fe3f7abd0eb4ed1c7bc4c5ae545">commonsNet.ftp.UnixFTPEntryParser</a> , 以及 <a class="el" href="classcommonsNet_1_1ftp_1_1VMSFTPEntryParser.html#ab1ef193eb8ae7e8a1ea787a341a8f402">commonsNet.ftp.VMSFTPEntryParser</a> 内被实现.</p>
+
+</div>
+</div>
+<a id="ad82f4ef9cae5a11a043e17c0fb85d5e6" name="ad82f4ef9cae5a11a043e17c0fb85d5e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad82f4ef9cae5a11a043e17c0fb85d5e6">&#9670;&#160;</a></span>readNextEntry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">func commonsNet.ftp.FTPFileEntryParser.readNextEntry </td>
+          <td>(</td>
+          <td class="paramname"><em>reader</em>:&#160;</td>
+          <td class="paramtype">StringReader&lt;InputStream&gt;</td><td>)</td>
+          <td>: ?String</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>从提供的对象中读取下一个条目内容，直到遇到条目的分隔符。特定的 ftp 系统的文件条目解析器必须实现这个方法，在一般情况下，可以直接调用 StringReader&lt;StreamingSocket&gt;.readln() 来实现。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">reader</td><td>从中读取条目的 StringReader 对象</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>表示下一个 ftp 条目的字符串，如果找不到则返回 None </dd></dl>
+
+<p>在 <a class="el" href="classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl.html#a575d4b32b9b44810b8b33cabb5d5f0ce">commonsNet.ftp.FTPFileEntryParserImpl</a> 内被实现.</p>
+
+</div>
+</div>
+<hr/>该接口的文档由以下文件生成:<ul>
+<li>src/ftp/<a class="el" href="ftp__file__entry__parser_8cj.html">ftp_file_entry_parser.cj</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
+</small></address>
+</body>
+</html>

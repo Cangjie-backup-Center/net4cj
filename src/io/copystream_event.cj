@@ -4,11 +4,8 @@ package commonsNet.io
 //在流复制操作执行的每次写入之后，都会触发CopyStreamEvent。
 //存储写入传输的字节数、触发事件以及到目前为止由复制操作传输的字节总数。
 public class CopyStreamEvent  {
-
-    // private static let serialVersionUID  : Int64= -964927635655051867;
-
     /**
-     * Constant used to indicate the stream size is unknown.
+     * 用于指示流大小的常数未知。
      */
     public static let UNKNOWN_STREAM_SIZE: Int64 = -1;
 
@@ -17,11 +14,11 @@ public class CopyStreamEvent  {
     private let streamSize: Int64
 
     /**
-     * Creates a new CopyStreamEvent instance.
+     * 创建新的CopyStreamEvent实例。
      *
-     * @param totalBytesTransferred The total number of bytes transferred so far during a copy operation.
-     * @param bytesTransferred      The number of bytes transferred during the write that triggered the CopyStreamEvent.
-     * @param streamSize            The number of bytes in the stream being copied. This may be set to <code>UNKNOWN_STREAM_SIZE</code> if the size is unknown.
+     * @param totalBytesTransferred 在复制操作期间到目前为止传输的字节总数。
+     * @param bytesTransferred      在触发CopyStreamEvent的写入过程中传输的字节数。
+     * @param streamSize            正在复制的流中的字节数。如果大小未知，则可以将其设置为UNKNOWN_STREAM_SIZE。
      */
     public CopyStreamEvent( totalBytesTransferred: Int64, bytesTransferred: Int64, streamSize: Int64) {
 
@@ -31,27 +28,27 @@ public class CopyStreamEvent  {
     }
 
     /**
-     * Returns the number of bytes transferred by the write that triggered the event.
+     * 返回触发事件的写入所传输的字节数。
      *
-     * @return The number of bytes transferred by the write that triggered the vent.
+     * @return 触发事件的写入所传输的字节数。
      */
     public func getBytesTransferred(): Int64 {
         return bytesTransferred;
     }
 
     /**
-     * Returns the size of the stream being copied. This may be set to <code>UNKNOWN_STREAM_SIZE</code> if the size is unknown.
+     * 返回正在复制的流的大小。如果大小未知，则可以将其设置为UNKNOWN_STREAM_SIZE。
      *
-     * @return The size of the stream being copied.
+     * @return 正在复制的流的大小。
      */
     public func getStreamSize(): Int64 {
         return streamSize;
     }
 
     /**
-     * Returns the total number of bytes transferred so far by the copy operation.
+     * 返回复制操作迄今为止传输的字节总数。
      *
-     * @return The total number of bytes transferred so far by the copy operation.
+     * @return 复制操作传输的字节总数。
      */
     public func getTotalBytesTransferred(): Int64 {
         return totalBytesTransferred;

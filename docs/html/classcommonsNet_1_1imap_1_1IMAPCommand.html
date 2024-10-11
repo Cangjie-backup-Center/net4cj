@@ -1,0 +1,540 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>HNU-CJ-COMMONS-NET: commonsNet.imap.IMAPCommand类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">HNU-CJ-COMMONS-NET
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1imap.html">imap</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html">IMAPCommand</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-attribs">Public 属性</a> &#124;
+<a href="classcommonsNet_1_1imap_1_1IMAPCommand-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">commonsNet.imap.IMAPCommand类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:acc675a0ccf58fc6927a9fafd8f04d5dd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#acc675a0ccf58fc6927a9fafd8f04d5dd">static const CAPABILITY</a> = &quot;CAPABILITY&quot;</td></tr>
+<tr class="separator:acc675a0ccf58fc6927a9fafd8f04d5dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf70cabf2200857c9ad0d5957a0d6420"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#aaf70cabf2200857c9ad0d5957a0d6420">static const NOOP</a> = &quot;NOOP&quot;</td></tr>
+<tr class="separator:aaf70cabf2200857c9ad0d5957a0d6420"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a810bc55cd0255fa12fe5db0b0ce9f096"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a810bc55cd0255fa12fe5db0b0ce9f096">static const LOGOUT</a> = &quot;LOGOUT&quot;</td></tr>
+<tr class="separator:a810bc55cd0255fa12fe5db0b0ce9f096"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a382ad9f086b6179d7e327a2a906e1741"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a382ad9f086b6179d7e327a2a906e1741">static const STARTTLS</a> = &quot;STARTTLS&quot;</td></tr>
+<tr class="separator:a382ad9f086b6179d7e327a2a906e1741"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23170eb376e3e46da842b3ca28ee9311"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a23170eb376e3e46da842b3ca28ee9311">static const AUTHENTICATE</a> = &quot;AUTHENTICATE&quot;</td></tr>
+<tr class="separator:a23170eb376e3e46da842b3ca28ee9311"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3594c1e45b786a909384a64460057943"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a3594c1e45b786a909384a64460057943">static const LOGIN</a> = &quot;LOGIN&quot;</td></tr>
+<tr class="separator:a3594c1e45b786a909384a64460057943"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afdd84f40c635807f3873d3d923266547"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#afdd84f40c635807f3873d3d923266547">static const XOAUTH</a> = &quot;XOAUTH&quot;</td></tr>
+<tr class="separator:afdd84f40c635807f3873d3d923266547"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f5d7fd9c50dae4c4b5ef0f5a4e89e10"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a6f5d7fd9c50dae4c4b5ef0f5a4e89e10">static const SELECT</a> = &quot;SELECT&quot;</td></tr>
+<tr class="separator:a6f5d7fd9c50dae4c4b5ef0f5a4e89e10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ec41f4b94d8de7239a6adca0270f325"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a3ec41f4b94d8de7239a6adca0270f325">static const EXAMINE</a> = &quot;EXAMINE&quot;</td></tr>
+<tr class="separator:a3ec41f4b94d8de7239a6adca0270f325"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a62d40ac32a57275ca0842f54a1a2c5f0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a62d40ac32a57275ca0842f54a1a2c5f0">static const CREATE</a> = &quot;CREATE&quot;</td></tr>
+<tr class="separator:a62d40ac32a57275ca0842f54a1a2c5f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81e7fb04f810e75f77d2e6ad76f29392"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a81e7fb04f810e75f77d2e6ad76f29392">static const DELETE</a> = &quot;DELETE&quot;</td></tr>
+<tr class="separator:a81e7fb04f810e75f77d2e6ad76f29392"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acb6f86500a353291093d653c6cf510d8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#acb6f86500a353291093d653c6cf510d8">static const RENAME</a> = &quot;RENAME&quot;</td></tr>
+<tr class="separator:acb6f86500a353291093d653c6cf510d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a390f63b138963c3a73c1b1c27c756641"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a390f63b138963c3a73c1b1c27c756641">static const SUBSCRIBE</a> = &quot;SUBSCRIBE&quot;</td></tr>
+<tr class="separator:a390f63b138963c3a73c1b1c27c756641"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2d64825d860f67041833872a1d28dca"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#ac2d64825d860f67041833872a1d28dca">static const UNSUBSCRIBE</a> = &quot;UNSUBSCRIBE&quot;</td></tr>
+<tr class="separator:ac2d64825d860f67041833872a1d28dca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad54073be82e343b6df03a4eb67f882c5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#ad54073be82e343b6df03a4eb67f882c5">static const LIST</a> = &quot;LIST&quot;</td></tr>
+<tr class="separator:ad54073be82e343b6df03a4eb67f882c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a171e7d2ae1abe9f56bb8fb95ec3f6923"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a171e7d2ae1abe9f56bb8fb95ec3f6923">static const LSUB</a> = &quot;LSUB&quot;</td></tr>
+<tr class="separator:a171e7d2ae1abe9f56bb8fb95ec3f6923"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a56bc7f90d3b623d1ed169ed0713474f3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a56bc7f90d3b623d1ed169ed0713474f3">static const STATUS</a> = &quot;STATUS&quot;</td></tr>
+<tr class="separator:a56bc7f90d3b623d1ed169ed0713474f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab999d142b0d0c5381069c8a0e6cc31a3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#ab999d142b0d0c5381069c8a0e6cc31a3">static const APPEND</a> = &quot;APPEND&quot;</td></tr>
+<tr class="separator:ab999d142b0d0c5381069c8a0e6cc31a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91f82d643bcb861f2a335b65a86436a0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a91f82d643bcb861f2a335b65a86436a0">static const CHECK</a> = &quot;CHECK&quot;</td></tr>
+<tr class="separator:a91f82d643bcb861f2a335b65a86436a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef7ad657256a4fdcc811583ec4d1cc85"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#aef7ad657256a4fdcc811583ec4d1cc85">static const CLOSE</a> = &quot;CLOSE&quot;</td></tr>
+<tr class="separator:aef7ad657256a4fdcc811583ec4d1cc85"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af942b6ce6595ad39440ee864d79d8d1d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#af942b6ce6595ad39440ee864d79d8d1d">static const EXPUNGE</a> = &quot;EXPUNGE&quot;</td></tr>
+<tr class="separator:af942b6ce6595ad39440ee864d79d8d1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8cd3d692bfc8e953886583590291eca6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a8cd3d692bfc8e953886583590291eca6">static const SEARCH</a> = &quot;SEARCH&quot;</td></tr>
+<tr class="separator:a8cd3d692bfc8e953886583590291eca6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a563b928cdbd2113d649e5c929dec75c8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a563b928cdbd2113d649e5c929dec75c8">static const FETCH</a> = &quot;FETCH&quot;</td></tr>
+<tr class="separator:a563b928cdbd2113d649e5c929dec75c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d2714850e771257e9fa10821ad76818"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a3d2714850e771257e9fa10821ad76818">static const STORE</a> = &quot;STORE&quot;</td></tr>
+<tr class="separator:a3d2714850e771257e9fa10821ad76818"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a44e74aeb0a7741430c08fae23cc72e5a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a44e74aeb0a7741430c08fae23cc72e5a">static const COPY</a> = &quot;COPY&quot;</td></tr>
+<tr class="separator:a44e74aeb0a7741430c08fae23cc72e5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a97e4310e350a75906f0929cb330f2079"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPCommand.html#a97e4310e350a75906f0929cb330f2079">static const UID</a> = &quot;UID&quot;</td></tr>
+<tr class="separator:a97e4310e350a75906f0929cb330f2079"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>IMAP命令 </p>
+</div><h2 class="groupheader">类成员变量说明</h2>
+<a id="ab999d142b0d0c5381069c8a0e6cc31a3" name="ab999d142b0d0c5381069c8a0e6cc31a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab999d142b0d0c5381069c8a0e6cc31a3">&#9670;&#160;</a></span>static const APPEND</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const APPEND = &quot;APPEND&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="a23170eb376e3e46da842b3ca28ee9311" name="a23170eb376e3e46da842b3ca28ee9311"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23170eb376e3e46da842b3ca28ee9311">&#9670;&#160;</a></span>static const AUTHENTICATE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const AUTHENTICATE = &quot;AUTHENTICATE&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在Not Authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="acc675a0ccf58fc6927a9fafd8f04d5dd" name="acc675a0ccf58fc6927a9fafd8f04d5dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc675a0ccf58fc6927a9fafd8f04d5dd">&#9670;&#160;</a></span>static const CAPABILITY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const CAPABILITY = &quot;CAPABILITY&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>任意状态都可用 </p>
+
+</div>
+</div>
+<a id="a91f82d643bcb861f2a335b65a86436a0" name="a91f82d643bcb861f2a335b65a86436a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91f82d643bcb861f2a335b65a86436a0">&#9670;&#160;</a></span>static const CHECK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const CHECK = &quot;CHECK&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在selected(authenticated的子状态)状态可用 </p>
+
+</div>
+</div>
+<a id="aef7ad657256a4fdcc811583ec4d1cc85" name="aef7ad657256a4fdcc811583ec4d1cc85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef7ad657256a4fdcc811583ec4d1cc85">&#9670;&#160;</a></span>static const CLOSE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const CLOSE = &quot;CLOSE&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在selected(authenticated的子状态)状态可用 </p>
+
+</div>
+</div>
+<a id="a44e74aeb0a7741430c08fae23cc72e5a" name="a44e74aeb0a7741430c08fae23cc72e5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44e74aeb0a7741430c08fae23cc72e5a">&#9670;&#160;</a></span>static const COPY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const COPY = &quot;COPY&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在selected(authenticated的子状态)状态可用 </p>
+
+</div>
+</div>
+<a id="a62d40ac32a57275ca0842f54a1a2c5f0" name="a62d40ac32a57275ca0842f54a1a2c5f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62d40ac32a57275ca0842f54a1a2c5f0">&#9670;&#160;</a></span>static const CREATE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const CREATE = &quot;CREATE&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="a81e7fb04f810e75f77d2e6ad76f29392" name="a81e7fb04f810e75f77d2e6ad76f29392"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81e7fb04f810e75f77d2e6ad76f29392">&#9670;&#160;</a></span>static const DELETE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const DELETE = &quot;DELETE&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="a3ec41f4b94d8de7239a6adca0270f325" name="a3ec41f4b94d8de7239a6adca0270f325"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ec41f4b94d8de7239a6adca0270f325">&#9670;&#160;</a></span>static const EXAMINE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const EXAMINE = &quot;EXAMINE&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="af942b6ce6595ad39440ee864d79d8d1d" name="af942b6ce6595ad39440ee864d79d8d1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af942b6ce6595ad39440ee864d79d8d1d">&#9670;&#160;</a></span>static const EXPUNGE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const EXPUNGE = &quot;EXPUNGE&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在selected(authenticated的子状态)状态可用 </p>
+
+</div>
+</div>
+<a id="a563b928cdbd2113d649e5c929dec75c8" name="a563b928cdbd2113d649e5c929dec75c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a563b928cdbd2113d649e5c929dec75c8">&#9670;&#160;</a></span>static const FETCH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const FETCH = &quot;FETCH&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在selected(authenticated的子状态)状态可用 </p>
+
+</div>
+</div>
+<a id="ad54073be82e343b6df03a4eb67f882c5" name="ad54073be82e343b6df03a4eb67f882c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad54073be82e343b6df03a4eb67f882c5">&#9670;&#160;</a></span>static const LIST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const LIST = &quot;LIST&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="a3594c1e45b786a909384a64460057943" name="a3594c1e45b786a909384a64460057943"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3594c1e45b786a909384a64460057943">&#9670;&#160;</a></span>static const LOGIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const LOGIN = &quot;LOGIN&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在Not Authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="a810bc55cd0255fa12fe5db0b0ce9f096" name="a810bc55cd0255fa12fe5db0b0ce9f096"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a810bc55cd0255fa12fe5db0b0ce9f096">&#9670;&#160;</a></span>static const LOGOUT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const LOGOUT = &quot;LOGOUT&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>任意状态都可用 </p>
+
+</div>
+</div>
+<a id="a171e7d2ae1abe9f56bb8fb95ec3f6923" name="a171e7d2ae1abe9f56bb8fb95ec3f6923"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a171e7d2ae1abe9f56bb8fb95ec3f6923">&#9670;&#160;</a></span>static const LSUB</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const LSUB = &quot;LSUB&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="aaf70cabf2200857c9ad0d5957a0d6420" name="aaf70cabf2200857c9ad0d5957a0d6420"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf70cabf2200857c9ad0d5957a0d6420">&#9670;&#160;</a></span>static const NOOP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const NOOP = &quot;NOOP&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>任意状态都可用 </p>
+
+</div>
+</div>
+<a id="acb6f86500a353291093d653c6cf510d8" name="acb6f86500a353291093d653c6cf510d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb6f86500a353291093d653c6cf510d8">&#9670;&#160;</a></span>static const RENAME</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const RENAME = &quot;RENAME&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="a8cd3d692bfc8e953886583590291eca6" name="a8cd3d692bfc8e953886583590291eca6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cd3d692bfc8e953886583590291eca6">&#9670;&#160;</a></span>static const SEARCH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const SEARCH = &quot;SEARCH&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在selected(authenticated的子状态)状态可用 </p>
+
+</div>
+</div>
+<a id="a6f5d7fd9c50dae4c4b5ef0f5a4e89e10" name="a6f5d7fd9c50dae4c4b5ef0f5a4e89e10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f5d7fd9c50dae4c4b5ef0f5a4e89e10">&#9670;&#160;</a></span>static const SELECT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const SELECT = &quot;SELECT&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="a382ad9f086b6179d7e327a2a906e1741" name="a382ad9f086b6179d7e327a2a906e1741"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a382ad9f086b6179d7e327a2a906e1741">&#9670;&#160;</a></span>static const STARTTLS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const STARTTLS = &quot;STARTTLS&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在Not Authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="a56bc7f90d3b623d1ed169ed0713474f3" name="a56bc7f90d3b623d1ed169ed0713474f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56bc7f90d3b623d1ed169ed0713474f3">&#9670;&#160;</a></span>static const STATUS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const STATUS = &quot;STATUS&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="a3d2714850e771257e9fa10821ad76818" name="a3d2714850e771257e9fa10821ad76818"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d2714850e771257e9fa10821ad76818">&#9670;&#160;</a></span>static const STORE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const STORE = &quot;STORE&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在selected(authenticated的子状态)状态可用 </p>
+
+</div>
+</div>
+<a id="a390f63b138963c3a73c1b1c27c756641" name="a390f63b138963c3a73c1b1c27c756641"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a390f63b138963c3a73c1b1c27c756641">&#9670;&#160;</a></span>static const SUBSCRIBE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const SUBSCRIBE = &quot;SUBSCRIBE&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="a97e4310e350a75906f0929cb330f2079" name="a97e4310e350a75906f0929cb330f2079"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97e4310e350a75906f0929cb330f2079">&#9670;&#160;</a></span>static const UID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const UID = &quot;UID&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在selected(authenticated的子状态)状态可用 </p>
+
+</div>
+</div>
+<a id="ac2d64825d860f67041833872a1d28dca" name="ac2d64825d860f67041833872a1d28dca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2d64825d860f67041833872a1d28dca">&#9670;&#160;</a></span>static const UNSUBSCRIBE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const UNSUBSCRIBE = &quot;UNSUBSCRIBE&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在authenticated状态可用 </p>
+
+</div>
+</div>
+<a id="afdd84f40c635807f3873d3d923266547" name="afdd84f40c635807f3873d3d923266547"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdd84f40c635807f3873d3d923266547">&#9670;&#160;</a></span>static const XOAUTH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.imap.IMAPCommand.static const XOAUTH = &quot;XOAUTH&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在Not Authenticated状态可用 </p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/imap/<a class="el" href="imap__command_8cj.html">imap_command.cj</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
+</small></address>
+</body>
+</html>

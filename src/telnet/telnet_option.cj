@@ -1,13 +1,11 @@
 package commonsNet.telnet
 
 /**
- * The TelnetOption class cannot be instantiated and only serves as a storehouse for telnet option constants.
+ * TelnetOption类不能实例化，只能作为telnet选项常量的仓库。
  * <p>
  * Details regarding Telnet option specification can be found in RFC 855.
  * </p>
  *
- * @see org.apache.commons.net.telnet.Telnet
- * @see org.apache.commons.net.telnet.TelnetClient
  */
 public class TelnetOption {
     /** 选项代码可以具有的最大值： 255 */

@@ -1,0 +1,777 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>HNU-CJ-COMMONS-NET: commonsNet.telnet.TelnetOptionHandler类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">HNU-CJ-COMMONS-NET
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1telnet.html">telnet</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html">TelnetOptionHandler</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pac-methods">包函数</a> &#124;
+<a href="#pri-attribs">Private 属性</a> &#124;
+<a href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">commonsNet.telnet.TelnetOptionHandler类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+类 commonsNet.telnet.TelnetOptionHandler 继承关系图:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.png" usemap="#commonsNet.telnet.TelnetOptionHandler_map" alt=""/>
+  <map id="commonsNet.telnet.TelnetOptionHandler_map" name="commonsNet.telnet.TelnetOptionHandler_map">
+<area href="classcommonsNet_1_1telnet_1_1EchoOptionHandler.html" alt="commonsNet.telnet.EchoOptionHandler" shape="rect" coords="0,56,279,80"/>
+<area href="classcommonsNet_1_1telnet_1_1SimpleOptionHandler.html" alt="commonsNet.telnet.SimpleOptionHandler" shape="rect" coords="289,56,568,80"/>
+<area href="classcommonsNet_1_1telnet_1_1SuppressGAOptionHandler.html" alt="commonsNet.telnet.SuppressGAOptionHandler" shape="rect" coords="578,56,857,80"/>
+<area href="classcommonsNet_1_1telnet_1_1TerminalTypeOptionHandler.html" alt="commonsNet.telnet.TerminalTypeOptionHandler" shape="rect" coords="867,56,1146,80"/>
+<area href="classcommonsNet_1_1telnet_1_1WindowSizeOptionHandler.html" alt="commonsNet.telnet.WindowSizeOptionHandler" shape="rect" coords="1156,56,1435,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:ac5f7f9217037fc13de31803175ea229c"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#ac5f7f9217037fc13de31803175ea229c">init</a> (Int64 optcode, Bool initlocal, Bool initremote, Bool acceptlocal, Bool acceptremote)</td></tr>
+<tr class="separator:ac5f7f9217037fc13de31803175ea229c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f6e2fec730a1f2cf47d3341307cd150"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a9f6e2fec730a1f2cf47d3341307cd150">answerSubnegotiation</a> (Array&lt; Int64 &gt; suboptionData, Int64 suboptionLength):?Array&lt; Int64 &gt;</td></tr>
+<tr class="separator:a9f6e2fec730a1f2cf47d3341307cd150"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9704b87bce4f11b3f56e40c21ab7f20c"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a9704b87bce4f11b3f56e40c21ab7f20c">getAcceptLocal</a> ():Bool</td></tr>
+<tr class="separator:a9704b87bce4f11b3f56e40c21ab7f20c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab682e104c0d819745d99b4afc964d9ad"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#ab682e104c0d819745d99b4afc964d9ad">getAcceptRemote</a> ():Bool</td></tr>
+<tr class="separator:ab682e104c0d819745d99b4afc964d9ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a69101cc8d10e4a0a7fcd7f2eca34c4c0"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a69101cc8d10e4a0a7fcd7f2eca34c4c0">getInitLocal</a> ():Bool</td></tr>
+<tr class="separator:a69101cc8d10e4a0a7fcd7f2eca34c4c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f3775272f1510ba5439bec083df44ac"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a1f3775272f1510ba5439bec083df44ac">getInitRemote</a> ():Bool</td></tr>
+<tr class="separator:a1f3775272f1510ba5439bec083df44ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa0e8d8187a8bc8ee782749cb84bfcd59"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#aa0e8d8187a8bc8ee782749cb84bfcd59">getOptionCode</a> ():Int64</td></tr>
+<tr class="separator:aa0e8d8187a8bc8ee782749cb84bfcd59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1dd3c563f0bd83092aa03e31f036021"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#af1dd3c563f0bd83092aa03e31f036021">setAcceptLocal</a> (Bool accept):Unit</td></tr>
+<tr class="separator:af1dd3c563f0bd83092aa03e31f036021"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a060be34b92a78230831ffaf93b413a72"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a060be34b92a78230831ffaf93b413a72">setAcceptRemote</a> (Bool accept):Unit</td></tr>
+<tr class="separator:a060be34b92a78230831ffaf93b413a72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6010abb04494232c1df9415d7615e3e"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#af6010abb04494232c1df9415d7615e3e">setInitLocal</a> (Bool _init):Unit</td></tr>
+<tr class="separator:af6010abb04494232c1df9415d7615e3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a56b5d4b4fb5b6b8e4837537e653a3ce4"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a56b5d4b4fb5b6b8e4837537e653a3ce4">setInitRemote</a> (Bool _init):Unit</td></tr>
+<tr class="separator:a56b5d4b4fb5b6b8e4837537e653a3ce4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8768df633d8df0c4bf66043f145cbb9d"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a8768df633d8df0c4bf66043f145cbb9d">startSubnegotiationLocal</a> ():?Array&lt; Int64 &gt;</td></tr>
+<tr class="separator:a8768df633d8df0c4bf66043f145cbb9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa778acfe9349ccfba8a4f9ff3b0d1f90"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#aa778acfe9349ccfba8a4f9ff3b0d1f90">startSubnegotiationRemote</a> ():?Array&lt; Int64 &gt;</td></tr>
+<tr class="separator:aa778acfe9349ccfba8a4f9ff3b0d1f90"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
+包函数</h2></td></tr>
+<tr class="memitem:a251d9ee18d312549f19c8a43c4b2ed72"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a251d9ee18d312549f19c8a43c4b2ed72">getDo</a> ():Bool</td></tr>
+<tr class="separator:a251d9ee18d312549f19c8a43c4b2ed72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2270189b96e287b321f5aa4e62703793"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a2270189b96e287b321f5aa4e62703793">getWill</a> ():Bool</td></tr>
+<tr class="separator:a2270189b96e287b321f5aa4e62703793"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0837d76b247f4a40e91148bfa6d7e498"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a0837d76b247f4a40e91148bfa6d7e498">setDo</a> (Bool state):Unit</td></tr>
+<tr class="separator:a0837d76b247f4a40e91148bfa6d7e498"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a317340e89ff67be5f1600bcff17f36ec"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a317340e89ff67be5f1600bcff17f36ec">setWill</a> (Bool state):Unit</td></tr>
+<tr class="separator:a317340e89ff67be5f1600bcff17f36ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Private 属性</h2></td></tr>
+<tr class="memitem:a235bc366ab1ffa275e82786c1ac30829"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a235bc366ab1ffa275e82786c1ac30829">var optionCode</a> = -1</td></tr>
+<tr class="separator:a235bc366ab1ffa275e82786c1ac30829"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a711409cf0fb9f3203420eb696d3f6a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a2a711409cf0fb9f3203420eb696d3f6a">var initialLocal</a> : Bool</td></tr>
+<tr class="separator:a2a711409cf0fb9f3203420eb696d3f6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b2d87a72ebcdb923a4a6daa658c62a7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a0b2d87a72ebcdb923a4a6daa658c62a7">var initialRemote</a> : Bool</td></tr>
+<tr class="separator:a0b2d87a72ebcdb923a4a6daa658c62a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a495113da9d8295c57c675e09b77ad0e7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a495113da9d8295c57c675e09b77ad0e7">var acceptLocal</a> : Bool</td></tr>
+<tr class="separator:a495113da9d8295c57c675e09b77ad0e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a289abfca2ae1fc0e28cb9d05e342f603"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a289abfca2ae1fc0e28cb9d05e342f603">var acceptRemote</a> : Bool</td></tr>
+<tr class="separator:a289abfca2ae1fc0e28cb9d05e342f603"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99dd9106f15dae43123a6463feb73fc9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#a99dd9106f15dae43123a6463feb73fc9">var doFlag</a> : Bool = false</td></tr>
+<tr class="separator:a99dd9106f15dae43123a6463feb73fc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad5ba628c23558def78362cbb86e75e8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html#aad5ba628c23558def78362cbb86e75e8">var willFlag</a> : Bool = false</td></tr>
+<tr class="separator:aad5ba628c23558def78362cbb86e75e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>TelnetOptionHandler 类是用于实现 telnet 选项处理程序的基类。 TelnetOptionHandler 实现了基本的选项处理功能，并定义了必须实现的抽象方法来定义子协商行为。 </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="ac5f7f9217037fc13de31803175ea229c" name="ac5f7f9217037fc13de31803175ea229c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5f7f9217037fc13de31803175ea229c">&#9670;&#160;</a></span>init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public commonsNet.telnet.TelnetOptionHandler.init </td>
+          <td>(</td>
+          <td class="paramname"><em>optcode</em>:&#160;</td>
+          <td class="paramtype">Int64, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>initlocal</em>:&#160;</td>
+          <td class="paramtype">Bool, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>initremote</em>:&#160;</td>
+          <td class="paramtype">Bool, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>acceptlocal</em>:&#160;</td>
+          <td class="paramtype">Bool, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>acceptremote</em>:&#160;</td>
+          <td class="paramtype">Bool&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>构造函数：允许定义此选项的本地/远程激活所需的初始设置，以及在收到此选项的本地/远程激活请求时的行为。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">optcode</td><td>- 选项代码 </td></tr>
+    <tr><td class="paramname">initlocal</td><td>- 如果设置为 true，则连接时会发送 WILL。 </td></tr>
+    <tr><td class="paramname">initremote</td><td>- 如果设置为 true，则连接时会发送 DO。 </td></tr>
+    <tr><td class="paramname">acceptlocal</td><td>- 如果设置为 true，则接受任何 DO 请求。 </td></tr>
+    <tr><td class="paramname">acceptremote</td><td>- 如果设置为 true，则接受任何 WILL 请求。 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="a9f6e2fec730a1f2cf47d3341307cd150" name="a9f6e2fec730a1f2cf47d3341307cd150"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f6e2fec730a1f2cf47d3341307cd150">&#9670;&#160;</a></span>answerSubnegotiation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public open func commonsNet.telnet.TelnetOptionHandler.answerSubnegotiation </td>
+          <td>(</td>
+          <td class="paramname"><em>suboptionData</em>:&#160;</td>
+          <td class="paramtype">Array&lt;Int64&gt;, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>suboptionLength</em>:&#160;</td>
+          <td class="paramtype">Int64&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td>: ?Array&lt;Int64&gt; </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>在接收到来自另一端的此选项的子协商时调用的方法。 此实现返回 None，并且必须由实际的 TelnetOptionHandler 覆盖以指定必须为子协商请求发送哪个响应。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">suboptionData</td><td>- 收到的序列，不含 IAC SB 和 IAC SE </td></tr>
+    <tr><td class="paramname">suboptionLength</td><td>- suboption_data 中数据的长度 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>发送给子协商序列的响应。TelnetClient 将添加 IAC SB 和 IAC SE。null 表示无响应 </dd></dl>
+
+</div>
+</div>
+<a id="a9704b87bce4f11b3f56e40c21ab7f20c" name="a9704b87bce4f11b3f56e40c21ab7f20c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9704b87bce4f11b3f56e40c21ab7f20c">&#9670;&#160;</a></span>getAcceptLocal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.telnet.TelnetOptionHandler.getAcceptLocal </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>获取一个布尔值，指示是否接受来自另一端的 DO 请求。</p>
+<dl class="section return"><dt>返回</dt><dd>如果接受 DO 请求，则返回 true。 </dd></dl>
+
+</div>
+</div>
+<a id="ab682e104c0d819745d99b4afc964d9ad" name="ab682e104c0d819745d99b4afc964d9ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab682e104c0d819745d99b4afc964d9ad">&#9670;&#160;</a></span>getAcceptRemote()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.telnet.TelnetOptionHandler.getAcceptRemote </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>获取一个布尔值，指示是否接受来自另一端的 WILL 请求。</p>
+<dl class="section return"><dt>返回</dt><dd>如果 WILL 请求被接受，则返回 true。 </dd></dl>
+
+</div>
+</div>
+<a id="a251d9ee18d312549f19c8a43c4b2ed72" name="a251d9ee18d312549f19c8a43c4b2ed72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a251d9ee18d312549f19c8a43c4b2ed72">&#9670;&#160;</a></span>getDo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">func commonsNet.telnet.TelnetOptionHandler.getDo </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>获取一个布尔值，指示发送到另一端的 DO 请求是否已被确认。</p>
+<dl class="section return"><dt>返回</dt><dd>如果发送给另一端的 DO 已经被确认，则为 true。 </dd></dl>
+
+</div>
+</div>
+<a id="a69101cc8d10e4a0a7fcd7f2eca34c4c0" name="a69101cc8d10e4a0a7fcd7f2eca34c4c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69101cc8d10e4a0a7fcd7f2eca34c4c0">&#9670;&#160;</a></span>getInitLocal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.telnet.TelnetOptionHandler.getInitLocal </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>获取一个布尔值，指示在连接时是否向另一端发送 WILL 请求。</p>
+<dl class="section return"><dt>返回</dt><dd>如果在连接时发送 WILL 请求，则为 true。 </dd></dl>
+
+</div>
+</div>
+<a id="a1f3775272f1510ba5439bec083df44ac" name="a1f3775272f1510ba5439bec083df44ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f3775272f1510ba5439bec083df44ac">&#9670;&#160;</a></span>getInitRemote()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.telnet.TelnetOptionHandler.getInitRemote </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>获取一个布尔值，指示是否在连接时向另一端发送 DO 请求。</p>
+<dl class="section return"><dt>返回</dt><dd>如果在连接时要发送 DO 请求，则为 true。 </dd></dl>
+
+</div>
+</div>
+<a id="aa0e8d8187a8bc8ee782749cb84bfcd59" name="aa0e8d8187a8bc8ee782749cb84bfcd59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0e8d8187a8bc8ee782749cb84bfcd59">&#9670;&#160;</a></span>getOptionCode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.telnet.TelnetOptionHandler.getOptionCode </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Int64 </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>获取此选项的选项代码。</p>
+<dl class="section return"><dt>返回</dt><dd>选项代码 </dd></dl>
+
+</div>
+</div>
+<a id="a2270189b96e287b321f5aa4e62703793" name="a2270189b96e287b321f5aa4e62703793"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2270189b96e287b321f5aa4e62703793">&#9670;&#160;</a></span>getWill()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">func commonsNet.telnet.TelnetOptionHandler.getWill </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: Bool </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>获取一个布尔值，指示发送到另一端的 WILL 请求是否已被确认。</p>
+<dl class="section return"><dt>返回</dt><dd>如果发送给另一方的 WILL 已经被确认，则为 true。 </dd></dl>
+
+</div>
+</div>
+<a id="af1dd3c563f0bd83092aa03e31f036021" name="af1dd3c563f0bd83092aa03e31f036021"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1dd3c563f0bd83092aa03e31f036021">&#9670;&#160;</a></span>setAcceptLocal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.telnet.TelnetOptionHandler.setAcceptLocal </td>
+          <td>(</td>
+          <td class="paramname"><em>accept</em>:&#160;</td>
+          <td class="paramtype">Bool</td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>设置来自另一端的 DO 请求选项的行为。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">accept-如果为真，则后续</td><td>DO 请求将被接受。 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a060be34b92a78230831ffaf93b413a72" name="a060be34b92a78230831ffaf93b413a72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a060be34b92a78230831ffaf93b413a72">&#9670;&#160;</a></span>setAcceptRemote()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.telnet.TelnetOptionHandler.setAcceptRemote </td>
+          <td>(</td>
+          <td class="paramname"><em>accept</em>:&#160;</td>
+          <td class="paramtype">Bool</td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>设置来自另一端的 WILL 请求选项的行为。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">accept</td><td>- 如果为真，则后续 WILL 请求将被接受。 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0837d76b247f4a40e91148bfa6d7e498" name="a0837d76b247f4a40e91148bfa6d7e498"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0837d76b247f4a40e91148bfa6d7e498">&#9670;&#160;</a></span>setDo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">func commonsNet.telnet.TelnetOptionHandler.setDo </td>
+          <td>(</td>
+          <td class="paramname"><em>state</em>:&#160;</td>
+          <td class="paramtype">Bool</td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>设置此选项，确定发送到另一端的 DO 请求是否已被确认。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">state</td><td>- 如果为真，则表示 <code class="JavaDocCode">DO</code> 请求已经被确认。 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af6010abb04494232c1df9415d7615e3e" name="af6010abb04494232c1df9415d7615e3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6010abb04494232c1df9415d7615e3e">&#9670;&#160;</a></span>setInitLocal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.telnet.TelnetOptionHandler.setInitLocal </td>
+          <td>(</td>
+          <td class="paramname"><em>_init</em>:&#160;</td>
+          <td class="paramtype">Bool</td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>设置此选项是否在连接时发送 WILL 请求。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">init</td><td>- 如果为真，则在后续连接时将发送 WILL 请求。 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a56b5d4b4fb5b6b8e4837537e653a3ce4" name="a56b5d4b4fb5b6b8e4837537e653a3ce4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56b5d4b4fb5b6b8e4837537e653a3ce4">&#9670;&#160;</a></span>setInitRemote()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.telnet.TelnetOptionHandler.setInitRemote </td>
+          <td>(</td>
+          <td class="paramname"><em>_init</em>:&#160;</td>
+          <td class="paramtype">Bool</td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>设置此选项是否在连接时发送 DO 请求。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">init</td><td>- 如果为真，则在后续连接时将发送 DO 请求。 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a317340e89ff67be5f1600bcff17f36ec" name="a317340e89ff67be5f1600bcff17f36ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a317340e89ff67be5f1600bcff17f36ec">&#9670;&#160;</a></span>setWill()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">func commonsNet.telnet.TelnetOptionHandler.setWill </td>
+          <td>(</td>
+          <td class="paramname"><em>state</em>:&#160;</td>
+          <td class="paramtype">Bool</td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>设置此选项，确定发送到另一端的 WILL 请求是否已被确认。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">state</td><td>- 如果为真，则表示 WILL 请求已经被确认。 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8768df633d8df0c4bf66043f145cbb9d" name="a8768df633d8df0c4bf66043f145cbb9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8768df633d8df0c4bf66043f145cbb9d">&#9670;&#160;</a></span>startSubnegotiationLocal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public open func commonsNet.telnet.TelnetOptionHandler.startSubnegotiationLocal </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: ?Array&lt;Int64&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>每当本地端确认此选项有效时（TelnetClient 发送 WILL，远程端发送 DO），都会调用此方法。 该方法用于指定激活选项时 TelnetClient 将发送的子协商序列。 此实现返回None，并且必须由实际的 TelnetOptionHandler 覆盖以指定必须为子协商请求发送哪个响应。</p>
+<dl class="section return"><dt>返回</dt><dd>TelnetClient 将发送的子协商序列。TelnetClient 将添加 IAC SB 和 IAC SE。None表示没有子协商。 </dd></dl>
+
+</div>
+</div>
+<a id="aa778acfe9349ccfba8a4f9ff3b0d1f90" name="aa778acfe9349ccfba8a4f9ff3b0d1f90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa778acfe9349ccfba8a4f9ff3b0d1f90">&#9670;&#160;</a></span>startSubnegotiationRemote()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public func commonsNet.telnet.TelnetOptionHandler.startSubnegotiationRemote </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: ?Array&lt;Int64&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>每当远程端确认此选项有效时（TelnetClient 发送 DO，远程端发送 WILL），都会调用此方法 该方法用于指定激活选项时 TelnetClient 将发送的子协商序列。 此实现返回 None，并且必须由实际的 TelnetOptionHandler 覆盖以指定必须为子协商请求发送哪个响应。</p>
+<dl class="section return"><dt>返回</dt><dd>TelnetClient 将发送的子协商序列。TelnetClient 将添加 IAC SB 和 IAC SE。None表示没有子协商。 </dd></dl>
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="a495113da9d8295c57c675e09b77ad0e7" name="a495113da9d8295c57c675e09b77ad0e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a495113da9d8295c57c675e09b77ad0e7">&#9670;&#160;</a></span>var acceptLocal</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.telnet.TelnetOptionHandler.var acceptLocal : Bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>如果该选项应在本地接受，则为 true </p>
+
+</div>
+</div>
+<a id="a289abfca2ae1fc0e28cb9d05e342f603" name="a289abfca2ae1fc0e28cb9d05e342f603"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a289abfca2ae1fc0e28cb9d05e342f603">&#9670;&#160;</a></span>var acceptRemote</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.telnet.TelnetOptionHandler.var acceptRemote : Bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>如果该选项应在远程端接受，则为 true </p>
+
+</div>
+</div>
+<a id="a99dd9106f15dae43123a6463feb73fc9" name="a99dd9106f15dae43123a6463feb73fc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99dd9106f15dae43123a6463feb73fc9">&#9670;&#160;</a></span>var doFlag</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.telnet.TelnetOptionHandler.var doFlag : Bool = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>如果该选项在本地有效，则为 true </p>
+
+</div>
+</div>
+<a id="a2a711409cf0fb9f3203420eb696d3f6a" name="a2a711409cf0fb9f3203420eb696d3f6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a711409cf0fb9f3203420eb696d3f6a">&#9670;&#160;</a></span>var initialLocal</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.telnet.TelnetOptionHandler.var initialLocal : Bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>如果该选项应在本地激活，则为 true。 </p>
+
+</div>
+</div>
+<a id="a0b2d87a72ebcdb923a4a6daa658c62a7" name="a0b2d87a72ebcdb923a4a6daa658c62a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b2d87a72ebcdb923a4a6daa658c62a7">&#9670;&#160;</a></span>var initialRemote</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.telnet.TelnetOptionHandler.var initialRemote : Bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>如果该选项应在远程端激活，则为 true </p>
+
+</div>
+</div>
+<a id="a235bc366ab1ffa275e82786c1ac30829" name="a235bc366ab1ffa275e82786c1ac30829"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a235bc366ab1ffa275e82786c1ac30829">&#9670;&#160;</a></span>var optionCode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.telnet.TelnetOptionHandler.var optionCode = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>选项代码 </p>
+
+</div>
+</div>
+<a id="aad5ba628c23558def78362cbb86e75e8" name="aad5ba628c23558def78362cbb86e75e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad5ba628c23558def78362cbb86e75e8">&#9670;&#160;</a></span>var willFlag</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.telnet.TelnetOptionHandler.var willFlag : Bool = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>如果该选项在远程端处于活动状态，则为 true </p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/telnet/<a class="el" href="telnet__option__handler_8cj.html">telnet_option_handler.cj</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
+</small></address>
+</body>
+</html>

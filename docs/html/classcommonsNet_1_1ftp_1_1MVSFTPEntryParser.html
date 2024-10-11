@@ -1,0 +1,951 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.6"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>HNU-CJ-COMMONS-NET: commonsNet.ftp.MVSFTPEntryParser类 参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">HNU-CJ-COMMONS-NET
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.6 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1ftp.html">ftp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html">MVSFTPEntryParser</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pro-methods">Protected 成员函数</a> &#124;
+<a href="#pac-methods">包函数</a> &#124;
+<a href="#pri-methods">Private 成员函数</a> &#124;
+<a href="#pri-attribs">Private 属性</a> &#124;
+<a href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser-members.html">所有成员列表</a>  </div>
+  <div class="headertitle"><div class="title">commonsNet.ftp.MVSFTPEntryParser类 参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+类 commonsNet.ftp.MVSFTPEntryParser 继承关系图:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.png" usemap="#commonsNet.ftp.MVSFTPEntryParser_map" alt=""/>
+  <map id="commonsNet.ftp.MVSFTPEntryParser_map" name="commonsNet.ftp.MVSFTPEntryParser_map">
+<area href="classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl.html" alt="commonsNet.ftp.ConfigurableFTPFileEntryParserImpl" shape="rect" coords="161,168,473,192"/>
+<area href="classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl.html" alt="commonsNet.ftp.RegexFTPFileEntryParserImpl" shape="rect" coords="0,112,312,136"/>
+<area href="interfacecommonsNet_1_1ftp_1_1Configurable.html" alt="commonsNet.ftp.Configurable" shape="rect" coords="322,112,634,136"/>
+<area href="classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl.html" alt="commonsNet.ftp.FTPFileEntryParserImpl" shape="rect" coords="0,56,312,80"/>
+<area href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html" alt="commonsNet.ftp.FTPFileEntryParser" shape="rect" coords="0,0,312,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public 成员函数</h2></td></tr>
+<tr class="memitem:aa1d062d4a475344f95e978707ce988b8"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#aa1d062d4a475344f95e978707ce988b8">init</a> ()</td></tr>
+<tr class="separator:aa1d062d4a475344f95e978707ce988b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a898982e2ab08522e79260e2312c85040"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a898982e2ab08522e79260e2312c85040">parseFTPEntry</a> (String entry):?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a></td></tr>
+<tr class="separator:a898982e2ab08522e79260e2312c85040"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93c1e1f2673d4226e43b9bd8ce78b5f2"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a93c1e1f2673d4226e43b9bd8ce78b5f2">preParse</a> (LinkedList&lt; String &gt; orig):LinkedList&lt; String &gt;</td></tr>
+<tr class="separator:a93c1e1f2673d4226e43b9bd8ce78b5f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl.html">commonsNet.ftp.ConfigurableFTPFileEntryParserImpl</a></td></tr>
+<tr class="memitem:a2a2de4cbaa85e936762e07068ec0fe96 inherit pub_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl.html#a2a2de4cbaa85e936762e07068ec0fe96">init</a> (String regex)</td></tr>
+<tr class="separator:a2a2de4cbaa85e936762e07068ec0fe96 inherit pub_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d8be51a0c5e4cac4987cc2a6c2f5d14 inherit pub_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl.html#a2d8be51a0c5e4cac4987cc2a6c2f5d14">init</a> (String regex, RegexOption option)</td></tr>
+<tr class="separator:a2d8be51a0c5e4cac4987cc2a6c2f5d14 inherit pub_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4fc93bf2d06d1a0fd255c6e75295c8e inherit pub_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl.html#ae4fc93bf2d06d1a0fd255c6e75295c8e">configure</a> (?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClientConfig.html">FTPClientConfig</a> config)</td></tr>
+<tr class="separator:ae4fc93bf2d06d1a0fd255c6e75295c8e inherit pub_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a787e324e69f3136f597006602acce7c8 inherit pub_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl.html#a787e324e69f3136f597006602acce7c8">parseTimestamp</a> (String timestampStr):DateTime</td></tr>
+<tr class="separator:a787e324e69f3136f597006602acce7c8 inherit pub_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl.html">commonsNet.ftp.RegexFTPFileEntryParserImpl</a></td></tr>
+<tr class="memitem:a913adb3f673496f1d840dcfec592c447 inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl.html#a913adb3f673496f1d840dcfec592c447">init</a> (String regex)</td></tr>
+<tr class="separator:a913adb3f673496f1d840dcfec592c447 inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af606a99c0597825fd593dcebb2996007 inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl.html#af606a99c0597825fd593dcebb2996007">init</a> (String regex, RegexOption option)</td></tr>
+<tr class="separator:af606a99c0597825fd593dcebb2996007 inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafe0290b66608debd1d0b88c00131115 inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl.html#aafe0290b66608debd1d0b88c00131115">getGroupCnt</a> ():Int64</td></tr>
+<tr class="separator:aafe0290b66608debd1d0b88c00131115 inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa92d352381971f8a0526cae394f4512c inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl.html#aa92d352381971f8a0526cae394f4512c">getGroupsAsString</a> ():String</td></tr>
+<tr class="separator:aa92d352381971f8a0526cae394f4512c inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a07ecce307a7f1375b4822c420577ac inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl.html#a3a07ecce307a7f1375b4822c420577ac">group</a> (Int64 group):?String</td></tr>
+<tr class="separator:a3a07ecce307a7f1375b4822c420577ac inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68459f36f36869f8139736671c329fbc inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl.html#a68459f36f36869f8139736671c329fbc">matches</a> (String s):Bool</td></tr>
+<tr class="separator:a68459f36f36869f8139736671c329fbc inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e75b2ac2e1f892e417d7882cc90caa9 inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl.html#a8e75b2ac2e1f892e417d7882cc90caa9">setRegex</a> (String regex):Unit</td></tr>
+<tr class="separator:a8e75b2ac2e1f892e417d7882cc90caa9 inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa80081941460fd011b85595ad67b8fb3 inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl.html#aa80081941460fd011b85595ad67b8fb3">setRegex</a> (String regex, RegexOption option):Unit</td></tr>
+<tr class="separator:aa80081941460fd011b85595ad67b8fb3 inherit pub_methods_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl.html">commonsNet.ftp.FTPFileEntryParserImpl</a></td></tr>
+<tr class="memitem:a6604cf6fbf162fd92e40245d4bc17994 inherit pub_methods_classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public open override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl.html#a6604cf6fbf162fd92e40245d4bc17994">preParse</a> (LinkedList&lt; String &gt; original):LinkedList&lt; String &gt;</td></tr>
+<tr class="separator:a6604cf6fbf162fd92e40245d4bc17994 inherit pub_methods_classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a575d4b32b9b44810b8b33cabb5d5f0ce inherit pub_methods_classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">public open override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl.html#a575d4b32b9b44810b8b33cabb5d5f0ce">readNextEntry</a> (StringReader&lt; InputStream &gt; reader):?String</td></tr>
+<tr class="separator:a575d4b32b9b44810b8b33cabb5d5f0ce inherit pub_methods_classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15ffa959b5bebb8bccddf11e53f3f210"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html#a15ffa959b5bebb8bccddf11e53f3f210">parseFTPEntry</a> (String listEntry):?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a></td></tr>
+<tr class="separator:a15ffa959b5bebb8bccddf11e53f3f210"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c68ff6196f3def27bab4f562e29aada"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html#a8c68ff6196f3def27bab4f562e29aada">preParse</a> (LinkedList&lt; String &gt; original):LinkedList&lt; String &gt;</td></tr>
+<tr class="separator:a8c68ff6196f3def27bab4f562e29aada"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad82f4ef9cae5a11a043e17c0fb85d5e6"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html#ad82f4ef9cae5a11a043e17c0fb85d5e6">readNextEntry</a> (StringReader&lt; InputStream &gt; reader):?String</td></tr>
+<tr class="separator:ad82f4ef9cae5a11a043e17c0fb85d5e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6d770969efd4ef718117c28f833518c"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1ftp_1_1Configurable.html#aa6d770969efd4ef718117c28f833518c">configure</a> (?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClientConfig.html">FTPClientConfig</a> config):Unit</td></tr>
+<tr class="separator:aa6d770969efd4ef718117c28f833518c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected 成员函数</h2></td></tr>
+<tr class="memitem:af50e5af912bbdbc5474bea3589157ed9"><td class="memItemLeft" align="right" valign="top">protected override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#af50e5af912bbdbc5474bea3589157ed9">getDefaultConfiguration</a> ():<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClientConfig.html">FTPClientConfig</a></td></tr>
+<tr class="separator:af50e5af912bbdbc5474bea3589157ed9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pro_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl')"><img src="closed.png" alt="-"/>&#160;Protected 成员函数 继承自 <a class="el" href="classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl.html">commonsNet.ftp.ConfigurableFTPFileEntryParserImpl</a></td></tr>
+<tr class="memitem:ad32e8d010a7f902ae32ed53c19d239ac inherit pro_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">protected func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl.html#ad32e8d010a7f902ae32ed53c19d239ac">getDefaultConfiguration</a> ():<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClientConfig.html">FTPClientConfig</a></td></tr>
+<tr class="separator:ad32e8d010a7f902ae32ed53c19d239ac inherit pro_methods_classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
+包函数</h2></td></tr>
+<tr class="memitem:a16c54fedfd5cbd7c63897aa4bdf5b3df"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a16c54fedfd5cbd7c63897aa4bdf5b3df">setType</a> (Int64 t):Unit</td></tr>
+<tr class="separator:a16c54fedfd5cbd7c63897aa4bdf5b3df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a537a0d0d660972f78297cf77556636c4"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a537a0d0d660972f78297cf77556636c4">getType</a> ()</td></tr>
+<tr class="separator:a537a0d0d660972f78297cf77556636c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Private 成员函数</h2></td></tr>
+<tr class="memitem:a226e63935f897dc6b3dc3de86f23a88f"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a226e63935f897dc6b3dc3de86f23a88f">parseFileList</a> (String entry):?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a></td></tr>
+<tr class="separator:a226e63935f897dc6b3dc3de86f23a88f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5fcd4f7b4eef8bc684cc4f297121b0a8"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a5fcd4f7b4eef8bc684cc4f297121b0a8">parseJeslevel1List</a> (String entry):?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a></td></tr>
+<tr class="separator:a5fcd4f7b4eef8bc684cc4f297121b0a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99ac8378b39517f6c114a85187fb7da3"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a99ac8378b39517f6c114a85187fb7da3">parseJeslevel2List</a> (String entry):?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a></td></tr>
+<tr class="separator:a99ac8378b39517f6c114a85187fb7da3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6239c7e9be09fb27371b7f512cdb978"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#aa6239c7e9be09fb27371b7f512cdb978">parseJeslevelList</a> (String entry, Int64 matchNum):?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a></td></tr>
+<tr class="separator:aa6239c7e9be09fb27371b7f512cdb978"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6d985c7abace6f55a1cc95b147f18b7"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#ab6d985c7abace6f55a1cc95b147f18b7">parseMemberList</a> (String entry):?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a></td></tr>
+<tr class="separator:ab6d985c7abace6f55a1cc95b147f18b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Private 属性</h2></td></tr>
+<tr class="memitem:a0690ff824acf8a3f018012fa95bf943e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a0690ff824acf8a3f018012fa95bf943e">static let UNKNOWN_LIST_TYPE</a> = -1</td></tr>
+<tr class="separator:a0690ff824acf8a3f018012fa95bf943e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adbe191c1df61324d1a072ed1edb0fbed"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#adbe191c1df61324d1a072ed1edb0fbed">static let FILE_LIST_TYPE</a> = 0</td></tr>
+<tr class="separator:adbe191c1df61324d1a072ed1edb0fbed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3db4ab04988c97f8545c254ec70e25fb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a3db4ab04988c97f8545c254ec70e25fb">static let MEMBER_LIST_TYPE</a> = 1</td></tr>
+<tr class="separator:a3db4ab04988c97f8545c254ec70e25fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ea5737aa47d0bc90e80c3aaa5496592"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a0ea5737aa47d0bc90e80c3aaa5496592">static let UNIX_LIST_TYPE</a> = 2</td></tr>
+<tr class="separator:a0ea5737aa47d0bc90e80c3aaa5496592"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4705f66c76a972a00827b236bcd2c60b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a4705f66c76a972a00827b236bcd2c60b">static let JES_LEVEL_1_LIST_TYPE</a> = 3</td></tr>
+<tr class="separator:a4705f66c76a972a00827b236bcd2c60b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb945bd621e651c7d605d596f0ae6ffa"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#afb945bd621e651c7d605d596f0ae6ffa">static let JES_LEVEL_2_LIST_TYPE</a> = 4</td></tr>
+<tr class="separator:afb945bd621e651c7d605d596f0ae6ffa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d788a1aacd65a366a458145b146c279"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a3d788a1aacd65a366a458145b146c279">static let DEFAULT_DATE_FORMAT</a> = &quot;yyyyMMdd HH:mm&quot;</td></tr>
+<tr class="separator:a3d788a1aacd65a366a458145b146c279"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad9dd49ee39273655b21b36d3f4597165"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#ad9dd49ee39273655b21b36d3f4597165">static let FILE_LIST_REGEX</a> = &quot;\\S+\\s+&quot; +</td></tr>
+<tr class="separator:ad9dd49ee39273655b21b36d3f4597165"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae5a1f49b3a83f26a0deecc2fd0200ff"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#aae5a1f49b3a83f26a0deecc2fd0200ff">static let MEMBER_LIST_REGEX</a> = &quot;(\\S+)\\s+&quot; +</td></tr>
+<tr class="separator:aae5a1f49b3a83f26a0deecc2fd0200ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c14812ae11c70ad4e3adfc33435b03d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a6c14812ae11c70ad4e3adfc33435b03d">static let JES_LEVEL_1_LIST_REGEX</a> = &quot;(\\S+)\\s+&quot; +</td></tr>
+<tr class="separator:a6c14812ae11c70ad4e3adfc33435b03d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6cf1c0934b49d825164aa5561d52cd3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#af6cf1c0934b49d825164aa5561d52cd3">static let JES_LEVEL_2_LIST_REGEX</a> = &quot;(\\S+)\\s+&quot; +</td></tr>
+<tr class="separator:af6cf1c0934b49d825164aa5561d52cd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a66bb72c2b4b588422d23a2a82b7976"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a5a66bb72c2b4b588422d23a2a82b7976">var isType</a> = UNKNOWN_LIST_TYPE</td></tr>
+<tr class="separator:a5a66bb72c2b4b588422d23a2a82b7976"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8595082133969666b08ba6ea59bf750a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1MVSFTPEntryParser.html#a8595082133969666b08ba6ea59bf750a">var unixFTPEntryParser</a> : ?<a class="el" href="classcommonsNet_1_1ftp_1_1UnixFTPEntryParser.html">UnixFTPEntryParser</a> = None</td></tr>
+<tr class="separator:a8595082133969666b08ba6ea59bf750a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
+额外继承的成员函数</h2></td></tr>
+<tr class="inherit_header pro_attribs_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td colspan="2" onclick="javascript:toggleInherit('pro_attribs_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl')"><img src="closed.png" alt="-"/>&#160;Protected 属性 继承自 <a class="el" href="classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl.html">commonsNet.ftp.RegexFTPFileEntryParserImpl</a></td></tr>
+<tr class="memitem:a5bb71fc8a9a747ddfb17bd031d74277d inherit pro_attribs_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl.html#a5bb71fc8a9a747ddfb17bd031d74277d">var _matcher_</a> : ?Matcher = None</td></tr>
+<tr class="separator:a5bb71fc8a9a747ddfb17bd031d74277d inherit pro_attribs_classcommonsNet_1_1ftp_1_1RegexFTPFileEntryParserImpl"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>一个用于IBM zOS/MVS操作系统的 FTP 文件条目解析器的实现类。 </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
+<a id="aa1d062d4a475344f95e978707ce988b8" name="aa1d062d4a475344f95e978707ce988b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1d062d4a475344f95e978707ce988b8">&#9670;&#160;</a></span>init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public commonsNet.ftp.MVSFTPEntryParser.init </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>构造一个默认的 MVSFTPEntryParser 对象。 </p>
+
+</div>
+</div>
+<h2 class="groupheader">成员函数说明</h2>
+<a id="af50e5af912bbdbc5474bea3589157ed9" name="af50e5af912bbdbc5474bea3589157ed9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af50e5af912bbdbc5474bea3589157ed9">&#9670;&#160;</a></span>getDefaultConfiguration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">protected override func commonsNet.ftp.MVSFTPEntryParser.getDefaultConfiguration </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td>: <a class="el" href="classcommonsNet_1_1ftp_1_1FTPClientConfig.html">FTPClientConfig</a> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>获取在没有显式指定 FTPClientConfig 参数时使用的默认 FTP 客户端配置。</p>
+<dl class="section return"><dt>返回</dt><dd>此解析器的默认配置。 </dd></dl>
+
+</div>
+</div>
+<a id="a537a0d0d660972f78297cf77556636c4" name="a537a0d0d660972f78297cf77556636c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a537a0d0d660972f78297cf77556636c4">&#9670;&#160;</a></span>getType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">func commonsNet.ftp.MVSFTPEntryParser.getType </td>
+          <td>(</td>
+          <td class="paramtype"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>获取正在处理的列表类型。 </p><dl class="section return"><dt>返回</dt><dd>列表类型对应的常量 </dd></dl>
+
+</div>
+</div>
+<a id="a226e63935f897dc6b3dc3de86f23a88f" name="a226e63935f897dc6b3dc3de86f23a88f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a226e63935f897dc6b3dc3de86f23a88f">&#9670;&#160;</a></span>parseFileList()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">private func commonsNet.ftp.MVSFTPEntryParser.parseFileList </td>
+          <td>(</td>
+          <td class="paramname"><em>entry</em>:&#160;</td>
+          <td class="paramtype">String</td><td>)</td>
+          <td>: ?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>解析与ZOS/MVS文件相关的数据集条目，并将其转换为 <code><a class="el" href="">FTPFile</a></code> 实例。如果相应内容不描述文件或格式错误，则返回 None 。<br  />
+ <br  />
+ ZOS/MVS文件列表格式如下:<br  />
+ </p><pre>
+ Format of ZOS/MVS file list: 1 2 3 4 5 6 7 8 9 10
+ Volume Unit Referred Ext Used Recfm Lrecl BlkSz Dsorg Dsname
+ B10142 3390 2006/03/20 2 31 F 80 80 PS MDI.OKL.WORK
+ ARCIVE Not Direct Access Device KJ.IOP998.ERROR.PL.UNITTEST
+ B1N231 3390 2006/03/20 1 15 VB 256 27998 PO PLU
+ B1N231 3390 2006/03/20 1 15 VB 256 27998 PO-E PLB
+ Migrated                                                HLQ.DATASET.NAME
+ </pre><p> 正则表达式中分组如下：<br  />
+ [1] Volume [2] Unit [3] Referred [4] Ext: number of extents [5] Used [6] Recfm: Record format [7]Lrecl: Logical record length <br  />
+ [8] BlkSz: Block size [9] Dsorg: Dataset organisation. Many exists but only support: PS, PO, PO-E [10] Dsname: Dataset name </p><dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entry</td><td>与ZOS/MVS文件相关的数据集条目 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>与条目内容对应的 FTPFile 实例 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">NoneValueException</td><td>传入条目解析后存在缺失 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a898982e2ab08522e79260e2312c85040" name="a898982e2ab08522e79260e2312c85040"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a898982e2ab08522e79260e2312c85040">&#9670;&#160;</a></span>parseFTPEntry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public override func commonsNet.ftp.MVSFTPEntryParser.parseFTPEntry </td>
+          <td>(</td>
+          <td class="paramname"><em>entry</em>:&#160;</td>
+          <td class="paramtype">String</td><td>)</td>
+          <td>: ?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a> </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>解析z/OS - MVS FTP服务器文件列表中的一行，并将其转换为 <code><a class="el" href="">FTPFile</a></code> 实例。如果文件列表行不描述一个文件，则返回 None 。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entry</td><td>文件列表中的一行文本 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>与提供的条目对应的FTPFile实例 </dd></dl>
+
+<p>实现了 <a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html#a15ffa959b5bebb8bccddf11e53f3f210">commonsNet.ftp.FTPFileEntryParser</a>.</p>
+
+</div>
+</div>
+<a id="a5fcd4f7b4eef8bc684cc4f297121b0a8" name="a5fcd4f7b4eef8bc684cc4f297121b0a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fcd4f7b4eef8bc684cc4f297121b0a8">&#9670;&#160;</a></span>parseJeslevel1List()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">private func commonsNet.ftp.MVSFTPEntryParser.parseJeslevel1List </td>
+          <td>(</td>
+          <td class="paramname"><em>entry</em>:&#160;</td>
+          <td class="paramtype">String</td><td>)</td>
+          <td>: ?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>解析 JES 一级列表条目。</p>
+<dl class="section see"><dt>参见</dt><dd>JES_LEVEL_1_LIST_REGEX </dd></dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entry</td><td>与 ZOS/MVS 文件相关的数据集条目 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>与条目内容对应的 FTPFile 实例 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">NoneValueException</td><td>传入条目解析后存在缺失 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a99ac8378b39517f6c114a85187fb7da3" name="a99ac8378b39517f6c114a85187fb7da3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99ac8378b39517f6c114a85187fb7da3">&#9670;&#160;</a></span>parseJeslevel2List()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">private func commonsNet.ftp.MVSFTPEntryParser.parseJeslevel2List </td>
+          <td>(</td>
+          <td class="paramname"><em>entry</em>:&#160;</td>
+          <td class="paramtype">String</td><td>)</td>
+          <td>: ?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>解析 JES 二级列表条目。</p>
+<dl class="section see"><dt>参见</dt><dd>JES_LEVEL_2_LIST_REGEX </dd></dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entry</td><td>与 ZOS/MVS 文件相关的数据集条目 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>与条目内容对应的 FTPFile 实例 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">NoneValueException</td><td>传入条目解析后存在缺失 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa6239c7e9be09fb27371b7f512cdb978" name="aa6239c7e9be09fb27371b7f512cdb978"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6239c7e9be09fb27371b7f512cdb978">&#9670;&#160;</a></span>parseJeslevelList()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">private func commonsNet.ftp.MVSFTPEntryParser.parseJeslevelList </td>
+          <td>(</td>
+          <td class="paramname"><em>entry</em>:&#160;</td>
+          <td class="paramtype">String, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramname"><em>matchNum</em>:&#160;</td>
+          <td class="paramtype">Int64&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td>: ?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>解析 JES 列表条目。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entry</td><td>与 ZOS/MVS 文件相关的数据集条目 </td></tr>
+    <tr><td class="paramname">match</td><td>用于判断 JES 列表的正则表达式匹配组索引 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>与条目内容对应的 FTPFile 实例 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">NoneValueException</td><td>传入条目解析后存在缺失 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab6d985c7abace6f55a1cc95b147f18b7" name="ab6d985c7abace6f55a1cc95b147f18b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6d985c7abace6f55a1cc95b147f18b7">&#9670;&#160;</a></span>parseMemberList()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">private func commonsNet.ftp.MVSFTPEntryParser.parseMemberList </td>
+          <td>(</td>
+          <td class="paramname"><em>entry</em>:&#160;</td>
+          <td class="paramtype">String</td><td>)</td>
+          <td>: ?<a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a> </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>解析成员列表条目。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entry</td><td>与 ZOS/MVS 文件相关的数据集条目 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>与条目内容对应的 FTPFile 实例 </dd></dl>
+<dl class="exception"><dt>异常</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">NoneValueException</td><td>传入条目解析后存在缺失 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a93c1e1f2673d4226e43b9bd8ce78b5f2" name="a93c1e1f2673d4226e43b9bd8ce78b5f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93c1e1f2673d4226e43b9bd8ce78b5f2">&#9670;&#160;</a></span>preParse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public override func commonsNet.ftp.MVSFTPEntryParser.preParse </td>
+          <td>(</td>
+          <td class="paramname"><em>orig</em>:&#160;</td>
+          <td class="paramtype">LinkedList&lt;String&gt;</td><td>)</td>
+          <td>: LinkedList&lt;String&gt; </td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>用于预解析文件列表。<br  />
+ 它根据输入的文件列表类型来设置相应的正则表达式和解析器。另外，如果列表类型不是 <code><a class="el" href="">JES_LEVEL_1_LIST_TYPE</a></code> ，它会从原始列表中删除头部信息。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">orig</td><td>从服务器流创建的原始 FTP 文件列表 FTPFileList </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>经过此方法处理后的原始 FTP 文件列表 FTPFileList </dd></dl>
+
+<p>实现了 <a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html#a8c68ff6196f3def27bab4f562e29aada">commonsNet.ftp.FTPFileEntryParser</a>.</p>
+
+</div>
+</div>
+<a id="a16c54fedfd5cbd7c63897aa4bdf5b3df" name="a16c54fedfd5cbd7c63897aa4bdf5b3df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16c54fedfd5cbd7c63897aa4bdf5b3df">&#9670;&#160;</a></span>setType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">func commonsNet.ftp.MVSFTPEntryParser.setType </td>
+          <td>(</td>
+          <td class="paramname"><em>t</em>:&#160;</td>
+          <td class="paramtype">Int64</td><td>)</td>
+          <td>: Unit </td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>设置正在处理的列表类型。</p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">t</td><td>列表类型对应的常量 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="a3d788a1aacd65a366a458145b146c279" name="a3d788a1aacd65a366a458145b146c279"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d788a1aacd65a366a458145b146c279">&#9670;&#160;</a></span>static let DEFAULT_DATE_FORMAT</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.ftp.MVSFTPEntryParser.static let DEFAULT_DATE_FORMAT = &quot;yyyyMMdd HH:mm&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>默认日期格式。 </p>
+
+</div>
+</div>
+<a id="ad9dd49ee39273655b21b36d3f4597165" name="ad9dd49ee39273655b21b36d3f4597165"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9dd49ee39273655b21b36d3f4597165">&#9670;&#160;</a></span>static let FILE_LIST_REGEX</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.ftp.MVSFTPEntryParser.static let FILE_LIST_REGEX = &quot;\\S+\\s+&quot; +</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>文件列表条目正则表达式。可以参阅：(https: 匹配条目示例如下：<br  />
+ </p><pre>
+  Volume Unit    Referred Ext Used Recfm Lrecl BlkSz Dsorg Dsname
+  B10142 3390   2006/03/20  2   31  F       80    80  PS   MDI.OKL.WORK
+ </pre> 
+</div>
+</div>
+<a id="adbe191c1df61324d1a072ed1edb0fbed" name="adbe191c1df61324d1a072ed1edb0fbed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbe191c1df61324d1a072ed1edb0fbed">&#9670;&#160;</a></span>static let FILE_LIST_TYPE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.ftp.MVSFTPEntryParser.static let FILE_LIST_TYPE = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>列表类型常量：文件列表 </p>
+
+</div>
+</div>
+<a id="a6c14812ae11c70ad4e3adfc33435b03d" name="a6c14812ae11c70ad4e3adfc33435b03d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c14812ae11c70ad4e3adfc33435b03d">&#9670;&#160;</a></span>static let JES_LEVEL_1_LIST_REGEX</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.ftp.MVSFTPEntryParser.static let JES_LEVEL_1_LIST_REGEX = &quot;(\\S+)\\s+&quot; +</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>JES一级列表条目正则表达式，没有标题行。<br  />
+ 匹配条目示例如下：<br  />
+ </p><pre>
+   IBMUSER1  JOB01906  OUTPUT    3 Spool Files
+   012345678901234567890123456789012345678901234
+             1         2         3         4
+ </pre> 
+</div>
+</div>
+<a id="a4705f66c76a972a00827b236bcd2c60b" name="a4705f66c76a972a00827b236bcd2c60b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4705f66c76a972a00827b236bcd2c60b">&#9670;&#160;</a></span>static let JES_LEVEL_1_LIST_TYPE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.ftp.MVSFTPEntryParser.static let JES_LEVEL_1_LIST_TYPE = 3</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>列表类型常量：JES 一级列表 </p>
+
+</div>
+</div>
+<a id="af6cf1c0934b49d825164aa5561d52cd3" name="af6cf1c0934b49d825164aa5561d52cd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6cf1c0934b49d825164aa5561d52cd3">&#9670;&#160;</a></span>static let JES_LEVEL_2_LIST_REGEX</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.ftp.MVSFTPEntryParser.static let JES_LEVEL_2_LIST_REGEX = &quot;(\\S+)\\s+&quot; +</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>JES二级列表条目正则表达式。<br  />
+ 匹配条目示例如下：<br  />
+ </p><pre>
+ JOBNAME  JOBID    OWNER    STATUS CLASS
+ IBMUSER1 JOB01906 IBMUSER  OUTPUT A        RC=0000 3 spool files
+ IBMUSER  TSU01830 IBMUSER  OUTPUT TSU      ABEND=522 3 spool files
+ </pre><p> <br  />
+ 实际FTP会话示例如下:<br  />
+ </p><pre>
+ ftp&gt; quote site filetype=jes
+ 200 SITE command was accepted
+ ftp&gt; ls
+ 200 Port request OK.
+ 125 List started OK for JESJOBNAME=IBMUSER*, JESSTATUS=ALL and JESOWNER=IBMUSER
+ JOBNAME  JOBID    OWNER    STATUS CLASS
+ IBMUSER1 JOB01906 IBMUSER  OUTPUT A        RC=0000 3 spool files
+ IBMUSER  TSU01830 IBMUSER  OUTPUT TSU      ABEND=522 3 spool files
+ 250 List completed successfully.
+ ftp&gt; ls job01906
+ 200 Port request OK.
+ 125 List started OK for JESJOBNAME=IBMUSER*, JESSTATUS=ALL and JESOWNER=IBMUSER
+ JOBNAME  JOBID    OWNER    STATUS CLASS
+ IBMUSER1 JOB01906 IBMUSER  OUTPUT A        RC=0000
+ --------
+ ID  STEPNAME PROCSTEP C DDNAME   BYTE-COUNT
+ 001 JES2              A JESMSGLG       858
+ 002 JES2              A JESJCL         128
+ 003 JES2              A JESYSMSG       443
+ 3 spool files
+ 250 List completed successfully.
+ </pre> 
+</div>
+</div>
+<a id="afb945bd621e651c7d605d596f0ae6ffa" name="afb945bd621e651c7d605d596f0ae6ffa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb945bd621e651c7d605d596f0ae6ffa">&#9670;&#160;</a></span>static let JES_LEVEL_2_LIST_TYPE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.ftp.MVSFTPEntryParser.static let JES_LEVEL_2_LIST_TYPE = 4</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>列表类型常量：JES 二级列表 </p>
+
+</div>
+</div>
+<a id="aae5a1f49b3a83f26a0deecc2fd0200ff" name="aae5a1f49b3a83f26a0deecc2fd0200ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae5a1f49b3a83f26a0deecc2fd0200ff">&#9670;&#160;</a></span>static let MEMBER_LIST_REGEX</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.ftp.MVSFTPEntryParser.static let MEMBER_LIST_REGEX = &quot;(\\S+)\\s+&quot; +</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>成员列表条目正则表达式。<br  />
+ 匹配条目示例如下：<br  />
+ </p><pre>
+   Name      VV.MM   Created       Changed      Size  Init   Mod   Id
+   TBSHELF   01.03 2002/09/12 2002/10/11 09:37    11    11     0 KIL001
+ </pre> 
+</div>
+</div>
+<a id="a3db4ab04988c97f8545c254ec70e25fb" name="a3db4ab04988c97f8545c254ec70e25fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3db4ab04988c97f8545c254ec70e25fb">&#9670;&#160;</a></span>static let MEMBER_LIST_TYPE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.ftp.MVSFTPEntryParser.static let MEMBER_LIST_TYPE = 1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>列表类型常量：成员列表 </p>
+
+</div>
+</div>
+<a id="a0ea5737aa47d0bc90e80c3aaa5496592" name="a0ea5737aa47d0bc90e80c3aaa5496592"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ea5737aa47d0bc90e80c3aaa5496592">&#9670;&#160;</a></span>static let UNIX_LIST_TYPE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.ftp.MVSFTPEntryParser.static let UNIX_LIST_TYPE = 2</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>列表类型常量：Unix 列表 </p>
+
+</div>
+</div>
+<a id="a0690ff824acf8a3f018012fa95bf943e" name="a0690ff824acf8a3f018012fa95bf943e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0690ff824acf8a3f018012fa95bf943e">&#9670;&#160;</a></span>static let UNKNOWN_LIST_TYPE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.ftp.MVSFTPEntryParser.static let UNKNOWN_LIST_TYPE = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>列表类型常量：未知的文件列表 </p>
+
+</div>
+</div>
+<a id="a5a66bb72c2b4b588422d23a2a82b7976" name="a5a66bb72c2b4b588422d23a2a82b7976"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a66bb72c2b4b588422d23a2a82b7976">&#9670;&#160;</a></span>var isType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.ftp.MVSFTPEntryParser.var isType = UNKNOWN_LIST_TYPE</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>列表类型。 </p>
+
+</div>
+</div>
+<a id="a8595082133969666b08ba6ea59bf750a" name="a8595082133969666b08ba6ea59bf750a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8595082133969666b08ba6ea59bf750a">&#9670;&#160;</a></span>var unixFTPEntryParser</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.ftp.MVSFTPEntryParser.var unixFTPEntryParser : ?<a class="el" href="classcommonsNet_1_1ftp_1_1UnixFTPEntryParser.html">UnixFTPEntryParser</a> = None</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Unix 风格的FTP条目解析器。 </p>
+
+</div>
+</div>
+<hr/>该类的文档由以下文件生成:<ul>
+<li>src/ftp/<a class="el" href="parser__mvs_8cj.html">parser_mvs.cj</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
+</small></address>
+</body>
+</html>
