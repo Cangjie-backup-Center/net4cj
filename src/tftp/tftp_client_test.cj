@@ -12,12 +12,12 @@ let ip = "192.168.3.8"
 class TFTPClientTest {
     @TestCase
     public func testreceive(): Unit {
-        var filepath: Path = Path("./test/server1.txt")
+        var filepath: Path = Path("./doc/test/server1.txt")
         if (File.exists(filepath)) {
             File.delete(filepath)
         }
 
-        var photopath: Path = Path("./test/photo1.jpg")
+        var photopath: Path = Path("./doc/test/photo1.jpg")
         if (File.exists(photopath)) {
             File.delete(photopath)
         }
@@ -37,8 +37,8 @@ class TFTPClientTest {
 
     @TestCase
     public func testsend(): Unit {
-        var testfile: File = File("./test/server1.txt", OpenOption.Open(true, true))
-        var testphoto: File = File("./test/photo1.jpg", OpenOption.Open(true, true))
+        var testfile: File = File("./doc/test/server1.txt", OpenOption.Open(true, true))
+        var testphoto: File = File("./doc/test/photo1.jpg", OpenOption.Open(true, true))
         var testtftp: TFTPClient = TFTPClient()
         testtftp.open()
         testtftp.setMaxTimeouts(6)
