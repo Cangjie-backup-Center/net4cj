@@ -5,8 +5,8 @@ import std.net.IPSocketAddress
 import std.unittest.*
 import std.unittest.testmacro.*
 
-let user = "3176586291@qq.com"
-let password = "fmgyryjswfybdfhf"
+let user = "@qq.com"
+let password = ""
 let mailhost = "pop.qq.com"
 
 @Test

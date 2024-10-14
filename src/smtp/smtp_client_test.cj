@@ -11,9 +11,9 @@ import net.tls.CertificateVerifyMode
 import net.tls.TlsClientConfig
 
 
-const user = "hnuzsz123456@sina.com"
-const user2 = "hnuzsz123456@sina.com"
-const pass = "c5c91031d5dafd0b"
+const user = "@sina.com"
+const user2 = "@sina.com"
+const pass = ""
 const server = "smtp.sina.com"
 
 @Test
