@@ -4,9 +4,7 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v0.55.3-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-1.0.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/domain-HOS-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjcov-84.9%25-brightgreen" style="display: inline-block;" />
 </p>
 
 ## <img alt="" src="./doc/readme-image/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 介绍
@@ -34,6 +32,10 @@ Commons-Net主要包含两部分，其中之一是对网络协议客户端的实
 ```text
 .
 ├── doc
+│  ├── html
+│  ├── readme-image
+│  ├── test
+│  └── user_manual.md
 ├── example
 ├── src
 │  ├── bsd
@@ -54,14 +56,16 @@ Commons-Net主要包含两部分，其中之一是对网络协议客户端的实
 │  ├── datagramsocket_client.cj
 │  ├── ......cj
 │  └── socket_factory.cj
-├── cov.sh
 ├── Doxyfile
-└── README.md
+├── LICENSE
+├── README.md
+├── cjpm.toml
+└── cov.sh
 ```
 
 主要文件夹说明：
 
-- doc：本库所使用的图片和相关内容
+- doc：API文档、用户手册和库中使用到的图片
 - example：部分使用示例
 - src：主要源代码 
 
