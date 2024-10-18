@@ -11,6 +11,7 @@ import std.io.IOException
 
 /**
  * RCommandClient与RExecClient非常相似，它是从RExecClient派生而来的，并实现了在4.2BSD Unix中的rcmd()功能。
+ *
  * rcmd()是rsh(rshell)和其他命令使用的工具，用于从受信任的主机在另一台计算机上执行命令，而无需发出密码。
  * 两台机器之间的信任关系是由机器的/etc/hosts.equiv文件和用户的.rhosts文件建立的。
  * 这些文件指定将接受来自哪些主机和这些主机上的帐户的rcmd()请求。建立信任的唯一附加措施是，所有客户端连接都必须源自512到1023之间的端口。
@@ -53,7 +54,8 @@ public open class RCommandClient <: RExecClient {
 
     /**
      * 打开一个套接字，该套接字在指定的端口连接到远程主机，并使用BSD rshell守护进程可接受的范围内的端口从指定的本地地址发起。
-     返回之前，将调用_connectAction_（）来执行连接初始化操作。
+     * 
+     * 返回之前，将调用_connectAction_（）来执行连接初始化操作。
      *
      * @param host      远端主机
      * @param port      远端端口
@@ -85,6 +87,7 @@ public open class RCommandClient <: RExecClient {
 
     /**
      * 打开一个套接字，该套接字在指定的端口连接到远程主机，并使用BSD rshell守护进程可接受的范围内的端口从指定的本地地址发起。
+     *
      * 返回之前，将调用_connectAction_（）来执行连接初始化操作。
      *
      * @param address 远端地址
@@ -95,6 +98,7 @@ public open class RCommandClient <: RExecClient {
 
     /**
      * 在指定端口打开连接到远程主机的套接字，该套接字源自指定的本地地址和端口。
+     *
      * 本地端口必须位于MIN_CLIENT_PORT和MAX_CLIENT_PORT之间，否则将引发IllegalArgumentException。
      * 返回之前，将调用_connectAction_（）来执行连接初始化操作。
      *
@@ -115,6 +119,7 @@ public open class RCommandClient <: RExecClient {
 
     /**
      * 打开一个套接字，该套接字在指定的端口连接到远程主机，并使用BSD rshell守护进程可接受的范围内的端口从指定的本地地址发起。
+     *
      * 返回之前，将调用_connectAction_（）来执行连接初始化操作。
      *
      * @param address 远端地址
@@ -131,6 +136,7 @@ public open class RCommandClient <: RExecClient {
 
     /**
      * 在指定端口打开连接到远程主机的套接字，该套接字源自指定的本地地址和端口。
+     *
      * 本地端口必须位于MIN_CLIENT_PORT和MAX_CLIENT_PORT之间，否则将引发IllegalArgumentException。
      * 返回之前，将调用_connectAction_（）来执行连接初始化操作。
      *
@@ -201,6 +207,7 @@ public open class RCommandClient <: RExecClient {
     /**
      *
      * 通过与RCommandClient连接的服务器上的rshd守护进程远程执行命令。
+     *
      * 调用此方法后，您可以通过远程进程的标准输入、输出和错误流与远程进程进行交互。
      * 您通常能够在远程进程的标准输出（可通过getInputStream()访问）到达文件末尾后检测到远程进程的终止。
      * 在到达文件末尾之前断开与服务器的连接或关闭进程流并不一定会终止远程进程。\n

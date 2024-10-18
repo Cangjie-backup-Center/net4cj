@@ -1,5 +1,7 @@
 package commonsNet.ftp
 
+
+/** FTP 响应码 */
 public class FTPReply {
 
     /**响应码 110 */

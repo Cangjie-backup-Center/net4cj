@@ -12,6 +12,10 @@ const LINE_SEPARATOR = "\n"
 
 let NO_CONVERESION: Bool = "\r\n" == LINE_SEPARATOR
 
+
+/**
+* 将NetAscii换行符转换为本地换行符
+*/
 public class FromNetAsciiInputStream<T> <: InputStream where T <: InputStream {
     private let source: T
     private var cache: ?Byte
@@ -79,6 +83,9 @@ public class FromNetAsciiInputStream<T> <: InputStream where T <: InputStream {
     }
 }
 
+/**
+* 将NetAscii换行符转换为本地换行符
+*/
 public class FromNetAsciiOutputStream<T> <: OutputStream where T <: OutputStream {
     private let out: T
 

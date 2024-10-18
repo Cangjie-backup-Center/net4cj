@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.ftp.FTPFileEntryParserFactory接口 参考</title>
+<title>COMMONS-NET: commonsNet.ftp.FTPFileEntryParserFactory接口 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('interfacecommonsNet_1_1ftp_1_1FTPFileEntryParserFactory.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1ftp.html">ftp</a></li><li class="navelem"><a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParserFactory.html">FTPFileEntryParserFactory</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
@@ -79,28 +101,34 @@ $(function() {
   <div class="headertitle"><div class="title">commonsNet.ftp.FTPFileEntryParserFactory接口 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>工厂接口，用于创建 FTP 文件条目解析器 FTPFileEntryParsers  
+ <a href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParserFactory.html#details">更多...</a></p>
 <div class="dynheader">
 类 commonsNet.ftp.FTPFileEntryParserFactory 继承关系图:</div>
 <div class="dyncontent">
  <div class="center">
   <img src="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParserFactory.png" usemap="#commonsNet.ftp.FTPFileEntryParserFactory_map" alt=""/>
   <map id="commonsNet.ftp.FTPFileEntryParserFactory_map" name="commonsNet.ftp.FTPFileEntryParserFactory_map">
-<area href="classcommonsNet_1_1ftp_1_1DefaultFTPFileEntryParserFactory.html" alt="commonsNet.ftp.DefaultFTPFileEntryParserFactory" shape="rect" coords="0,56,301,80"/>
+<area href="classcommonsNet_1_1ftp_1_1DefaultFTPFileEntryParserFactory.html" title="FTP协议中默认的工厂类，用于创建FTPFileEntryParsers 对象。" alt="commonsNet.ftp.DefaultFTPFileEntryParserFactory" shape="rect" coords="0,56,301,80"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a9adcec5b03a20237a02f7d47b86d2b01"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParserFactory.html#a9adcec5b03a20237a02f7d47b86d2b01">createFileEntryParser</a> (<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClientConfig.html">FTPClientConfig</a> config):<a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html">FTPFileEntryParser</a></td></tr>
-<tr class="separator:a9adcec5b03a20237a02f7d47b86d2b01"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acd04de060cdd5656fd5c4f067d50f9f3"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParserFactory.html#acd04de060cdd5656fd5c4f067d50f9f3">createFileEntryParser</a> (String key):<a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html">FTPFileEntryParser</a></td></tr>
-<tr class="separator:acd04de060cdd5656fd5c4f067d50f9f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac27c99a6f36aa4aa3a039147e1c54455"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParserFactory.html#ac27c99a6f36aa4aa3a039147e1c54455">createFileEntryParser</a> (config: <a class="el" href="classcommonsNet_1_1ftp_1_1FTPClientConfig.html">FTPClientConfig</a>): <a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html">FTPFileEntryParser</a></td></tr>
+<tr class="memdesc:ac27c99a6f36aa4aa3a039147e1c54455"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建一个FTPFileEntryParser对象，并从提供的 FTPClientConfig 对它进行配置。  <br /></td></tr>
+<tr class="separator:ac27c99a6f36aa4aa3a039147e1c54455"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ae32cae6a66a562567fa98ab8986dfc"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParserFactory.html#a1ae32cae6a66a562567fa98ab8986dfc">createFileEntryParser</a> (key: String): <a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html">FTPFileEntryParser</a></td></tr>
+<tr class="memdesc:a1ae32cae6a66a562567fa98ab8986dfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">该方法接受一个字符串类型的键作为输入，解码该键以确定适当的解析器类型（例如，UNIX或WINDOWS），并创建相应解析器类的实例。  <br /></td></tr>
+<tr class="separator:a1ae32cae6a66a562567fa98ab8986dfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p>工厂接口，用于创建 FTP 文件条目解析器 FTPFileEntryParsers </p><dl class="section see"><dt>参见</dt><dd>FTPFileEntryParsers </dd></dl>
+<div class="textblock"><p>工厂接口，用于创建 FTP 文件条目解析器 FTPFileEntryParsers </p>
+<dl class="section see"><dt>参见</dt><dd>FTPFileEntryParsers </dd></dl>
 </div><h2 class="groupheader">成员函数说明</h2>
-<a id="a9adcec5b03a20237a02f7d47b86d2b01" name="a9adcec5b03a20237a02f7d47b86d2b01"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9adcec5b03a20237a02f7d47b86d2b01">&#9670;&#160;</a></span>createFileEntryParser() <span class="overload">[1/2]</span></h2>
+<a id="ac27c99a6f36aa4aa3a039147e1c54455" name="ac27c99a6f36aa4aa3a039147e1c54455"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac27c99a6f36aa4aa3a039147e1c54455">&#9670;&#160;</a></span>createFileEntryParser() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -114,7 +142,9 @@ Public 成员函数</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>创建一个FTPFileEntryParser对象，并从提供的 FTPClientConfig 对它进行配置。 通常只在用户知道服务器使用非默认配置并知道该配置是什么的情况下才调用此方法。</p>
+
+<p>创建一个FTPFileEntryParser对象，并从提供的 FTPClientConfig 对它进行配置。 </p>
+<p>通常只在用户知道服务器使用非默认配置并知道该配置是什么的情况下才调用此方法。</p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">config</td><td>用于配置所创建解析器的 FTPClientConfig</td></tr>
@@ -129,12 +159,12 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 
-<p>在 <a class="el" href="classcommonsNet_1_1ftp_1_1DefaultFTPFileEntryParserFactory.html#a305578a0cf343de99de9021297f27c94">commonsNet.ftp.DefaultFTPFileEntryParserFactory</a> 内被实现.</p>
+<p>在 <a class="el" href="classcommonsNet_1_1ftp_1_1DefaultFTPFileEntryParserFactory.html#a5bc5ddcced992e367ae31fc8e14d3573">commonsNet.ftp.DefaultFTPFileEntryParserFactory</a> 内被实现.</p>
 
 </div>
 </div>
-<a id="acd04de060cdd5656fd5c4f067d50f9f3" name="acd04de060cdd5656fd5c4f067d50f9f3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acd04de060cdd5656fd5c4f067d50f9f3">&#9670;&#160;</a></span>createFileEntryParser() <span class="overload">[2/2]</span></h2>
+<a id="a1ae32cae6a66a562567fa98ab8986dfc" name="a1ae32cae6a66a562567fa98ab8986dfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ae32cae6a66a562567fa98ab8986dfc">&#9670;&#160;</a></span>createFileEntryParser() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -148,7 +178,8 @@ Public 成员函数</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>该方法接受一个字符串类型的键作为输入，解码该键以确定适当的解析器类型（例如，UNIX或WINDOWS），并创建相应解析器类的实例。</p>
+
+<p>该方法接受一个字符串类型的键作为输入，解码该键以确定适当的解析器类型（例如，UNIX或WINDOWS），并创建相应解析器类的实例。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">key</td><td>标识要创建解析器类型的字符串</td></tr>
@@ -163,7 +194,7 @@ Public 成员函数</h2></td></tr>
   </dd>
 </dl>
 
-<p>在 <a class="el" href="classcommonsNet_1_1ftp_1_1DefaultFTPFileEntryParserFactory.html#a736da36606d48882e54996a81efc1f64">commonsNet.ftp.DefaultFTPFileEntryParserFactory</a> 内被实现.</p>
+<p>在 <a class="el" href="classcommonsNet_1_1ftp_1_1DefaultFTPFileEntryParserFactory.html#a771aeb6efba66b5b689f101bb2ecca6b">commonsNet.ftp.DefaultFTPFileEntryParserFactory</a> 内被实现.</p>
 
 </div>
 </div>
@@ -171,9 +202,13 @@ Public 成员函数</h2></td></tr>
 <li>src/ftp/<a class="el" href="ftp__file__entry__parser__factory_8cj.html">ftp_file_entry_parser_factory.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1ftp.html">ftp</a></li><li class="navelem"><a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParserFactory.html">FTPFileEntryParserFactory</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

@@ -1,8 +1,11 @@
 package commonsNet.io
 
 
-//在流复制操作执行的每次写入之后，都会触发CopyStreamEvent。
-//存储写入传输的字节数、触发事件以及到目前为止由复制操作传输的字节总数。
+/**
+ * 在流复制操作执行的每次写入之后，都会触发CopyStreamEvent。
+ *
+ * 存储写入传输的字节数、触发事件以及到目前为止由复制操作传输的字节总数。
+ */
 public class CopyStreamEvent  {
     /**
      * 用于指示流大小的常数未知。
@@ -54,8 +57,6 @@ public class CopyStreamEvent  {
         return totalBytesTransferred;
     }
 
-    //源代码为getClass().getName() + "[source=" + source + ", total=" + totalBytesTransferred + ", bytes=" + bytesTransferred + ", size=" + streamSize + "]";
-    //继承需要覆盖 getClass().getName() 为子类的名字
     public func toString(): String {
 
         return "CopyStreamEvent[total=" + totalBytesTransferred.toString() + ", bytes=" +

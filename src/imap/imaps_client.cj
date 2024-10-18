@@ -9,7 +9,8 @@ import std.io.StringReader
 import std.io.StringWriter
 
 /**
- * IMAPSClient类为IMAPClient提供TLS连接加密。\n
+ * IMAPSClient类为IMAPClient提供TLS连接加密。
+ *
  * 如果选择隐式模式（不是默认模式），TLS协商将在连接建立后立即开始。在显式模式（默认）下，当用户调用execTLS()并且服务器接受命令时，开始TLS协商。
  *
  * <pre>

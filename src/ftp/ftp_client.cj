@@ -37,31 +37,36 @@ import std.time.DateTime
 import std.random.Random
 
 /**
- * FTPClient 封装了从 FTP 服务器存储和获取文件所需的所有功能。这个类处理了与 FTP 服务器交互的所有低级细节，并提供方便的更高级别接口。\n
- * 在执行任何操作之前，您必须首先使用｛@link hnu.coommons.net.SocketClient#connect() connect｝方法连接到服务器，最后在完全完成与服务器的交互后使用｛@link hnu.commmons.net.SocketClient#disconnect() disconnect} 方法。
- * 然后，您需要检查 FTP 回复代码，看看连接是否成功。\n
+ * FTPClient 封装了从 FTP 服务器存储和获取文件所需的所有功能。这个类处理了与 FTP 服务器交互的所有低级细节，并提供方便的更高级别接口。
+ *
+ * 在执行任何操作之前，您必须首先使用{@link commonsNet.SocketClient#connect() connect}方法连接到服务器，
+ * 最后在完全完成与服务器的交互后使用{@link commonsNet.SocketClient#disconnect() disconnect}方法。
+ * 然后，您需要检查 FTP 回复代码，看看连接是否成功。
  * \n
- * FTPClient 中所有 FTP 命令方法，要么返回布尔值，要么返回其他值。\n
- * 布尔方法在 FTP 服务器给出成功完成回复时返回 true ，在给出发生错误或失败的回复时返回 false 。\n
- * 其他方法会返回包含 FTP 命令的更高级别的数据，如果服务器给出发生错误或失败的回复，则返回None。如果您想访问成功或失败的确切 FTP 回复代码，则必须在成功或失败后调用{@link FTP#getReplyCode getReplyCode()}方法。\n
+ * FTPClient 中所有 FTP 命令方法，要么返回布尔值，要么返回其他值。
  * \n
- * 默认设置为： FTP.ASCII_FILE_TYPE , FTP.NON_PRINT_TEXT_FORMAT , FTP.STREAM_TRANSFER_MODE , FTP.FILE_STRUCTURE 。\n
+ * 布尔方法在 FTP 服务器给出成功完成回复时返回 true ，在给出发生错误或失败的回复时返回 false 。
+ * \n
+ * 其他方法会返回包含 FTP 命令的更高级别的数据，如果服务器给出发生错误或失败的回复，则返回None。
+ * 如果您想访问成功或失败的确切 FTP 回复代码，则必须在成功或失败后调用{@link FTP#getReplyCode getReplyCode()}方法。
+ * \n
+ * 默认设置为： FTP.ASCII_FILE_TYPE , FTP.NON_PRINT_TEXT_FORMAT , FTP.STREAM_TRANSFER_MODE , FTP.FILE_STRUCTURE 。
  * 唯一直接支持的文件类型是 FTP.ASCII_FILE_TYPE 和 FTP.BINARY_FILE_TYPE 。
  * 要传输EBCDIC和其他不受支持的文件类型，您可以创建自己的过滤器 InputStreams 和 OutputStreams ，将它们封装在 FTPClient 方法返回的流或需要的流周围，以实现特定的数据转换或处理逻辑。
- * FTPClient 使用｛@link hnu.coommons.net.io#ToNetASCIIOutputStream() NetASCII｝过滤流来提供对ASCII文件的透明处理。\n
+ * FTPClient 使用{@link commonsNet.io#ToNetASCIIOutputStream() NetASCII}过滤流来提供对ASCII文件的透明处理。
  * \n
- * 唯一支持的格式、传输模式和文件结构分别为 FTP.NON_PRINT_TEXT_FORMAT , FTP.STREAM_TRANSFER_MODE , FTP.FILE_STRUCTURE 。\n
+ * 唯一支持的格式、传输模式和文件结构分别为 FTP.NON_PRINT_TEXT_FORMAT , FTP.STREAM_TRANSFER_MODE , FTP.FILE_STRUCTURE 。
  * \n
  * FTPClient 在每次需要服务器连接到客户端数据端口的传输前，会自动发出新的 PORT（或 EPRT）命令。这样做确保了在 Windows 、Unix 和 Macintosh 平台上的行为一致和无问题。
- * 此举也减轻了程序员需要手动发出 PORT（或 EPRT）命令以及处理不同平台相关问题的负担。\n
+ * 此举也减轻了程序员需要手动发出 PORT（或 EPRT）命令以及处理不同平台相关问题的负担。
  * \n
  * 为了安全起见，所有连接到客户端的数据连接都会进行验证，以确保其来源于预期的主机和端口。
  * 如果数据连接由意外的一方发起，FTPClient会关闭套接字并抛出 IOException 异常。
- * 您可以通过调用 {@link#setRemoteVerificationEnabled() setRemoteVerificationEnabled()} 方法来禁用这种行为。\n
+ * 您可以通过调用 {@link#setRemoteVerificationEnabled() setRemoteVerificationEnabled()} 方法来禁用这种行为。
  * \n
  * FTP服务器可能会选择在客户端空闲一定时间后（通常是900秒）提前关闭连接。
  * 当FTPClient收到 {@link FTPReply#SERVICE_NOT_AVAILABLE} 响应时，表示服务器提前关闭了连接。
- * 这时，FTPClient 方法将抛出 FTPConnectionClosedException 异常，当捕获到 FTPConnectionClosedException 时，应该使用 disconnect() 方法来正确清理 FTPClient 使用的系统资源。\n
+ * 这时，FTPClient 方法将抛出 FTPConnectionClosedException 异常，当捕获到 FTPConnectionClosedException 时，应该使用 disconnect() 方法来正确清理 FTPClient 使用的系统资源。
  * \n
  * 所有与服务器通信且可能抛出 IOException 的方法，在遇到特定条件时还可以抛出 MalformedServerReplyException 。
  * 当服务器响应的格式或内容出现错误、无法解析，或者与协议规范存在显著偏差时，FTPClient 尝试通过宽松的解析方式处理，但仍无法得到有用的内容时，会抛出 MalformedServerReplyException 异常。
@@ -293,7 +298,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 与FTP服务器建立数据连接，如果成功则返回一个用于连接的 Socket 。\n
+     * 与FTP服务器建立数据连接，如果成功则返回一个用于连接的 Socket 。
+     *
      * 如果在{@link #setRestartOffset()}中设置了重启偏移量，则在建立数据连接之前向服务器发送带有偏移量参数的 REST 命令。\n
      * 主动模式还会发出本地 PORT 命令。
      *
@@ -728,7 +734,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 从给定的 InputStream 中获取输入，追加到给定名称的服务器文件上。\n
+     * 从给定的 InputStream 中获取输入，追加到给定名称的服务器文件上。
+     *
      * 此方法不关闭给定的 InputStream 。如果当前文件类型是 ASCII ，文件中的行分隔符将透明地转换为 NETASCII 格式。
      *
      * @param remote 远程文件的名称
@@ -746,6 +753,7 @@ public open class FTPClient <: FTP & Configurable {
 
     /**
      * 返回一个 OutputStream，用于向服务器上指定的文件写入数据。
+     *
      * 如果文件类型为ASCII，则返回的 OutputStream 会将文件中的行分隔符转换为 NETASCII 格式。
      * 在执行任何后续命令之前，请调用 {@link #completePendingCommand() completePendingCommand} 方法，并检查其返回值以确认文件传输是否已完成。\n
      * 写入完成后，请务必关闭 OutputStream。关闭时，OutputStream 将负责关闭父数据连接套接字。
@@ -794,8 +802,9 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 在 FTPClient 中，一个事务可能包含多个 FTP 命令。
-     * 调用对应方法实现时可能只完成了一部分命令，之后需要接收某些中间响应后，由程序员继续执行额外的操作步骤。\n
+     * 接收服务器的最终响应。
+     *
+     * 在 FTPClient 中，一个事务可能包含多个 FTP 命令。调用对应方法实现时可能只完成了一部分命令，之后需要接收某些中间响应后，由程序员继续执行额外的操作步骤。\n
      * 完成这些额外的操作后，您需要调用此方法来接收服务器的最终响应，并验证整个事务是否成功完成。
      *
      * @return 如果操作成功，返回 true ；否则，返回 false 。
@@ -885,6 +894,7 @@ public open class FTPClient <: FTP & Configurable {
 
     /**
      * 向服务器发送命令并等待回复。
+     *
      * 应只与在命令通道上会立即返回响应消息的命令一起使用，不要用于 LIST 、 NLST 、 MLSD 等命令。
      *
      * @param command 要发送的命令
@@ -902,6 +912,7 @@ public open class FTPClient <: FTP & Configurable {
 
     /**
      * 向服务器发送命令并等待回复，将回复作为字符串数组返回。
+     *
      * 应只与在命令通道上会立即返回响应消息的命令一起使用，不要用于 LIST 、 NLST 、 MLSD 等命令。
      *
      * @param command 要调用的命令
@@ -922,7 +933,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 将当前数据连接模式设置为 {@link #ACTIVE_LOCAL_DATA_CONNECTION_MODE ACTIVE_LOCAL_DATA_CONNECTION_MODE} 模式。\n
+     * 将当前数据连接模式设置为 {@link #ACTIVE_LOCAL_DATA_CONNECTION_MODE ACTIVE_LOCAL_DATA_CONNECTION_MODE} 模式。
+     *
      * 此方法不与 FTP 服务器进行通信，但会导致所有未来的数据传输都需要 FTP 服务器连接到客户端的数据端口，并在每次数据传输前客户端会发出 PORT 命令。
      */
     public func enterLocalActiveMode(): Unit {
@@ -932,7 +944,7 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 将当前数据连接模式设置为 {@link #PASSIVE_LOCAL_DATA_CONNECTION_MODE PASSIVE_LOCAL_DATA_CONNECTION_MODE} 模式。\n
+     * 将当前数据连接模式设置为 {@link #PASSIVE_LOCAL_DATA_CONNECTION_MODE PASSIVE_LOCAL_DATA_CONNECTION_MODE} 模式。
      *
      * 此方法仅适用于在客户端和服务器之间进行数据传输的情况，会在打开每个数据连接之前向服务器发出 PASV （或 EPSV ）命令，告诉服务器打开一个数据端口用于和客户端连接以进行数据传输。\n
      * FTPClient 之后将保持在 PASSIVE_LOCAL_DATA_CONNECTION_MODE 的状态，直到通过调用其他方法（如{@link #enterLocalActiveMode enterLocalActiveMode()}）更改模式。
@@ -948,7 +960,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 将当前数据连接模式设置为 {@link #ACTIVE_REMOTE_DATA_CONNECTION ACTIVE_REMOTE_DATA_CONNECTION} 模式。\n
+     * 将当前数据连接模式设置为 {@link #ACTIVE_REMOTE_DATA_CONNECTION ACTIVE_REMOTE_DATA_CONNECTION} 模式。
+     *
      * 此方法适用于服务器之间的数据传输，它向服务器发出 PORT 命令，指示它应该连接到哪个服务器和端口以进行数据传输。在每次服务器到服务器的传输尝试之前，都必须调用此方法。 FTPClient 不会自动继续发出 PORT 命令。\n
      * 如果您希望返回到正常的数据连接模式，必须调用 {@link #enterLocalActiveMode() enterLocalActiveMode()} 方法。
      *
@@ -972,6 +985,7 @@ public open class FTPClient <: FTP & Configurable {
 
     /**
      * 将当前数据连接模式设置为 {@link #PASSIVE_REMOTE_DATA_CONNECTION_MODE PASSIVE_REMOTE_DATA_CONNECTION_MODE} 模式。
+     *
      * 此方法适用于服务器之间的数据传输，它会向服务器发出 PASV 命令，告诉它打开一个数据端口，主动服务器将连接到该端口以进行数据传输。在每次服务器到服务器的传输尝试之前，都必须调用此方法。 FTPClient 不会自动继续发出 PASV 命令。
      * 如果您希望返回到正常的数据连接模式，必须调用 {@link #enterLocalActiveMode() enterLocalActiveMode()}方法。
      *
@@ -993,6 +1007,7 @@ public open class FTPClient <: FTP & Configurable {
 
     /**
      * 查询服务器支持的功能。
+     *
      * 服务器可能会回复一个服务器支持的扩展列表。
      * 例如，典型的客户端-服务器交互可能如下（来自RFC 2389）：\n
      *
@@ -1164,6 +1179,7 @@ public open class FTPClient <: FTP & Configurable {
 
     /**
      * 获取主动模式下的使用主机地址。
+     *
      * @return 外部主机号。如果没有设置，则使用本地地址。
      * @see #setActiveExternalIPAddress()
      */
@@ -1204,7 +1220,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 发出 FTP MDTM 命令（并非所有服务器都支持）以检索文件的最后修改时间。\n
+     * 发出 FTP MDTM 命令（并非所有服务器都支持）以检索文件的最后修改时间。
+     *
      * 修改字符串应为 ISO 3077 形式 "yyyyMMDDhhmmss(.xxx)?"。表示的时间戳也应为 GMT，但并非所有 FTP 服务器都会遵循此规则。
      *
      * @param pathname 要查询的文件路径
@@ -1224,7 +1241,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 获取服务器在被动模式下返回的主机名或IP地址（以字符串形式）。如果不处于被动模式，则返回空字符串。\n
+     * 获取服务器在被动模式下返回的主机名或IP地址（以字符串形式）。如果不处于被动模式，则返回空字符串。
+     *
      * 只有在成功调用 {@link #enterLocalPassiveMode enterLocalPassiveMode()} 并建立数据连接后，此方法才会返回有效值。
      * FTPClient在调用 enterLocalPassiveMode() 方法时，并不会立即发送 PASV 命令以与服务器建立连接。
      *
@@ -1245,6 +1263,7 @@ public open class FTPClient <: FTP & Configurable {
 
     /**
      * 获取被动模式下的本地数据端口。
+     *
      * 只有在成功调用 {@link #enterLocalPassiveMode enterLocalPassiveMode()} 并建立数据连接后，此方法才会返回有效值。
      * FTPClient在调用 enterLocalPassiveMode() 方法时，并不会立即发送 PASV 命令以与服务器建立连接。
      *
@@ -1264,7 +1283,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 获取主动模式下使用EPRT/PORT命令时报告的主机地址。\n
+     * 获取主动模式下使用EPRT/PORT命令时报告的主机地址。
+     *
      * 允许覆盖 {@link #getHostAddress()} 。适用于那些位于防火墙 NAT 后的 FTP 客户端，这些客户端可能需要指定一个外部地址来确保数据传输正常。
      *
      * @return 如果 reportActiveExternalHost 非空，则返回 reportActiveExternalHost ，否则为 getHostAddress() 方法的值;
@@ -1347,7 +1367,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 从服务器获取系统类型并返回对应字符串。\n
+     * 从服务器获取系统类型并返回对应字符串。
+     *
      * 只有在第一次调用此方法时才会向 FTP 服务器发出 SYST 命令，之后 FTPClient 将记住返回的系统类型，并在断开连接之前返回缓存的值。
      *
      * @return 从服务器获取的系统类型。永不为空。
@@ -1484,7 +1505,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 使用默认的自动检测机制，初始化一个包含服务器上当前工作目录的原始文件信息的 {@link FTPListParseEngine} 对象。\n
+     * 使用默认的自动检测机制，初始化一个包含服务器上当前工作目录的原始文件信息的 {@link FTPListParseEngine} 对象。
+     *
      * 文件信息是通过 LIST 命令获得的。然后，能够从创建的 {@link FTPListParseEngine} 对象中获取 FTPFile 对象序列。
      * 此方法与使用 {@link #listFiles()} 方法的不同之处在于 FTPFile 对象直到需要时才会被创建。
      *
@@ -1493,7 +1515,7 @@ public open class FTPClient <: FTP & Configurable {
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
-     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析连接的系统类型
+     * @throws ParserInitializationException 自动检测机制无法解析连接的系统类型
      *
      * @see FTPListParseEngine
      */
@@ -1502,7 +1524,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 使用默认的自动检测机制，初始化一个包含服务器上当前工作目录的原始文件信息的FTPListParseEngine对象。\n
+     * 使用默认的自动检测机制，初始化一个包含服务器上当前工作目录的原始文件信息的FTPListParseEngine对象。
+     *
      * 文件信息是通过 LIST 命令获得的。然后，能够从创建的 {@link FTPListParseEngine} 对象中获取 FTPFile 对象序列。
      * 此方法与使用 {@link #listFiles()} 方法的不同之处在于 FTPFile 对象直到需要时才会被创建。
      * 应该避免使用通配符表达式（glob expressions），不同的 FTP 服务器对于通配符表达式的返回格式可能有所不同，可能会导致此方法失败。
@@ -1515,7 +1538,7 @@ public open class FTPClient <: FTP & Configurable {
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
-     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析连接的系统类型
+     * @throws ParserInitializationException 自动检测机制无法解析连接的系统类型
      *
      * @see FTPListParseEngine
      */
@@ -1538,7 +1561,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 使用默认的自动检测机制，初始化一个包含服务器上当前工作目录的原始文件信息的FTPListParseEngine对象。\n
+     * 使用默认的自动检测机制，初始化一个包含服务器上当前工作目录的原始文件信息的FTPListParseEngine对象。
+     *
      * 文件信息是通过 LIST 命令获得的。然后，能够从创建的 {@link FTPListParseEngine} 对象中获取 FTPFile 对象序列。
      * 此方法与使用 {@link #listFiles()} 方法的不同之处在于 FTPFile 对象直到需要时才会被创建。
      * 应该避免使用通配符表达式（glob expressions），不同的 FTP 服务器对于通配符表达式的返回格式可能有所不同，可能会导致此方法失败。
@@ -1550,7 +1574,7 @@ public open class FTPClient <: FTP & Configurable {
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
-     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析连接的系统类型
+     * @throws ParserInitializationException 自动检测机制无法解析连接的系统类型
      *
      * @see FTPListParseEngine
      */
@@ -1559,7 +1583,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 使用默认的自动检测机制，初始化一个包含服务器上当前工作目录的原始文件信息的FTPListParseEngine对象。\n
+     * 使用默认的自动检测机制，初始化一个包含服务器上当前工作目录的原始文件信息的FTPListParseEngine对象。
+     *
      * 文件信息是通过 LIST 命令获得的。然后，能够从创建的 {@link FTPListParseEngine} 对象中获取 FTPFile 对象序列。
      * 此方法与使用 {@link #listFiles()} 方法的不同之处在于 FTPFile 对象直到需要时才会被创建。
      * 应该避免使用通配符表达式（glob expressions），不同的 FTP 服务器对于通配符表达式的返回格式可能有所不同，可能会导致此方法失败。
@@ -1572,7 +1597,7 @@ public open class FTPClient <: FTP & Configurable {
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
-     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析连接的系统类型
+     * @throws ParserInitializationException 自动检测机制无法解析连接的系统类型
      *
      * @see FTPListParseEngine
      */
@@ -1650,8 +1675,10 @@ public open class FTPClient <: FTP & Configurable {
     public func isUseEPSVwithIPv4(): Bool {
         return useEPSVwithIPv4
     }
+
     /**
-     * 使用默认的系统自动检测机制，获取当前工作目录中包含的目录列表。\n
+     * 使用默认的系统自动检测机制，获取当前工作目录中包含的目录列表。
+     *
      * 通过 LIST 命令获取信息。返回的数组内容由使用的 FTPFileEntryParser 确定。
      *
      * @return 当前目录中包含的目录列表，格式由自动检测机制确定。
@@ -1659,7 +1686,7 @@ public open class FTPClient <: FTP & Configurable {
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
-     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析我们连接的系统类型
+     * @throws ParserInitializationException 自动检测机制无法解析我们连接的系统类型
      *
      * @see FTPFileEntryParserFactory
      * @see FTPFileEntryParser
@@ -1671,7 +1698,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 使用默认的系统自动检测机制，获取指定目录中包含的目录列表。\n
+     * 使用默认的系统自动检测机制，获取指定目录中包含的目录列表。
+     *
      * 通过 LIST 命令获取信息。返回的数组内容由使用的 FTPFileEntryParser 确定。
      *
      * @param parent 起始目录
@@ -1681,7 +1709,7 @@ public open class FTPClient <: FTP & Configurable {
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
-     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析我们连接的系统类型
+     * @throws ParserInitializationException 自动检测机制无法解析我们连接的系统类型
      *
      * @see FTPFileEntryParserFactory
      * @see FTPFileEntryParser
@@ -1694,7 +1722,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 使用默认的系统自动检测机制，获取当前工作目录中文件信息列表。\n
+     * 使用默认的系统自动检测机制，获取当前工作目录中文件信息列表。
+     *
      * 通过 LIST 命令获取信息。返回的数组内容由使用的 FTPFileEntryParser 确定。
      *
      * @return 当前目录中包含的文件信息列表，格式由自动检测机制确定。（如果任何单独的文件列表解析失败，此数组可能包含空成员。调用者应在引用之前检查每个条目是否为空。）
@@ -1702,7 +1731,7 @@ public open class FTPClient <: FTP & Configurable {
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
-     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析我们连接的系统类型
+     * @throws ParserInitializationException 自动检测机制无法解析我们连接的系统类型
      *
      * @see FTPFileEntryParserFactory
      * @see FTPFileEntryParser
@@ -1715,6 +1744,7 @@ public open class FTPClient <: FTP & Configurable {
 
     /**
      * 使用默认的系统自动检测机制，获取当前工作目录或单个文件的文件信息列表。
+     *
      * 通过 LIST 命令获取信息。返回的数组内容由使用的 FTPFileEntryParser 确定。
      *
      * @param pathname 要列出的文件或目录。\n由于服务器可能不支持扩展通配符表达式，因此不建议在此处使用它们，这可能导致方法失败。另外，一些服务器将以'-'开头的路径视为选项。为避免这种解释，请使用绝对路径名或在路径名前加上'./'（类Unix风格的服务器）。 一些服务器可能支持"--"表示选项结束，在这种情况下，“-- -xyz”应该有效。
@@ -1723,7 +1753,7 @@ public open class FTPClient <: FTP & Configurable {
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生 I/O 错误
-     * @throws org.apache.commons.net.ftp.ParserInitializationException 自动检测机制无法解析我们连接的系统类型
+     * @throws ParserInitializationException 自动检测机制无法解析我们连接的系统类型
      *
      * @see FTPFileEntryParserFactory
      * @see FTPFileEntryParser
@@ -1767,7 +1797,9 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 通过 NLST 命令获取当前工作目录中的文件名列表。如果目录不为空，则返回目录中的文件名数组。若目录为空，仅当 FTP 服务器返回正面完成代码时才返回零长度数组，否则返回 None（ 如：FTP 服务器返回 550 错误时表示未找到文件）。
+     * 通过 NLST 命令获取当前工作目录中的文件名列表。
+     * 
+     * 如果目录不为空，则返回目录中的文件名数组。若目录为空，仅当 FTP 服务器返回正面完成代码时才返回零长度数组，否则返回 None（ 如：FTP 服务器返回 550 错误时表示未找到文件）。
      *
      * @return 当前工作目录中包含的文件名列表。如果无法获取列表，则返回 None 。如果目录中没有文件，则返回零长度数组。
      *
@@ -1780,7 +1812,9 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 通过 NLST 命令获取当前工作目录中的文件名列表。如果目录不为空，则返回目录中的文件名数组。若目录为空，仅当 FTP 服务器返回正面完成代码时才返回零长度数组，否则返回 None（ 如：FTP 服务器返回 550 错误时表示未找到文件）。
+     * 通过 NLST 命令获取当前工作目录中的文件名列表。
+     *
+     * 如果目录不为空，则返回目录中的文件名数组。若目录为空，仅当 FTP 服务器返回正面完成代码时才返回零长度数组，否则返回 None（ 如：FTP 服务器返回 550 错误时表示未找到文件）。
      *
      * @param pathname 要被列出的文件或目录。
      *
@@ -1952,23 +1986,6 @@ public open class FTPClient <: FTP & Configurable {
         return None
     }
 
-    /*
-     * Issue the FTP MDTM command (not supported by all servers) to retrieve the last modification time of a file. The modification string should be in the ISO
-     * 3077 form "yyyyMMDDhhmmss(.xxx)?". The timestamp represented should also be in GMT, but not all FTP servers honor this.
-     *
-     * @param pathname The file path to query.
-     * @return An Instant representing the last file modification time, may be {@code null}. The Instant timestamp will be null if a parse error occurs.
-     * @throws IOException if an I/O error occurs.
-     * @since 3.9.0
-     */
-    // public func mdtmInstant(pathname: String): ?DateTime {
-    //     let modificationTime: ?String = getModificationTime(pathname)
-    //     if (modificationTime.isSome()) {
-    //         return MLSxEntryParser.parseGmtInstant(modificationTime)
-    //     }
-    //     return None
-    // }
-
     /**
      * 将本类使用的监听器与 store/retrieve 方法使用的监听器合并，其中一个或全部都可以为 None 。
      *
@@ -2109,7 +2126,8 @@ public open class FTPClient <: FTP & Configurable {
     // For server to server transfers
 
     /**
-     * 启动一个服务器到服务器的文件传输。\n
+     * 启动一个服务器到服务器的文件传输。
+     *
      * 此方法告知客户端所连接的服务器一个文件名，该文件名位于另一台服务器上，将在它上面进行追加文件。
      * 另一台服务器必须已经通过另一个 FTPClient 发出了 {@link #remoteRetrieve()} 命令。
      *
@@ -2130,7 +2148,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 启动一个服务器到服务器的文件传输。\n
+     * 启动一个服务器到服务器的文件传输。
+     *
      * 此方法告知客户端所连接的服务器一个文件名，该文件名位于另一台服务器上，利用这个文件名进行检索。
      *
      * @param fileName 要检索的文件的名称
@@ -2150,7 +2169,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 启动一个服务器到服务器的文件传输。\n
+     * 启动一个服务器到服务器的文件传输。
+     *
      * 此方法告知客户端所连接的服务器一个文件名，在另一台服务器上将使用给定的文件名存储文件。
      * 另一个服务器必须已经通过另一个 FTPClient 发出了 {@link #remoteRetrieve()} 命令。
      *
@@ -2171,7 +2191,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 启动一个服务器到服务器的文件传输。\n
+     * 启动一个服务器到服务器的文件传输。
+     *
      * 此方法使得客户端所连接的服务器用一个唯一文件名在另一台服务器上存储文件。
      * 另一个服务器必须已经通过另一个 FTPClient 发出了 {@link #remoteRetrieve()} 命令。
      *
@@ -2190,7 +2211,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 启动一个服务器到服务器的文件传输。\n
+     * 启动一个服务器到服务器的文件传输。
+     *
      * 此方法使得客户端所连接的服务器用一个唯一文件名在另一台服务器上存储文件。该唯一文件名由给定文件名派生出来。
      * 另一个服务器必须已经通过另一个 FTPClient 发出了 {@link #remoteRetrieve()} 命令。
      *
@@ -2246,7 +2268,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 以给定的偏移量开始重新启动 STREAM_TRANSFER_MODE 文件传输。仅适用于支持 REST 命令的 FTP 服务器的流传输模式。\n
+     * 以给定的偏移量开始重新启动 STREAM_TRANSFER_MODE 文件传输。仅适用于支持 REST 命令的 FTP 服务器的流传输模式。
+     *
      * 大多数 FTP 服务器都支持这个功能，任何后续的文件传输将从指示的偏移量开始读取或写入远程文件。
      *
      * @param offset 开始下一个文件传输的远程文件中的偏移量
@@ -2263,7 +2286,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 从服务器检索指定文件并将其写入给定的 OutputStream 。\n
+     * 从服务器检索指定文件并将其写入给定的 OutputStream 。
+     *
      * 此方法不会关闭给定的 OutputStream 。如果当前文件类型为 ASCII ，文件中的行分隔符将转换为本地表示。
      * 另外，如果使用了 {@link #setRestartOffset()} ，文件数据将从选定的偏移量开始。
      *
@@ -2281,7 +2305,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 返回一个 InputStream ，从中可以从服务器读取文件。\n
+     * 返回一个 InputStream ，从中可以从服务器读取文件。
+     *
      * 如果当前文件类型为 ASCII ，返回的 InputStream 将把文件中的行分隔符转换为本地表示。完成文件传输后，您必须关闭 InputStream 。当关闭 InputStream 时，它将自动关闭父数据连接套接字。\n
      * 完成文件传输后，您必须调用 {@link #completePendingCommand() completePendingCommand } 并检查其返回值以验证成功。如果不这样做，后续命令可能表现异常。\n
      * 如果您使用了 {@link #setRestartOffset()} ，文件数据将从选定的偏移量开始。
@@ -2349,7 +2374,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 启用或禁用自动服务器编码检测（仅支持UTF-8）。\n
+     * 启用或禁用自动服务器编码检测（仅支持UTF-8）。
+     *
      * 不会影响现有连接，必须在建立连接之前调用。
      *
      * @param autodetect 如果为 true ，则启用自动服务器编码检测。
@@ -2378,19 +2404,6 @@ public open class FTPClient <: FTP & Configurable {
         controlKeepAliveReplyTimeout = timeout
     }
 
-    /*
-     * Sets the duration to wait for control keep-alive message replies.
-     *
-     * @deprecated Use {@link #setControlKeepAliveReplyTimeout(Duration)}.
-     * @param timeoutMillis number of milliseconds to wait (defaults to 1,000).
-     * @since 3.0
-     * @see #setControlKeepAliveTimeout(long)
-       @Deprecated
-       public func setControlKeepAliveReplyTimeout(timeoutMillis: Int64): Unit {
-        controlKeepAliveReplyTimeout = Duration.ofMillis(timeoutMillis)
-       }
-     */
-
     /**
      * 设置在发送下一个控制保持活动消息之前需要等待的时间。
      *
@@ -2401,22 +2414,6 @@ public open class FTPClient <: FTP & Configurable {
     public func setControlKeepAliveTimeout(controlIdle: Duration): Unit {
         controlKeepAliveTimeout = controlIdle
     }
-
-    /*
-     * Sets the duration to wait between sending control connection keepalive messages when processing file upload or download.
-     * <p>
-     * See the class Javadoc section "Control channel keep-alive feature"
-     * </p>
-     *
-     * @deprecated Use {@link #setControlKeepAliveTimeout(Duration)}.
-     * @param controlIdleSeconds the wait in seconds between keepalive messages. Zero (or less) disables.
-     * @since 3.0
-     * @see #setControlKeepAliveReplyTimeout(int)
-       @Deprecated
-       public func setControlKeepAliveTimeout(controlIdleSeconds: Long): Unit {
-        controlKeepAliveTimeout = Duration.ofSeconds(controlIdleSeconds)
-       }
-     */
 
     /**
      * 设置 store/retrieve 方法使用的监听器。默认值（如果未设置）为 None。
@@ -2437,21 +2434,6 @@ public open class FTPClient <: FTP & Configurable {
     public func setDataTimeout(timeout: ?Duration): Unit {
         dataTimeout = timeout
     }
-
-    /*
-     * Sets the timeout in milliseconds to use when reading from the data connection. This timeout will be set immediately after opening the data connection,
-     * provided that the value is &ge; 0.
-     * <p>
-     * <b>Note:</b> the timeout will also be applied when calling accept() whilst establishing an active local data connection.
-     * </p>
-     *
-     * @deprecated Use {@link #setDataTimeout(Duration)}.
-     * @param timeoutMillis The default timeout in milliseconds that is used when opening a data connection socket. The value 0 means an infinite timeout.
-       @Deprecated
-       public func setDataTimeout(timeoutMillis: Int64): Unit {
-        dataTimeout = Duration.ofMillis(timeoutMillis)
-       }
-     */
 
     /**
      * 设置文件结构。如果从未调用此方法或调用过连接方法，则默认结构为 {@link FTP#FILE_STRUCTURE} 。
@@ -2492,7 +2474,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 设置传输的文件类型。应为 FTP 类 _FILE_TYPE 常量之一。\n
+     * 设置传输的文件类型。应为 FTP 类 _FILE_TYPE 常量之一。
+     *
      * 只有在想要更改类型时才需要设置文件类型。更改后，新类型会一直生效，直到再次更改。如果从未调用此方法，则默认文件类型为 FTP.ASCII_FILE_TYPE 。
      * 服务器默认值应该是 ASCII（参见 RFC 959），但是许多 FTP 服务器默认为 BINARY 。为确保与所有服务器的正确操作，请在连接到服务器后指定适当的文件类型。
      *
@@ -2516,7 +2499,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 设置传输的文件类型和格式。\n
+     * 设置传输的文件类型和格式。
+     *
      * 文件类型应为 FTP 类 _FILE_TYPE常量之一。
      * 只有在想要更改类型时才需要设置文件类型。更改后，新类型会一直生效，直到再次更改。如果从未调用此方法，则默认文件类型为 FTP.ASCII_FILE_TYPE 。
      * 服务器默认值应该是 ASCII（参见 RFC 959），但是许多 FTP 服务器默认为 BINARY 。为确保与所有服务器的正确操作，请在连接到服务器后指定适当的文件类型。\n
@@ -2562,7 +2546,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 发出 FTP MFMT 命令（并非所有服务器都支持）以设置文件的最后修改时间。\n
+     * 发出 FTP MFMT 命令（并非所有服务器都支持）以设置文件的最后修改时间。
+     *
      * FTP服务器通过其对 FEAT 命令的响应来指示是否支持此功能，该响应可以通过 {@link #features()} 获取。更多信息参阅（http://tools.ietf.org/html/draft-somers-ftp-mfxx-04）
      *
      * @param pathname 需要更改最后修改时间的文件路径
@@ -2608,23 +2593,9 @@ public open class FTPClient <: FTP & Configurable {
         this.passiveLocalHost = ipAddress
     }
 
-    /*
-     * Enables or disables passive mode NAT workaround. If enabled, a site-local PASV mode reply address will be replaced with the remote host address to which
-     * the PASV mode request was sent (unless that is also a site local address). This gets around the problem that some NAT boxes may change the reply.
-     * <p>
-     * The default is true, i.e. site-local replies are replaced.
-     * </p>
-     *
-     * @deprecated (3.6) use {@link #setPassiveNatWorkaroundStrategy(HostnameResolver)} instead
-     * @param enabled true to enable replacing internal IP's in passive mode.
-       @Deprecated
-       public func setPassiveNatWorkaround(enabled: Bool): Unit {
-        this.passiveNatWorkaroundStrategy = enabled ? new NatServerResolverImpl(this) : null
-       }
-     */
-
     /**
      * 设置解决策略以替换 PASV 模式回复地址。这解决了一些 NAT 设备可能会更改回复内容的问题。
+     *
      * 默认实现是{@link commonsNet.ftp.NatServerResolverImpl} ，即替换站点本地回复。
      *
      * @param resolver 用于替换被动模式下内部IP的策略，或者为 None 表示禁用解决方法（即使用PASV模式回复地址。）
@@ -2663,7 +2634,8 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 设置文件传输的重启偏移量。\n
+     * 设置文件传输的重启偏移量。
+     *
      * 此方法应在传输之前调用。重启命令不会立即发送到服务器,它会在创建数据连接时作为后续命令的一部分发送。重启后重置为零。
      *
      * @param offset 远程文件中开始下一个文件传输的偏移量。这必须是一个大于或等于零的值，否则不会设置成功。
@@ -2712,7 +2684,9 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 在服务器上使用给定名称存储文件，并从给定的 InputStream 获取输入。此方法不会关闭给定的 InputStream 。如果当前文件类型为 ASCII ，则文件中的行分隔符将透明地转换为 NETASCII 格式。
+     * 在服务器上使用给定名称存储文件，并从给定的 InputStream 获取输入。
+     *
+     * 此方法不会关闭给定的 InputStream 。如果当前文件类型为 ASCII ，则文件中的行分隔符将透明地转换为 NETASCII 格式。
      *
      * @param remote 给定远程文件的名称
      * @param local  用于读取文件的本地 InputStream
@@ -2728,7 +2702,9 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 返回一个 OutputStream ，通过它可以将数据写入服务器上使用给定名称的文件。如果当前文件类型为 ASCII ，返回的 OutputStream 将把文件中的行分隔符转换为 NETASCII 格式。在完成写入后，必须关闭 OutputStream 。 OutputStream 本身将在关闭时负责关闭父数据连接套接字。
+     * 返回一个 OutputStream ，通过它可以将数据写入服务器上使用给定名称的文件。
+     *
+     * 如果当前文件类型为 ASCII ，返回的 OutputStream 将把文件中的行分隔符转换为 NETASCII 格式。在完成写入后，必须关闭 OutputStream 。 OutputStream 本身将在关闭时负责关闭父数据连接套接字。
      *
      * @param command 要执行的FTP命令
      * @param remote  给定的远程文件的名称
@@ -2746,7 +2722,9 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 返回一个 OutputStream ，通过它可以将数据写入服务器上使用给定名称的文件。如果当前文件类型为 ASCII ，返回的 OutputStream 将把文件中的行分隔符转换为 NETASCII 格式。在完成写入后，必须关闭 OutputStream 。 OutputStream 本身将在关闭时负责关闭父数据连接套接字。
+     * 返回一个 OutputStream ，通过它可以将数据写入服务器上使用给定名称的文件。
+     *
+     * 如果当前文件类型为 ASCII ，返回的 OutputStream 将把文件中的行分隔符转换为 NETASCII 格式。在完成写入后，必须关闭 OutputStream 。 OutputStream 本身将在关闭时负责关闭父数据连接套接字。
      * 完成文件传输后，必须调用 {@link #completePendingCommand() completePendingCommand} 并检查其返回值以验证成功。如果未完成此操作，后续命令可能会表现出意外的行为。
      *
      * @param remote 给定的远程文件的名称
@@ -2764,7 +2742,9 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 使用服务器分配的唯一名称在服务器上存储文件，并从给定的 InputStream 获取输入。此方法不会关闭给定的 InputStream 。如果当前文件类型为 ASCII ，文件中的行分隔符将透明地转换为 NETASCII 格式。
+     * 使用服务器分配的唯一名称在服务器上存储文件，并从给定的 InputStream 获取输入。
+     *
+     * 此方法不会关闭给定的 InputStream 。如果当前文件类型为 ASCII ，文件中的行分隔符将透明地转换为 NETASCII 格式。
      *
      * @param local 要读取文件的本地 InputStream
      *
@@ -2779,7 +2759,9 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 使用服务器分配的唯一名称在服务器上存储文件，并从给定的 InputStream 获取输入。此方法不会关闭给定的 InputStream 。如果当前文件类型为 ASCII ，文件中的行分隔符将透明地转换为 NETASCII 格式。
+     * 使用服务器分配的唯一名称在服务器上存储文件，并从给定的 InputStream 获取输入。
+     *
+     * 此方法不会关闭给定的 InputStream 。如果当前文件类型为 ASCII ，文件中的行分隔符将透明地转换为 NETASCII 格式。
      *
      * @param remote 要用于派生唯一名称的基础名称，用于给远程文件命名
      * @param local  要读取文件的本地 InputStream
@@ -2795,7 +2777,9 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 返回一个 OutputStream ，通过它可以将数据写入服务器上使用服务器分配的唯一名称的文件。如果当前文件类型为 ASCII ，返回的 OutputStream 将把文件中的行分隔符转换为 NETASCII 格式。在完成写入后，必须关闭 OutputStream 。 OutputStream 本身将在关闭时负责关闭父数据连接套接字。
+     * 返回一个 OutputStream ，通过它可以将数据写入服务器上使用服务器分配的唯一名称的文件。
+     *
+     * 如果当前文件类型为 ASCII ，返回的 OutputStream 将把文件中的行分隔符转换为 NETASCII 格式。在完成写入后，必须关闭 OutputStream 。 OutputStream 本身将在关闭时负责关闭父数据连接套接字。
      * 完成文件传输后，必须调用 {@link #completePendingCommand completePendingCommand} 并检查其返回值以验证成功。如果未完成此操作，后续命令可能会表现出意外的行为。
      *
      * @return 返回一个元组。第一个元素为用于写入数据的输出流，通过它可以将数据写入服务器上使用给定名称的文件；
@@ -2811,7 +2795,9 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 返回一个 OutputStream ，通过它可以将数据写入服务器上使用服务器分配的唯一名称的文件。如果当前文件类型为 ASCII ，返回的 OutputStream 将把文件中的行分隔符转换为 NETASCII 格式。在完成写入后，必须关闭 OutputStream 。 OutputStream 本身将在关闭时负责关闭父数据连接套接字。
+     * 返回一个 OutputStream ，通过它可以将数据写入服务器上使用服务器分配的唯一名称的文件。
+     *
+     * 如果当前文件类型为 ASCII ，返回的 OutputStream 将把文件中的行分隔符转换为 NETASCII 格式。在完成写入后，必须关闭 OutputStream 。 OutputStream 本身将在关闭时负责关闭父数据连接套接字。
      * 完成文件传输后，必须调用 {@link #completePendingCommand() completePendingCommand} 并检查其返回值以验证成功。如果未完成此操作，后续命令可能会表现出意外的行为。
      *
      *  @param remote 要用于派生唯一名称的基础名称，用于给远程文件命名。
@@ -2861,6 +2847,7 @@ public interface Configurable {
 
 /**
  * 实现了 CopyStreamListener 接口，用于监听 FTPClient 的数据传输情况。
+ *
  * 主要负责在文件传输（如上传或下载）过程中，对数据的接收和发送进行监听和处理。
  */
 class CSL <: CopyStreamListener {
@@ -3008,8 +2995,8 @@ public class NatServerResolverImpl <: HostnameResolver {
      */
     public func resolve(hostname: String): String {
         let ips = IPAddress.resolve(hostname)
-        if(!ips.isEmpty() && isSiteLocalAddress(ips[0]) && !isSiteLocalAddress(this.client.remoteAddress)){
-                return this.client.remoteAddress.toString()
+        if (!ips.isEmpty() && isSiteLocalAddress(ips[0]) && !isSiteLocalAddress(this.client.remoteAddress)) {
+            return this.client.remoteAddress.toString()
         }
         return hostname
     }
@@ -3021,8 +3008,9 @@ public class NatServerResolverImpl <: HostnameResolver {
      */
     private func isSiteLocalAddress(host: IPAddress): Bool {
         let addr = host.getAddressBytes()
-        return match{
-            case host.isIPv4() => addr[0] == 10 || addr[0] == 172 && (addr[1] & 0xf0) == 16 || addr[0] == 192 && addr[1] == 168
+        return match {
+            case host.isIPv4() => addr[0] == 10 || addr[0] == 172 && (addr[1] & 0xf0) == 16 || addr[0] == 192 &&
+                addr[1] == 168
             case host.isIPv6() => (addr[0] & 0xff) == 0xfe && (addr[1] & 0xc0) == 0xc0
             case _ => false
         }

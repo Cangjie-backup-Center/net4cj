@@ -11,23 +11,6 @@ import std.net.TcpSocket
 import std.net.SocketAddress
 import std.net.IPAddress
 
-// type SocketCreator = (address: IPSocketAddress, localAddress: ?IPSocketAddress) -> (StreamingSocket, (timeout: ?Duration) -> Unit)
-
-// let DEFAULT_SOCKET_CREATOR: SocketCreator = {
-//     address, localAddress =>
-//     let socket = TcpSocket(address, localAddress: localAddress)
-//     return (socket, {timeout: ?Duration => socket.connect(timeout: timeout)})
-// }
-
-// type ServerSocketCreator = (bindAt: ?IPSocketAddress) -> ServerSocket
-
-// let DEFAULT_SERVER_SOCKET_CREATOR: ServerSocketCreator = {
-//     bindAt => return match (bindAt) {
-//         case None => TcpServerSocket(bindAt: 0)
-//         case Some(address) => TcpServerSocket(bindAt: address)
-//     }
-// }
-
 /**
  * SocketClient类提供客户端对象访问套接字所需的基本操作。打开套接字、关闭套接字、设置超时等。
  */
@@ -60,9 +43,6 @@ public abstract class SocketClient {
 
     protected var _socketFactory_: SocketFactory
     protected var _serverSocketFactory_: ServerSocketFactory
-
-    // protected var sc = DEFAULT_SOCKET_CREATOR
-    // protected var ssc = DEFAULT_SERVER_SOCKET_CREATOR
 
     /**
      * 连接超时时间
@@ -358,7 +338,9 @@ public abstract class SocketClient {
     }
 
     /**
-     * 验证给定套接字的远端是否为当前SocketClient连接的同一主机。这对于在客户端需要接受来自服务器的连接时进行快速安全检查非常有用，例如FTP数据连接或BSD R command标准错误流。
+     * 验证给定套接字的远端是否为当前SocketClient连接的同一主机。
+     *
+     * 这对于在客户端需要接受来自服务器的连接时进行快速安全检查非常有用，例如FTP数据连接或BSD R command标准错误流。
      *
      * @param socket 要检查的socket
      * @return 如果远程主机相同，则为true，否则为false。

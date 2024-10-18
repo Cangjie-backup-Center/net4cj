@@ -3,7 +3,9 @@ package commonsNet.smtp
 import std.collection.ArrayList
 
 /**
- * 用于表示正向和反向转发路径的类。SMTP MAIL命令需要反向转发路径，而SMTP RCPT命令需要正向转发路径。有关更多详细信息，请参阅RFC 821。一般情况不必处理转发路径。
+ * 用于表示正向和反向转发路径的类。
+ *
+ * SMTP MAIL命令需要反向转发路径，而SMTP RCPT命令需要正向转发路径。有关更多详细信息，请参阅RFC 821。一般情况不必处理转发路径。
  *
  * @see SMTPClient
  */

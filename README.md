@@ -9,7 +9,8 @@
 
 ## <img alt="" src="./doc/readme-image/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 介绍
 
-Commons-Net库参考Apache Commons Net，基于仓颉语言实现了许多基本Internet协议的客户端，提供基本的协议访问。
+Commons-Net库参考Apache Commons Net，基于仓颉语言实现了许多基本Internet协议的客户端，提供基本的协议访问。支持的协议包括 Echo、Finger、FTP、NNTP、NTP、POP3（S）、SMTP（S）、Telnet 和 Whois。
+
 ### 特性
 - 实现了对多种网络协议的支持，提供了高层次API，开发者可以快速上手。
 - 库中包含了很多底层实现，开发者可以通过这些自定义实现自己的客户端。
@@ -34,9 +35,7 @@ Commons-Net主要包含两部分，其中之一是对网络协议客户端的实
 ├── doc
 │  ├── html
 │  ├── readme-image
-│  ├── test
 │  └── user_manual.md
-├── example
 ├── src
 │  ├── bsd
 │  ├── chargen

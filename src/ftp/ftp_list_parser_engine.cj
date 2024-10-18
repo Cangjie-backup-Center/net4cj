@@ -9,7 +9,8 @@ import std.io.InputStream
 import std.io.StringReader
 
 /**
- * 用于处理从服务器解析文件条目列表的整个过程。\n
+ * 用于处理从服务器解析文件条目列表的整个过程。
+ *
  * 它定义了两部分的解析机制。\n
  * 第一部分包括将原始输入读取到内部字符串列表中。列表中的每一项都对应一个实际的文件，所有由服务器发出的无关内容在这个阶段都会被删除。
  * 这是通过与实例关联的 FTPFileEntryParser 来完成的。
@@ -33,7 +34,6 @@ public class FTPListParseEngine {
     /**内部文件条目解析器*/
     private let parser: FTPFileEntryParser
 
-    // Should invalid files (parse failures) be allowed?
     /**如果为 true ，表示允许无效文件（解析失败的文件）的存在。*/
     private let saveUnparseableEntries: Bool
 
@@ -104,7 +104,8 @@ public class FTPListParseEngine {
     }
 
     /**
-     * 从当前迭代器位置开始，返回最多 quantityRequested 个 FTPFile 对象的数组。\n
+     * 从当前迭代器位置开始，返回最多 quantityRequested 个 FTPFile 对象的数组。
+     *
      * 如果可用的文件数量少于 quantityRequested ，则返回的数组长度将等于列表中当前位置之后的元素数量。
      * 如果没有找到这样的条目，则数组长度为0。\n
      * 在调用此方法后，此对象的内部迭代器将前进与返回数组大小相同的位置数。
@@ -133,7 +134,8 @@ public class FTPListParseEngine {
     }
 
     /**
-     * 读取输入到 {@link entries} 列表中。\n
+     * 读取输入到 {@link entries} 列表中。
+     *
      * 在此方法完成后，将在 entries 后加入从套接字流中读取的条目集合（但可能包含来自服务器输出的各种非条目预备行、重复项和其他数据，这些数据不会出现在最终列表中），
      * 数目由 {@link FTPFileEntryParser#readNextEntry()}确定。
      *
@@ -147,7 +149,8 @@ public class FTPListParseEngine {
     }
 
     /**
-     * 读取服务器返回列表，并进行预处理。\n
+     * 读取服务器返回列表，并进行预处理。
+     *
      * 在这个方法完成后， {@link entries} 存储了未解析的条目（字符串），每个条目代表着服务器上的一个唯一文件，并将内部迭代器置于列表开头。
      *
      * @param inputStream 服务器套接字提供的输入流，用于从服务器读取数据

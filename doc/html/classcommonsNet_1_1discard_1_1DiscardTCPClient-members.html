@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: 成员列表</title>
+<title>COMMONS-NET: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1discard_1_1DiscardTCPClient.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1discard.html">discard</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1discard_1_1DiscardTCPClient.html">DiscardTCPClient</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="headertitle"><div class="title">commonsNet.discard.DiscardTCPClient 成员列表</div></div>
 </div><!--header-->
@@ -79,39 +101,39 @@ $(function() {
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classcommonsNet_1_1discard_1_1DiscardTCPClient.html">commonsNet.discard.DiscardTCPClient</a>,包括所有继承而来的类成员</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#aab73d2bd812ba3eb1a90e8f9309e6058">_connect</a>(SocketAddress address, Option&lt; SocketAddress &gt; localAddress)</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#abd229a00ddd8d1fd287b868c894f0af8">_connect</a>(address: SocketAddress, localAddress: Option&lt;SocketAddress&gt;)</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#ab5133836949f8b27b41a31473654c881">_connectAction_</a>()</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa04eb1e37dfe60360f2ed9976befe490">addProtocolCommandListener</a>(ProtocolCommandListener listener):Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#af17c70b833fcb730694a1930b78ef283">connect</a>(String address):Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a04cc9d776d63f7fea542547be78fd3ab">connect</a>(String address, UInt16 port):Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a7d7d97a893b7bc5b0319a5fbceeee2fc">connect</a>(String address, UInt16 port, Option&lt; SocketAddress &gt; localAddress):Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#aaf3060857f9cc383ef307807c07b634a">connect</a>(SocketAddress address):Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa582d2ecf64e2a0b346aca4c1dd768b3">connect</a>(SocketAddress address, Option&lt; SocketAddress &gt; localAddress):Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a4fcc73ebeaf580c684b32f4498a2b769">connectTimeout</a>:Duration</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a88466d72e4aed775ac6b14a439b8f05a">defaultPort</a>:UInt16</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a9888ffd991dba649e0a80e8fd4dbf62e">disconnect</a>():Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a382a3d548051f2d7eb10ec600cde28e3">fireCommandSent</a>(String command, String message)</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa32a3af05a1bdeda9f272d03a2a7340b">fireReplyReceived</a>(Int64 replyCode, String reply)</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a9d49495a9b64c3e848a020b509dcfdc0">addProtocolCommandListener</a>(listener: ProtocolCommandListener): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0fbcc57fadf7e3f7b9061232f3bc6303">connect</a>(address: String): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a641075d2637ea7141ee2a535d922ef47">connect</a>(address: String, port: UInt16): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a3a5e20f3c11d7648fe8e13bbbfecc685">connect</a>(address: String, port: UInt16, localAddress: Option&lt;SocketAddress&gt;): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1ea99f7b6db651e4209ec78e8055ad45">connect</a>(address: SocketAddress): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#ac0bfe81fc4e64ac8c8cb4b0982ea6ca7">connect</a>(address: SocketAddress, localAddress: Option&lt;SocketAddress&gt;): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0c83df8caef820abcb2ab39ebeb3ffa7">connectTimeout</a>: Duration</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#af9044380b2d1dd34779216a935fa265c">defaultPort</a>: UInt16</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a209c171637129b711301908fe5781329">disconnect</a>(): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#afa2734bc5477eabf0599324d6ede038b">fireCommandSent</a>(command: String, message: String)</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#ae9c596dad672de038df93ef77b63746f">fireReplyReceived</a>(replyCode: Int64, reply: String)</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1780048f348c1e4915c6a528f286b5dd">getConnectTimeout</a>()</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#ab98273101b9f7a8d3f6c7a522f98551d">getDefaultPort</a>()</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa7bf4f8824d5263e3f1c3beb7d682981">getLocalAddress</a>()</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a06939ea59010b5d455a679d1754a58ba">getLocalPort</a>()</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#ae2b451d31fbe249837175bfec6e4f832">getRemoteAddress</a>()</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#aca9a3c8e7e533adc3412e464be2cc281">getRemotePort</a>()</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1discard_1_1DiscardTCPClient.html#a52f8025044435ba2b31934f1a2de1ae4">getSocket</a>():?TcpSocket</td><td class="entry"><a class="el" href="classcommonsNet_1_1discard_1_1DiscardTCPClient.html">commonsNet.discard.DiscardTCPClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1discard_1_1DiscardTCPClient.html#ab0465aa2f2ac844e23047b3d484327f7">getSocket</a>(): ?TcpSocket</td><td class="entry"><a class="el" href="classcommonsNet_1_1discard_1_1DiscardTCPClient.html">commonsNet.discard.DiscardTCPClient</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1bb898df45d7b393d6c2814753b05be3">init</a>()</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a6086a29ab080e0a204a01b097a5fb788">isConnected</a>():Bool</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a7a488725edabd4193aa85e999f834245">isConnected</a>(): Bool</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a57b01a4fe6374778b227c41a8a45b0e1">let _commandSupport</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a>:IPAddress</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0e65536c274a9511d7c58f42cfa17742">localPort</a>:UInt16</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a786cc1c001634a27f2699caa435eec3b">readTimeout</a>:?Duration</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#ac0a4613407f5f8a0fd90cf6111ec9676">remoteAddress</a>:IPAddress</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#abb4ec53c488f830bfcaf48440e97e6a6">remotePort</a>:UInt16</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a92d47c324cf7dceabcf744184033a10e">removeProtocolCommandListener</a>(ProtocolCommandListener listener):Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#ad2f07043d7a9c7741692a99df4c22f5f">setConnectTimeout</a>(Duration connectTimeout)</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#aca89bc31169a8947c296040d47209fff">setDefaultPort</a>(UInt16 port)</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#ae55739cf193bd358b71ea984c965dcea">setServerSocketFactory</a>(?ServerSocketFactory serverSocketFactory):Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#aaf3b8a6c80da3d81db74030d55e47f85">setSocketFactory</a>(?SocketFactory socketFactory):Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a93a0598e2a9e67a8cd12779a30d65142">localAddress</a>: IPAddress</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#acfc16ab47c94037df62fb2ba9d027f1e">localPort</a>: UInt16</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a87551917056355777424650106857aaa">readTimeout</a>: ?Duration</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a6356afd60138e32bd7b05c8be35149d6">remoteAddress</a>: IPAddress</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a48b65614c29c5816bddc0c0b6d9bf2df">remotePort</a>: UInt16</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a644174b37f378552318c6b93e44ae0e3">removeProtocolCommandListener</a>(listener: ProtocolCommandListener): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0542627fc4c94bc67a081012b35cbe71">setConnectTimeout</a>(connectTimeout: Duration)</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0e158647c642a92d2dcb3fc2c07618f6">setDefaultPort</a>(port: UInt16)</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#ad4daf93a806b1a99d35e8b2d8394b2ff">setServerSocketFactory</a>(serverSocketFactory: ?ServerSocketFactory): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a04e993f4f4374f378f9ddf730e7d1a1a">setSocketFactory</a>(socketFactory: ?SocketFactory): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a01ba27a51dc2f5c803efa649ad03d444">static let DEFAULT_CONNECT_TIMEOUT</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1discard_1_1DiscardTCPClient.html#a48c9b500294277dce5f066f0f629726f">static let DISCARD_DEFAULT_PORT</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1discard_1_1DiscardTCPClient.html">commonsNet.discard.DiscardTCPClient</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#acf063b8bd9929825dc931fa75918df33">static let NETASCII_EOL</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
@@ -124,12 +146,15 @@ $(function() {
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa278799518e05c3b7aeb28bcebb23375">var _serverSocketFactory_</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a3da898c3d3f8488cf8a498ce1147eaf7">var _socket_</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a45e24f8b9f78f96b0e42499f5224c42a">var _socketFactory_</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#ac31e706897a0faabd209976c39c3cad4">verifyRemote</a>(StreamingSocket socket)</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#aabc411217fbd6c8199892910154aab53">writeTimeout</a>:?Duration</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a174f159c659d115fbb46baace12215d7">verifyRemote</a>(socket: StreamingSocket)</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1bc17afff65b64aa296c3b55ada867ef">writeTimeout</a>: ?Duration</td><td class="entry"><a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

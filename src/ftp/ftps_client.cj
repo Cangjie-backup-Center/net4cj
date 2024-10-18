@@ -13,7 +13,9 @@ import std.io.StringWriter
 import std.convert.Parsable
 
 /**
- * 用于处理 FTP over SSL（ FTPS ）连接的类。FTPS 是 FTP 协议的一个安全扩展，通过在传输层上添加 SSL/TLS 加密来保护数据传输的安全性。
+ * 用于处理 FTP over SSL（ FTPS ）连接的类。
+ *
+ * FTPS 是 FTP 协议的一个安全扩展，通过在传输层上添加 SSL/TLS 加密来保护数据传输的安全性。
  */
 public class FTPSClient <: FTPClient {
     /** 默认的 FTPS 数据端口。*/
@@ -437,6 +439,7 @@ public class FTPSClient <: FTPClient {
 
     /**
      * 执行SSL/TLS协商，用于建立安全的控制连接。
+     *
      * 从底层普通套接字获取SSL套接字并启动握手处理。
      *
      * @throws TlsException 当握手已经开始或者已经结束，或当握手阶段出现系统错误

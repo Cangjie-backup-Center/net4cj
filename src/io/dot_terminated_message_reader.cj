@@ -6,8 +6,9 @@ import std.io.StringReader
 import std.io.InputStream
 
 /**
- * DotTerminatedMessageReader是一个用于从服务器读取消息的类，这些消息以单个点后跟<CR><LF>序列结尾，在不表示消息结束\n
- * 但以点开头的行的开头出现两个点。各种互联网协议，如NNTP和POP3，都会产生这种类型的消息。\n
+ * DotTerminatedMessageReader是一个用于从服务器读取消息的类，这些消息以单个点后跟<CR><LF>序列结尾
+ * 
+ * 在不表示消息结束但以点开头的行的开头出现两个点。各种互联网协议，如NNTP和POP3，都会产生这种类型的消息。\n
  * 这个类剔除以句点开始的行开头重复的句点，并确保您不能读到超过消息的末尾。\n
  * 只有DOT CR LF作为EOF。
  */
@@ -128,7 +129,8 @@ public class DotTerminatedMessageReader<T> <: Resource where T <: InputStream {
     }
 
     /**
-     * 结束读消息，但并不会实际关闭底层流，底层流仍然可以用于与服务器通信。\n
+     * 结束读消息，但并不会实际关闭底层流，底层流仍然可以用于与服务器通信。
+     * 
      * 如果尚未到达消息的末尾，则此方法将读取消息的其余部分，直到消息到达末尾，以便可以继续正确使用底层流与服务器进行通信。\n
      * 如果您没有读完消息，您必须关闭它，否则您的程序可能会挂起或行为不正常。
      */

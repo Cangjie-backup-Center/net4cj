@@ -43,7 +43,8 @@ public class UnixFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     )
 
     /** 
-     * 此解析器使用的正则表达式。\n
+     * 此解析器使用的正则表达式。
+     *
      * 权限：r 文件可读 w 文件可写 x 文件可执行 - 未授予指定的权限 \n
      * L 强制锁定发生（组ID位打开且组执行位关闭）
      * s 设置用户ID或组ID位打开，相应的用户或组执行位也打开 S 未定义的位状态（设置用户ID位打开，用户执行位关闭） t 1000（八进制）位，或粘性位，打开（参见chmod(1)），并且执行打开 T 1000位打开，执行关闭（未定义的位状态） \n
@@ -234,7 +235,8 @@ public class UnixFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     }
 
     /**
-     * 用于预解析文件列表。\n
+     * 用于预解析文件列表。
+     *
      * 对描述文件总数的列表行进行删除。
      *
      * @param original 从服务器流创建的原始 FTPFileList

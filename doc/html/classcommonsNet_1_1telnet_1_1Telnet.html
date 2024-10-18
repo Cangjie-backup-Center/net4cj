@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.telnet.Telnet类 参考</title>
+<title>COMMONS-NET: commonsNet.telnet.Telnet类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1telnet_1_1Telnet.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1telnet.html">telnet</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html">Telnet</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
@@ -83,217 +105,305 @@ $(function() {
   <div class="headertitle"><div class="title">commonsNet.telnet.Telnet类 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>实现Telnet的基本功能。  
+ <a href="classcommonsNet_1_1telnet_1_1Telnet.html#details">更多...</a></p>
 <div class="dynheader">
 类 commonsNet.telnet.Telnet 继承关系图:</div>
 <div class="dyncontent">
  <div class="center">
   <img src="classcommonsNet_1_1telnet_1_1Telnet.png" usemap="#commonsNet.telnet.Telnet_map" alt=""/>
   <map id="commonsNet.telnet.Telnet_map" name="commonsNet.telnet.Telnet_map">
-<area href="classcommonsNet_1_1SocketClient.html" alt="commonsNet.SocketClient" shape="rect" coords="0,0,187,24"/>
-<area href="classcommonsNet_1_1telnet_1_1TelnetClient.html" alt="commonsNet.telnet.TelnetClient" shape="rect" coords="0,112,187,136"/>
+<area href="classcommonsNet_1_1SocketClient.html" title="SocketClient类提供客户端对象访问套接字所需的基本操作。打开套接字、关闭套接字、设置超时等。" alt="commonsNet.SocketClient" shape="rect" coords="0,0,187,24"/>
+<area href="classcommonsNet_1_1telnet_1_1TelnetClient.html" title="Telnet客户端类。" alt="commonsNet.telnet.TelnetClient" shape="rect" coords="0,112,187,136"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
 <tr class="memitem:a007517fd9f34070dd2812d246fd149cd"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a007517fd9f34070dd2812d246fd149cd">init</a> ()</td></tr>
+<tr class="memdesc:a007517fd9f34070dd2812d246fd149cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">空构造函数  <br /></td></tr>
 <tr class="separator:a007517fd9f34070dd2812d246fd149cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae56c009c63023c8dcaf88767f6265fc6"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ae56c009c63023c8dcaf88767f6265fc6">init</a> (String termtype)</td></tr>
-<tr class="separator:ae56c009c63023c8dcaf88767f6265fc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaff1d4159e45b01d656ea7f379aa11ef"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aaff1d4159e45b01d656ea7f379aa11ef">addOptionHandler</a> (<a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html">TelnetOptionHandler</a> opthand):Unit</td></tr>
-<tr class="separator:aaff1d4159e45b01d656ea7f379aa11ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0c7c717d076f692338e137f2f682aa54"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a0c7c717d076f692338e137f2f682aa54">deleteOptionHandler</a> (Int64 optcode):Unit</td></tr>
-<tr class="separator:a0c7c717d076f692338e137f2f682aa54"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abe50a8e94903df7e1f51b4df014ce1b3"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#abe50a8e94903df7e1f51b4df014ce1b3">registerNotifHandler</a> (<a class="el" href="classcommonsNet_1_1telnet_1_1TelnetNotificationHandler.html">TelnetNotificationHandler</a> notifhand):Unit</td></tr>
-<tr class="separator:abe50a8e94903df7e1f51b4df014ce1b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa0a4a7203cc690108ee0ec136aa4c301"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aa0a4a7203cc690108ee0ec136aa4c301">unregisterNotifHandler</a> ():Unit</td></tr>
-<tr class="separator:aa0a4a7203cc690108ee0ec136aa4c301"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58a6c3e89b777c64c8c67ab1a44f78dd"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a58a6c3e89b777c64c8c67ab1a44f78dd">init</a> (termtype: String)</td></tr>
+<tr class="memdesc:a58a6c3e89b777c64c8c67ab1a44f78dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">允许指定终端类型。  <br /></td></tr>
+<tr class="separator:a58a6c3e89b777c64c8c67ab1a44f78dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa2f98a6c8a1a5ce149c9881802bb16b"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aaa2f98a6c8a1a5ce149c9881802bb16b">addOptionHandler</a> (opthand: <a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html">TelnetOptionHandler</a>): Unit</td></tr>
+<tr class="memdesc:aaa2f98a6c8a1a5ce149c9881802bb16b"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册一个新的 TelnetOptionHandler 以供该 telnet 使用。  <br /></td></tr>
+<tr class="separator:aaa2f98a6c8a1a5ce149c9881802bb16b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0484eeddaa11d7018a5cc1835bbb26f2"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a0484eeddaa11d7018a5cc1835bbb26f2">deleteOptionHandler</a> (optcode: Int64): Unit</td></tr>
+<tr class="memdesc:a0484eeddaa11d7018a5cc1835bbb26f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消注册 TelnetOptionHandler。  <br /></td></tr>
+<tr class="separator:a0484eeddaa11d7018a5cc1835bbb26f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a6ede6d8612e8c67f5b15f49a0882f0"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a2a6ede6d8612e8c67f5b15f49a0882f0">registerNotifHandler</a> (notifhand: <a class="el" href="classcommonsNet_1_1telnet_1_1TelnetNotificationHandler.html">TelnetNotificationHandler</a>): Unit</td></tr>
+<tr class="memdesc:a2a6ede6d8612e8c67f5b15f49a0882f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册一个通知处理程序，将收到的 telnet 选项协商命令的通知发送到该通知处理程序。  <br /></td></tr>
+<tr class="separator:a2a6ede6d8612e8c67f5b15f49a0882f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b63b3e901500afe98f79663f5467c27"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a9b63b3e901500afe98f79663f5467c27">unregisterNotifHandler</a> (): Unit</td></tr>
+<tr class="memdesc:a9b63b3e901500afe98f79663f5467c27"><td class="mdescLeft">&#160;</td><td class="mdescRight">取消注册当前通知处理程序。  <br /></td></tr>
+<tr class="separator:a9b63b3e901500afe98f79663f5467c27"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classcommonsNet_1_1SocketClient"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcommonsNet_1_1SocketClient')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td></tr>
 <tr class="memitem:a1bb898df45d7b393d6c2814753b05be3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1bb898df45d7b393d6c2814753b05be3">init</a> ()</td></tr>
+<tr class="memdesc:a1bb898df45d7b393d6c2814753b05be3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数  <br /></td></tr>
 <tr class="separator:a1bb898df45d7b393d6c2814753b05be3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a786cc1c001634a27f2699caa435eec3b inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a786cc1c001634a27f2699caa435eec3b">readTimeout</a> :?Duration</td></tr>
-<tr class="separator:a786cc1c001634a27f2699caa435eec3b inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aabc411217fbd6c8199892910154aab53 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aabc411217fbd6c8199892910154aab53">writeTimeout</a> :?Duration</td></tr>
-<tr class="separator:aabc411217fbd6c8199892910154aab53 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac0a4613407f5f8a0fd90cf6111ec9676 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ac0a4613407f5f8a0fd90cf6111ec9676">remoteAddress</a> :IPAddress</td></tr>
-<tr class="separator:ac0a4613407f5f8a0fd90cf6111ec9676 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a87551917056355777424650106857aaa inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a87551917056355777424650106857aaa">readTimeout</a> : ?Duration</td></tr>
+<tr class="separator:a87551917056355777424650106857aaa inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bc17afff65b64aa296c3b55ada867ef inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1bc17afff65b64aa296c3b55ada867ef">writeTimeout</a> : ?Duration</td></tr>
+<tr class="separator:a1bc17afff65b64aa296c3b55ada867ef inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6356afd60138e32bd7b05c8be35149d6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a6356afd60138e32bd7b05c8be35149d6">remoteAddress</a> : IPAddress</td></tr>
+<tr class="memdesc:a6356afd60138e32bd7b05c8be35149d6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端连接到的远程地址。委托给<code><a class="el" href="">StreamingSocket#remoteAddress</a></code>  <br /></td></tr>
+<tr class="separator:a6356afd60138e32bd7b05c8be35149d6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae2b451d31fbe249837175bfec6e4f832 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ae2b451d31fbe249837175bfec6e4f832">getRemoteAddress</a> ()</td></tr>
 <tr class="separator:ae2b451d31fbe249837175bfec6e4f832 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abb4ec53c488f830bfcaf48440e97e6a6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#abb4ec53c488f830bfcaf48440e97e6a6">remotePort</a> :UInt16</td></tr>
-<tr class="separator:abb4ec53c488f830bfcaf48440e97e6a6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48b65614c29c5816bddc0c0b6d9bf2df inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a48b65614c29c5816bddc0c0b6d9bf2df">remotePort</a> : UInt16</td></tr>
+<tr class="memdesc:a48b65614c29c5816bddc0c0b6d9bf2df inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端连接到的远程主机的端口号  <br /></td></tr>
+<tr class="separator:a48b65614c29c5816bddc0c0b6d9bf2df inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aca9a3c8e7e533adc3412e464be2cc281 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aca9a3c8e7e533adc3412e464be2cc281">getRemotePort</a> ()</td></tr>
+<tr class="memdesc:aca9a3c8e7e533adc3412e464be2cc281 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端连接到的远程主机的端口号  <br /></td></tr>
 <tr class="separator:aca9a3c8e7e533adc3412e464be2cc281 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4bb0be69e4e9ee7f294b300e81433fcb inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a> :IPAddress</td></tr>
-<tr class="separator:a4bb0be69e4e9ee7f294b300e81433fcb inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93a0598e2a9e67a8cd12779a30d65142 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a93a0598e2a9e67a8cd12779a30d65142">localAddress</a> : IPAddress</td></tr>
+<tr class="memdesc:a93a0598e2a9e67a8cd12779a30d65142 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端套接字绑定到的本地地址。委托给<code><a class="el" href="">StreamingSocket#localAddress</a></code>  <br /></td></tr>
+<tr class="separator:a93a0598e2a9e67a8cd12779a30d65142 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa7bf4f8824d5263e3f1c3beb7d682981 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa7bf4f8824d5263e3f1c3beb7d682981">getLocalAddress</a> ()</td></tr>
+<tr class="memdesc:aa7bf4f8824d5263e3f1c3beb7d682981 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端套接字绑定到的本地地址。委托给<code><a class="el" href="">StreamingSocket#localAddress</a></code>  <br /></td></tr>
 <tr class="separator:aa7bf4f8824d5263e3f1c3beb7d682981 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0e65536c274a9511d7c58f42cfa17742 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0e65536c274a9511d7c58f42cfa17742">localPort</a> :UInt16</td></tr>
-<tr class="separator:a0e65536c274a9511d7c58f42cfa17742 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfc16ab47c94037df62fb2ba9d027f1e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#acfc16ab47c94037df62fb2ba9d027f1e">localPort</a> : UInt16</td></tr>
+<tr class="memdesc:acfc16ab47c94037df62fb2ba9d027f1e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端绑定到的本地端口号  <br /></td></tr>
+<tr class="separator:acfc16ab47c94037df62fb2ba9d027f1e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a06939ea59010b5d455a679d1754a58ba inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a06939ea59010b5d455a679d1754a58ba">getLocalPort</a> ()</td></tr>
+<tr class="memdesc:a06939ea59010b5d455a679d1754a58ba inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端绑定到的本地端口号  <br /></td></tr>
 <tr class="separator:a06939ea59010b5d455a679d1754a58ba inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a88466d72e4aed775ac6b14a439b8f05a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a88466d72e4aed775ac6b14a439b8f05a">defaultPort</a> :UInt16</td></tr>
-<tr class="separator:a88466d72e4aed775ac6b14a439b8f05a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9044380b2d1dd34779216a935fa265c inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#af9044380b2d1dd34779216a935fa265c">defaultPort</a> : UInt16</td></tr>
+<tr class="memdesc:af9044380b2d1dd34779216a935fa265c inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端应连接的默认端口。  <br /></td></tr>
+<tr class="separator:af9044380b2d1dd34779216a935fa265c inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab98273101b9f7a8d3f6c7a522f98551d inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ab98273101b9f7a8d3f6c7a522f98551d">getDefaultPort</a> ()</td></tr>
+<tr class="memdesc:ab98273101b9f7a8d3f6c7a522f98551d inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前记录的默认端口号  <br /></td></tr>
 <tr class="separator:ab98273101b9f7a8d3f6c7a522f98551d inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aca89bc31169a8947c296040d47209fff inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aca89bc31169a8947c296040d47209fff">setDefaultPort</a> (UInt16 port)</td></tr>
-<tr class="separator:aca89bc31169a8947c296040d47209fff inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4fcc73ebeaf580c684b32f4498a2b769 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a4fcc73ebeaf580c684b32f4498a2b769">connectTimeout</a> :Duration</td></tr>
-<tr class="separator:a4fcc73ebeaf580c684b32f4498a2b769 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e158647c642a92d2dcb3fc2c07618f6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0e158647c642a92d2dcb3fc2c07618f6">setDefaultPort</a> (port: UInt16)</td></tr>
+<tr class="memdesc:a0e158647c642a92d2dcb3fc2c07618f6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置客户端应该连接的默认端口号  <br /></td></tr>
+<tr class="separator:a0e158647c642a92d2dcb3fc2c07618f6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c83df8caef820abcb2ab39ebeb3ffa7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0c83df8caef820abcb2ab39ebeb3ffa7">connectTimeout</a> : Duration</td></tr>
+<tr class="memdesc:a0c83df8caef820abcb2ab39ebeb3ffa7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接超时时间，将传递给socket对象的connect方法。  <br /></td></tr>
+<tr class="separator:a0c83df8caef820abcb2ab39ebeb3ffa7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1780048f348c1e4915c6a528f286b5dd inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1780048f348c1e4915c6a528f286b5dd">getConnectTimeout</a> ()</td></tr>
+<tr class="memdesc:a1780048f348c1e4915c6a528f286b5dd inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取连接超时时间  <br /></td></tr>
 <tr class="separator:a1780048f348c1e4915c6a528f286b5dd inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad2f07043d7a9c7741692a99df4c22f5f inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ad2f07043d7a9c7741692a99df4c22f5f">setConnectTimeout</a> (Duration <a class="el" href="classcommonsNet_1_1SocketClient.html#a4fcc73ebeaf580c684b32f4498a2b769">connectTimeout</a>)</td></tr>
-<tr class="separator:ad2f07043d7a9c7741692a99df4c22f5f inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6086a29ab080e0a204a01b097a5fb788 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a6086a29ab080e0a204a01b097a5fb788">isConnected</a> ():Bool</td></tr>
-<tr class="separator:a6086a29ab080e0a204a01b097a5fb788 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaf3b8a6c80da3d81db74030d55e47f85 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aaf3b8a6c80da3d81db74030d55e47f85">setSocketFactory</a> (?<a class="el" href="classcommonsNet_1_1SocketFactory.html">SocketFactory</a> socketFactory):Unit</td></tr>
-<tr class="separator:aaf3b8a6c80da3d81db74030d55e47f85 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae55739cf193bd358b71ea984c965dcea inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ae55739cf193bd358b71ea984c965dcea">setServerSocketFactory</a> (?<a class="el" href="classcommonsNet_1_1ServerSocketFactory.html">ServerSocketFactory</a> serverSocketFactory):Unit</td></tr>
-<tr class="separator:ae55739cf193bd358b71ea984c965dcea inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af17c70b833fcb730694a1930b78ef283 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#af17c70b833fcb730694a1930b78ef283">connect</a> (String address):Unit</td></tr>
-<tr class="separator:af17c70b833fcb730694a1930b78ef283 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a04cc9d776d63f7fea542547be78fd3ab inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a04cc9d776d63f7fea542547be78fd3ab">connect</a> (String address, UInt16 port):Unit</td></tr>
-<tr class="separator:a04cc9d776d63f7fea542547be78fd3ab inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7d7d97a893b7bc5b0319a5fbceeee2fc inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a7d7d97a893b7bc5b0319a5fbceeee2fc">connect</a> (String address, UInt16 port, Option&lt; SocketAddress &gt; <a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a>):Unit</td></tr>
-<tr class="separator:a7d7d97a893b7bc5b0319a5fbceeee2fc inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaf3060857f9cc383ef307807c07b634a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aaf3060857f9cc383ef307807c07b634a">connect</a> (SocketAddress address):Unit</td></tr>
-<tr class="separator:aaf3060857f9cc383ef307807c07b634a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa582d2ecf64e2a0b346aca4c1dd768b3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa582d2ecf64e2a0b346aca4c1dd768b3">connect</a> (SocketAddress address, Option&lt; SocketAddress &gt; <a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a>):Unit</td></tr>
-<tr class="separator:aa582d2ecf64e2a0b346aca4c1dd768b3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa04eb1e37dfe60360f2ed9976befe490 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa04eb1e37dfe60360f2ed9976befe490">addProtocolCommandListener</a> (<a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html">ProtocolCommandListener</a> listener):Unit</td></tr>
-<tr class="separator:aa04eb1e37dfe60360f2ed9976befe490 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a92d47c324cf7dceabcf744184033a10e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a92d47c324cf7dceabcf744184033a10e">removeProtocolCommandListener</a> (<a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html">ProtocolCommandListener</a> listener):Unit</td></tr>
-<tr class="separator:a92d47c324cf7dceabcf744184033a10e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9888ffd991dba649e0a80e8fd4dbf62e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a9888ffd991dba649e0a80e8fd4dbf62e">disconnect</a> ():Unit</td></tr>
-<tr class="separator:a9888ffd991dba649e0a80e8fd4dbf62e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac31e706897a0faabd209976c39c3cad4 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ac31e706897a0faabd209976c39c3cad4">verifyRemote</a> (StreamingSocket socket)</td></tr>
-<tr class="separator:ac31e706897a0faabd209976c39c3cad4 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0542627fc4c94bc67a081012b35cbe71 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0542627fc4c94bc67a081012b35cbe71">setConnectTimeout</a> (connectTimeout: Duration)</td></tr>
+<tr class="memdesc:a0542627fc4c94bc67a081012b35cbe71 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置连接超时时间  <br /></td></tr>
+<tr class="separator:a0542627fc4c94bc67a081012b35cbe71 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a488725edabd4193aa85e999f834245 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a7a488725edabd4193aa85e999f834245">isConnected</a> (): Bool</td></tr>
+<tr class="memdesc:a7a488725edabd4193aa85e999f834245 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">如果套接字不是None，则返回true。  <br /></td></tr>
+<tr class="separator:a7a488725edabd4193aa85e999f834245 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04e993f4f4374f378f9ddf730e7d1a1a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a04e993f4f4374f378f9ddf730e7d1a1a">setSocketFactory</a> (socketFactory: ?<a class="el" href="classcommonsNet_1_1SocketFactory.html">SocketFactory</a>): Unit</td></tr>
+<tr class="separator:a04e993f4f4374f378f9ddf730e7d1a1a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4daf93a806b1a99d35e8b2d8394b2ff inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ad4daf93a806b1a99d35e8b2d8394b2ff">setServerSocketFactory</a> (serverSocketFactory: ?<a class="el" href="classcommonsNet_1_1ServerSocketFactory.html">ServerSocketFactory</a>): Unit</td></tr>
+<tr class="separator:ad4daf93a806b1a99d35e8b2d8394b2ff inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fbcc57fadf7e3f7b9061232f3bc6303 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0fbcc57fadf7e3f7b9061232f3bc6303">connect</a> (address: String): Unit</td></tr>
+<tr class="memdesc:a0fbcc57fadf7e3f7b9061232f3bc6303 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到远程主机  <br /></td></tr>
+<tr class="separator:a0fbcc57fadf7e3f7b9061232f3bc6303 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a641075d2637ea7141ee2a535d922ef47 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a641075d2637ea7141ee2a535d922ef47">connect</a> (address: String, port: UInt16): Unit</td></tr>
+<tr class="memdesc:a641075d2637ea7141ee2a535d922ef47 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到远程主机  <br /></td></tr>
+<tr class="separator:a641075d2637ea7141ee2a535d922ef47 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a5e20f3c11d7648fe8e13bbbfecc685 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a3a5e20f3c11d7648fe8e13bbbfecc685">connect</a> (address: String, port: UInt16, localAddress: Option&lt;SocketAddress&gt;): Unit</td></tr>
+<tr class="memdesc:a3a5e20f3c11d7648fe8e13bbbfecc685 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到远程主机  <br /></td></tr>
+<tr class="separator:a3a5e20f3c11d7648fe8e13bbbfecc685 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ea99f7b6db651e4209ec78e8055ad45 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1ea99f7b6db651e4209ec78e8055ad45">connect</a> (address: SocketAddress): Unit</td></tr>
+<tr class="memdesc:a1ea99f7b6db651e4209ec78e8055ad45 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到远程主机  <br /></td></tr>
+<tr class="separator:a1ea99f7b6db651e4209ec78e8055ad45 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0bfe81fc4e64ac8c8cb4b0982ea6ca7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ac0bfe81fc4e64ac8c8cb4b0982ea6ca7">connect</a> (address: SocketAddress, localAddress: Option&lt;SocketAddress&gt;): Unit</td></tr>
+<tr class="memdesc:ac0bfe81fc4e64ac8c8cb4b0982ea6ca7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到远程主机  <br /></td></tr>
+<tr class="separator:ac0bfe81fc4e64ac8c8cb4b0982ea6ca7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d49495a9b64c3e848a020b509dcfdc0 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a9d49495a9b64c3e848a020b509dcfdc0">addProtocolCommandListener</a> (listener: <a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html">ProtocolCommandListener</a>): Unit</td></tr>
+<tr class="memdesc:a9d49495a9b64c3e848a020b509dcfdc0 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加一个ProtocolCommandListener  <br /></td></tr>
+<tr class="separator:a9d49495a9b64c3e848a020b509dcfdc0 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a644174b37f378552318c6b93e44ae0e3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a644174b37f378552318c6b93e44ae0e3">removeProtocolCommandListener</a> (listener: <a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html">ProtocolCommandListener</a>): Unit</td></tr>
+<tr class="memdesc:a644174b37f378552318c6b93e44ae0e3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除一个ProtocolCommandListener  <br /></td></tr>
+<tr class="separator:a644174b37f378552318c6b93e44ae0e3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a209c171637129b711301908fe5781329 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a209c171637129b711301908fe5781329">disconnect</a> (): Unit</td></tr>
+<tr class="memdesc:a209c171637129b711301908fe5781329 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">端口socket连接。应该在完成使用后以及再次连接之前调用此方法。_socket_将设为None  <br /></td></tr>
+<tr class="separator:a209c171637129b711301908fe5781329 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a174f159c659d115fbb46baace12215d7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a174f159c659d115fbb46baace12215d7">verifyRemote</a> (socket: StreamingSocket)</td></tr>
+<tr class="memdesc:a174f159c659d115fbb46baace12215d7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">验证给定套接字的远端是否为当前SocketClient连接的同一主机。  <br /></td></tr>
+<tr class="separator:a174f159c659d115fbb46baace12215d7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected 成员函数</h2></td></tr>
-<tr class="memitem:a9edc52712e78003e4ff3ebf9ee3096ba"><td class="memItemLeft" align="right" valign="top">protected open override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a9edc52712e78003e4ff3ebf9ee3096ba">_connectAction_</a> ():Unit</td></tr>
-<tr class="separator:a9edc52712e78003e4ff3ebf9ee3096ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa32860af9b9e57a0829e1eb884f43a83"><td class="memItemLeft" align="right" valign="top">protected open override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aa32860af9b9e57a0829e1eb884f43a83">_connectAction_</a> (): Unit</td></tr>
+<tr class="memdesc:aa32860af9b9e57a0829e1eb884f43a83"><td class="mdescLeft">&#160;</td><td class="mdescRight">调用连接。  <br /></td></tr>
+<tr class="separator:aa32860af9b9e57a0829e1eb884f43a83"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_methods_classcommonsNet_1_1SocketClient"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classcommonsNet_1_1SocketClient')"><img src="closed.png" alt="-"/>&#160;Protected 成员函数 继承自 <a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td></tr>
-<tr class="memitem:a382a3d548051f2d7eb10ec600cde28e3 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">protected func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a382a3d548051f2d7eb10ec600cde28e3">fireCommandSent</a> (String command, String message)</td></tr>
-<tr class="separator:a382a3d548051f2d7eb10ec600cde28e3 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa32a3af05a1bdeda9f272d03a2a7340b inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">protected open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa32a3af05a1bdeda9f272d03a2a7340b">fireReplyReceived</a> (Int64 replyCode, String reply)</td></tr>
-<tr class="separator:aa32a3af05a1bdeda9f272d03a2a7340b inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa2734bc5477eabf0599324d6ede038b inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">protected func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#afa2734bc5477eabf0599324d6ede038b">fireCommandSent</a> (command: String, message: String)</td></tr>
+<tr class="memdesc:afa2734bc5477eabf0599324d6ede038b inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">如果有任何监听器，则向他们发送命令的详细信息。  <br /></td></tr>
+<tr class="separator:afa2734bc5477eabf0599324d6ede038b inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9c596dad672de038df93ef77b63746f inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">protected open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ae9c596dad672de038df93ef77b63746f">fireReplyReceived</a> (replyCode: Int64, reply: String)</td></tr>
+<tr class="memdesc:ae9c596dad672de038df93ef77b63746f inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">如果有任何监听器，则向他们发送回复的详细信息。  <br /></td></tr>
+<tr class="separator:ae9c596dad672de038df93ef77b63746f inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab5133836949f8b27b41a31473654c881 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">protected open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ab5133836949f8b27b41a31473654c881">_connectAction_</a> ()</td></tr>
+<tr class="memdesc:ab5133836949f8b27b41a31473654c881 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">由于存在较多的connect方法，因此提供_connectAction_方法作为在建立连接后立即执行某些操作的手段，而不是重新实现所有connect方法。  <br /></td></tr>
 <tr class="separator:ab5133836949f8b27b41a31473654c881 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected 属性</h2></td></tr>
 <tr class="memitem:a41a30c09fbbfa4152bb3b6364102bf94"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a41a30c09fbbfa4152bb3b6364102bf94">static let TERMINAL_TYPE</a> = 24</td></tr>
+<tr class="memdesc:a41a30c09fbbfa4152bb3b6364102bf94"><td class="mdescLeft">&#160;</td><td class="mdescRight">终端类型选项  <br /></td></tr>
 <tr class="separator:a41a30c09fbbfa4152bb3b6364102bf94"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a286911c6262df04f1ae3e0355bf64dc6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a286911c6262df04f1ae3e0355bf64dc6">static let TERMINAL_TYPE_SEND</a> = 1</td></tr>
+<tr class="memdesc:a286911c6262df04f1ae3e0355bf64dc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送（用于子协商）  <br /></td></tr>
 <tr class="separator:a286911c6262df04f1ae3e0355bf64dc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a52f4cc098994c8f7739883b30a741b4b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a52f4cc098994c8f7739883b30a741b4b">static let TERMINAL_TYPE_IS</a> = 0</td></tr>
+<tr class="memdesc:a52f4cc098994c8f7739883b30a741b4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">是否（用于子协商）  <br /></td></tr>
 <tr class="separator:a52f4cc098994c8f7739883b30a741b4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a09cf5a261a043d414a0fc3bf6e01308e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a09cf5a261a043d414a0fc3bf6e01308e">let lock</a> = ReentrantMutex()</td></tr>
 <tr class="separator:a09cf5a261a043d414a0fc3bf6e01308e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_attribs_classcommonsNet_1_1SocketClient"><td colspan="2" onclick="javascript:toggleInherit('pro_attribs_classcommonsNet_1_1SocketClient')"><img src="closed.png" alt="-"/>&#160;Protected 属性 继承自 <a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td></tr>
 <tr class="memitem:a3da898c3d3f8488cf8a498ce1147eaf7 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a3da898c3d3f8488cf8a498ce1147eaf7">var _socket_</a> : ?StreamingSocket</td></tr>
+<tr class="memdesc:a3da898c3d3f8488cf8a498ce1147eaf7 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接使用的socket  <br /></td></tr>
 <tr class="separator:a3da898c3d3f8488cf8a498ce1147eaf7 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7610863136db5773a465f7a4feb10cd5 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a7610863136db5773a465f7a4feb10cd5">var _input_</a> : ?InputStream = None</td></tr>
+<tr class="memdesc:a7610863136db5773a465f7a4feb10cd5 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket输入流  <br /></td></tr>
 <tr class="separator:a7610863136db5773a465f7a4feb10cd5 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a60f2dfec175bdbd8f243aea7a7dae5ec inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a60f2dfec175bdbd8f243aea7a7dae5ec">var _output_</a> : ?OutputStream = None</td></tr>
+<tr class="memdesc:a60f2dfec175bdbd8f243aea7a7dae5ec inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket输出流  <br /></td></tr>
 <tr class="separator:a60f2dfec175bdbd8f243aea7a7dae5ec inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1ae2f2d89af96526257357b68009b196 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1ae2f2d89af96526257357b68009b196">var _hostname_</a> : ?String</td></tr>
+<tr class="memdesc:a1ae2f2d89af96526257357b68009b196 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于连接的主机名  <br /></td></tr>
 <tr class="separator:a1ae2f2d89af96526257357b68009b196 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0eeb213da3426f5b5fe3b0341f628106 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0eeb213da3426f5b5fe3b0341f628106">var _remoteSocketAddress_</a> : ?SocketAddress</td></tr>
+<tr class="memdesc:a0eeb213da3426f5b5fe3b0341f628106 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于连接的远程套接字地址。  <br /></td></tr>
 <tr class="separator:a0eeb213da3426f5b5fe3b0341f628106 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a222ed7ff95066135d7427671c17cbb51 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a222ed7ff95066135d7427671c17cbb51">var _defaultPort_</a> : UInt16</td></tr>
+<tr class="memdesc:a222ed7ff95066135d7427671c17cbb51 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端应连接的默认端口。  <br /></td></tr>
 <tr class="separator:a222ed7ff95066135d7427671c17cbb51 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a45e24f8b9f78f96b0e42499f5224c42a inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a45e24f8b9f78f96b0e42499f5224c42a">var _socketFactory_</a> : <a class="el" href="classcommonsNet_1_1SocketFactory.html">SocketFactory</a></td></tr>
 <tr class="separator:a45e24f8b9f78f96b0e42499f5224c42a inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa278799518e05c3b7aeb28bcebb23375 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa278799518e05c3b7aeb28bcebb23375">var _serverSocketFactory_</a> : <a class="el" href="classcommonsNet_1_1ServerSocketFactory.html">ServerSocketFactory</a></td></tr>
 <tr class="separator:aa278799518e05c3b7aeb28bcebb23375 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a839d81898a2aacfcf9bfd3b7b6f0ffb8 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a839d81898a2aacfcf9bfd3b7b6f0ffb8">var _connectTimeout_</a> : Duration = DEFAULT_CONNECT_TIMEOUT</td></tr>
+<tr class="memdesc:a839d81898a2aacfcf9bfd3b7b6f0ffb8 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接超时时间  <br /></td></tr>
 <tr class="separator:a839d81898a2aacfcf9bfd3b7b6f0ffb8 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a57b01a4fe6374778b227c41a8a45b0e1 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a57b01a4fe6374778b227c41a8a45b0e1">let _commandSupport</a> : <a class="el" href="classcommonsNet_1_1ProtocolCommandSupport.html">ProtocolCommandSupport</a></td></tr>
+<tr class="memdesc:a57b01a4fe6374778b227c41a8a45b0e1 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">ProtocolCommandSupport对象，用于管理ProtocolCommandListeners的注册和ProtocolCommandEvents的触发。  <br /></td></tr>
 <tr class="separator:a57b01a4fe6374778b227c41a8a45b0e1 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 包函数</h2></td></tr>
-<tr class="memitem:a182aa55269da2e1460ad55d3c83487c0"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a182aa55269da2e1460ad55d3c83487c0">_registerSpyStream</a> (OutputStream spystream):Unit</td></tr>
-<tr class="separator:a182aa55269da2e1460ad55d3c83487c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acc21470b263ce70814d9a5868f1c3560"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#acc21470b263ce70814d9a5868f1c3560">_sendAYT</a> (Duration _timeout):Bool</td></tr>
-<tr class="separator:acc21470b263ce70814d9a5868f1c3560"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adbc965935188a8b1ceacf790a10089d0"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#adbc965935188a8b1ceacf790a10089d0">_sendCommand</a> (Byte cmd):Unit</td></tr>
-<tr class="separator:adbc965935188a8b1ceacf790a10089d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad51bcd978ac23ee1431780d197c7e880"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ad51bcd978ac23ee1431780d197c7e880">_sendSubnegotiation</a> (Array&lt; Int64 &gt; subn):Unit</td></tr>
-<tr class="separator:ad51bcd978ac23ee1431780d197c7e880"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa3c582156becf2c25f5016547c66a3e4"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aa3c582156becf2c25f5016547c66a3e4">_stopSpyStream</a> ():Unit</td></tr>
-<tr class="separator:aa3c582156becf2c25f5016547c66a3e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1a6d1d85e5dded887fa7ed25327aca2f"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a1a6d1d85e5dded887fa7ed25327aca2f">processAYTResponse</a> ():Unit</td></tr>
-<tr class="separator:a1a6d1d85e5dded887fa7ed25327aca2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a73024aa7bb554217996f24d248a8e30f"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a73024aa7bb554217996f24d248a8e30f">processCommand</a> (Int64 command):Unit</td></tr>
-<tr class="separator:a73024aa7bb554217996f24d248a8e30f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7b57581786bed6e240fccfce72a54b60"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a7b57581786bed6e240fccfce72a54b60">processDo</a> (Int64 option):Unit</td></tr>
-<tr class="separator:a7b57581786bed6e240fccfce72a54b60"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5bce229e4f86df55d23c93e1a0c1450e"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a5bce229e4f86df55d23c93e1a0c1450e">processDont</a> (Int64 option):Unit</td></tr>
-<tr class="separator:a5bce229e4f86df55d23c93e1a0c1450e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6c8e511d3e3add3ee3fbcf55b24771e6"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a6c8e511d3e3add3ee3fbcf55b24771e6">processSuboption</a> (Array&lt; Int64 &gt; suboption, Int64 suboptionLength):Unit</td></tr>
-<tr class="separator:a6c8e511d3e3add3ee3fbcf55b24771e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae8fdf4d628b07f2db85c5820a6ae9f5f"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ae8fdf4d628b07f2db85c5820a6ae9f5f">processWill</a> (Int64 option):Unit</td></tr>
-<tr class="separator:ae8fdf4d628b07f2db85c5820a6ae9f5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab6594d203ff1f7664ab6be039f4b2407"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ab6594d203ff1f7664ab6be039f4b2407">processWont</a> (Int64 option):Unit</td></tr>
-<tr class="separator:ab6594d203ff1f7664ab6be039f4b2407"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4535a76a3c068861179c0f4d357da31d"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a4535a76a3c068861179c0f4d357da31d">requestDo</a> (Int64 option):Unit</td></tr>
-<tr class="separator:a4535a76a3c068861179c0f4d357da31d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a60cde19ccc9ed1bc069dd46819a902e9"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a60cde19ccc9ed1bc069dd46819a902e9">requestDont</a> (Int64 option):Unit</td></tr>
-<tr class="separator:a60cde19ccc9ed1bc069dd46819a902e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a20af8849e9a7943fa0bf0e7e644298db"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a20af8849e9a7943fa0bf0e7e644298db">requestedDo</a> (Int64 option):Bool</td></tr>
-<tr class="separator:a20af8849e9a7943fa0bf0e7e644298db"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a52098ea580592cf5a4c19b8eff9bb0ff"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a52098ea580592cf5a4c19b8eff9bb0ff">requestedDont</a> (Int64 option):Bool</td></tr>
-<tr class="separator:a52098ea580592cf5a4c19b8eff9bb0ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0964abd57945b51cc66b353ba58c5456"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a0964abd57945b51cc66b353ba58c5456">requestedWill</a> (Int64 option):Bool</td></tr>
-<tr class="separator:a0964abd57945b51cc66b353ba58c5456"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a806ac5fdd610fce506cf42a010a44658"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a806ac5fdd610fce506cf42a010a44658">requestedWont</a> (Int64 option):Bool</td></tr>
-<tr class="separator:a806ac5fdd610fce506cf42a010a44658"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a27ab4c08d1af8bdd3a01782552295085"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a27ab4c08d1af8bdd3a01782552295085">requestWill</a> (Int64 option):Unit</td></tr>
-<tr class="separator:a27ab4c08d1af8bdd3a01782552295085"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af69149d556fbeb315b762fde53562c76"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#af69149d556fbeb315b762fde53562c76">requestWont</a> (Int64 option):Unit</td></tr>
-<tr class="separator:af69149d556fbeb315b762fde53562c76"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af21c1cb0cb03f845f2db6de4cabb774f"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#af21c1cb0cb03f845f2db6de4cabb774f">sendByte</a> (UInt8 b):Unit</td></tr>
-<tr class="separator:af21c1cb0cb03f845f2db6de4cabb774f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aff4336daa44a709b8c0fe3c3981b46d3"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aff4336daa44a709b8c0fe3c3981b46d3">sendDo</a> (Int64 option):Unit</td></tr>
-<tr class="separator:aff4336daa44a709b8c0fe3c3981b46d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab3a08b4c79295348024ca2bac5a5dd5d"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ab3a08b4c79295348024ca2bac5a5dd5d">sendDont</a> (Int64 option):Unit</td></tr>
-<tr class="separator:ab3a08b4c79295348024ca2bac5a5dd5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae24718549d065a73424414c0bfbfe3b4"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ae24718549d065a73424414c0bfbfe3b4">sendTerminalType</a> ():Unit</td></tr>
-<tr class="separator:ae24718549d065a73424414c0bfbfe3b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa8920d88517154e3cea8f09fe8da634a"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aa8920d88517154e3cea8f09fe8da634a">sendWill</a> (Int64 option):Unit</td></tr>
-<tr class="separator:aa8920d88517154e3cea8f09fe8da634a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a45ca5136a3de949064cf611b321a7676"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a45ca5136a3de949064cf611b321a7676">sendWont</a> (Int64 option):Unit</td></tr>
-<tr class="separator:a45ca5136a3de949064cf611b321a7676"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae6b63ba8d03d8f5d24f00db6f2da289b"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ae6b63ba8d03d8f5d24f00db6f2da289b">setDo</a> (Int64 option):Unit</td></tr>
-<tr class="separator:ae6b63ba8d03d8f5d24f00db6f2da289b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2fa1189f0fa2e1eb22d5c3217b46664d"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a2fa1189f0fa2e1eb22d5c3217b46664d">setDont</a> (Int64 option):Unit</td></tr>
-<tr class="separator:a2fa1189f0fa2e1eb22d5c3217b46664d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa2e91486f5e8131118bae9ba68e0f85d"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aa2e91486f5e8131118bae9ba68e0f85d">setWantDo</a> (Int64 option):Unit</td></tr>
-<tr class="separator:aa2e91486f5e8131118bae9ba68e0f85d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a926f71fad47c8e8104a9516d542efad4"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a926f71fad47c8e8104a9516d542efad4">setWantDont</a> (Int64 option):Unit</td></tr>
-<tr class="separator:a926f71fad47c8e8104a9516d542efad4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a95d688529dae3c7f5df17186f1fb41ad"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a95d688529dae3c7f5df17186f1fb41ad">setWantWill</a> (Int64 option):Unit</td></tr>
-<tr class="separator:a95d688529dae3c7f5df17186f1fb41ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2fd0bd6e3353adb4760bb3e75ba7b7ca"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a2fd0bd6e3353adb4760bb3e75ba7b7ca">setWantWont</a> (Int64 option):Unit</td></tr>
-<tr class="separator:a2fd0bd6e3353adb4760bb3e75ba7b7ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9b69cea6a0111b459303c9743e8a59f9"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a9b69cea6a0111b459303c9743e8a59f9">setWill</a> (Int64 option):Unit</td></tr>
-<tr class="separator:a9b69cea6a0111b459303c9743e8a59f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5189a39e791469d7d4c1a9d85175d1e1"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a5189a39e791469d7d4c1a9d85175d1e1">setWont</a> (Int64 option):Unit</td></tr>
-<tr class="separator:a5189a39e791469d7d4c1a9d85175d1e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeae3fa14ed7d5174f2f9a3ea4c9b93cc"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aeae3fa14ed7d5174f2f9a3ea4c9b93cc">spyRead</a> (UInt8 ch):Unit</td></tr>
-<tr class="separator:aeae3fa14ed7d5174f2f9a3ea4c9b93cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aae1a36039a6d9d800bedddf6bc0f149d"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aae1a36039a6d9d800bedddf6bc0f149d">spyWrite</a> (UInt8 ch):Unit</td></tr>
-<tr class="separator:aae1a36039a6d9d800bedddf6bc0f149d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a101f350016d282e6f5bb1689876a704f"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a101f350016d282e6f5bb1689876a704f">stateIsDo</a> (Int64 option):Bool</td></tr>
-<tr class="separator:a101f350016d282e6f5bb1689876a704f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2058dfa1ef62e29086106a6ea2d59706"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a2058dfa1ef62e29086106a6ea2d59706">stateIsDont</a> (Int64 option):Bool</td></tr>
-<tr class="separator:a2058dfa1ef62e29086106a6ea2d59706"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa22b2c1860b4595b0d194a58e3565e04"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aa22b2c1860b4595b0d194a58e3565e04">stateIsWill</a> (Int64 option):Bool</td></tr>
-<tr class="separator:aa22b2c1860b4595b0d194a58e3565e04"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a78ebc4b5d5307ffb87caa10e009162e3"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a78ebc4b5d5307ffb87caa10e009162e3">stateIsWont</a> (Int64 option):Bool</td></tr>
-<tr class="separator:a78ebc4b5d5307ffb87caa10e009162e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a39f0c98225acdda63f0caa8cd0fbdd"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a6a39f0c98225acdda63f0caa8cd0fbdd">_registerSpyStream</a> (spystream: OutputStream): Unit</td></tr>
+<tr class="memdesc:a6a39f0c98225acdda63f0caa8cd0fbdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">注册OutputStream以监视Telnet会话中发生的事情。  <br /></td></tr>
+<tr class="separator:a6a39f0c98225acdda63f0caa8cd0fbdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8539c9bac36136a99341f0482055f52"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#af8539c9bac36136a99341f0482055f52">_sendAYT</a> (_timeout: Duration): Bool</td></tr>
+<tr class="memdesc:af8539c9bac36136a99341f0482055f52"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送 AYT 序列并等待结果。  <br /></td></tr>
+<tr class="separator:af8539c9bac36136a99341f0482055f52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab54b726af9cac9e17e73c741d6d63187"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ab54b726af9cac9e17e73c741d6d63187">_sendCommand</a> (cmd: Byte): Unit</td></tr>
+<tr class="memdesc:ab54b726af9cac9e17e73c741d6d63187"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送命令，自动添加 IAC 前缀并刷新输出。  <br /></td></tr>
+<tr class="separator:ab54b726af9cac9e17e73c741d6d63187"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad46ae629a7fa2f7d7a8f728abf187f6b"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ad46ae629a7fa2f7d7a8f728abf187f6b">_sendSubnegotiation</a> (subn: Array&lt;Int64&gt;): Unit</td></tr>
+<tr class="memdesc:ad46ae629a7fa2f7d7a8f728abf187f6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">管理终端类型的子协商。  <br /></td></tr>
+<tr class="separator:ad46ae629a7fa2f7d7a8f728abf187f6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac93058e47c7da88870a32b81b62987ea"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ac93058e47c7da88870a32b81b62987ea">_stopSpyStream</a> (): Unit</td></tr>
+<tr class="memdesc:ac93058e47c7da88870a32b81b62987ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">停止监视此 Telnet。  <br /></td></tr>
+<tr class="separator:ac93058e47c7da88870a32b81b62987ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2714bb144f15c7f289024db49be39d25"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a2714bb144f15c7f289024db49be39d25">processAYTResponse</a> (): Unit</td></tr>
+<tr class="memdesc:a2714bb144f15c7f289024db49be39d25"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理 AYT 的响应  <br /></td></tr>
+<tr class="separator:a2714bb144f15c7f289024db49be39d25"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1617f438728d34e9e496561795743d1c"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a1617f438728d34e9e496561795743d1c">processCommand</a> (command: Int64): Unit</td></tr>
+<tr class="memdesc:a1617f438728d34e9e496561795743d1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理一个命令。  <br /></td></tr>
+<tr class="separator:a1617f438728d34e9e496561795743d1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e34327fc0b90b65748dcbaae88984e0"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a4e34327fc0b90b65748dcbaae88984e0">processDo</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:a4e34327fc0b90b65748dcbaae88984e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理 DO 请求。  <br /></td></tr>
+<tr class="separator:a4e34327fc0b90b65748dcbaae88984e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acba69aee4e6f7df8460be9e567bed40f"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#acba69aee4e6f7df8460be9e567bed40f">processDont</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:acba69aee4e6f7df8460be9e567bed40f"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理 DONT 请求。  <br /></td></tr>
+<tr class="separator:acba69aee4e6f7df8460be9e567bed40f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4a8dfae7deeac1547191e580f155e19"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#af4a8dfae7deeac1547191e580f155e19">processSuboption</a> (suboption: Array&lt;Int64&gt;, suboptionLength: Int64): Unit</td></tr>
+<tr class="memdesc:af4a8dfae7deeac1547191e580f155e19"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理子选项协商。  <br /></td></tr>
+<tr class="separator:af4a8dfae7deeac1547191e580f155e19"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a5f2c79d04877b13580642968ec74d7"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a1a5f2c79d04877b13580642968ec74d7">processWill</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:a1a5f2c79d04877b13580642968ec74d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理 WILL 请求。  <br /></td></tr>
+<tr class="separator:a1a5f2c79d04877b13580642968ec74d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f233d481e2e42c5a3bc91a02a1784d8"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a7f233d481e2e42c5a3bc91a02a1784d8">processWont</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:a7f233d481e2e42c5a3bc91a02a1784d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">处理 WONT 请求。  <br /></td></tr>
+<tr class="separator:a7f233d481e2e42c5a3bc91a02a1784d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab097a7e039bd295020dd18ffede5a7a6"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ab097a7e039bd295020dd18ffede5a7a6">requestDo</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:ab097a7e039bd295020dd18ffede5a7a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求 DO。  <br /></td></tr>
+<tr class="separator:ab097a7e039bd295020dd18ffede5a7a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2daf3ae644a4cec03cf0e48fe8405cd1"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a2daf3ae644a4cec03cf0e48fe8405cd1">requestDont</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:a2daf3ae644a4cec03cf0e48fe8405cd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求 DONT。  <br /></td></tr>
+<tr class="separator:a2daf3ae644a4cec03cf0e48fe8405cd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a446bf7e4c4498691c49b9bf000282a3b"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a446bf7e4c4498691c49b9bf000282a3b">requestedDo</a> (option: Int64): Bool</td></tr>
+<tr class="memdesc:a446bf7e4c4498691c49b9bf000282a3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">查找选项的状态。  <br /></td></tr>
+<tr class="separator:a446bf7e4c4498691c49b9bf000282a3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41f9b4609115feb7ab43abf1ff7af45f"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a41f9b4609115feb7ab43abf1ff7af45f">requestedDont</a> (option: Int64): Bool</td></tr>
+<tr class="memdesc:a41f9b4609115feb7ab43abf1ff7af45f"><td class="mdescLeft">&#160;</td><td class="mdescRight">查找选项的状态。  <br /></td></tr>
+<tr class="separator:a41f9b4609115feb7ab43abf1ff7af45f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a363a3ab61e861653a30e11690a5f9469"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a363a3ab61e861653a30e11690a5f9469">requestedWill</a> (option: Int64): Bool</td></tr>
+<tr class="memdesc:a363a3ab61e861653a30e11690a5f9469"><td class="mdescLeft">&#160;</td><td class="mdescRight">查找选项的状态。  <br /></td></tr>
+<tr class="separator:a363a3ab61e861653a30e11690a5f9469"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96d660eff3ca618024322564670f83d6"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a96d660eff3ca618024322564670f83d6">requestedWont</a> (option: Int64): Bool</td></tr>
+<tr class="memdesc:a96d660eff3ca618024322564670f83d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">查找选项的状态。  <br /></td></tr>
+<tr class="separator:a96d660eff3ca618024322564670f83d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3871c30c9ce35276f6664268a83ccd8"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ab3871c30c9ce35276f6664268a83ccd8">requestWill</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:ab3871c30c9ce35276f6664268a83ccd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求 WILL。  <br /></td></tr>
+<tr class="separator:ab3871c30c9ce35276f6664268a83ccd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abbaa708fd901086a4d3612ac413e1847"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#abbaa708fd901086a4d3612ac413e1847">requestWont</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:abbaa708fd901086a4d3612ac413e1847"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求 WONT。  <br /></td></tr>
+<tr class="separator:abbaa708fd901086a4d3612ac413e1847"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acef33c8f1cbf68bbd5f51756c4806a01"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#acef33c8f1cbf68bbd5f51756c4806a01">sendByte</a> (b: UInt8): Unit</td></tr>
+<tr class="memdesc:acef33c8f1cbf68bbd5f51756c4806a01"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送一个字节  <br /></td></tr>
+<tr class="separator:acef33c8f1cbf68bbd5f51756c4806a01"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af04c1075fb1a97940dac1fa553506fcb"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#af04c1075fb1a97940dac1fa553506fcb">sendDo</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:af04c1075fb1a97940dac1fa553506fcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送 DO。  <br /></td></tr>
+<tr class="separator:af04c1075fb1a97940dac1fa553506fcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66bd246860f8ba7f5fd90bd09c707dea"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a66bd246860f8ba7f5fd90bd09c707dea">sendDont</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:a66bd246860f8ba7f5fd90bd09c707dea"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送 DONT。  <br /></td></tr>
+<tr class="separator:a66bd246860f8ba7f5fd90bd09c707dea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa72084d8c467cfae6a944e792e578172"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aa72084d8c467cfae6a944e792e578172">sendTerminalType</a> (): Unit</td></tr>
+<tr class="memdesc:aa72084d8c467cfae6a944e792e578172"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送终端类型信息。  <br /></td></tr>
+<tr class="separator:aa72084d8c467cfae6a944e792e578172"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52da52c39b0a006abe47e3a4491de570"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a52da52c39b0a006abe47e3a4491de570">sendWill</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:a52da52c39b0a006abe47e3a4491de570"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送 WILL  <br /></td></tr>
+<tr class="separator:a52da52c39b0a006abe47e3a4491de570"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aab23fb80858c4f6439880e9ffd2ae5b0"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aab23fb80858c4f6439880e9ffd2ae5b0">sendWont</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:aab23fb80858c4f6439880e9ffd2ae5b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送 WONT。  <br /></td></tr>
+<tr class="separator:aab23fb80858c4f6439880e9ffd2ae5b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf39dc198fb14bf27694e3f8bbac235a"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#abf39dc198fb14bf27694e3f8bbac235a">setDo</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:abf39dc198fb14bf27694e3f8bbac235a"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置选项的状态。  <br /></td></tr>
+<tr class="separator:abf39dc198fb14bf27694e3f8bbac235a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c5aca45b6c990c33a5a65deeabb111b"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a8c5aca45b6c990c33a5a65deeabb111b">setDont</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:a8c5aca45b6c990c33a5a65deeabb111b"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置选项的状态。  <br /></td></tr>
+<tr class="separator:a8c5aca45b6c990c33a5a65deeabb111b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2fcd03e69776fad692d350aa75b78be"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ac2fcd03e69776fad692d350aa75b78be">setWantDo</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:ac2fcd03e69776fad692d350aa75b78be"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置选项的状态。  <br /></td></tr>
+<tr class="separator:ac2fcd03e69776fad692d350aa75b78be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c23378d05f3699fbad4311406b88d09"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a0c23378d05f3699fbad4311406b88d09">setWantDont</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:a0c23378d05f3699fbad4311406b88d09"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置选项的状态。  <br /></td></tr>
+<tr class="separator:a0c23378d05f3699fbad4311406b88d09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac7735be624d7f538c48a9c8809adcb47"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ac7735be624d7f538c48a9c8809adcb47">setWantWill</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:ac7735be624d7f538c48a9c8809adcb47"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置选项的状态。  <br /></td></tr>
+<tr class="separator:ac7735be624d7f538c48a9c8809adcb47"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1afd34c651cd47ade1aaaa21dead334"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ae1afd34c651cd47ade1aaaa21dead334">setWantWont</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:ae1afd34c651cd47ade1aaaa21dead334"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置选项的状态。  <br /></td></tr>
+<tr class="separator:ae1afd34c651cd47ade1aaaa21dead334"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb0378c4c1b1111687fcc0babb44893c"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#afb0378c4c1b1111687fcc0babb44893c">setWill</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:afb0378c4c1b1111687fcc0babb44893c"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置选项的状态。  <br /></td></tr>
+<tr class="separator:afb0378c4c1b1111687fcc0babb44893c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a491759a95ed67a3594164b7bcbfa39"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a2a491759a95ed67a3594164b7bcbfa39">setWont</a> (option: Int64): Unit</td></tr>
+<tr class="memdesc:a2a491759a95ed67a3594164b7bcbfa39"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置选项的状态。  <br /></td></tr>
+<tr class="separator:a2a491759a95ed67a3594164b7bcbfa39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca0540da43b9b220ea0a867e50f3d6aa"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#aca0540da43b9b220ea0a867e50f3d6aa">spyRead</a> (ch: UInt8): Unit</td></tr>
+<tr class="memdesc:aca0540da43b9b220ea0a867e50f3d6aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">在监听流上发送一个被读取字符。  <br /></td></tr>
+<tr class="separator:aca0540da43b9b220ea0a867e50f3d6aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e4ead0d94d427a640caa716f267f1f5"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a7e4ead0d94d427a640caa716f267f1f5">spyWrite</a> (ch: UInt8): Unit</td></tr>
+<tr class="memdesc:a7e4ead0d94d427a640caa716f267f1f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">在监听流上发送一个被写入字符。  <br /></td></tr>
+<tr class="separator:a7e4ead0d94d427a640caa716f267f1f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac034043e20347e48a6311357925592b6"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ac034043e20347e48a6311357925592b6">stateIsDo</a> (option: Int64): Bool</td></tr>
+<tr class="memdesc:ac034043e20347e48a6311357925592b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">查找选项的状态。  <br /></td></tr>
+<tr class="separator:ac034043e20347e48a6311357925592b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71b868c4dc72f09f5367e887e629e7f4"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a71b868c4dc72f09f5367e887e629e7f4">stateIsDont</a> (option: Int64): Bool</td></tr>
+<tr class="memdesc:a71b868c4dc72f09f5367e887e629e7f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">查找选项的状态。  <br /></td></tr>
+<tr class="separator:a71b868c4dc72f09f5367e887e629e7f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f392491f05f6d33bfe357519fd000ad"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a7f392491f05f6d33bfe357519fd000ad">stateIsWill</a> (option: Int64): Bool</td></tr>
+<tr class="memdesc:a7f392491f05f6d33bfe357519fd000ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Looks for the state of the option.  <br /></td></tr>
+<tr class="separator:a7f392491f05f6d33bfe357519fd000ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52db968a111045191dbf988b01e0a32c"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a52db968a111045191dbf988b01e0a32c">stateIsWont</a> (option: Int64): Bool</td></tr>
+<tr class="memdesc:a52db968a111045191dbf988b01e0a32c"><td class="mdescLeft">&#160;</td><td class="mdescRight">查找选项的状态。  <br /></td></tr>
+<tr class="separator:a52db968a111045191dbf988b01e0a32c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private 属性</h2></td></tr>
@@ -320,8 +430,10 @@ Private 属性</h2></td></tr>
 <tr class="memitem:ade4c800a59097693e7a9478c0d55c514"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ade4c800a59097693e7a9478c0d55c514">static let DEFAULT_PORT</a> : UInt16 = 23</td></tr>
 <tr class="separator:ade4c800a59097693e7a9478c0d55c514"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ade9c36bdf5571adca3eab5ccc21d39f2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ade9c36bdf5571adca3eab5ccc21d39f2">static let COMMAND_IS</a> = [UInt8(TERMINAL_TYPE), UInt8(TERMINAL_TYPE_IS)]</td></tr>
+<tr class="memdesc:ade9c36bdf5571adca3eab5ccc21d39f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Is序列（用于子协商）  <br /></td></tr>
 <tr class="separator:ade9c36bdf5571adca3eab5ccc21d39f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4efe6ee533f17497c0c800941746859f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a4efe6ee533f17497c0c800941746859f">static let COMMAND_AYT</a> = [UInt8(TelnetCommand.IAC), UInt8(TelnetCommand.AYT)]</td></tr>
+<tr class="memdesc:a4efe6ee533f17497c0c800941746859f"><td class="mdescLeft">&#160;</td><td class="mdescRight">AYT序列  <br /></td></tr>
 <tr class="separator:a4efe6ee533f17497c0c800941746859f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0d6ec711ae361234e69eb912799cda12"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a0d6ec711ae361234e69eb912799cda12">var doResponse</a> : Array&lt;Int64&gt;</td></tr>
 <tr class="separator:a0d6ec711ae361234e69eb912799cda12"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -330,25 +442,34 @@ Private 属性</h2></td></tr>
 <tr class="memitem:a9d36b115901459a9b113fefd9bd769aa"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a9d36b115901459a9b113fefd9bd769aa">var options</a> : Array&lt;Int64&gt;</td></tr>
 <tr class="separator:a9d36b115901459a9b113fefd9bd769aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afaabb075a8eed3d4bcee7cc28a1bf06b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#afaabb075a8eed3d4bcee7cc28a1bf06b">var terminalType</a> : String</td></tr>
+<tr class="memdesc:afaabb075a8eed3d4bcee7cc28a1bf06b"><td class="mdescLeft">&#160;</td><td class="mdescRight">终端类型  <br /></td></tr>
 <tr class="separator:afaabb075a8eed3d4bcee7cc28a1bf06b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af16ec73f484030ae30d22cf860b2f80a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#af16ec73f484030ae30d22cf860b2f80a">var optionHandlers</a> : Array&lt;?<a class="el" href="classcommonsNet_1_1telnet_1_1TelnetOptionHandler.html">TelnetOptionHandler</a>&gt;</td></tr>
+<tr class="memdesc:af16ec73f484030ae30d22cf860b2f80a"><td class="mdescLeft">&#160;</td><td class="mdescRight">选项处理数组  <br /></td></tr>
 <tr class="separator:af16ec73f484030ae30d22cf860b2f80a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af04877b0012ef7a4c57401d5fd378619"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#af04877b0012ef7a4c57401d5fd378619">var aytMonitor</a> = Monitor()</td></tr>
+<tr class="memdesc:af04877b0012ef7a4c57401d5fd378619"><td class="mdescLeft">&#160;</td><td class="mdescRight">监视器等待AYT  <br /></td></tr>
 <tr class="separator:af04877b0012ef7a4c57401d5fd378619"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af0c77a021c7b33b28347413a18e2ac8c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#af0c77a021c7b33b28347413a18e2ac8c">var aytFlag</a> = true</td></tr>
+<tr class="memdesc:af0c77a021c7b33b28347413a18e2ac8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">AYT标志  <br /></td></tr>
 <tr class="separator:af0c77a021c7b33b28347413a18e2ac8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a24534563344eb7b3a50f65da3210c1e4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a24534563344eb7b3a50f65da3210c1e4">var spyStream</a> : ?OutputStream</td></tr>
+<tr class="memdesc:a24534563344eb7b3a50f65da3210c1e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">监视流  <br /></td></tr>
 <tr class="separator:a24534563344eb7b3a50f65da3210c1e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8cf251c4bd7c8b583e23afe372f3f4e4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a8cf251c4bd7c8b583e23afe372f3f4e4">var notifhand</a> : ?<a class="el" href="classcommonsNet_1_1telnet_1_1TelnetNotificationHandler.html">TelnetNotificationHandler</a></td></tr>
+<tr class="memdesc:a8cf251c4bd7c8b583e23afe372f3f4e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">通知处理程序  <br /></td></tr>
 <tr class="separator:a8cf251c4bd7c8b583e23afe372f3f4e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
 额外继承的成员函数</h2></td></tr>
 <tr class="inherit_header pub_attribs_classcommonsNet_1_1SocketClient"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classcommonsNet_1_1SocketClient')"><img src="closed.png" alt="-"/>&#160;Public 属性 继承自 <a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td></tr>
 <tr class="memitem:acf063b8bd9929825dc931fa75918df33 inherit pub_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#acf063b8bd9929825dc931fa75918df33">static let NETASCII_EOL</a> : String = &quot;\r\n&quot;</td></tr>
+<tr class="memdesc:acf063b8bd9929825dc931fa75918df33 inherit pub_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">大多数IETF协议使用的换行符，CRLF  <br /></td></tr>
 <tr class="separator:acf063b8bd9929825dc931fa75918df33 inherit pub_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">构造及析构函数说明</h2>
+<a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
+<div class="textblock"><p>实现Telnet的基本功能。 </p>
+</div><h2 class="groupheader">构造及析构函数说明</h2>
 <a id="a007517fd9f34070dd2812d246fd149cd" name="a007517fd9f34070dd2812d246fd149cd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a007517fd9f34070dd2812d246fd149cd">&#9670;&#160;</a></span>init() <span class="overload">[1/2]</span></h2>
 
@@ -363,12 +484,13 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>空构造函数 </p>
 
 </div>
 </div>
-<a id="ae56c009c63023c8dcaf88767f6265fc6" name="ae56c009c63023c8dcaf88767f6265fc6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae56c009c63023c8dcaf88767f6265fc6">&#9670;&#160;</a></span>init() <span class="overload">[2/2]</span></h2>
+<a id="a58a6c3e89b777c64c8c67ab1a44f78dd" name="a58a6c3e89b777c64c8c67ab1a44f78dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58a6c3e89b777c64c8c67ab1a44f78dd">&#9670;&#160;</a></span>init() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -382,7 +504,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>允许指定终端类型。</p>
+
+<p>允许指定终端类型。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">termtype</td><td>- 待协商的终端类型（ej.VT100） </td></tr>
@@ -393,8 +516,8 @@ Private 属性</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">成员函数说明</h2>
-<a id="a9edc52712e78003e4ff3ebf9ee3096ba" name="a9edc52712e78003e4ff3ebf9ee3096ba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9edc52712e78003e4ff3ebf9ee3096ba">&#9670;&#160;</a></span>_connectAction_()</h2>
+<a id="aa32860af9b9e57a0829e1eb884f43a83" name="aa32860af9b9e57a0829e1eb884f43a83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa32860af9b9e57a0829e1eb884f43a83">&#9670;&#160;</a></span>_connectAction_()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -415,7 +538,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>调用连接。</p>
+
+<p>调用连接。 </p>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
     <tr><td class="paramname">IOException</td><td></td></tr>
@@ -425,8 +549,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a182aa55269da2e1460ad55d3c83487c0" name="a182aa55269da2e1460ad55d3c83487c0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a182aa55269da2e1460ad55d3c83487c0">&#9670;&#160;</a></span>_registerSpyStream()</h2>
+<a id="a6a39f0c98225acdda63f0caa8cd0fbdd" name="a6a39f0c98225acdda63f0caa8cd0fbdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a39f0c98225acdda63f0caa8cd0fbdd">&#9670;&#160;</a></span>_registerSpyStream()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -448,7 +572,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>注册OutputStream以监视Telnet会话中发生的事情。</p>
+
+<p>注册OutputStream以监视Telnet会话中发生的事情。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">spystream</td><td>- 会话活动将在OutputStream上得到响应。 </td></tr>
@@ -458,8 +583,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="acc21470b263ce70814d9a5868f1c3560" name="acc21470b263ce70814d9a5868f1c3560"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc21470b263ce70814d9a5868f1c3560">&#9670;&#160;</a></span>_sendAYT()</h2>
+<a id="af8539c9bac36136a99341f0482055f52" name="af8539c9bac36136a99341f0482055f52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8539c9bac36136a99341f0482055f52">&#9670;&#160;</a></span>_sendAYT()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -481,7 +606,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>发送 AYT 序列并等待结果。</p>
+
+<p>发送 AYT 序列并等待结果。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">timeout</td><td>- 等待回应的时间。 </td></tr>
@@ -500,8 +626,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="adbc965935188a8b1ceacf790a10089d0" name="adbc965935188a8b1ceacf790a10089d0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adbc965935188a8b1ceacf790a10089d0">&#9670;&#160;</a></span>_sendCommand()</h2>
+<a id="ab54b726af9cac9e17e73c741d6d63187" name="ab54b726af9cac9e17e73c741d6d63187"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab54b726af9cac9e17e73c741d6d63187">&#9670;&#160;</a></span>_sendCommand()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -523,7 +649,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>发送命令，自动添加 IAC 前缀并刷新输出。</p>
+
+<p>发送命令，自动添加 IAC 前缀并刷新输出。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">cmd</td><td>- 要发送的命令数据 </td></tr>
@@ -539,8 +666,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ad51bcd978ac23ee1431780d197c7e880" name="ad51bcd978ac23ee1431780d197c7e880"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad51bcd978ac23ee1431780d197c7e880">&#9670;&#160;</a></span>_sendSubnegotiation()</h2>
+<a id="ad46ae629a7fa2f7d7a8f728abf187f6b" name="ad46ae629a7fa2f7d7a8f728abf187f6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad46ae629a7fa2f7d7a8f728abf187f6b">&#9670;&#160;</a></span>_sendSubnegotiation()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -562,7 +689,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>管理终端类型的子协商。</p>
+
+<p>管理终端类型的子协商。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">subn</td><td>- 要发送的子协商数据 </td></tr>
@@ -578,8 +706,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="aa3c582156becf2c25f5016547c66a3e4" name="aa3c582156becf2c25f5016547c66a3e4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa3c582156becf2c25f5016547c66a3e4">&#9670;&#160;</a></span>_stopSpyStream()</h2>
+<a id="ac93058e47c7da88870a32b81b62987ea" name="ac93058e47c7da88870a32b81b62987ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac93058e47c7da88870a32b81b62987ea">&#9670;&#160;</a></span>_stopSpyStream()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -600,12 +728,13 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>停止监视此 Telnet。 </p>
 
 </div>
 </div>
-<a id="aaff1d4159e45b01d656ea7f379aa11ef" name="aaff1d4159e45b01d656ea7f379aa11ef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaff1d4159e45b01d656ea7f379aa11ef">&#9670;&#160;</a></span>addOptionHandler()</h2>
+<a id="aaa2f98a6c8a1a5ce149c9881802bb16b" name="aaa2f98a6c8a1a5ce149c9881802bb16b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa2f98a6c8a1a5ce149c9881802bb16b">&#9670;&#160;</a></span>addOptionHandler()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -619,7 +748,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>注册一个新的 TelnetOptionHandler 以供该 telnet 使用。</p>
+
+<p>注册一个新的 TelnetOptionHandler 以供该 telnet 使用。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">opthand</td><td>- 要注册的选项处理程序。 </td></tr>
@@ -636,8 +766,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a0c7c717d076f692338e137f2f682aa54" name="a0c7c717d076f692338e137f2f682aa54"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0c7c717d076f692338e137f2f682aa54">&#9670;&#160;</a></span>deleteOptionHandler()</h2>
+<a id="a0484eeddaa11d7018a5cc1835bbb26f2" name="a0484eeddaa11d7018a5cc1835bbb26f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0484eeddaa11d7018a5cc1835bbb26f2">&#9670;&#160;</a></span>deleteOptionHandler()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -651,7 +781,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>取消注册 TelnetOptionHandler。</p>
+
+<p>取消注册 TelnetOptionHandler。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">optcode</td><td>- 要注册的选项处理程序。 </td></tr>
@@ -668,8 +799,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a1a6d1d85e5dded887fa7ed25327aca2f" name="a1a6d1d85e5dded887fa7ed25327aca2f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1a6d1d85e5dded887fa7ed25327aca2f">&#9670;&#160;</a></span>processAYTResponse()</h2>
+<a id="a2714bb144f15c7f289024db49be39d25" name="a2714bb144f15c7f289024db49be39d25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2714bb144f15c7f289024db49be39d25">&#9670;&#160;</a></span>processAYTResponse()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -690,12 +821,13 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>处理 AYT 的响应 </p>
 
 </div>
 </div>
-<a id="a73024aa7bb554217996f24d248a8e30f" name="a73024aa7bb554217996f24d248a8e30f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a73024aa7bb554217996f24d248a8e30f">&#9670;&#160;</a></span>processCommand()</h2>
+<a id="a1617f438728d34e9e496561795743d1c" name="a1617f438728d34e9e496561795743d1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1617f438728d34e9e496561795743d1c">&#9670;&#160;</a></span>processCommand()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -717,7 +849,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>处理一个命令。</p>
+
+<p>处理一个命令。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">command</td><td>- 命令代码。 </td></tr>
@@ -727,8 +860,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a7b57581786bed6e240fccfce72a54b60" name="a7b57581786bed6e240fccfce72a54b60"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7b57581786bed6e240fccfce72a54b60">&#9670;&#160;</a></span>processDo()</h2>
+<a id="a4e34327fc0b90b65748dcbaae88984e0" name="a4e34327fc0b90b65748dcbaae88984e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e34327fc0b90b65748dcbaae88984e0">&#9670;&#160;</a></span>processDo()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -750,7 +883,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>处理 DO 请求。</p>
+
+<p>处理 DO 请求。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 要设置的选项代码。 </td></tr>
@@ -766,8 +900,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a5bce229e4f86df55d23c93e1a0c1450e" name="a5bce229e4f86df55d23c93e1a0c1450e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5bce229e4f86df55d23c93e1a0c1450e">&#9670;&#160;</a></span>processDont()</h2>
+<a id="acba69aee4e6f7df8460be9e567bed40f" name="acba69aee4e6f7df8460be9e567bed40f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acba69aee4e6f7df8460be9e567bed40f">&#9670;&#160;</a></span>processDont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -789,7 +923,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>处理 DONT 请求。</p>
+
+<p>处理 DONT 请求。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 要设置的选项代码。 </td></tr>
@@ -805,8 +940,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a6c8e511d3e3add3ee3fbcf55b24771e6" name="a6c8e511d3e3add3ee3fbcf55b24771e6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6c8e511d3e3add3ee3fbcf55b24771e6">&#9670;&#160;</a></span>processSuboption()</h2>
+<a id="af4a8dfae7deeac1547191e580f155e19" name="af4a8dfae7deeac1547191e580f155e19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4a8dfae7deeac1547191e580f155e19">&#9670;&#160;</a></span>processSuboption()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -838,7 +973,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>处理子选项协商。</p>
+
+<p>处理子选项协商。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">suboption</td><td>- 收到子协商数据 </td></tr>
@@ -855,8 +991,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ae8fdf4d628b07f2db85c5820a6ae9f5f" name="ae8fdf4d628b07f2db85c5820a6ae9f5f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae8fdf4d628b07f2db85c5820a6ae9f5f">&#9670;&#160;</a></span>processWill()</h2>
+<a id="a1a5f2c79d04877b13580642968ec74d7" name="a1a5f2c79d04877b13580642968ec74d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a5f2c79d04877b13580642968ec74d7">&#9670;&#160;</a></span>processWill()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -878,7 +1014,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>处理 WILL 请求。</p>
+
+<p>处理 WILL 请求。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 要设置的选项代码。 </td></tr>
@@ -894,8 +1031,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ab6594d203ff1f7664ab6be039f4b2407" name="ab6594d203ff1f7664ab6be039f4b2407"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab6594d203ff1f7664ab6be039f4b2407">&#9670;&#160;</a></span>processWont()</h2>
+<a id="a7f233d481e2e42c5a3bc91a02a1784d8" name="a7f233d481e2e42c5a3bc91a02a1784d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f233d481e2e42c5a3bc91a02a1784d8">&#9670;&#160;</a></span>processWont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -917,7 +1054,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>处理 WONT 请求。</p>
+
+<p>处理 WONT 请求。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 要设置的选项代码。 </td></tr>
@@ -933,8 +1071,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="abe50a8e94903df7e1f51b4df014ce1b3" name="abe50a8e94903df7e1f51b4df014ce1b3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abe50a8e94903df7e1f51b4df014ce1b3">&#9670;&#160;</a></span>registerNotifHandler()</h2>
+<a id="a2a6ede6d8612e8c67f5b15f49a0882f0" name="a2a6ede6d8612e8c67f5b15f49a0882f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a6ede6d8612e8c67f5b15f49a0882f0">&#9670;&#160;</a></span>registerNotifHandler()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -948,7 +1086,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>注册一个通知处理程序，将收到的 telnet 选项协商命令的通知发送到该通知处理程序。</p>
+
+<p>注册一个通知处理程序，将收到的 telnet 选项协商命令的通知发送到该通知处理程序。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">notifhand</td><td>- 需要注册的 TelnetNotificationHandler </td></tr>
@@ -958,8 +1097,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a4535a76a3c068861179c0f4d357da31d" name="a4535a76a3c068861179c0f4d357da31d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4535a76a3c068861179c0f4d357da31d">&#9670;&#160;</a></span>requestDo()</h2>
+<a id="ab097a7e039bd295020dd18ffede5a7a6" name="ab097a7e039bd295020dd18ffede5a7a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab097a7e039bd295020dd18ffede5a7a6">&#9670;&#160;</a></span>requestDo()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -981,7 +1120,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>请求 DO。</p>
+
+<p>请求 DO。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 选项代码。 </td></tr>
@@ -997,8 +1137,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a60cde19ccc9ed1bc069dd46819a902e9" name="a60cde19ccc9ed1bc069dd46819a902e9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a60cde19ccc9ed1bc069dd46819a902e9">&#9670;&#160;</a></span>requestDont()</h2>
+<a id="a2daf3ae644a4cec03cf0e48fe8405cd1" name="a2daf3ae644a4cec03cf0e48fe8405cd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2daf3ae644a4cec03cf0e48fe8405cd1">&#9670;&#160;</a></span>requestDont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1020,7 +1160,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>请求 DONT。</p>
+
+<p>请求 DONT。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 选项代码。 </td></tr>
@@ -1036,8 +1177,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a20af8849e9a7943fa0bf0e7e644298db" name="a20af8849e9a7943fa0bf0e7e644298db"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a20af8849e9a7943fa0bf0e7e644298db">&#9670;&#160;</a></span>requestedDo()</h2>
+<a id="a446bf7e4c4498691c49b9bf000282a3b" name="a446bf7e4c4498691c49b9bf000282a3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a446bf7e4c4498691c49b9bf000282a3b">&#9670;&#160;</a></span>requestedDo()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1059,7 +1200,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>查找选项的状态。</p>
+
+<p>查找选项的状态。 </p>
 <dl class="section return"><dt>返回</dt><dd>如果已请求 DO，则返回 true。</dd></dl>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1070,8 +1212,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a52098ea580592cf5a4c19b8eff9bb0ff" name="a52098ea580592cf5a4c19b8eff9bb0ff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a52098ea580592cf5a4c19b8eff9bb0ff">&#9670;&#160;</a></span>requestedDont()</h2>
+<a id="a41f9b4609115feb7ab43abf1ff7af45f" name="a41f9b4609115feb7ab43abf1ff7af45f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41f9b4609115feb7ab43abf1ff7af45f">&#9670;&#160;</a></span>requestedDont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1093,7 +1235,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>查找选项的状态。</p>
+
+<p>查找选项的状态。 </p>
 <dl class="section return"><dt>返回</dt><dd>如果已请求 DONT，则返回 true</dd></dl>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1104,8 +1247,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a0964abd57945b51cc66b353ba58c5456" name="a0964abd57945b51cc66b353ba58c5456"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0964abd57945b51cc66b353ba58c5456">&#9670;&#160;</a></span>requestedWill()</h2>
+<a id="a363a3ab61e861653a30e11690a5f9469" name="a363a3ab61e861653a30e11690a5f9469"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a363a3ab61e861653a30e11690a5f9469">&#9670;&#160;</a></span>requestedWill()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1127,7 +1270,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>查找选项的状态。</p>
+
+<p>查找选项的状态。 </p>
 <dl class="section return"><dt>返回</dt><dd>如果已请求 WILL，则返回 true</dd></dl>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1138,8 +1282,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a806ac5fdd610fce506cf42a010a44658" name="a806ac5fdd610fce506cf42a010a44658"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a806ac5fdd610fce506cf42a010a44658">&#9670;&#160;</a></span>requestedWont()</h2>
+<a id="a96d660eff3ca618024322564670f83d6" name="a96d660eff3ca618024322564670f83d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96d660eff3ca618024322564670f83d6">&#9670;&#160;</a></span>requestedWont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1161,7 +1305,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>查找选项的状态。</p>
+
+<p>查找选项的状态。 </p>
 <dl class="section return"><dt>返回</dt><dd>如果已请求 WONT，则返回 true</dd></dl>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1172,8 +1317,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a27ab4c08d1af8bdd3a01782552295085" name="a27ab4c08d1af8bdd3a01782552295085"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a27ab4c08d1af8bdd3a01782552295085">&#9670;&#160;</a></span>requestWill()</h2>
+<a id="ab3871c30c9ce35276f6664268a83ccd8" name="ab3871c30c9ce35276f6664268a83ccd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3871c30c9ce35276f6664268a83ccd8">&#9670;&#160;</a></span>requestWill()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1195,7 +1340,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>请求 WILL。</p>
+
+<p>请求 WILL。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 选项代码 </td></tr>
@@ -1211,8 +1357,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="af69149d556fbeb315b762fde53562c76" name="af69149d556fbeb315b762fde53562c76"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af69149d556fbeb315b762fde53562c76">&#9670;&#160;</a></span>requestWont()</h2>
+<a id="abbaa708fd901086a4d3612ac413e1847" name="abbaa708fd901086a4d3612ac413e1847"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbaa708fd901086a4d3612ac413e1847">&#9670;&#160;</a></span>requestWont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1234,7 +1380,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>请求 WONT。</p>
+
+<p>请求 WONT。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 选项代码。 </td></tr>
@@ -1250,8 +1397,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="af21c1cb0cb03f845f2db6de4cabb774f" name="af21c1cb0cb03f845f2db6de4cabb774f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af21c1cb0cb03f845f2db6de4cabb774f">&#9670;&#160;</a></span>sendByte()</h2>
+<a id="acef33c8f1cbf68bbd5f51756c4806a01" name="acef33c8f1cbf68bbd5f51756c4806a01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acef33c8f1cbf68bbd5f51756c4806a01">&#9670;&#160;</a></span>sendByte()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1273,7 +1420,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>发送一个字节</p>
+
+<p>发送一个字节 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">b</td><td>- 要发送的字节 </td></tr>
@@ -1289,8 +1437,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="aff4336daa44a709b8c0fe3c3981b46d3" name="aff4336daa44a709b8c0fe3c3981b46d3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aff4336daa44a709b8c0fe3c3981b46d3">&#9670;&#160;</a></span>sendDo()</h2>
+<a id="af04c1075fb1a97940dac1fa553506fcb" name="af04c1075fb1a97940dac1fa553506fcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af04c1075fb1a97940dac1fa553506fcb">&#9670;&#160;</a></span>sendDo()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1312,7 +1460,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>发送 DO。</p>
+
+<p>发送 DO。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 选项代码。 </td></tr>
@@ -1328,8 +1477,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ab3a08b4c79295348024ca2bac5a5dd5d" name="ab3a08b4c79295348024ca2bac5a5dd5d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab3a08b4c79295348024ca2bac5a5dd5d">&#9670;&#160;</a></span>sendDont()</h2>
+<a id="a66bd246860f8ba7f5fd90bd09c707dea" name="a66bd246860f8ba7f5fd90bd09c707dea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66bd246860f8ba7f5fd90bd09c707dea">&#9670;&#160;</a></span>sendDont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1351,7 +1500,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>发送 DONT。</p>
+
+<p>发送 DONT。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 选项代码 </td></tr>
@@ -1367,8 +1517,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ae24718549d065a73424414c0bfbfe3b4" name="ae24718549d065a73424414c0bfbfe3b4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae24718549d065a73424414c0bfbfe3b4">&#9670;&#160;</a></span>sendTerminalType()</h2>
+<a id="aa72084d8c467cfae6a944e792e578172" name="aa72084d8c467cfae6a944e792e578172"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa72084d8c467cfae6a944e792e578172">&#9670;&#160;</a></span>sendTerminalType()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1389,7 +1539,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>发送终端类型信息。</p>
+
+<p>发送终端类型信息。 </p>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
     <tr><td class="paramname">IOException</td><td></td></tr>
@@ -1399,8 +1550,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="aa8920d88517154e3cea8f09fe8da634a" name="aa8920d88517154e3cea8f09fe8da634a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa8920d88517154e3cea8f09fe8da634a">&#9670;&#160;</a></span>sendWill()</h2>
+<a id="a52da52c39b0a006abe47e3a4491de570" name="a52da52c39b0a006abe47e3a4491de570"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52da52c39b0a006abe47e3a4491de570">&#9670;&#160;</a></span>sendWill()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1422,7 +1573,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>发送 WILL</p>
+
+<p>发送 WILL </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 选项代码 </td></tr>
@@ -1438,8 +1590,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a45ca5136a3de949064cf611b321a7676" name="a45ca5136a3de949064cf611b321a7676"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a45ca5136a3de949064cf611b321a7676">&#9670;&#160;</a></span>sendWont()</h2>
+<a id="aab23fb80858c4f6439880e9ffd2ae5b0" name="aab23fb80858c4f6439880e9ffd2ae5b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab23fb80858c4f6439880e9ffd2ae5b0">&#9670;&#160;</a></span>sendWont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1461,7 +1613,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>发送 WONT。</p>
+
+<p>发送 WONT。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 选项代码 </td></tr>
@@ -1477,8 +1630,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ae6b63ba8d03d8f5d24f00db6f2da289b" name="ae6b63ba8d03d8f5d24f00db6f2da289b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae6b63ba8d03d8f5d24f00db6f2da289b">&#9670;&#160;</a></span>setDo()</h2>
+<a id="abf39dc198fb14bf27694e3f8bbac235a" name="abf39dc198fb14bf27694e3f8bbac235a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf39dc198fb14bf27694e3f8bbac235a">&#9670;&#160;</a></span>setDo()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1500,7 +1653,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>设置选项的状态。</p>
+
+<p>设置选项的状态。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 要设置的选项代码。 </td></tr>
@@ -1516,8 +1670,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a2fa1189f0fa2e1eb22d5c3217b46664d" name="a2fa1189f0fa2e1eb22d5c3217b46664d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2fa1189f0fa2e1eb22d5c3217b46664d">&#9670;&#160;</a></span>setDont()</h2>
+<a id="a8c5aca45b6c990c33a5a65deeabb111b" name="a8c5aca45b6c990c33a5a65deeabb111b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c5aca45b6c990c33a5a65deeabb111b">&#9670;&#160;</a></span>setDont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1539,7 +1693,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>设置选项的状态。</p>
+
+<p>设置选项的状态。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 要设置的选项代码。 </td></tr>
@@ -1549,8 +1704,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="aa2e91486f5e8131118bae9ba68e0f85d" name="aa2e91486f5e8131118bae9ba68e0f85d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa2e91486f5e8131118bae9ba68e0f85d">&#9670;&#160;</a></span>setWantDo()</h2>
+<a id="ac2fcd03e69776fad692d350aa75b78be" name="ac2fcd03e69776fad692d350aa75b78be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2fcd03e69776fad692d350aa75b78be">&#9670;&#160;</a></span>setWantDo()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1572,7 +1727,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>设置选项的状态。</p>
+
+<p>设置选项的状态。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 要设置的选项代码。 </td></tr>
@@ -1582,8 +1738,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a926f71fad47c8e8104a9516d542efad4" name="a926f71fad47c8e8104a9516d542efad4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a926f71fad47c8e8104a9516d542efad4">&#9670;&#160;</a></span>setWantDont()</h2>
+<a id="a0c23378d05f3699fbad4311406b88d09" name="a0c23378d05f3699fbad4311406b88d09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c23378d05f3699fbad4311406b88d09">&#9670;&#160;</a></span>setWantDont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1605,7 +1761,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>设置选项的状态。</p>
+
+<p>设置选项的状态。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 要设置的选项代码。 </td></tr>
@@ -1615,8 +1772,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a95d688529dae3c7f5df17186f1fb41ad" name="a95d688529dae3c7f5df17186f1fb41ad"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a95d688529dae3c7f5df17186f1fb41ad">&#9670;&#160;</a></span>setWantWill()</h2>
+<a id="ac7735be624d7f538c48a9c8809adcb47" name="ac7735be624d7f538c48a9c8809adcb47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7735be624d7f538c48a9c8809adcb47">&#9670;&#160;</a></span>setWantWill()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1638,7 +1795,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>设置选项的状态。</p>
+
+<p>设置选项的状态。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 要设置的选项代码。 </td></tr>
@@ -1648,8 +1806,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a2fd0bd6e3353adb4760bb3e75ba7b7ca" name="a2fd0bd6e3353adb4760bb3e75ba7b7ca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2fd0bd6e3353adb4760bb3e75ba7b7ca">&#9670;&#160;</a></span>setWantWont()</h2>
+<a id="ae1afd34c651cd47ade1aaaa21dead334" name="ae1afd34c651cd47ade1aaaa21dead334"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1afd34c651cd47ade1aaaa21dead334">&#9670;&#160;</a></span>setWantWont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1671,7 +1829,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>设置选项的状态。</p>
+
+<p>设置选项的状态。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 要设置的选项代码。 </td></tr>
@@ -1681,8 +1840,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a9b69cea6a0111b459303c9743e8a59f9" name="a9b69cea6a0111b459303c9743e8a59f9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9b69cea6a0111b459303c9743e8a59f9">&#9670;&#160;</a></span>setWill()</h2>
+<a id="afb0378c4c1b1111687fcc0babb44893c" name="afb0378c4c1b1111687fcc0babb44893c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb0378c4c1b1111687fcc0babb44893c">&#9670;&#160;</a></span>setWill()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1704,7 +1863,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>设置选项的状态。</p>
+
+<p>设置选项的状态。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 要设置的选项代码。 </td></tr>
@@ -1720,8 +1880,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a5189a39e791469d7d4c1a9d85175d1e1" name="a5189a39e791469d7d4c1a9d85175d1e1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5189a39e791469d7d4c1a9d85175d1e1">&#9670;&#160;</a></span>setWont()</h2>
+<a id="a2a491759a95ed67a3594164b7bcbfa39" name="a2a491759a95ed67a3594164b7bcbfa39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a491759a95ed67a3594164b7bcbfa39">&#9670;&#160;</a></span>setWont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1743,7 +1903,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>设置选项的状态。</p>
+
+<p>设置选项的状态。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">option</td><td>- 要设置的选项代码。 </td></tr>
@@ -1753,8 +1914,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="aeae3fa14ed7d5174f2f9a3ea4c9b93cc" name="aeae3fa14ed7d5174f2f9a3ea4c9b93cc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeae3fa14ed7d5174f2f9a3ea4c9b93cc">&#9670;&#160;</a></span>spyRead()</h2>
+<a id="aca0540da43b9b220ea0a867e50f3d6aa" name="aca0540da43b9b220ea0a867e50f3d6aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca0540da43b9b220ea0a867e50f3d6aa">&#9670;&#160;</a></span>spyRead()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1776,7 +1937,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>在监听流上发送一个被读取字符。</p>
+
+<p>在监听流上发送一个被读取字符。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">ch</td><td>- 从会话中读取的字符 </td></tr>
@@ -1786,8 +1948,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="aae1a36039a6d9d800bedddf6bc0f149d" name="aae1a36039a6d9d800bedddf6bc0f149d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aae1a36039a6d9d800bedddf6bc0f149d">&#9670;&#160;</a></span>spyWrite()</h2>
+<a id="a7e4ead0d94d427a640caa716f267f1f5" name="a7e4ead0d94d427a640caa716f267f1f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e4ead0d94d427a640caa716f267f1f5">&#9670;&#160;</a></span>spyWrite()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1809,7 +1971,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>在监听流上发送一个被写入字符。</p>
+
+<p>在监听流上发送一个被写入字符。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">ch</td><td>- 写入会话的字符 </td></tr>
@@ -1819,8 +1982,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a101f350016d282e6f5bb1689876a704f" name="a101f350016d282e6f5bb1689876a704f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a101f350016d282e6f5bb1689876a704f">&#9670;&#160;</a></span>stateIsDo()</h2>
+<a id="ac034043e20347e48a6311357925592b6" name="ac034043e20347e48a6311357925592b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac034043e20347e48a6311357925592b6">&#9670;&#160;</a></span>stateIsDo()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1842,7 +2005,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>查找选项的状态。</p>
+
+<p>查找选项的状态。 </p>
 <dl class="section return"><dt>返回</dt><dd>如果 DO 已被确认，则返回 true。</dd></dl>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1853,8 +2017,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a2058dfa1ef62e29086106a6ea2d59706" name="a2058dfa1ef62e29086106a6ea2d59706"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2058dfa1ef62e29086106a6ea2d59706">&#9670;&#160;</a></span>stateIsDont()</h2>
+<a id="a71b868c4dc72f09f5367e887e629e7f4" name="a71b868c4dc72f09f5367e887e629e7f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71b868c4dc72f09f5367e887e629e7f4">&#9670;&#160;</a></span>stateIsDont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1876,7 +2040,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>查找选项的状态。</p>
+
+<p>查找选项的状态。 </p>
 <dl class="section return"><dt>返回</dt><dd>如果 DONT 已被确认，则返回 true</dd></dl>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1887,8 +2052,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="aa22b2c1860b4595b0d194a58e3565e04" name="aa22b2c1860b4595b0d194a58e3565e04"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa22b2c1860b4595b0d194a58e3565e04">&#9670;&#160;</a></span>stateIsWill()</h2>
+<a id="a7f392491f05f6d33bfe357519fd000ad" name="a7f392491f05f6d33bfe357519fd000ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f392491f05f6d33bfe357519fd000ad">&#9670;&#160;</a></span>stateIsWill()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1910,7 +2075,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Looks for the state of the option.</p>
+
+<p>Looks for the state of the option. </p>
 <dl class="section return"><dt>返回</dt><dd>returns true if a <code class="JavaDocCode">WILL</code> has been acknowledged</dd></dl>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1921,8 +2087,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a78ebc4b5d5307ffb87caa10e009162e3" name="a78ebc4b5d5307ffb87caa10e009162e3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a78ebc4b5d5307ffb87caa10e009162e3">&#9670;&#160;</a></span>stateIsWont()</h2>
+<a id="a52db968a111045191dbf988b01e0a32c" name="a52db968a111045191dbf988b01e0a32c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52db968a111045191dbf988b01e0a32c">&#9670;&#160;</a></span>stateIsWont()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1944,7 +2110,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>查找选项的状态。</p>
+
+<p>查找选项的状态。 </p>
 <dl class="section return"><dt>返回</dt><dd>如果已确认 WONT，则返回 true</dd></dl>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
@@ -1955,8 +2122,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="aa0a4a7203cc690108ee0ec136aa4c301" name="aa0a4a7203cc690108ee0ec136aa4c301"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa0a4a7203cc690108ee0ec136aa4c301">&#9670;&#160;</a></span>unregisterNotifHandler()</h2>
+<a id="a9b63b3e901500afe98f79663f5467c27" name="a9b63b3e901500afe98f79663f5467c27"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b63b3e901500afe98f79663f5467c27">&#9670;&#160;</a></span>unregisterNotifHandler()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1969,6 +2136,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>取消注册当前通知处理程序。 </p>
 
 </div>
@@ -2015,6 +2183,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>AYT序列 </p>
 
 </div>
@@ -2082,6 +2251,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>Is序列（用于子协商） </p>
 
 </div>
@@ -2281,6 +2451,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>终端类型选项 </p>
 
 </div>
@@ -2304,6 +2475,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>是否（用于子协商） </p>
 
 </div>
@@ -2327,6 +2499,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>发送（用于子协商） </p>
 
 </div>
@@ -2372,6 +2545,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>AYT标志 </p>
 
 </div>
@@ -2395,6 +2569,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>监视器等待AYT </p>
 
 </div>
@@ -2440,6 +2615,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>通知处理程序 </p>
 
 </div>
@@ -2463,6 +2639,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>选项处理数组 </p>
 
 </div>
@@ -2508,6 +2685,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>监视流 </p>
 
 </div>
@@ -2531,6 +2709,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>终端类型 </p>
 
 </div>
@@ -2561,9 +2740,13 @@ Private 属性</h2></td></tr>
 <li>src/telnet/<a class="el" href="telnet_8cj.html">telnet.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1telnet.html">telnet</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html">Telnet</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

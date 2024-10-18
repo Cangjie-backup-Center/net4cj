@@ -2,6 +2,7 @@ package commonsNet.telnet
 
 /**
  * TelnetOptionHandler 类是用于实现 telnet 选项处理程序的基类。
+ *
  * TelnetOptionHandler 实现了基本的选项处理功能，并定义了必须实现的抽象方法来定义子协商行为。
  */
 public abstract class TelnetOptionHandler {
@@ -59,6 +60,7 @@ public abstract class TelnetOptionHandler {
 
     /**
      * 在接收到来自另一端的此选项的子协商时调用的方法。
+     *
      * 此实现返回 None，并且必须由实际的 TelnetOptionHandler 覆盖以指定必须为子协商请求发送哪个响应。
      *
      * @param suboptionData   - 收到的序列，不含 IAC SB 和 IAC SE
@@ -188,6 +190,7 @@ public abstract class TelnetOptionHandler {
 
     /**
      * 每当本地端确认此选项有效时（TelnetClient 发送 WILL，远程端发送 DO），都会调用此方法。
+     *
      * 该方法用于指定激活选项时 TelnetClient 将发送的子协商序列。
      * 此实现返回None，并且必须由实际的 TelnetOptionHandler 覆盖以指定必须为子协商请求发送哪个响应。
      *
@@ -199,6 +202,7 @@ public abstract class TelnetOptionHandler {
 
     /**
      * 每当远程端确认此选项有效时（TelnetClient 发送 DO，远程端发送 WILL），都会调用此方法
+     *
      * 该方法用于指定激活选项时 TelnetClient 将发送的子协商序列。
      * 此实现返回 None，并且必须由实际的 TelnetOptionHandler 覆盖以指定必须为子协商请求发送哪个响应。
      *

@@ -8,6 +8,7 @@ import std.net.SocketTimeoutException
 
 /**
  * TFTPClient类封装了通过 TFTP 接收和发送文件所需的所有 TFTP 协议方面的细节。
+ *
  * 大多数用户只需关注 {@link #open()}、{@link #close()} 方法 {@link #sendFile sendFile()} 和
  * {@link #receiveFile() receiveFile()}方法以及可能的{@link #setMaxTimeouts()} 、setDefaultTimeout() 进行性能调优。
  * TFTP 协议和数据包格式的详细信息可在 RFC 783 中找到。
@@ -79,6 +80,7 @@ public class TFTPClient <: TFTP {
 
     /**
      * 请求从远程主机获取指定的文件，将文件写入 OutputStream ，关闭连接，并返回读取的字节数。
+     *
      * 必须先使用 open() 方法创建本地 DatagramSocket ,然后调用此方法。
      * 此方法不会关闭包含文件的 OutputStream ，您必须在方法调用后关闭它。
      *

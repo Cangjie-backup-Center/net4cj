@@ -2,10 +2,8 @@ package commonsNet.telnet
 
 /**
  * TelnetOption类不能实例化，只能作为telnet选项常量的仓库。
- * <p>
- * Details regarding Telnet option specification can be found in RFC 855.
- * </p>
  *
+ * 参考RFC 855
  */
 public class TelnetOption {
     /** 选项代码可以具有的最大值： 255 */

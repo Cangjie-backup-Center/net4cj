@@ -6,6 +6,7 @@ import std.net.StreamingSocket
 /**
  *
  * SMTPClient封装了通过SMTP服务器发送文件所需的功能。此类处理与SMTP服务器交互的所有低级细节，并提供方便的高级接口。
+ *
  * 与所有从SocketClient派生的类一样，在执行任何操作之前，必须首先使用connect连接到服务器，并在与服务器完全交互后断开连接。
  * 连接后，您需要检查SMTP回复代码，以查看连接是否成功。\n
  *
@@ -22,6 +23,8 @@ import std.net.StreamingSocket
 public open class SMTPClient <: SMTP {
 
     /**
+     * 接收当前命令的回复信息。 
+     *
      * 至少有一个SMTPClient方法（sendMessageData）没有完成整个SMTP命令序列以完成事务。
      * 这些类型的命令需要程序员在收到肯定的中间命令后采取一些行动。在程序员代码完成其操作后，必须调用此方法来接收来自服务器的完成回复，并验证整个事务的成功。\n
      * 例如：\n
@@ -111,6 +114,7 @@ public open class SMTPClient <: SMTP {
 
     /**
      * 发送SMTP DATA命令以准备发送电子邮件。
+     *
      * 此方法返回一个可以写入消息的DotTerminatedMessageWriter实例。如果DATA命令失败，则返回None。\n
      * 在完成对返回的writer实例的写入并关闭它之前，不得向SMTP服务器发出任何命令（即调用任何其他方法）。SMTP协议使用与返回结果相同的流来发出命令。
      * 因此，返回的writer实际上直接写入SMTP连接。关闭写入程序后，可以执行新命令。如果你不遵守这些要求，你的程序将无法正常工作。\n
@@ -129,7 +133,9 @@ public open class SMTPClient <: SMTP {
     }
 
     /**
-     * 发送短消息的便捷方法。此方法获取sendMessageData()返回的Writer，并将指定的String写入其中。写入消息后，此方法调用completePendingCommand()来完成事务并返回其成功或失败。
+     * 发送短消息的便捷方法。
+     *
+     * 此方法获取sendMessageData()返回的Writer，并将指定的String写入其中。写入消息后，此方法调用completePendingCommand()来完成事务并返回其成功或失败。
      *
      * @param message 要发送的短电子邮件。必须包括标头和正文，但不包括末尾的"."
      * @return 如果成功完成，则为true，否则为false。
@@ -146,7 +152,9 @@ public open class SMTPClient <: SMTP {
     }
 
     /**
-     * 发送短电子邮件的便捷方法，无需明确设置发件人和收件人。此方法使用setSender和addRecipient设置发件人和收件人，然后使用sendShortMessageData发送消息。
+     * 发送短电子邮件的便捷方法，无需明确设置发件人和收件人。
+     *
+     * 此方法使用setSender和addRecipient设置发件人和收件人，然后使用sendShortMessageData发送消息。
      *
      * @param sender    发件人的电子邮件地址。
      * @param recipient 收件人的电子邮件地址。
@@ -164,7 +172,9 @@ public open class SMTPClient <: SMTP {
     }
 
     /**
-     * 发送短电子邮件的便捷方法，无需明确设置发件人和收件人。此方法使用setSender和addRecipient设置发件人和收件人，然后使用sendShortMessageData发送消息。\n
+     * 发送短电子邮件的便捷方法，无需明确设置发件人和收件人。
+     *
+     * 此方法使用setSender和addRecipient设置发件人和收件人，然后使用sendShortMessageData发送消息。\n
      * 请注意，只要至少有一个addRecipient调用成功，该方法就会忽略调用addRecipient中的失败。如果无法成功添加收件人，则该方法将失败（并且不会尝试发送消息）
      *
      * @param sender     发件人的电子邮件地址。

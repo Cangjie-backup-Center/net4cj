@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: 成员列表</title>
+<title>COMMONS-NET: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1PrintCommandListener.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">PrintCommandListener</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="headertitle"><div class="title">commonsNet.PrintCommandListener 成员列表</div></div>
 </div><!--header-->
@@ -79,22 +101,25 @@ $(function() {
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a>,包括所有继承而来的类成员</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a12a7080eedd2d473b085ee90a3f5031a">getPrintableString</a>(String msg)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a0c52287df12255169ac279a526df5862">getPrintableString</a>(msg: String)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a18f71c098d8e5f42809cb75c5034451e">init</a>()</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a362b9066ffde75c785cd1eb88282dba4">init</a>(OutputStream writer)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a732884b16cd58a9ea91bcf5b7b5dc6a4">init</a>(OutputStream writer, Bool suppressLogin)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#aa67304094716ecd5fa4daddb3d8d90f8">init</a>(OutputStream writer, Bool suppressLogin, ?Rune eolMarker)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a462ff827f6a3176d7853687b7d553234">init</a>(OutputStream writer, Bool suppressLogin, ?Rune eolMarker, Bool showDirection)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#ae480bdab5a9e48762ff8cf45015a1abb">init</a>(writer: OutputStream)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a8dfddd631a72209647f6bb81ba1937cf">init</a>(writer: OutputStream, suppressLogin: Bool)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a6bc0f6bd692c08f06853a0eea959f3c4">init</a>(writer: OutputStream, suppressLogin: Bool, eolMarker: ?Rune)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a08c7b1f3f70e13c2e6e750468b306c8e">init</a>(writer: OutputStream, suppressLogin: Bool, eolMarker: ?Rune, showDirection: Bool)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a73f70ba4ec2e34b41011f005d32a1ee8">let directionMarker</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#ad56e81323cc0424b4f8d699ca359c0e5">let eolMarker</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a90e42a76a5963df8a3518bb93c563fa5">let nologin</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#af0bb1268d41c63ed56b5a2fd6c07a6e6">let writer</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a2437c2831ce95df732a99e6f414c0c32">protocolCommandSent</a>(ProtocolCommandEvent event)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#ad5cd08152b6c16222546ebd3678c1ba9">protocolReplyReceived</a>(ProtocolCommandEvent event)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#aa6465f8dc600b51eb9102e6d0b31e940">protocolCommandSent</a>(event: ProtocolCommandEvent)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a20741ccc0fb9b479a5455eddbbbb9ffa">protocolReplyReceived</a>(event: ProtocolCommandEvent)</td><td class="entry"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">commonsNet.PrintCommandListener</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

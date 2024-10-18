@@ -1,8 +1,7 @@
 package commonsNet.smtp
 
 public class SMTPConnectionClosedException <: Exception {
-    private static let serialVersionUID = 626520434326660627
-
+    
     public init() {
     }
 

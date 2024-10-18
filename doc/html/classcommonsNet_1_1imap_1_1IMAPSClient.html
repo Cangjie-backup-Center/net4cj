@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.imap.IMAPSClient类 参考</title>
+<title>COMMONS-NET: commonsNet.imap.IMAPSClient类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1imap_1_1IMAPSClient.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1imap.html">imap</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html">IMAPSClient</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
@@ -83,176 +105,248 @@ $(function() {
   <div class="headertitle"><div class="title">commonsNet.imap.IMAPSClient类 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>IMAPSClient类为IMAPClient提供TLS连接加密。  
+ <a href="classcommonsNet_1_1imap_1_1IMAPSClient.html#details">更多...</a></p>
 <div class="dynheader">
 类 commonsNet.imap.IMAPSClient 继承关系图:</div>
 <div class="dyncontent">
  <div class="center">
   <img src="classcommonsNet_1_1imap_1_1IMAPSClient.png" usemap="#commonsNet.imap.IMAPSClient_map" alt=""/>
   <map id="commonsNet.imap.IMAPSClient_map" name="commonsNet.imap.IMAPSClient_map">
-<area href="classcommonsNet_1_1imap_1_1IMAPClient.html" alt="commonsNet.imap.IMAPClient" shape="rect" coords="0,112,260,136"/>
-<area href="classcommonsNet_1_1imap_1_1IMAP.html" alt="commonsNet.imap.IMAP" shape="rect" coords="0,56,260,80"/>
-<area href="classcommonsNet_1_1SocketClient.html" alt="commonsNet.SocketClient" shape="rect" coords="0,0,260,24"/>
-<area href="classcommonsNet_1_1imap_1_1AuthenticatingIMAPClient.html" alt="commonsNet.imap.AuthenticatingIMAPClient" shape="rect" coords="0,224,260,248"/>
+<area href="classcommonsNet_1_1imap_1_1IMAPClient.html" title="IMAPClient类提供IMAP客户端中的基本功能。" alt="commonsNet.imap.IMAPClient" shape="rect" coords="0,112,260,136"/>
+<area href="classcommonsNet_1_1imap_1_1IMAP.html" title="IMAP类提供了实现IMAP客户端所需的基本功能。" alt="commonsNet.imap.IMAP" shape="rect" coords="0,56,260,80"/>
+<area href="classcommonsNet_1_1SocketClient.html" title="SocketClient类提供客户端对象访问套接字所需的基本操作。打开套接字、关闭套接字、设置超时等。" alt="commonsNet.SocketClient" shape="rect" coords="0,0,260,24"/>
+<area href="classcommonsNet_1_1imap_1_1AuthenticatingIMAPClient.html" title="支持身份验证的IMAP客户端类。" alt="commonsNet.imap.AuthenticatingIMAPClient" shape="rect" coords="0,224,260,248"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
 <tr class="memitem:a69c85811e43640de1c4b97e5e7da4e44"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#a69c85811e43640de1c4b97e5e7da4e44">init</a> ()</td></tr>
+<tr class="memdesc:a69c85811e43640de1c4b97e5e7da4e44"><td class="mdescLeft">&#160;</td><td class="mdescRight">IMAPSClient的构造函数。将安全模式设置为显式（isImplicit=false）。  <br /></td></tr>
 <tr class="separator:a69c85811e43640de1c4b97e5e7da4e44"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a84842b75138bceb2bcaccd444adfdb31"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#a84842b75138bceb2bcaccd444adfdb31">init</a> (Bool isImplicit)</td></tr>
-<tr class="separator:a84842b75138bceb2bcaccd444adfdb31"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaf2504481e296870eb0285ed8052673d"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#aaf2504481e296870eb0285ed8052673d">init</a> (TlsClientConfig tlsConfig)</td></tr>
-<tr class="separator:aaf2504481e296870eb0285ed8052673d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afff391d93851214b6c9b2307090e9811"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#afff391d93851214b6c9b2307090e9811">init</a> (?TlsClientConfig tlsConfig, Bool isImplicit)</td></tr>
-<tr class="separator:afff391d93851214b6c9b2307090e9811"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4b7bebe5944c08ae3d502a10d51dfb0f"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#a4b7bebe5944c08ae3d502a10d51dfb0f">setTlsConfig</a> (TlsClientConfig config)</td></tr>
-<tr class="separator:a4b7bebe5944c08ae3d502a10d51dfb0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae29f2ffff52c261b28be017acc0c3103"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#ae29f2ffff52c261b28be017acc0c3103">setVerifyMode</a> (CertificateVerifyMode verifyMode)</td></tr>
-<tr class="separator:ae29f2ffff52c261b28be017acc0c3103"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4ba93d514ea89b9281dcdf602da1c2a9"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#a4ba93d514ea89b9281dcdf602da1c2a9">init</a> (isImplicit: Bool)</td></tr>
+<tr class="memdesc:a4ba93d514ea89b9281dcdf602da1c2a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">IMAPSClient的构造函数。  <br /></td></tr>
+<tr class="separator:a4ba93d514ea89b9281dcdf602da1c2a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae255695744615c3375519540625aa5e1"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#ae255695744615c3375519540625aa5e1">init</a> (tlsConfig: TlsClientConfig)</td></tr>
+<tr class="memdesc:ae255695744615c3375519540625aa5e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">IMAPSClient的构造函数。  <br /></td></tr>
+<tr class="separator:ae255695744615c3375519540625aa5e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a692efa3669caef44e3078b64dbe1e363"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#a692efa3669caef44e3078b64dbe1e363">init</a> (tlsConfig: ?TlsClientConfig, isImplicit: Bool)</td></tr>
+<tr class="memdesc:a692efa3669caef44e3078b64dbe1e363"><td class="mdescLeft">&#160;</td><td class="mdescRight">IMAPSClient的构造函数。  <br /></td></tr>
+<tr class="separator:a692efa3669caef44e3078b64dbe1e363"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7173b88df2295b520cd41f2ba11c8091"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#a7173b88df2295b520cd41f2ba11c8091">setTlsConfig</a> (config: TlsClientConfig)</td></tr>
+<tr class="memdesc:a7173b88df2295b520cd41f2ba11c8091"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置TLS客户端配置  <br /></td></tr>
+<tr class="separator:a7173b88df2295b520cd41f2ba11c8091"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a816428025ccf82bbd25c7080352059c6"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#a816428025ccf82bbd25c7080352059c6">setVerifyMode</a> (verifyMode: CertificateVerifyMode)</td></tr>
+<tr class="memdesc:a816428025ccf82bbd25c7080352059c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置证书认证模式  <br /></td></tr>
+<tr class="separator:a816428025ccf82bbd25c7080352059c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9d35eb275e4b2dfcae6041cb5586ef1d"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#a9d35eb275e4b2dfcae6041cb5586ef1d">execTLS</a> ()</td></tr>
+<tr class="memdesc:a9d35eb275e4b2dfcae6041cb5586ef1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">执行TLS命令。  <br /></td></tr>
 <tr class="separator:a9d35eb275e4b2dfcae6041cb5586ef1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcommonsNet_1_1imap_1_1IMAPClient')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html">commonsNet.imap.IMAPClient</a></td></tr>
-<tr class="memitem:a9cfb5cbc4cbcc51414788aa1e670f367 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a9cfb5cbc4cbcc51414788aa1e670f367">append</a> (String mailboxName, ?String flags, ?String datetime, String message)</td></tr>
-<tr class="separator:a9cfb5cbc4cbcc51414788aa1e670f367 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99e493f529feaabe2c2d24bdde0a4299 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a99e493f529feaabe2c2d24bdde0a4299">append</a> (mailboxName: String, flags: ?String, datetime: ?String, message: String)</td></tr>
+<tr class="memdesc:a99e493f529feaabe2c2d24bdde0a4299 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送APPEND命令。  <br /></td></tr>
+<tr class="separator:a99e493f529feaabe2c2d24bdde0a4299 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1ce6694925acfcf35f9878feaf5a06d6 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a1ce6694925acfcf35f9878feaf5a06d6">capability</a> ()</td></tr>
+<tr class="memdesc:a1ce6694925acfcf35f9878feaf5a06d6 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送CAPABILITY命令。  <br /></td></tr>
 <tr class="separator:a1ce6694925acfcf35f9878feaf5a06d6 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8b57e3c22969ea9b64134806fbdd6e36 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a8b57e3c22969ea9b64134806fbdd6e36">check</a> ()</td></tr>
+<tr class="memdesc:a8b57e3c22969ea9b64134806fbdd6e36 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送CHECK命令。  <br /></td></tr>
 <tr class="separator:a8b57e3c22969ea9b64134806fbdd6e36 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa6d3f40afd30300db9d41a692dbc8cba inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#aa6d3f40afd30300db9d41a692dbc8cba">close</a> ()</td></tr>
+<tr class="memdesc:aa6d3f40afd30300db9d41a692dbc8cba inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送CLOSE命令。  <br /></td></tr>
 <tr class="separator:aa6d3f40afd30300db9d41a692dbc8cba inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a34ff630e49a08f99daa8ed2c1fb1aa53 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a34ff630e49a08f99daa8ed2c1fb1aa53">copy</a> (String sequenceSet, String mailboxName)</td></tr>
-<tr class="separator:a34ff630e49a08f99daa8ed2c1fb1aa53 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a876fda9a470de68af605a692f2cfd84a inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a876fda9a470de68af605a692f2cfd84a">create</a> (String mailboxName)</td></tr>
-<tr class="separator:a876fda9a470de68af605a692f2cfd84a inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ada05f04d1e225a129c8beb5d3dc8ca31 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#ada05f04d1e225a129c8beb5d3dc8ca31">delete</a> (String mailboxName)</td></tr>
-<tr class="separator:ada05f04d1e225a129c8beb5d3dc8ca31 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3b8891d679ef3b61dd83f916e0a4a292 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a3b8891d679ef3b61dd83f916e0a4a292">examine</a> (String mailboxName)</td></tr>
-<tr class="separator:a3b8891d679ef3b61dd83f916e0a4a292 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbf0efeb9819e83e7832593b3f272b08 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#afbf0efeb9819e83e7832593b3f272b08">copy</a> (sequenceSet: String, mailboxName: String)</td></tr>
+<tr class="memdesc:afbf0efeb9819e83e7832593b3f272b08 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送COPY命令。  <br /></td></tr>
+<tr class="separator:afbf0efeb9819e83e7832593b3f272b08 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a354ae494a2f5a52b4ed82e0049fee4e2 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a354ae494a2f5a52b4ed82e0049fee4e2">create</a> (mailboxName: String)</td></tr>
+<tr class="memdesc:a354ae494a2f5a52b4ed82e0049fee4e2 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送CREATE命令  <br /></td></tr>
+<tr class="separator:a354ae494a2f5a52b4ed82e0049fee4e2 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e659fa5d8818dba95bc6102565f5181 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a5e659fa5d8818dba95bc6102565f5181">delete</a> (mailboxName: String)</td></tr>
+<tr class="memdesc:a5e659fa5d8818dba95bc6102565f5181 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送DELETE命令  <br /></td></tr>
+<tr class="separator:a5e659fa5d8818dba95bc6102565f5181 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78dee858576f550682b0af9a09afbbef inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a78dee858576f550682b0af9a09afbbef">examine</a> (mailboxName: String)</td></tr>
+<tr class="memdesc:a78dee858576f550682b0af9a09afbbef inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送EXAMINE命令  <br /></td></tr>
+<tr class="separator:a78dee858576f550682b0af9a09afbbef inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a956246d24655fb7403891e4c873d795a inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a956246d24655fb7403891e4c873d795a">expunge</a> ()</td></tr>
+<tr class="memdesc:a956246d24655fb7403891e4c873d795a inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送EXPUNGE命令  <br /></td></tr>
 <tr class="separator:a956246d24655fb7403891e4c873d795a inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab0befc6de6e278dba55c254e9adbdfcf inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#ab0befc6de6e278dba55c254e9adbdfcf">fetch</a> (String sequenceSet, String itemNames)</td></tr>
-<tr class="separator:ab0befc6de6e278dba55c254e9adbdfcf inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acef3c1587395ded6faea57d18c791a9a inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#acef3c1587395ded6faea57d18c791a9a">list</a> (String refName, String mailboxName)</td></tr>
-<tr class="separator:acef3c1587395ded6faea57d18c791a9a inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a841c9b475af93f26ac82ea7c36dfb8ca inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a841c9b475af93f26ac82ea7c36dfb8ca">login</a> (String user, String password)</td></tr>
-<tr class="separator:a841c9b475af93f26ac82ea7c36dfb8ca inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa18cc9559f0c85f77fd24fc5f92f563d inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#aa18cc9559f0c85f77fd24fc5f92f563d">fetch</a> (sequenceSet: String, itemNames: String)</td></tr>
+<tr class="memdesc:aa18cc9559f0c85f77fd24fc5f92f563d inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送FETCH命令  <br /></td></tr>
+<tr class="separator:aa18cc9559f0c85f77fd24fc5f92f563d inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3b1f4604c651790059fc1ab5f1181841 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a3b1f4604c651790059fc1ab5f1181841">list</a> (refName: String, mailboxName: String)</td></tr>
+<tr class="memdesc:a3b1f4604c651790059fc1ab5f1181841 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送LIST命令，必要时用引号括起参数。  <br /></td></tr>
+<tr class="separator:a3b1f4604c651790059fc1ab5f1181841 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a569361e44731b6b47537e0e01ff306ea inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a569361e44731b6b47537e0e01ff306ea">login</a> (user: String, password: String)</td></tr>
+<tr class="memdesc:a569361e44731b6b47537e0e01ff306ea inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">使用给定的用户和密码登录IMAP服务器。您必须在尝试登录之前首先使用connect连接到服务器。  <br /></td></tr>
+<tr class="separator:a569361e44731b6b47537e0e01ff306ea inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa5f3002cc37c8b51891bd5a0ab6e948a inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#aa5f3002cc37c8b51891bd5a0ab6e948a">logout</a> ()</td></tr>
+<tr class="memdesc:aa5f3002cc37c8b51891bd5a0ab6e948a inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送LOGOUT命令。  <br /></td></tr>
 <tr class="separator:aa5f3002cc37c8b51891bd5a0ab6e948a inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad790b90d60fb1eec07feb64a89ba3a41 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#ad790b90d60fb1eec07feb64a89ba3a41">lsub</a> (String refName, String mailboxName)</td></tr>
-<tr class="separator:ad790b90d60fb1eec07feb64a89ba3a41 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99e7da3ee34a581639207489c817fc39 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a99e7da3ee34a581639207489c817fc39">lsub</a> (refName: String, mailboxName: String)</td></tr>
+<tr class="memdesc:a99e7da3ee34a581639207489c817fc39 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送LSUB命令，必要时用引号括起参数。  <br /></td></tr>
+<tr class="separator:a99e7da3ee34a581639207489c817fc39 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae3652469a023ed152691bd3d8e874d53 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#ae3652469a023ed152691bd3d8e874d53">noop</a> ()</td></tr>
+<tr class="memdesc:ae3652469a023ed152691bd3d8e874d53 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送NOOP命令。这对于保持连接有效非常有用，因为大多数IMAP服务器在10分钟不活动后都会超时。  <br /></td></tr>
 <tr class="separator:ae3652469a023ed152691bd3d8e874d53 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6a9dfd414e46fab665154ca8b479b7e3 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a6a9dfd414e46fab665154ca8b479b7e3">rename</a> (String oldMailboxName, String newMailboxName)</td></tr>
-<tr class="separator:a6a9dfd414e46fab665154ca8b479b7e3 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0ce42bfe24c9484c9dafda61c034d029 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a0ce42bfe24c9484c9dafda61c034d029">search</a> (String criteria)</td></tr>
-<tr class="separator:a0ce42bfe24c9484c9dafda61c034d029 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a531126fda1ae96c813cfbb74730eb020 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a531126fda1ae96c813cfbb74730eb020">search</a> (?String charset, String criteria)</td></tr>
-<tr class="separator:a531126fda1ae96c813cfbb74730eb020 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9b248d4a14219a769a91299da9368785 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a9b248d4a14219a769a91299da9368785">select</a> (String mailboxName)</td></tr>
-<tr class="separator:a9b248d4a14219a769a91299da9368785 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af46514f44c353c855e035a3d8864dd92 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#af46514f44c353c855e035a3d8864dd92">status</a> (String mailboxName, Array&lt; String &gt; itemNames)</td></tr>
-<tr class="separator:af46514f44c353c855e035a3d8864dd92 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a135d8a82fc8bc4e880b69048b0994879 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a135d8a82fc8bc4e880b69048b0994879">store</a> (String sequenceSet, String itemNames, String itemValues)</td></tr>
-<tr class="separator:a135d8a82fc8bc4e880b69048b0994879 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adb273c1e22fa9dbbdd172ef0b343c450 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#adb273c1e22fa9dbbdd172ef0b343c450">subscribe</a> (String mailboxName)</td></tr>
-<tr class="separator:adb273c1e22fa9dbbdd172ef0b343c450 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a63041dabddebe0c185575b0469bfa942 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a63041dabddebe0c185575b0469bfa942">uid</a> (String command, String commandArgs)</td></tr>
-<tr class="separator:a63041dabddebe0c185575b0469bfa942 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a72397100af2120b72009639f2b5ba078 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a72397100af2120b72009639f2b5ba078">unsubscribe</a> (String mailboxName)</td></tr>
-<tr class="separator:a72397100af2120b72009639f2b5ba078 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbc61838c2f7a50d23d562f5460d97c8 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#afbc61838c2f7a50d23d562f5460d97c8">rename</a> (oldMailboxName: String, newMailboxName: String)</td></tr>
+<tr class="memdesc:afbc61838c2f7a50d23d562f5460d97c8 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送RENAME命令  <br /></td></tr>
+<tr class="separator:afbc61838c2f7a50d23d562f5460d97c8 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2186c165eb7f8c6249a1fd0419eade1 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#ad2186c165eb7f8c6249a1fd0419eade1">search</a> (criteria: String)</td></tr>
+<tr class="memdesc:ad2186c165eb7f8c6249a1fd0419eade1 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送SEARCH命令  <br /></td></tr>
+<tr class="separator:ad2186c165eb7f8c6249a1fd0419eade1 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59d955a73a0d3a5de6e4f49d4b50962b inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a59d955a73a0d3a5de6e4f49d4b50962b">search</a> (charset: ?String, criteria: String)</td></tr>
+<tr class="memdesc:a59d955a73a0d3a5de6e4f49d4b50962b inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送SEARCH命令  <br /></td></tr>
+<tr class="separator:a59d955a73a0d3a5de6e4f49d4b50962b inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afeb4849d97d24931caca2c503baf05a8 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#afeb4849d97d24931caca2c503baf05a8">select</a> (mailboxName: String)</td></tr>
+<tr class="memdesc:afeb4849d97d24931caca2c503baf05a8 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送SELECT命令  <br /></td></tr>
+<tr class="separator:afeb4849d97d24931caca2c503baf05a8 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35142900a5e4c07954894b21c0ca1d6c inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a35142900a5e4c07954894b21c0ca1d6c">status</a> (mailboxName: String, itemNames: Array&lt;String&gt;)</td></tr>
+<tr class="memdesc:a35142900a5e4c07954894b21c0ca1d6c inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送STATUS命令  <br /></td></tr>
+<tr class="separator:a35142900a5e4c07954894b21c0ca1d6c inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e0d7968d7d3489ad94b4e914fb9e832 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a9e0d7968d7d3489ad94b4e914fb9e832">store</a> (sequenceSet: String, itemNames: String, itemValues: String)</td></tr>
+<tr class="memdesc:a9e0d7968d7d3489ad94b4e914fb9e832 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送STORE命令  <br /></td></tr>
+<tr class="separator:a9e0d7968d7d3489ad94b4e914fb9e832 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3e0063635e2b4b6d45d066f3494a1f9 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#ad3e0063635e2b4b6d45d066f3494a1f9">subscribe</a> (mailboxName: String)</td></tr>
+<tr class="memdesc:ad3e0063635e2b4b6d45d066f3494a1f9 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送SUBSCRIBE命令  <br /></td></tr>
+<tr class="separator:ad3e0063635e2b4b6d45d066f3494a1f9 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f1f91fa3cb4c0bb980605ac4c59af09 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a2f1f91fa3cb4c0bb980605ac4c59af09">uid</a> (command: String, commandArgs: String)</td></tr>
+<tr class="memdesc:a2f1f91fa3cb4c0bb980605ac4c59af09 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送UID命令  <br /></td></tr>
+<tr class="separator:a2f1f91fa3cb4c0bb980605ac4c59af09 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6ab951e3bb47b3ce9212498302b1b5d6 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a6ab951e3bb47b3ce9212498302b1b5d6">unsubscribe</a> (mailboxName: String)</td></tr>
+<tr class="memdesc:a6ab951e3bb47b3ce9212498302b1b5d6 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送UNSUBSCRIBE命令  <br /></td></tr>
+<tr class="separator:a6ab951e3bb47b3ce9212498302b1b5d6 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAPClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcommonsNet_1_1imap_1_1IMAP')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html">commonsNet.imap.IMAP</a></td></tr>
 <tr class="memitem:a79ef1bf5c22d6c31a07b168cd8712040 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a79ef1bf5c22d6c31a07b168cd8712040">disconnect</a> ()</td></tr>
+<tr class="memdesc:a79ef1bf5c22d6c31a07b168cd8712040 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">断开客户端与服务器的连接，并将状态设置为DISCONNECTED_STATE。上次发出的命令中的回复文本信息将被清空。  <br /></td></tr>
 <tr class="separator:a79ef1bf5c22d6c31a07b168cd8712040 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8202318332ffaaab7af4859093e34c51 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a8202318332ffaaab7af4859093e34c51">doCommand</a> (String command)</td></tr>
-<tr class="separator:a8202318332ffaaab7af4859093e34c51 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0aa5e918ae36235ead71179d2c0ccbf1 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a0aa5e918ae36235ead71179d2c0ccbf1">doCommand</a> (String command, String args)</td></tr>
-<tr class="separator:a0aa5e918ae36235ead71179d2c0ccbf1 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aedc43592e4457032c3736682ad8b41e3 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#aedc43592e4457032c3736682ad8b41e3">doCommand</a> (command: String)</td></tr>
+<tr class="memdesc:aedc43592e4457032c3736682ad8b41e3 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送命令并返回是否成功。  <br /></td></tr>
+<tr class="separator:aedc43592e4457032c3736682ad8b41e3 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a024488082eb66166d31e7db2e492393d inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a024488082eb66166d31e7db2e492393d">doCommand</a> (command: String, args: String)</td></tr>
+<tr class="memdesc:a024488082eb66166d31e7db2e492393d inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送命令和参数，并返回是否成功。  <br /></td></tr>
+<tr class="separator:a024488082eb66166d31e7db2e492393d inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a810d0255f4a8bda1424c00e6807f6a43 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a810d0255f4a8bda1424c00e6807f6a43">getReplyString</a> ()</td></tr>
+<tr class="memdesc:a810d0255f4a8bda1424c00e6807f6a43 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回对发送到服务器的最后一个命令的回复。该值是一个包含所有回复行（包括换行）的字符串。  <br /></td></tr>
 <tr class="separator:a810d0255f4a8bda1424c00e6807f6a43 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4cf292bac6418beb1ef5014ba34ce53a inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a4cf292bac6418beb1ef5014ba34ce53a">getReplyStrings</a> ()</td></tr>
+<tr class="memdesc:a4cf292bac6418beb1ef5014ba34ce53a inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回作为对发送到服务器的最后一个命令的回复而接收到的行数组。  <br /></td></tr>
 <tr class="separator:a4cf292bac6418beb1ef5014ba34ce53a inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a396dc6609770b3671d43d0cc5df447e4 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a396dc6609770b3671d43d0cc5df447e4">getState</a> ()</td></tr>
+<tr class="memdesc:a396dc6609770b3671d43d0cc5df447e4 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回当前IMAP客户端状态。  <br /></td></tr>
 <tr class="separator:a396dc6609770b3671d43d0cc5df447e4 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeb44e1b64e8cefb3d9c22248720bc4cb inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#aeb44e1b64e8cefb3d9c22248720bc4cb">sendCommand</a> (String command)</td></tr>
-<tr class="separator:aeb44e1b64e8cefb3d9c22248720bc4cb inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a41eced9c36fda1f0af3c83f64c04ecfb inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a41eced9c36fda1f0af3c83f64c04ecfb">sendCommand</a> (String command, ?String args)</td></tr>
-<tr class="separator:a41eced9c36fda1f0af3c83f64c04ecfb inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab1a41584cc8a34674eab64a078e22303 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#ab1a41584cc8a34674eab64a078e22303">sendData</a> (String data)</td></tr>
-<tr class="separator:ab1a41584cc8a34674eab64a078e22303 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaf995dfc35d4465baca8155f8663c624 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#aaf995dfc35d4465baca8155f8663c624">setChunkListener</a> (Option&lt;(<a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html">IMAP</a>) -&gt; Bool &gt; listener)</td></tr>
-<tr class="separator:aaf995dfc35d4465baca8155f8663c624 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88a18aa1443b8fa7cb4b24775e875a61 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a88a18aa1443b8fa7cb4b24775e875a61">sendCommand</a> (command: String)</td></tr>
+<tr class="memdesc:a88a18aa1443b8fa7cb4b24775e875a61 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送不带参数的命令，并返回回复代码。  <br /></td></tr>
+<tr class="separator:a88a18aa1443b8fa7cb4b24775e875a61 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf258d0d6edac9c3e3d1b37a7547110f inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#abf258d0d6edac9c3e3d1b37a7547110f">sendCommand</a> (command: String, args: ?String)</td></tr>
+<tr class="memdesc:abf258d0d6edac9c3e3d1b37a7547110f inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送命令和参数，并返回回复代码。  <br /></td></tr>
+<tr class="separator:abf258d0d6edac9c3e3d1b37a7547110f inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae541025c7a953c4256961b3795b82b01 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#ae541025c7a953c4256961b3795b82b01">sendData</a> (data: String)</td></tr>
+<tr class="memdesc:ae541025c7a953c4256961b3795b82b01 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">将数据发送到服务器并返回回复代码。  <br /></td></tr>
+<tr class="separator:ae541025c7a953c4256961b3795b82b01 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2aa8ea8df13f0c15fd88ba301033a70 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#aa2aa8ea8df13f0c15fd88ba301033a70">setChunkListener</a> (listener: Option&lt;(<a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html">IMAP</a>) -&gt; Bool&gt;)</td></tr>
+<tr class="memdesc:aa2aa8ea8df13f0c15fd88ba301033a70 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置当前块侦听器。  <br /></td></tr>
+<tr class="separator:aa2aa8ea8df13f0c15fd88ba301033a70 inherit pub_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classcommonsNet_1_1SocketClient"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcommonsNet_1_1SocketClient')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td></tr>
 <tr class="memitem:a1bb898df45d7b393d6c2814753b05be3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1bb898df45d7b393d6c2814753b05be3">init</a> ()</td></tr>
+<tr class="memdesc:a1bb898df45d7b393d6c2814753b05be3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造函数  <br /></td></tr>
 <tr class="separator:a1bb898df45d7b393d6c2814753b05be3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a786cc1c001634a27f2699caa435eec3b inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a786cc1c001634a27f2699caa435eec3b">readTimeout</a> :?Duration</td></tr>
-<tr class="separator:a786cc1c001634a27f2699caa435eec3b inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aabc411217fbd6c8199892910154aab53 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aabc411217fbd6c8199892910154aab53">writeTimeout</a> :?Duration</td></tr>
-<tr class="separator:aabc411217fbd6c8199892910154aab53 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac0a4613407f5f8a0fd90cf6111ec9676 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ac0a4613407f5f8a0fd90cf6111ec9676">remoteAddress</a> :IPAddress</td></tr>
-<tr class="separator:ac0a4613407f5f8a0fd90cf6111ec9676 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a87551917056355777424650106857aaa inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a87551917056355777424650106857aaa">readTimeout</a> : ?Duration</td></tr>
+<tr class="separator:a87551917056355777424650106857aaa inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bc17afff65b64aa296c3b55ada867ef inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1bc17afff65b64aa296c3b55ada867ef">writeTimeout</a> : ?Duration</td></tr>
+<tr class="separator:a1bc17afff65b64aa296c3b55ada867ef inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6356afd60138e32bd7b05c8be35149d6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a6356afd60138e32bd7b05c8be35149d6">remoteAddress</a> : IPAddress</td></tr>
+<tr class="memdesc:a6356afd60138e32bd7b05c8be35149d6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端连接到的远程地址。委托给<code><a class="el" href="">StreamingSocket#remoteAddress</a></code>  <br /></td></tr>
+<tr class="separator:a6356afd60138e32bd7b05c8be35149d6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae2b451d31fbe249837175bfec6e4f832 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ae2b451d31fbe249837175bfec6e4f832">getRemoteAddress</a> ()</td></tr>
 <tr class="separator:ae2b451d31fbe249837175bfec6e4f832 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abb4ec53c488f830bfcaf48440e97e6a6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#abb4ec53c488f830bfcaf48440e97e6a6">remotePort</a> :UInt16</td></tr>
-<tr class="separator:abb4ec53c488f830bfcaf48440e97e6a6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48b65614c29c5816bddc0c0b6d9bf2df inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a48b65614c29c5816bddc0c0b6d9bf2df">remotePort</a> : UInt16</td></tr>
+<tr class="memdesc:a48b65614c29c5816bddc0c0b6d9bf2df inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端连接到的远程主机的端口号  <br /></td></tr>
+<tr class="separator:a48b65614c29c5816bddc0c0b6d9bf2df inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aca9a3c8e7e533adc3412e464be2cc281 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aca9a3c8e7e533adc3412e464be2cc281">getRemotePort</a> ()</td></tr>
+<tr class="memdesc:aca9a3c8e7e533adc3412e464be2cc281 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端连接到的远程主机的端口号  <br /></td></tr>
 <tr class="separator:aca9a3c8e7e533adc3412e464be2cc281 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4bb0be69e4e9ee7f294b300e81433fcb inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a> :IPAddress</td></tr>
-<tr class="separator:a4bb0be69e4e9ee7f294b300e81433fcb inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93a0598e2a9e67a8cd12779a30d65142 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a93a0598e2a9e67a8cd12779a30d65142">localAddress</a> : IPAddress</td></tr>
+<tr class="memdesc:a93a0598e2a9e67a8cd12779a30d65142 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端套接字绑定到的本地地址。委托给<code><a class="el" href="">StreamingSocket#localAddress</a></code>  <br /></td></tr>
+<tr class="separator:a93a0598e2a9e67a8cd12779a30d65142 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa7bf4f8824d5263e3f1c3beb7d682981 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa7bf4f8824d5263e3f1c3beb7d682981">getLocalAddress</a> ()</td></tr>
+<tr class="memdesc:aa7bf4f8824d5263e3f1c3beb7d682981 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端套接字绑定到的本地地址。委托给<code><a class="el" href="">StreamingSocket#localAddress</a></code>  <br /></td></tr>
 <tr class="separator:aa7bf4f8824d5263e3f1c3beb7d682981 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0e65536c274a9511d7c58f42cfa17742 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0e65536c274a9511d7c58f42cfa17742">localPort</a> :UInt16</td></tr>
-<tr class="separator:a0e65536c274a9511d7c58f42cfa17742 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfc16ab47c94037df62fb2ba9d027f1e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#acfc16ab47c94037df62fb2ba9d027f1e">localPort</a> : UInt16</td></tr>
+<tr class="memdesc:acfc16ab47c94037df62fb2ba9d027f1e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端绑定到的本地端口号  <br /></td></tr>
+<tr class="separator:acfc16ab47c94037df62fb2ba9d027f1e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a06939ea59010b5d455a679d1754a58ba inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a06939ea59010b5d455a679d1754a58ba">getLocalPort</a> ()</td></tr>
+<tr class="memdesc:a06939ea59010b5d455a679d1754a58ba inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端绑定到的本地端口号  <br /></td></tr>
 <tr class="separator:a06939ea59010b5d455a679d1754a58ba inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a88466d72e4aed775ac6b14a439b8f05a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a88466d72e4aed775ac6b14a439b8f05a">defaultPort</a> :UInt16</td></tr>
-<tr class="separator:a88466d72e4aed775ac6b14a439b8f05a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9044380b2d1dd34779216a935fa265c inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#af9044380b2d1dd34779216a935fa265c">defaultPort</a> : UInt16</td></tr>
+<tr class="memdesc:af9044380b2d1dd34779216a935fa265c inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端应连接的默认端口。  <br /></td></tr>
+<tr class="separator:af9044380b2d1dd34779216a935fa265c inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab98273101b9f7a8d3f6c7a522f98551d inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ab98273101b9f7a8d3f6c7a522f98551d">getDefaultPort</a> ()</td></tr>
+<tr class="memdesc:ab98273101b9f7a8d3f6c7a522f98551d inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取当前记录的默认端口号  <br /></td></tr>
 <tr class="separator:ab98273101b9f7a8d3f6c7a522f98551d inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aca89bc31169a8947c296040d47209fff inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aca89bc31169a8947c296040d47209fff">setDefaultPort</a> (UInt16 port)</td></tr>
-<tr class="separator:aca89bc31169a8947c296040d47209fff inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4fcc73ebeaf580c684b32f4498a2b769 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a4fcc73ebeaf580c684b32f4498a2b769">connectTimeout</a> :Duration</td></tr>
-<tr class="separator:a4fcc73ebeaf580c684b32f4498a2b769 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e158647c642a92d2dcb3fc2c07618f6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0e158647c642a92d2dcb3fc2c07618f6">setDefaultPort</a> (port: UInt16)</td></tr>
+<tr class="memdesc:a0e158647c642a92d2dcb3fc2c07618f6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置客户端应该连接的默认端口号  <br /></td></tr>
+<tr class="separator:a0e158647c642a92d2dcb3fc2c07618f6 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c83df8caef820abcb2ab39ebeb3ffa7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0c83df8caef820abcb2ab39ebeb3ffa7">connectTimeout</a> : Duration</td></tr>
+<tr class="memdesc:a0c83df8caef820abcb2ab39ebeb3ffa7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接超时时间，将传递给socket对象的connect方法。  <br /></td></tr>
+<tr class="separator:a0c83df8caef820abcb2ab39ebeb3ffa7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1780048f348c1e4915c6a528f286b5dd inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1780048f348c1e4915c6a528f286b5dd">getConnectTimeout</a> ()</td></tr>
+<tr class="memdesc:a1780048f348c1e4915c6a528f286b5dd inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取连接超时时间  <br /></td></tr>
 <tr class="separator:a1780048f348c1e4915c6a528f286b5dd inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad2f07043d7a9c7741692a99df4c22f5f inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ad2f07043d7a9c7741692a99df4c22f5f">setConnectTimeout</a> (Duration <a class="el" href="classcommonsNet_1_1SocketClient.html#a4fcc73ebeaf580c684b32f4498a2b769">connectTimeout</a>)</td></tr>
-<tr class="separator:ad2f07043d7a9c7741692a99df4c22f5f inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6086a29ab080e0a204a01b097a5fb788 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a6086a29ab080e0a204a01b097a5fb788">isConnected</a> ():Bool</td></tr>
-<tr class="separator:a6086a29ab080e0a204a01b097a5fb788 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaf3b8a6c80da3d81db74030d55e47f85 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aaf3b8a6c80da3d81db74030d55e47f85">setSocketFactory</a> (?<a class="el" href="classcommonsNet_1_1SocketFactory.html">SocketFactory</a> socketFactory):Unit</td></tr>
-<tr class="separator:aaf3b8a6c80da3d81db74030d55e47f85 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae55739cf193bd358b71ea984c965dcea inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ae55739cf193bd358b71ea984c965dcea">setServerSocketFactory</a> (?<a class="el" href="classcommonsNet_1_1ServerSocketFactory.html">ServerSocketFactory</a> serverSocketFactory):Unit</td></tr>
-<tr class="separator:ae55739cf193bd358b71ea984c965dcea inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af17c70b833fcb730694a1930b78ef283 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#af17c70b833fcb730694a1930b78ef283">connect</a> (String address):Unit</td></tr>
-<tr class="separator:af17c70b833fcb730694a1930b78ef283 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a04cc9d776d63f7fea542547be78fd3ab inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a04cc9d776d63f7fea542547be78fd3ab">connect</a> (String address, UInt16 port):Unit</td></tr>
-<tr class="separator:a04cc9d776d63f7fea542547be78fd3ab inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7d7d97a893b7bc5b0319a5fbceeee2fc inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a7d7d97a893b7bc5b0319a5fbceeee2fc">connect</a> (String address, UInt16 port, Option&lt; SocketAddress &gt; <a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a>):Unit</td></tr>
-<tr class="separator:a7d7d97a893b7bc5b0319a5fbceeee2fc inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaf3060857f9cc383ef307807c07b634a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aaf3060857f9cc383ef307807c07b634a">connect</a> (SocketAddress address):Unit</td></tr>
-<tr class="separator:aaf3060857f9cc383ef307807c07b634a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa582d2ecf64e2a0b346aca4c1dd768b3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa582d2ecf64e2a0b346aca4c1dd768b3">connect</a> (SocketAddress address, Option&lt; SocketAddress &gt; <a class="el" href="classcommonsNet_1_1SocketClient.html#a4bb0be69e4e9ee7f294b300e81433fcb">localAddress</a>):Unit</td></tr>
-<tr class="separator:aa582d2ecf64e2a0b346aca4c1dd768b3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa04eb1e37dfe60360f2ed9976befe490 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa04eb1e37dfe60360f2ed9976befe490">addProtocolCommandListener</a> (<a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html">ProtocolCommandListener</a> listener):Unit</td></tr>
-<tr class="separator:aa04eb1e37dfe60360f2ed9976befe490 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a92d47c324cf7dceabcf744184033a10e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a92d47c324cf7dceabcf744184033a10e">removeProtocolCommandListener</a> (<a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html">ProtocolCommandListener</a> listener):Unit</td></tr>
-<tr class="separator:a92d47c324cf7dceabcf744184033a10e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9888ffd991dba649e0a80e8fd4dbf62e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a9888ffd991dba649e0a80e8fd4dbf62e">disconnect</a> ():Unit</td></tr>
-<tr class="separator:a9888ffd991dba649e0a80e8fd4dbf62e inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac31e706897a0faabd209976c39c3cad4 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ac31e706897a0faabd209976c39c3cad4">verifyRemote</a> (StreamingSocket socket)</td></tr>
-<tr class="separator:ac31e706897a0faabd209976c39c3cad4 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0542627fc4c94bc67a081012b35cbe71 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0542627fc4c94bc67a081012b35cbe71">setConnectTimeout</a> (connectTimeout: Duration)</td></tr>
+<tr class="memdesc:a0542627fc4c94bc67a081012b35cbe71 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置连接超时时间  <br /></td></tr>
+<tr class="separator:a0542627fc4c94bc67a081012b35cbe71 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a488725edabd4193aa85e999f834245 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a7a488725edabd4193aa85e999f834245">isConnected</a> (): Bool</td></tr>
+<tr class="memdesc:a7a488725edabd4193aa85e999f834245 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">如果套接字不是None，则返回true。  <br /></td></tr>
+<tr class="separator:a7a488725edabd4193aa85e999f834245 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04e993f4f4374f378f9ddf730e7d1a1a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a04e993f4f4374f378f9ddf730e7d1a1a">setSocketFactory</a> (socketFactory: ?<a class="el" href="classcommonsNet_1_1SocketFactory.html">SocketFactory</a>): Unit</td></tr>
+<tr class="separator:a04e993f4f4374f378f9ddf730e7d1a1a inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4daf93a806b1a99d35e8b2d8394b2ff inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ad4daf93a806b1a99d35e8b2d8394b2ff">setServerSocketFactory</a> (serverSocketFactory: ?<a class="el" href="classcommonsNet_1_1ServerSocketFactory.html">ServerSocketFactory</a>): Unit</td></tr>
+<tr class="separator:ad4daf93a806b1a99d35e8b2d8394b2ff inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fbcc57fadf7e3f7b9061232f3bc6303 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0fbcc57fadf7e3f7b9061232f3bc6303">connect</a> (address: String): Unit</td></tr>
+<tr class="memdesc:a0fbcc57fadf7e3f7b9061232f3bc6303 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到远程主机  <br /></td></tr>
+<tr class="separator:a0fbcc57fadf7e3f7b9061232f3bc6303 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a641075d2637ea7141ee2a535d922ef47 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a641075d2637ea7141ee2a535d922ef47">connect</a> (address: String, port: UInt16): Unit</td></tr>
+<tr class="memdesc:a641075d2637ea7141ee2a535d922ef47 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到远程主机  <br /></td></tr>
+<tr class="separator:a641075d2637ea7141ee2a535d922ef47 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a5e20f3c11d7648fe8e13bbbfecc685 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a3a5e20f3c11d7648fe8e13bbbfecc685">connect</a> (address: String, port: UInt16, localAddress: Option&lt;SocketAddress&gt;): Unit</td></tr>
+<tr class="memdesc:a3a5e20f3c11d7648fe8e13bbbfecc685 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到远程主机  <br /></td></tr>
+<tr class="separator:a3a5e20f3c11d7648fe8e13bbbfecc685 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ea99f7b6db651e4209ec78e8055ad45 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1ea99f7b6db651e4209ec78e8055ad45">connect</a> (address: SocketAddress): Unit</td></tr>
+<tr class="memdesc:a1ea99f7b6db651e4209ec78e8055ad45 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到远程主机  <br /></td></tr>
+<tr class="separator:a1ea99f7b6db651e4209ec78e8055ad45 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0bfe81fc4e64ac8c8cb4b0982ea6ca7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ac0bfe81fc4e64ac8c8cb4b0982ea6ca7">connect</a> (address: SocketAddress, localAddress: Option&lt;SocketAddress&gt;): Unit</td></tr>
+<tr class="memdesc:ac0bfe81fc4e64ac8c8cb4b0982ea6ca7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接到远程主机  <br /></td></tr>
+<tr class="separator:ac0bfe81fc4e64ac8c8cb4b0982ea6ca7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d49495a9b64c3e848a020b509dcfdc0 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a9d49495a9b64c3e848a020b509dcfdc0">addProtocolCommandListener</a> (listener: <a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html">ProtocolCommandListener</a>): Unit</td></tr>
+<tr class="memdesc:a9d49495a9b64c3e848a020b509dcfdc0 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">添加一个ProtocolCommandListener  <br /></td></tr>
+<tr class="separator:a9d49495a9b64c3e848a020b509dcfdc0 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a644174b37f378552318c6b93e44ae0e3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a644174b37f378552318c6b93e44ae0e3">removeProtocolCommandListener</a> (listener: <a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html">ProtocolCommandListener</a>): Unit</td></tr>
+<tr class="memdesc:a644174b37f378552318c6b93e44ae0e3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">移除一个ProtocolCommandListener  <br /></td></tr>
+<tr class="separator:a644174b37f378552318c6b93e44ae0e3 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a209c171637129b711301908fe5781329 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a209c171637129b711301908fe5781329">disconnect</a> (): Unit</td></tr>
+<tr class="memdesc:a209c171637129b711301908fe5781329 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">端口socket连接。应该在完成使用后以及再次连接之前调用此方法。_socket_将设为None  <br /></td></tr>
+<tr class="separator:a209c171637129b711301908fe5781329 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a174f159c659d115fbb46baace12215d7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a174f159c659d115fbb46baace12215d7">verifyRemote</a> (socket: StreamingSocket)</td></tr>
+<tr class="memdesc:a174f159c659d115fbb46baace12215d7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">验证给定套接字的远端是否为当前SocketClient连接的同一主机。  <br /></td></tr>
+<tr class="separator:a174f159c659d115fbb46baace12215d7 inherit pub_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
 <tr class="memitem:adaf8d8cac55df0a82e7ce038f82dd9a8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#adaf8d8cac55df0a82e7ce038f82dd9a8">static let DEFAULT_IMAPS_PORT</a> = 993u16;</td></tr>
+<tr class="memdesc:adaf8d8cac55df0a82e7ce038f82dd9a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认的IMAP over SSL端口。  <br /></td></tr>
 <tr class="separator:adaf8d8cac55df0a82e7ce038f82dd9a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_attribs_classcommonsNet_1_1imap_1_1IMAP"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classcommonsNet_1_1imap_1_1IMAP')"><img src="closed.png" alt="-"/>&#160;Public 属性 继承自 <a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html">commonsNet.imap.IMAP</a></td></tr>
 <tr class="memitem:a67ac86cce968e980ed787ceb88750b0c inherit pub_attribs_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a67ac86cce968e980ed787ceb88750b0c">static let DEFAULT_PORT</a> = 143u16</td></tr>
+<tr class="memdesc:a67ac86cce968e980ed787ceb88750b0c inherit pub_attribs_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">IMAP默认端口 (RFC 3501).  <br /></td></tr>
 <tr class="separator:a67ac86cce968e980ed787ceb88750b0c inherit pub_attribs_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a66628ebf8b643605a0d24552612033b9 inherit pub_attribs_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a66628ebf8b643605a0d24552612033b9">static let TRUE_CHUNK_LISTENER</a> : (<a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html">IMAP</a>) -&gt; Bool = {_ =&gt; true}</td></tr>
+<tr class="memdesc:a66628ebf8b643605a0d24552612033b9 inherit pub_attribs_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">只返回true，不进行其他操作的 IMAP chunk listener  <br /></td></tr>
 <tr class="separator:a66628ebf8b643605a0d24552612033b9 inherit pub_attribs_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_attribs_classcommonsNet_1_1SocketClient"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classcommonsNet_1_1SocketClient')"><img src="closed.png" alt="-"/>&#160;Public 属性 继承自 <a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td></tr>
 <tr class="memitem:acf063b8bd9929825dc931fa75918df33 inherit pub_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#acf063b8bd9929825dc931fa75918df33">static let NETASCII_EOL</a> : String = &quot;\r\n&quot;</td></tr>
+<tr class="memdesc:acf063b8bd9929825dc931fa75918df33 inherit pub_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">大多数IETF协议使用的换行符，CRLF  <br /></td></tr>
 <tr class="separator:acf063b8bd9929825dc931fa75918df33 inherit pub_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
@@ -261,31 +355,41 @@ Protected 成员函数</h2></td></tr>
 <tr class="separator:a60c21768857cfb6c0a94bdc2019127ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classcommonsNet_1_1imap_1_1IMAP')"><img src="closed.png" alt="-"/>&#160;Protected 成员函数 继承自 <a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html">commonsNet.imap.IMAP</a></td></tr>
 <tr class="memitem:ae07bef79278522ede4802db115a9c323 inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">protected open override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#ae07bef79278522ede4802db115a9c323">_connectAction_</a> ()</td></tr>
+<tr class="memdesc:ae07bef79278522ede4802db115a9c323 inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认构造器，初始化默认端口，初始化状态为DISCONNECTED_STATE  <br /></td></tr>
 <tr class="separator:ae07bef79278522ede4802db115a9c323 inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2042e2964e6477bef3841055c871d8ba inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">protected override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a2042e2964e6477bef3841055c871d8ba">fireReplyReceived</a> (Int64 replyCode)</td></tr>
-<tr class="separator:a2042e2964e6477bef3841055c871d8ba inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26d55bcb358e4638d72e9e021043b386 inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">protected override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a26d55bcb358e4638d72e9e021043b386">fireReplyReceived</a> (replyCode: Int64)</td></tr>
+<tr class="memdesc:a26d55bcb358e4638d72e9e021043b386 inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">重写fireReplyReceived以避免在没有listener可以调用的时候创建响应字符串  <br /></td></tr>
+<tr class="separator:a26d55bcb358e4638d72e9e021043b386 inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8ea29a412a1f90985d1e516de322cf79 inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">protected func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a8ea29a412a1f90985d1e516de322cf79">generateCommandID</a> ()</td></tr>
+<tr class="memdesc:a8ea29a412a1f90985d1e516de322cf79 inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">为命令生成新的命令ID（tag）。  <br /></td></tr>
 <tr class="separator:a8ea29a412a1f90985d1e516de322cf79 inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1d713ba7597ec983003fd6e13a6323ad inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">protected func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a1d713ba7597ec983003fd6e13a6323ad">setState</a> (<a class="el" href="enumcommonsNet_1_1imap_1_1IMAPState.html">IMAPState</a> state)</td></tr>
-<tr class="separator:a1d713ba7597ec983003fd6e13a6323ad inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a850c239f65cd0a465b4113cf0efd2f06 inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">protected func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a850c239f65cd0a465b4113cf0efd2f06">setState</a> (state: <a class="el" href="enumcommonsNet_1_1imap_1_1IMAPState.html">IMAPState</a>)</td></tr>
+<tr class="memdesc:a850c239f65cd0a465b4113cf0efd2f06 inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置IMAP客户端状态。这必须是IMAPState之一。  <br /></td></tr>
+<tr class="separator:a850c239f65cd0a465b4113cf0efd2f06 inherit pro_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_methods_classcommonsNet_1_1SocketClient"><td colspan="2" onclick="javascript:toggleInherit('pro_methods_classcommonsNet_1_1SocketClient')"><img src="closed.png" alt="-"/>&#160;Protected 成员函数 继承自 <a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td></tr>
-<tr class="memitem:a382a3d548051f2d7eb10ec600cde28e3 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">protected func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a382a3d548051f2d7eb10ec600cde28e3">fireCommandSent</a> (String command, String message)</td></tr>
-<tr class="separator:a382a3d548051f2d7eb10ec600cde28e3 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa32a3af05a1bdeda9f272d03a2a7340b inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">protected open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa32a3af05a1bdeda9f272d03a2a7340b">fireReplyReceived</a> (Int64 replyCode, String reply)</td></tr>
-<tr class="separator:aa32a3af05a1bdeda9f272d03a2a7340b inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa2734bc5477eabf0599324d6ede038b inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">protected func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#afa2734bc5477eabf0599324d6ede038b">fireCommandSent</a> (command: String, message: String)</td></tr>
+<tr class="memdesc:afa2734bc5477eabf0599324d6ede038b inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">如果有任何监听器，则向他们发送命令的详细信息。  <br /></td></tr>
+<tr class="separator:afa2734bc5477eabf0599324d6ede038b inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9c596dad672de038df93ef77b63746f inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">protected open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ae9c596dad672de038df93ef77b63746f">fireReplyReceived</a> (replyCode: Int64, reply: String)</td></tr>
+<tr class="memdesc:ae9c596dad672de038df93ef77b63746f inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">如果有任何监听器，则向他们发送回复的详细信息。  <br /></td></tr>
+<tr class="separator:ae9c596dad672de038df93ef77b63746f inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab5133836949f8b27b41a31473654c881 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">protected open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#ab5133836949f8b27b41a31473654c881">_connectAction_</a> ()</td></tr>
+<tr class="memdesc:ab5133836949f8b27b41a31473654c881 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">由于存在较多的connect方法，因此提供_connectAction_方法作为在建立连接后立即执行某些操作的手段，而不是重新实现所有connect方法。  <br /></td></tr>
 <tr class="separator:ab5133836949f8b27b41a31473654c881 inherit pro_methods_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private 成员函数</h2></td></tr>
 <tr class="memitem:aa78d036915dac1d3231679e52efdeb03"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#aa78d036915dac1d3231679e52efdeb03">performSSLNegotiation</a> ()</td></tr>
+<tr class="memdesc:aa78d036915dac1d3231679e52efdeb03"><td class="mdescLeft">&#160;</td><td class="mdescRight">TLS协商。获取连接的SSL套接字并执行握手处理。  <br /></td></tr>
 <tr class="separator:aa78d036915dac1d3231679e52efdeb03"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private 属性</h2></td></tr>
 <tr class="memitem:ad1a4a79d2d43e7a070e5f28d97bd0243"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#ad1a4a79d2d43e7a070e5f28d97bd0243">let isImplicit</a> : Bool</td></tr>
+<tr class="memdesc:ad1a4a79d2d43e7a070e5f28d97bd0243"><td class="mdescLeft">&#160;</td><td class="mdescRight">安全模式。true-隐式模式/false-显式模式。  <br /></td></tr>
 <tr class="separator:ad1a4a79d2d43e7a070e5f28d97bd0243"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad78fbab0a8eaeba585e51f625faa1bfa"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html#ad78fbab0a8eaeba585e51f625faa1bfa">var tlsClientConfig</a> = TlsClientConfig()</td></tr>
+<tr class="memdesc:ad78fbab0a8eaeba585e51f625faa1bfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端tls配置。  <br /></td></tr>
 <tr class="separator:ad78fbab0a8eaeba585e51f625faa1bfa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
@@ -297,32 +401,41 @@ Private 属性</h2></td></tr>
 <tr class="separator:a222361076de88bbd45704acec2c191bf inherit pro_attribs_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pro_attribs_classcommonsNet_1_1SocketClient"><td colspan="2" onclick="javascript:toggleInherit('pro_attribs_classcommonsNet_1_1SocketClient')"><img src="closed.png" alt="-"/>&#160;Protected 属性 继承自 <a class="el" href="classcommonsNet_1_1SocketClient.html">commonsNet.SocketClient</a></td></tr>
 <tr class="memitem:a3da898c3d3f8488cf8a498ce1147eaf7 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a3da898c3d3f8488cf8a498ce1147eaf7">var _socket_</a> : ?StreamingSocket</td></tr>
+<tr class="memdesc:a3da898c3d3f8488cf8a498ce1147eaf7 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接使用的socket  <br /></td></tr>
 <tr class="separator:a3da898c3d3f8488cf8a498ce1147eaf7 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7610863136db5773a465f7a4feb10cd5 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a7610863136db5773a465f7a4feb10cd5">var _input_</a> : ?InputStream = None</td></tr>
+<tr class="memdesc:a7610863136db5773a465f7a4feb10cd5 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket输入流  <br /></td></tr>
 <tr class="separator:a7610863136db5773a465f7a4feb10cd5 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a60f2dfec175bdbd8f243aea7a7dae5ec inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a60f2dfec175bdbd8f243aea7a7dae5ec">var _output_</a> : ?OutputStream = None</td></tr>
+<tr class="memdesc:a60f2dfec175bdbd8f243aea7a7dae5ec inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">socket输出流  <br /></td></tr>
 <tr class="separator:a60f2dfec175bdbd8f243aea7a7dae5ec inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1ae2f2d89af96526257357b68009b196 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a1ae2f2d89af96526257357b68009b196">var _hostname_</a> : ?String</td></tr>
+<tr class="memdesc:a1ae2f2d89af96526257357b68009b196 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于连接的主机名  <br /></td></tr>
 <tr class="separator:a1ae2f2d89af96526257357b68009b196 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0eeb213da3426f5b5fe3b0341f628106 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a0eeb213da3426f5b5fe3b0341f628106">var _remoteSocketAddress_</a> : ?SocketAddress</td></tr>
+<tr class="memdesc:a0eeb213da3426f5b5fe3b0341f628106 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于连接的远程套接字地址。  <br /></td></tr>
 <tr class="separator:a0eeb213da3426f5b5fe3b0341f628106 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a222ed7ff95066135d7427671c17cbb51 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a222ed7ff95066135d7427671c17cbb51">var _defaultPort_</a> : UInt16</td></tr>
+<tr class="memdesc:a222ed7ff95066135d7427671c17cbb51 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端应连接的默认端口。  <br /></td></tr>
 <tr class="separator:a222ed7ff95066135d7427671c17cbb51 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a45e24f8b9f78f96b0e42499f5224c42a inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a45e24f8b9f78f96b0e42499f5224c42a">var _socketFactory_</a> : <a class="el" href="classcommonsNet_1_1SocketFactory.html">SocketFactory</a></td></tr>
 <tr class="separator:a45e24f8b9f78f96b0e42499f5224c42a inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa278799518e05c3b7aeb28bcebb23375 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#aa278799518e05c3b7aeb28bcebb23375">var _serverSocketFactory_</a> : <a class="el" href="classcommonsNet_1_1ServerSocketFactory.html">ServerSocketFactory</a></td></tr>
 <tr class="separator:aa278799518e05c3b7aeb28bcebb23375 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a839d81898a2aacfcf9bfd3b7b6f0ffb8 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a839d81898a2aacfcf9bfd3b7b6f0ffb8">var _connectTimeout_</a> : Duration = DEFAULT_CONNECT_TIMEOUT</td></tr>
+<tr class="memdesc:a839d81898a2aacfcf9bfd3b7b6f0ffb8 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">连接超时时间  <br /></td></tr>
 <tr class="separator:a839d81898a2aacfcf9bfd3b7b6f0ffb8 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a57b01a4fe6374778b227c41a8a45b0e1 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1SocketClient.html#a57b01a4fe6374778b227c41a8a45b0e1">let _commandSupport</a> : <a class="el" href="classcommonsNet_1_1ProtocolCommandSupport.html">ProtocolCommandSupport</a></td></tr>
+<tr class="memdesc:a57b01a4fe6374778b227c41a8a45b0e1 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="mdescLeft">&#160;</td><td class="mdescRight">ProtocolCommandSupport对象，用于管理ProtocolCommandListeners的注册和ProtocolCommandEvents的触发。  <br /></td></tr>
 <tr class="separator:a57b01a4fe6374778b227c41a8a45b0e1 inherit pro_attribs_classcommonsNet_1_1SocketClient"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pac_methods_classcommonsNet_1_1imap_1_1IMAP"><td colspan="2" onclick="javascript:toggleInherit('pac_methods_classcommonsNet_1_1imap_1_1IMAP')"><img src="closed.png" alt="-"/>&#160;包函数 继承自 <a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html">commonsNet.imap.IMAP</a></td></tr>
-<tr class="memitem:ac105bd8e67e4decf3f3296489e0b6b23 inherit pac_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#ac105bd8e67e4decf3f3296489e0b6b23">quoteMailboxName</a> (String input)</td></tr>
-<tr class="separator:ac105bd8e67e4decf3f3296489e0b6b23 inherit pac_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5a98891880a6b8b62c37a7fa4515e000 inherit pac_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memItemLeft" align="right" valign="top">static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAP.html#a5a98891880a6b8b62c37a7fa4515e000">quoteMailboxName</a> (input: String)</td></tr>
+<tr class="memdesc:a5a98891880a6b8b62c37a7fa4515e000 inherit pac_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="mdescLeft">&#160;</td><td class="mdescRight">必要时为输入字符串添加引号。如果字符串被双引号括起来，则原封不动地返回。  <br /></td></tr>
+<tr class="separator:a5a98891880a6b8b62c37a7fa4515e000 inherit pac_methods_classcommonsNet_1_1imap_1_1IMAP"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p>IMAPSClient类为IMAPClient提供TLS连接加密。<br  />
- 如果选择隐式模式（不是默认模式），TLS协商将在连接建立后立即开始。在显式模式（默认）下，当用户调用execTLS()并且服务器接受命令时，开始TLS协商。</p>
+<div class="textblock"><p>IMAPSClient类为IMAPClient提供TLS连接加密。 </p>
+<p>如果选择隐式模式（不是默认模式），TLS协商将在连接建立后立即开始。在显式模式（默认）下，当用户调用execTLS()并且服务器接受命令时，开始TLS协商。</p>
 <pre>
  //Implicit usage:
   let c = IMAPSClient(true)
@@ -347,12 +460,13 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>IMAPSClient的构造函数。将安全模式设置为显式（isImplicit=false）。 </p>
 
 </div>
 </div>
-<a id="a84842b75138bceb2bcaccd444adfdb31" name="a84842b75138bceb2bcaccd444adfdb31"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a84842b75138bceb2bcaccd444adfdb31">&#9670;&#160;</a></span>init() <span class="overload">[2/4]</span></h2>
+<a id="a4ba93d514ea89b9281dcdf602da1c2a9" name="a4ba93d514ea89b9281dcdf602da1c2a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ba93d514ea89b9281dcdf602da1c2a9">&#9670;&#160;</a></span>init() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -366,7 +480,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>IMAPSClient的构造函数。</p>
+
+<p>IMAPSClient的构造函数。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">implicit</td><td>安全模式 (true-隐式模式/false-显式模式). </td></tr>
@@ -376,8 +491,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="aaf2504481e296870eb0285ed8052673d" name="aaf2504481e296870eb0285ed8052673d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaf2504481e296870eb0285ed8052673d">&#9670;&#160;</a></span>init() <span class="overload">[3/4]</span></h2>
+<a id="ae255695744615c3375519540625aa5e1" name="ae255695744615c3375519540625aa5e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae255695744615c3375519540625aa5e1">&#9670;&#160;</a></span>init() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -391,7 +506,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>IMAPSClient的构造函数。</p>
+
+<p>IMAPSClient的构造函数。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">tlsConfig</td><td>TLS客户端配置 </td></tr>
@@ -401,8 +517,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="afff391d93851214b6c9b2307090e9811" name="afff391d93851214b6c9b2307090e9811"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afff391d93851214b6c9b2307090e9811">&#9670;&#160;</a></span>init() <span class="overload">[4/4]</span></h2>
+<a id="a692efa3669caef44e3078b64dbe1e363" name="a692efa3669caef44e3078b64dbe1e363"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a692efa3669caef44e3078b64dbe1e363">&#9670;&#160;</a></span>init() <span class="overload">[4/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -426,7 +542,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>IMAPSClient的构造函数。</p>
+
+<p>IMAPSClient的构造函数。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">tlsConfig</td><td>TLS客户端配置 </td></tr>
@@ -477,7 +594,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>执行TLS命令。</p>
+
+<p>执行TLS命令。 </p>
 <dl class="section return"><dt>返回</dt><dd>如果命令和协商成功，则为true。 </dd></dl>
 
 </div>
@@ -504,12 +622,13 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>TLS协商。获取连接的SSL套接字并执行握手处理。 </p>
 
 </div>
 </div>
-<a id="a4b7bebe5944c08ae3d502a10d51dfb0f" name="a4b7bebe5944c08ae3d502a10d51dfb0f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4b7bebe5944c08ae3d502a10d51dfb0f">&#9670;&#160;</a></span>setTlsConfig()</h2>
+<a id="a7173b88df2295b520cd41f2ba11c8091" name="a7173b88df2295b520cd41f2ba11c8091"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7173b88df2295b520cd41f2ba11c8091">&#9670;&#160;</a></span>setTlsConfig()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -523,7 +642,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>设置TLS客户端配置</p>
+
+<p>设置TLS客户端配置 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">config</td><td>新的TLS客户端配置 </td></tr>
@@ -533,8 +653,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ae29f2ffff52c261b28be017acc0c3103" name="ae29f2ffff52c261b28be017acc0c3103"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae29f2ffff52c261b28be017acc0c3103">&#9670;&#160;</a></span>setVerifyMode()</h2>
+<a id="a816428025ccf82bbd25c7080352059c6" name="a816428025ccf82bbd25c7080352059c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a816428025ccf82bbd25c7080352059c6">&#9670;&#160;</a></span>setVerifyMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -548,7 +668,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>设置证书认证模式</p>
+
+<p>设置证书认证模式 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">verifyMode</td><td>新的证书认证模式 </td></tr>
@@ -578,6 +699,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>安全模式。true-隐式模式/false-显式模式。 </p>
 
 </div>
@@ -593,6 +715,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>默认的IMAP over SSL端口。 </p>
 
 </div>
@@ -616,6 +739,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>客户端tls配置。 </p>
 
 </div>
@@ -624,9 +748,13 @@ Private 属性</h2></td></tr>
 <li>src/imap/<a class="el" href="imaps__client_8cj.html">imaps_client.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1imap.html">imap</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPSClient.html">IMAPSClient</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

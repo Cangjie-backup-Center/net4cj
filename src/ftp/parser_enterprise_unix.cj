@@ -4,7 +4,8 @@ import std.convert.Parsable
 import std.time.DateTime
 
 /**
- * 解析 Sterling Commerce 的 Connect Enterprise Unix FTP 服务器的输出行。\n
+ * 解析 Sterling Commerce 的 Connect Enterprise Unix FTP 服务器的输出行。
+ *
  * 处理的输出行示例如下：\n
  * "-C--E-----FTP B QUA1I1      18128       41 Aug 12 13:56 QUADTEST"\n
  * @notic EnterpriseUnixFTPEntryParser 只能通过 DefaultFTPParserFactory 按类名实例化，自动检测方案不会自动选择它。
@@ -37,7 +38,9 @@ public class EnterpriseUnixFTPEntryParser <: RegexFTPFileEntryParserImpl {
     }
 
     /**
-     * 解析 unix FTP 服务器文件列表中的一行，并将其转换为 FTPFile 实例。如果文件列表行不描述文件，则返回 None 。
+     * 解析 unix FTP 服务器文件列表中的一行，并将其转换为 FTPFile 实例。
+     *
+     * 如果文件列表行不描述文件，则返回 None 。
      * @param entry 文件列表中的一行文本
      * @return 对应于提供的条目的 FTPFile 实例
      */

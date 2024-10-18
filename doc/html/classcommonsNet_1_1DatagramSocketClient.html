@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.DatagramSocketClient类 参考</title>
+<title>COMMONS-NET: commonsNet.DatagramSocketClient类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1DatagramSocketClient.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">DatagramSocketClient</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
@@ -88,62 +110,81 @@ $(function() {
  <div class="center">
   <img src="classcommonsNet_1_1DatagramSocketClient.png" usemap="#commonsNet.DatagramSocketClient_map" alt=""/>
   <map id="commonsNet.DatagramSocketClient_map" name="commonsNet.DatagramSocketClient_map">
-<area href="classcommonsNet_1_1chargen_1_1CharGenUDPClient.html" alt="commonsNet.chargen.CharGenUDPClient" shape="rect" coords="0,56,246,80"/>
-<area href="classcommonsNet_1_1daytime_1_1DaytimeUDPClient.html" alt="commonsNet.daytime.DaytimeUDPClient" shape="rect" coords="256,56,502,80"/>
-<area href="classcommonsNet_1_1discard_1_1DiscardUDPClient.html" alt="commonsNet.discard.DiscardUDPClient" shape="rect" coords="512,56,758,80"/>
-<area href="classcommonsNet_1_1ntp_1_1NTPUDPClient.html" alt="commonsNet.ntp.NTPUDPClient" shape="rect" coords="768,56,1014,80"/>
-<area href="classcommonsNet_1_1tftp_1_1TFTP.html" alt="commonsNet.tftp.TFTP" shape="rect" coords="1024,56,1270,80"/>
-<area href="classcommonsNet_1_1time_1_1TimeUDPClient.html" alt="commonsNet.time.TimeUDPClient" shape="rect" coords="1280,56,1526,80"/>
-<area href="classcommonsNet_1_1echo_1_1EchoUDPClient.html" alt="commonsNet.echo.EchoUDPClient" shape="rect" coords="512,112,758,136"/>
-<area href="classcommonsNet_1_1tftp_1_1TFTPClient.html" alt="commonsNet.tftp.TFTPClient" shape="rect" coords="1024,112,1270,136"/>
+<area href="classcommonsNet_1_1chargen_1_1CharGenUDPClient.html" title="CharGenUDPClient类是RFC 864中描述的字符生成器协议的客户端的UDP实现。" alt="commonsNet.chargen.CharGenUDPClient" shape="rect" coords="0,56,246,80"/>
+<area href="classcommonsNet_1_1daytime_1_1DaytimeUDPClient.html" title="DaytimeUDPClient 类是 Daytime 协议（在 RFC 867 中描述）的 UDP 客户端实现。" alt="commonsNet.daytime.DaytimeUDPClient" shape="rect" coords="256,56,502,80"/>
+<area href="classcommonsNet_1_1discard_1_1DiscardUDPClient.html" title="DiscardUDPClient 类是实现了 RFC 863 中描述的 Discard 协议的 UDP 客户端。" alt="commonsNet.discard.DiscardUDPClient" shape="rect" coords="512,56,758,80"/>
+<area href="classcommonsNet_1_1ntp_1_1NTPUDPClient.html" title="NTPUDPClient 类是基于UDP协议的 Network Time Protocol (NTP) 客户端实现， 符合 RFC 1305 描述的 NT P协议以及 RFC-2030 描述的简单网络时..." alt="commonsNet.ntp.NTPUDPClient" shape="rect" coords="768,56,1014,80"/>
+<area href="classcommonsNet_1_1tftp_1_1TFTP.html" title="TFTP 类提供了直接与 TFTP（Trivial File Transfer Protocol）协议交互的方法。它扩展了 DatagramSocketClient 。" alt="commonsNet.tftp.TFTP" shape="rect" coords="1024,56,1270,80"/>
+<area href="classcommonsNet_1_1time_1_1TimeUDPClient.html" title="TimeUDPClient 类是一个实现了 RFC 868 时间协议的 UDP 客户端。" alt="commonsNet.time.TimeUDPClient" shape="rect" coords="1280,56,1526,80"/>
+<area href="classcommonsNet_1_1echo_1_1EchoUDPClient.html" title="EchoUDPClient 类是实现了 RFC 862 中描述的 Echo 协议的 UDP 客户端。" alt="commonsNet.echo.EchoUDPClient" shape="rect" coords="512,112,758,136"/>
+<area href="classcommonsNet_1_1tftp_1_1TFTPClient.html" title="TFTPClient类封装了通过 TFTP 接收和发送文件所需的所有 TFTP 协议方面的细节。" alt="commonsNet.tftp.TFTPClient" shape="rect" coords="1024,112,1270,136"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
 <tr class="memitem:a9bebd92e7988ee9c12dbcf538f236868"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a9bebd92e7988ee9c12dbcf538f236868">init</a> ()</td></tr>
+<tr class="memdesc:a9bebd92e7988ee9c12dbcf538f236868"><td class="mdescLeft">&#160;</td><td class="mdescRight">无参构造函数 <em>socket</em>=None; <em>timeout</em>=0; <em>isOpen</em>=false; <em>socketFactory</em>= DEFAULT_SOCKET_FACTORY;  <br /></td></tr>
 <tr class="separator:a9bebd92e7988ee9c12dbcf538f236868"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad3207b0abf408d48b903f709263968a2"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#ad3207b0abf408d48b903f709263968a2">receiveTimeout</a> :?Duration</td></tr>
-<tr class="separator:ad3207b0abf408d48b903f709263968a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a24b5bd6d0bc8045d7ef2b57d1b694714"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a24b5bd6d0bc8045d7ef2b57d1b694714">sendTimeout</a> :?Duration</td></tr>
-<tr class="separator:a24b5bd6d0bc8045d7ef2b57d1b694714"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a94deac969cd5a4cea9634d9195d658"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a0a94deac969cd5a4cea9634d9195d658">receiveTimeout</a> : ?Duration</td></tr>
+<tr class="memdesc:a0a94deac969cd5a4cea9634d9195d658"><td class="mdescLeft">&#160;</td><td class="mdescRight">属性readTimeout，用于设置和获取readTimeout  <br /></td></tr>
+<tr class="separator:a0a94deac969cd5a4cea9634d9195d658"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac91a43c12fc616a881e49a3764364f2d"><td class="memItemLeft" align="right" valign="top">public mut prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#ac91a43c12fc616a881e49a3764364f2d">sendTimeout</a> : ?Duration</td></tr>
+<tr class="memdesc:ac91a43c12fc616a881e49a3764364f2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">属性sendTimeout，用于设置和获取sendTimeout  <br /></td></tr>
+<tr class="separator:ac91a43c12fc616a881e49a3764364f2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a95f9d80f21489bb3eb1c251d30b8aeaf"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a95f9d80f21489bb3eb1c251d30b8aeaf">close</a> ()</td></tr>
+<tr class="memdesc:a95f9d80f21489bb3eb1c251d30b8aeaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于关闭套接字  <br /></td></tr>
 <tr class="separator:a95f9d80f21489bb3eb1c251d30b8aeaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aba145f68cc4353b103fc6681c375ec86"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#aba145f68cc4353b103fc6681c375ec86">getDefaultTimeout</a> ():Int64</td></tr>
-<tr class="separator:aba145f68cc4353b103fc6681c375ec86"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3217a222e7cd5360c44a8b9e02c0f80a"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a3217a222e7cd5360c44a8b9e02c0f80a">getLocalAddress</a> ():Array&lt; UInt8 &gt;</td></tr>
-<tr class="separator:a3217a222e7cd5360c44a8b9e02c0f80a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab69053bfb1c1adf41712ae05422defe4"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#ab69053bfb1c1adf41712ae05422defe4">getLocalPort</a> ():UInt16</td></tr>
-<tr class="separator:ab69053bfb1c1adf41712ae05422defe4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a06bbf8f30f1530be7ad9736618f77de0"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a06bbf8f30f1530be7ad9736618f77de0">isOpen</a> ():Bool</td></tr>
-<tr class="separator:a06bbf8f30f1530be7ad9736618f77de0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8568072f87aa0cc170d01eeea0d4274b"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a8568072f87aa0cc170d01eeea0d4274b">getDefaultTimeout</a> (): Int64</td></tr>
+<tr class="memdesc:a8568072f87aa0cc170d01eeea0d4274b"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取打开套接字时使用的默认超时（以毫秒为单位）  <br /></td></tr>
+<tr class="separator:a8568072f87aa0cc170d01eeea0d4274b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafdf43214202f97695ffe50f8e77c3f6"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#aafdf43214202f97695ffe50f8e77c3f6">getLocalAddress</a> (): Array&lt;UInt8&gt;</td></tr>
+<tr class="memdesc:aafdf43214202f97695ffe50f8e77c3f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取客户端的套接字绑定到的本地地址。  <br /></td></tr>
+<tr class="separator:aafdf43214202f97695ffe50f8e77c3f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aec74781fb202de91341c1151836dce88"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#aec74781fb202de91341c1151836dce88">getLocalPort</a> (): UInt16</td></tr>
+<tr class="memdesc:aec74781fb202de91341c1151836dce88"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取本地主机上打开的用于连接的套接字的端口号。  <br /></td></tr>
+<tr class="separator:aec74781fb202de91341c1151836dce88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a537cb7e36f353ef171bc5477cf12d14c"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a537cb7e36f353ef171bc5477cf12d14c">isOpen</a> (): Bool</td></tr>
+<tr class="memdesc:a537cb7e36f353ef171bc5477cf12d14c"><td class="mdescLeft">&#160;</td><td class="mdescRight">如果客户端具有当前打开的套接字，则为 true。  <br /></td></tr>
+<tr class="separator:a537cb7e36f353ef171bc5477cf12d14c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac49b33247f17bf47dd062d1e68d7cb24"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#ac49b33247f17bf47dd062d1e68d7cb24">open</a> ()</td></tr>
+<tr class="memdesc:ac49b33247f17bf47dd062d1e68d7cb24"><td class="mdescLeft">&#160;</td><td class="mdescRight">在本地主机上的第一个可用端口处打开 DatagramSocket。  <br /></td></tr>
 <tr class="separator:ac49b33247f17bf47dd062d1e68d7cb24"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a290bb3e69e7511ea98e7aaa40b76dd88"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a290bb3e69e7511ea98e7aaa40b76dd88">open</a> (UInt16 port)</td></tr>
-<tr class="separator:a290bb3e69e7511ea98e7aaa40b76dd88"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8add5cccef1554ed973f9cbc33f3ed9f"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a8add5cccef1554ed973f9cbc33f3ed9f">open</a> (IPSocketAddress IPSocketAddress)</td></tr>
-<tr class="separator:a8add5cccef1554ed973f9cbc33f3ed9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a71c44d62c90e9b0c9d149d3544685f95"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a71c44d62c90e9b0c9d149d3544685f95">setDatagramSocketFactory</a> (?<a class="el" href="interfacecommonsNet_1_1DatagramSocketFactory.html">DatagramSocketFactory</a> factory)</td></tr>
-<tr class="separator:a71c44d62c90e9b0c9d149d3544685f95"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaee1bcf7711414bdd6ea31c4ea874ef0"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#aaee1bcf7711414bdd6ea31c4ea874ef0">setDefaultTimeout</a> (Duration timeout)</td></tr>
-<tr class="separator:aaee1bcf7711414bdd6ea31c4ea874ef0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a948c46f1270653eac496e350af4ee6f7"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a948c46f1270653eac496e350af4ee6f7">setDefaultTimeout</a> (Int64 timeout)</td></tr>
-<tr class="separator:a948c46f1270653eac496e350af4ee6f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfe0264b2b558712ef0605bbe6e6d805"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#acfe0264b2b558712ef0605bbe6e6d805">open</a> (port: UInt16)</td></tr>
+<tr class="memdesc:acfe0264b2b558712ef0605bbe6e6d805"><td class="mdescLeft">&#160;</td><td class="mdescRight">在本地主机上的指定端口处打开 DatagramSocket  <br /></td></tr>
+<tr class="separator:acfe0264b2b558712ef0605bbe6e6d805"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afc3da28ec94b12365a60e0a8e0273409"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#afc3da28ec94b12365a60e0a8e0273409">open</a> (IPSocketAddress: IPSocketAddress)</td></tr>
+<tr class="memdesc:afc3da28ec94b12365a60e0a8e0273409"><td class="mdescLeft">&#160;</td><td class="mdescRight">在指定端口的本地主机上的指定地址处打开 DatagramSocket  <br /></td></tr>
+<tr class="separator:afc3da28ec94b12365a60e0a8e0273409"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a07f62c0c51a3d53142f08bc13d447ca0"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a07f62c0c51a3d53142f08bc13d447ca0">setDatagramSocketFactory</a> (factory: ?<a class="el" href="interfacecommonsNet_1_1DatagramSocketFactory.html">DatagramSocketFactory</a>)</td></tr>
+<tr class="memdesc:a07f62c0c51a3d53142f08bc13d447ca0"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置DatagramSocketClient使用的DatagramSocketFactory来打开DatagramSockets  <br /></td></tr>
+<tr class="separator:a07f62c0c51a3d53142f08bc13d447ca0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2986e7ad450928ce89e35b38ec539fd8"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a2986e7ad450928ce89e35b38ec539fd8">setDefaultTimeout</a> (timeout: Duration)</td></tr>
+<tr class="memdesc:a2986e7ad450928ce89e35b38ec539fd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置打开套接字时使用的默认超时  <br /></td></tr>
+<tr class="separator:a2986e7ad450928ce89e35b38ec539fd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa7c800ada59a901f353dab58758525d6"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#aa7c800ada59a901f353dab58758525d6">setDefaultTimeout</a> (timeout: Int64)</td></tr>
+<tr class="memdesc:aa7c800ada59a901f353dab58758525d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置打开套接字时使用的默认超时  <br /></td></tr>
+<tr class="separator:aa7c800ada59a901f353dab58758525d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected 成员函数</h2></td></tr>
-<tr class="memitem:a3267cf9bfd6e77306048f4a66651286b"><td class="memItemLeft" align="right" valign="top">protected func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a3267cf9bfd6e77306048f4a66651286b">checkOpen</a> ():UdpSocket</td></tr>
-<tr class="separator:a3267cf9bfd6e77306048f4a66651286b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7060e4aa1d53b57b837bfc280eaa9daf"><td class="memItemLeft" align="right" valign="top">protected func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a7060e4aa1d53b57b837bfc280eaa9daf">checkOpen</a> (): UdpSocket</td></tr>
+<tr class="memdesc:a7060e4aa1d53b57b837bfc280eaa9daf"><td class="mdescLeft">&#160;</td><td class="mdescRight">得到非空的UdpSocket或者抛出异常  <br /></td></tr>
+<tr class="separator:a7060e4aa1d53b57b837bfc280eaa9daf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected 属性</h2></td></tr>
 <tr class="memitem:ac1d6e58d6682ffe35a5d1ddd767f747b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#ac1d6e58d6682ffe35a5d1ddd767f747b">var _timeout_</a> : Int64</td></tr>
+<tr class="memdesc:ac1d6e58d6682ffe35a5d1ddd767f747b"><td class="mdescLeft">&#160;</td><td class="mdescRight">默认超时  <br /></td></tr>
 <tr class="separator:ac1d6e58d6682ffe35a5d1ddd767f747b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae817188cccd266d039b791da4f839c4d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#ae817188cccd266d039b791da4f839c4d">var _socket_</a> : ?UdpSocket</td></tr>
+<tr class="memdesc:ae817188cccd266d039b791da4f839c4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于连接的数据报套接字  <br /></td></tr>
 <tr class="separator:ae817188cccd266d039b791da4f839c4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a81cba3257050238fc73f20aadceb4d69"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a81cba3257050238fc73f20aadceb4d69">var _isOpen_</a> : Bool</td></tr>
+<tr class="memdesc:a81cba3257050238fc73f20aadceb4d69"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端的套接字当前是否处于打开状态  <br /></td></tr>
 <tr class="separator:a81cba3257050238fc73f20aadceb4d69"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aae67ef3bfdd385af99f91c034e941bcc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#aae67ef3bfdd385af99f91c034e941bcc">var _socketFactory_</a> : <a class="el" href="interfacecommonsNet_1_1DatagramSocketFactory.html">DatagramSocketFactory</a></td></tr>
+<tr class="memdesc:aae67ef3bfdd385af99f91c034e941bcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">数据报套接字的 DatagramSocketFactory  <br /></td></tr>
 <tr class="separator:aae67ef3bfdd385af99f91c034e941bcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
@@ -166,13 +207,14 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>无参构造函数 <em>socket</em>=None; <em>timeout</em>=0; <em>isOpen</em>=false; <em>socketFactory</em>= DEFAULT_SOCKET_FACTORY; </p>
 
 </div>
 </div>
 <h2 class="groupheader">成员函数说明</h2>
-<a id="a3267cf9bfd6e77306048f4a66651286b" name="a3267cf9bfd6e77306048f4a66651286b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3267cf9bfd6e77306048f4a66651286b">&#9670;&#160;</a></span>checkOpen()</h2>
+<a id="a7060e4aa1d53b57b837bfc280eaa9daf" name="a7060e4aa1d53b57b837bfc280eaa9daf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7060e4aa1d53b57b837bfc280eaa9daf">&#9670;&#160;</a></span>checkOpen()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -193,6 +235,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>得到非空的UdpSocket或者抛出异常 </p>
 
 </div>
@@ -211,12 +254,14 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>用于关闭套接字 应该在类实例使用完后以及再次调用<code><a class="el" href="">open（） </a></code> 之前调用此方法 <em>isOpen</em> 设置为false <em>socket</em> 设置为none </p>
+
+<p>用于关闭套接字 </p>
+<p>应该在类实例使用完后以及再次调用<code><a class="el" href="">open（） </a></code> 之前调用此方法 <em>isOpen</em> 设置为false <em>socket</em> 设置为none </p>
 
 </div>
 </div>
-<a id="aba145f68cc4353b103fc6681c375ec86" name="aba145f68cc4353b103fc6681c375ec86"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aba145f68cc4353b103fc6681c375ec86">&#9670;&#160;</a></span>getDefaultTimeout()</h2>
+<a id="a8568072f87aa0cc170d01eeea0d4274b" name="a8568072f87aa0cc170d01eeea0d4274b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8568072f87aa0cc170d01eeea0d4274b">&#9670;&#160;</a></span>getDefaultTimeout()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -229,12 +274,13 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>获取打开套接字时使用的默认超时（以毫秒为单位） </p>
 
 </div>
 </div>
-<a id="a3217a222e7cd5360c44a8b9e02c0f80a" name="a3217a222e7cd5360c44a8b9e02c0f80a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3217a222e7cd5360c44a8b9e02c0f80a">&#9670;&#160;</a></span>getLocalAddress()</h2>
+<a id="aafdf43214202f97695ffe50f8e77c3f6" name="aafdf43214202f97695ffe50f8e77c3f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafdf43214202f97695ffe50f8e77c3f6">&#9670;&#160;</a></span>getLocalAddress()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -247,12 +293,14 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取客户端的套接字绑定到的本地地址。 如果在客户端套接字未打开时调用此方法抛出异常 </p>
+
+<p>获取客户端的套接字绑定到的本地地址。 </p>
+<p>如果在客户端套接字未打开时调用此方法抛出异常 </p>
 
 </div>
 </div>
-<a id="ab69053bfb1c1adf41712ae05422defe4" name="ab69053bfb1c1adf41712ae05422defe4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab69053bfb1c1adf41712ae05422defe4">&#9670;&#160;</a></span>getLocalPort()</h2>
+<a id="aec74781fb202de91341c1151836dce88" name="aec74781fb202de91341c1151836dce88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec74781fb202de91341c1151836dce88">&#9670;&#160;</a></span>getLocalPort()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -265,12 +313,14 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取本地主机上打开的用于连接的套接字的端口号。 如果在客户端套接字未打开时调用此方法，则抛出异常 </p>
+
+<p>获取本地主机上打开的用于连接的套接字的端口号。 </p>
+<p>如果在客户端套接字未打开时调用此方法，则抛出异常 </p>
 
 </div>
 </div>
-<a id="a06bbf8f30f1530be7ad9736618f77de0" name="a06bbf8f30f1530be7ad9736618f77de0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a06bbf8f30f1530be7ad9736618f77de0">&#9670;&#160;</a></span>isOpen()</h2>
+<a id="a537cb7e36f353ef171bc5477cf12d14c" name="a537cb7e36f353ef171bc5477cf12d14c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a537cb7e36f353ef171bc5477cf12d14c">&#9670;&#160;</a></span>isOpen()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -283,6 +333,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>如果客户端具有当前打开的套接字，则为 true。 </p>
 
 </div>
@@ -301,12 +352,14 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>在本地主机上的第一个可用端口处打开 DatagramSocket。 <em>socket</em> 设置为新打开的套接字,Udpsocket需要调用bind()绑定 <em>isOpen</em> 设置为 true，receiveTimeout和sendTimeout设置为默认超时 </p>
+
+<p>在本地主机上的第一个可用端口处打开 DatagramSocket。 </p>
+<p><em>socket</em> 设置为新打开的套接字,Udpsocket需要调用bind()绑定 <em>isOpen</em> 设置为 true，receiveTimeout和sendTimeout设置为默认超时 </p>
 
 </div>
 </div>
-<a id="a8add5cccef1554ed973f9cbc33f3ed9f" name="a8add5cccef1554ed973f9cbc33f3ed9f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8add5cccef1554ed973f9cbc33f3ed9f">&#9670;&#160;</a></span>open() <span class="overload">[2/3]</span></h2>
+<a id="afc3da28ec94b12365a60e0a8e0273409" name="afc3da28ec94b12365a60e0a8e0273409"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc3da28ec94b12365a60e0a8e0273409">&#9670;&#160;</a></span>open() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -320,12 +373,14 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>在指定端口的本地主机上的指定地址处打开 DatagramSocket <em>socket</em> 设置为新打开的套接字,Udpsocket需要调用bind()绑定 <em>isOpen</em> 设置为 true，receiveTimeout和sendTimeout设置为默认超时 </p>
+
+<p>在指定端口的本地主机上的指定地址处打开 DatagramSocket </p>
+<p><em>socket</em> 设置为新打开的套接字,Udpsocket需要调用bind()绑定 <em>isOpen</em> 设置为 true，receiveTimeout和sendTimeout设置为默认超时 </p>
 
 </div>
 </div>
-<a id="a290bb3e69e7511ea98e7aaa40b76dd88" name="a290bb3e69e7511ea98e7aaa40b76dd88"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a290bb3e69e7511ea98e7aaa40b76dd88">&#9670;&#160;</a></span>open() <span class="overload">[3/3]</span></h2>
+<a id="acfe0264b2b558712ef0605bbe6e6d805" name="acfe0264b2b558712ef0605bbe6e6d805"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfe0264b2b558712ef0605bbe6e6d805">&#9670;&#160;</a></span>open() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -339,12 +394,14 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>在本地主机上的指定端口处打开 DatagramSocket <em>socket</em> 设置为新打开的套接字,Udpsocket需要调用bind()绑定 <em>isOpen</em> 设置为 true，receiveTimeout和sendTimeout设置为默认超时 </p>
+
+<p>在本地主机上的指定端口处打开 DatagramSocket </p>
+<p><em>socket</em> 设置为新打开的套接字,Udpsocket需要调用bind()绑定 <em>isOpen</em> 设置为 true，receiveTimeout和sendTimeout设置为默认超时 </p>
 
 </div>
 </div>
-<a id="ad3207b0abf408d48b903f709263968a2" name="ad3207b0abf408d48b903f709263968a2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad3207b0abf408d48b903f709263968a2">&#9670;&#160;</a></span>receiveTimeout()</h2>
+<a id="a0a94deac969cd5a4cea9634d9195d658" name="a0a94deac969cd5a4cea9634d9195d658"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a94deac969cd5a4cea9634d9195d658">&#9670;&#160;</a></span>receiveTimeout()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -354,12 +411,13 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>属性readTimeout，用于设置和获取readTimeout </p>
 
 </div>
 </div>
-<a id="a24b5bd6d0bc8045d7ef2b57d1b694714" name="a24b5bd6d0bc8045d7ef2b57d1b694714"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a24b5bd6d0bc8045d7ef2b57d1b694714">&#9670;&#160;</a></span>sendTimeout()</h2>
+<a id="ac91a43c12fc616a881e49a3764364f2d" name="ac91a43c12fc616a881e49a3764364f2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac91a43c12fc616a881e49a3764364f2d">&#9670;&#160;</a></span>sendTimeout()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -369,12 +427,13 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>属性sendTimeout，用于设置和获取sendTimeout </p>
 
 </div>
 </div>
-<a id="a71c44d62c90e9b0c9d149d3544685f95" name="a71c44d62c90e9b0c9d149d3544685f95"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a71c44d62c90e9b0c9d149d3544685f95">&#9670;&#160;</a></span>setDatagramSocketFactory()</h2>
+<a id="a07f62c0c51a3d53142f08bc13d447ca0" name="a07f62c0c51a3d53142f08bc13d447ca0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07f62c0c51a3d53142f08bc13d447ca0">&#9670;&#160;</a></span>setDatagramSocketFactory()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -388,12 +447,14 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>设置DatagramSocketClient使用的DatagramSocketFactory来打开DatagramSockets 如果DatagramSocketFactory为none,则使用默认的DatagramSocketFactory </p>
+
+<p>设置DatagramSocketClient使用的DatagramSocketFactory来打开DatagramSockets </p>
+<p>如果DatagramSocketFactory为none,则使用默认的DatagramSocketFactory </p>
 
 </div>
 </div>
-<a id="aaee1bcf7711414bdd6ea31c4ea874ef0" name="aaee1bcf7711414bdd6ea31c4ea874ef0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaee1bcf7711414bdd6ea31c4ea874ef0">&#9670;&#160;</a></span>setDefaultTimeout() <span class="overload">[1/2]</span></h2>
+<a id="a2986e7ad450928ce89e35b38ec539fd8" name="a2986e7ad450928ce89e35b38ec539fd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2986e7ad450928ce89e35b38ec539fd8">&#9670;&#160;</a></span>setDefaultTimeout() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -407,12 +468,14 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>设置打开套接字时使用的默认超时 此方法应在调用 <code><a class="el" href="">open（）</a></code> 之前使用 </p>
+
+<p>设置打开套接字时使用的默认超时 </p>
+<p>此方法应在调用 <code><a class="el" href="">open（）</a></code> 之前使用 </p>
 
 </div>
 </div>
-<a id="a948c46f1270653eac496e350af4ee6f7" name="a948c46f1270653eac496e350af4ee6f7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a948c46f1270653eac496e350af4ee6f7">&#9670;&#160;</a></span>setDefaultTimeout() <span class="overload">[2/2]</span></h2>
+<a id="aa7c800ada59a901f353dab58758525d6" name="aa7c800ada59a901f353dab58758525d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7c800ada59a901f353dab58758525d6">&#9670;&#160;</a></span>setDefaultTimeout() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -426,7 +489,9 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>设置打开套接字时使用的默认超时 此方法应在调用 <code><a class="el" href="">open（）</a></code> 之前使用 </p>
+
+<p>设置打开套接字时使用的默认超时 </p>
+<p>此方法应在调用 <code><a class="el" href="">open（）</a></code> 之前使用 </p>
 
 </div>
 </div>
@@ -472,6 +537,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>客户端的套接字当前是否处于打开状态 </p>
 
 </div>
@@ -495,6 +561,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>用于连接的数据报套接字 </p>
 
 </div>
@@ -518,6 +585,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>数据报套接字的 DatagramSocketFactory </p>
 
 </div>
@@ -541,6 +609,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>默认超时 </p>
 
 </div>
@@ -549,9 +618,13 @@ Private 属性</h2></td></tr>
 <li>src/<a class="el" href="datagramsocket__client_8cj.html">datagramsocket_client.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">DatagramSocketClient</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.nntp.NNTPReply类 参考</title>
+<title>COMMONS-NET: commonsNet.nntp.NNTPReply类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1nntp_1_1NNTPReply.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1nntp.html">nntp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html">NNTPReply</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
@@ -80,104 +102,151 @@ $(function() {
   <div class="headertitle"><div class="title">commonsNet.nntp.NNTPReply类 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>NNTPReply类记录了NNTP响应码的一组常量，含义参考RFC 977.  
+ <a href="classcommonsNet_1_1nntp_1_1NNTPReply.html#details">更多...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:ac9c2bf002d693767ab9f8ab4a2fda767"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#ac9c2bf002d693767ab9f8ab4a2fda767">isInformational</a> (Int64 reply)</td></tr>
-<tr class="separator:ac9c2bf002d693767ab9f8ab4a2fda767"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afcf22aa1792fb973b7175926c1728b07"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#afcf22aa1792fb973b7175926c1728b07">isNegativePermanent</a> (Int64 reply)</td></tr>
-<tr class="separator:afcf22aa1792fb973b7175926c1728b07"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aef0e124caf8fa5ad1691c8bda66a2c32"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#aef0e124caf8fa5ad1691c8bda66a2c32">isNegativeTransient</a> (Int64 reply)</td></tr>
-<tr class="separator:aef0e124caf8fa5ad1691c8bda66a2c32"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a612632e58271e45e5a9c9e4805dad889"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a612632e58271e45e5a9c9e4805dad889">isPositiveCompletion</a> (Int64 reply)</td></tr>
-<tr class="separator:a612632e58271e45e5a9c9e4805dad889"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeacc57690351d781360f6187e9208005"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#aeacc57690351d781360f6187e9208005">isPositiveIntermediate</a> (Int64 reply)</td></tr>
-<tr class="separator:aeacc57690351d781360f6187e9208005"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad2f48b96dc9ad2cd45235be556e68f49"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#ad2f48b96dc9ad2cd45235be556e68f49">isInformational</a> (reply: Int64)</td></tr>
+<tr class="memdesc:ad2f48b96dc9ad2cd45235be556e68f49"><td class="mdescLeft">&#160;</td><td class="mdescRight">测试响应码是否为信息性响应。所有以1开头的代码都是积极的信息响应。信息性响应用于提供人类可读的信息，例如帮助文本。  <br /></td></tr>
+<tr class="separator:ad2f48b96dc9ad2cd45235be556e68f49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae95d708167d9f7fdd11e9584a2582897"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#ae95d708167d9f7fdd11e9584a2582897">isNegativePermanent</a> (reply: Int64)</td></tr>
+<tr class="memdesc:ae95d708167d9f7fdd11e9584a2582897"><td class="mdescLeft">&#160;</td><td class="mdescRight">测试响应码是否为否定的永久响应。所有以5开头的代码都是否定的永久响应。当NNTP服务器没有实现命令、命令格式不正确或发生严重的程序错误时，会产生否定的永久响应。  <br /></td></tr>
+<tr class="separator:ae95d708167d9f7fdd11e9584a2582897"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86ab8cee16f4c50baca7ff1a966dffd6"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a86ab8cee16f4c50baca7ff1a966dffd6">isNegativeTransient</a> (reply: Int64)</td></tr>
+<tr class="memdesc:a86ab8cee16f4c50baca7ff1a966dffd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">测试响应码是否为否定的瞬态响应。所有以4开头的代码都是否定的瞬态响应。当NNTP服务器由于某种原因无法执行格式正确的命令，将发送否定的瞬态响应。<br  />
+ 例如，检索不存在的项目将导致否定的瞬态响应。  <br /></td></tr>
+<tr class="separator:a86ab8cee16f4c50baca7ff1a966dffd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2dc6180a3b494706101ce116ea3054f8"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a2dc6180a3b494706101ce116ea3054f8">isPositiveCompletion</a> (reply: Int64)</td></tr>
+<tr class="memdesc:a2dc6180a3b494706101ce116ea3054f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">测试响应码是否为肯定的完成响应。所有以2开头的代码都是肯定的完成响应。NNTP服务器将在命令最终成功完成时发送肯定的完成响应。  <br /></td></tr>
+<tr class="separator:a2dc6180a3b494706101ce116ea3054f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf8261ac0e6922edceb9d0c56efc7808"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#adf8261ac0e6922edceb9d0c56efc7808">isPositiveIntermediate</a> (reply: Int64)</td></tr>
+<tr class="memdesc:adf8261ac0e6922edceb9d0c56efc7808"><td class="mdescLeft">&#160;</td><td class="mdescRight">测试响应码是否为肯定的中间响应。所有以3开头的代码都是肯定的中间响应。NNTP服务器将在成功完成多部分命令或命令序列的一部分时发送肯定的中间响应。例如，在成功的POST命令之后，将发送一个肯定的中间响应，以指示服务器已准备好接收要发布的文章。  <br /></td></tr>
+<tr class="separator:adf8261ac0e6922edceb9d0c56efc7808"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
 <tr class="memitem:a63942f305cff43276f251cd246ffef7f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a63942f305cff43276f251cd246ffef7f">static let HELP_TEXT_FOLLOWS</a> = 100;</td></tr>
+<tr class="memdesc:a63942f305cff43276f251cd246ffef7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a63942f305cff43276f251cd246ffef7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3aa7f1d5874381be983fb324782d29eb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a3aa7f1d5874381be983fb324782d29eb">static let DEBUG_OUTPUT</a> = 199;</td></tr>
+<tr class="memdesc:a3aa7f1d5874381be983fb324782d29eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a3aa7f1d5874381be983fb324782d29eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aab670bf594bf422cc744a1146899011b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#aab670bf594bf422cc744a1146899011b">static let SERVER_READY_POSTING_ALLOWED</a> = 200;</td></tr>
+<tr class="memdesc:aab670bf594bf422cc744a1146899011b"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:aab670bf594bf422cc744a1146899011b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae958c03f28fa346cf97e184da04575c0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#ae958c03f28fa346cf97e184da04575c0">static let SERVER_READY_POSTING_NOT_ALLOWED</a> = 201;</td></tr>
+<tr class="memdesc:ae958c03f28fa346cf97e184da04575c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:ae958c03f28fa346cf97e184da04575c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a17e660ca7cc093e2f14d164865a96d59"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a17e660ca7cc093e2f14d164865a96d59">static let SLAVE_STATUS_NOTED</a> = 202;</td></tr>
+<tr class="memdesc:a17e660ca7cc093e2f14d164865a96d59"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a17e660ca7cc093e2f14d164865a96d59"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae7ec3d383783803113715f8ba6078179"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#ae7ec3d383783803113715f8ba6078179">static let CLOSING_CONNECTION</a> = 205;</td></tr>
+<tr class="memdesc:ae7ec3d383783803113715f8ba6078179"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:ae7ec3d383783803113715f8ba6078179"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a29a85dc97647f2b5a517fa406d52ff9e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a29a85dc97647f2b5a517fa406d52ff9e">static let GROUP_SELECTED</a> = 211;</td></tr>
+<tr class="memdesc:a29a85dc97647f2b5a517fa406d52ff9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a29a85dc97647f2b5a517fa406d52ff9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af4580da0110a4d3a223948c6ad88c970"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#af4580da0110a4d3a223948c6ad88c970">static let ARTICLE_RETRIEVED_HEAD_AND_BODY_FOLLOW</a> = 220;</td></tr>
+<tr class="memdesc:af4580da0110a4d3a223948c6ad88c970"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:af4580da0110a4d3a223948c6ad88c970"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae35d0566fd7d604a593bd35b7d4f6862"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#ae35d0566fd7d604a593bd35b7d4f6862">static let ARTICLE_RETRIEVED_HEAD_FOLLOWS</a> = 221;</td></tr>
+<tr class="memdesc:ae35d0566fd7d604a593bd35b7d4f6862"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:ae35d0566fd7d604a593bd35b7d4f6862"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a50e92ce988573297538191045c5ad09b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a50e92ce988573297538191045c5ad09b">static let ARTICLE_RETRIEVED_BODY_FOLLOWS</a> = 222;</td></tr>
+<tr class="memdesc:a50e92ce988573297538191045c5ad09b"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a50e92ce988573297538191045c5ad09b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a65380a0f30056f7ec8166117c046001e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a65380a0f30056f7ec8166117c046001e">static let ARTICLE_RETRIEVED_REQUEST_TEXT_SEPARATELY</a> = 223;</td></tr>
+<tr class="memdesc:a65380a0f30056f7ec8166117c046001e"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a65380a0f30056f7ec8166117c046001e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0bfefdd36d0e2f46f4bd6eba4ec7943e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a0bfefdd36d0e2f46f4bd6eba4ec7943e">static let ARTICLE_LIST_BY_MESSAGE_ID_FOLLOWS</a> = 230;</td></tr>
+<tr class="memdesc:a0bfefdd36d0e2f46f4bd6eba4ec7943e"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a0bfefdd36d0e2f46f4bd6eba4ec7943e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae50a62ef7c20f3ecae3491f95219b58b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#ae50a62ef7c20f3ecae3491f95219b58b">static let NEW_NEWSGROUP_LIST_FOLLOWS</a> = 231;</td></tr>
+<tr class="memdesc:ae50a62ef7c20f3ecae3491f95219b58b"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:ae50a62ef7c20f3ecae3491f95219b58b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa170ebfbeb316a21b2fbc700e361626a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#aa170ebfbeb316a21b2fbc700e361626a">static let ARTICLE_TRANSFERRED_OK</a> = 235;</td></tr>
+<tr class="memdesc:aa170ebfbeb316a21b2fbc700e361626a"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:aa170ebfbeb316a21b2fbc700e361626a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a93c59083e490ef263162cdb8e6d8c621"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a93c59083e490ef263162cdb8e6d8c621">static let ARTICLE_POSTED_OK</a> = 240;</td></tr>
+<tr class="memdesc:a93c59083e490ef263162cdb8e6d8c621"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a93c59083e490ef263162cdb8e6d8c621"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a622675cd4abd9edec05b1116ec2235f6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a622675cd4abd9edec05b1116ec2235f6">static let AUTHENTICATION_ACCEPTED</a> = 281;</td></tr>
+<tr class="memdesc:a622675cd4abd9edec05b1116ec2235f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a622675cd4abd9edec05b1116ec2235f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9f867dbdcd6df48f58de95a7b5ec266e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a9f867dbdcd6df48f58de95a7b5ec266e">static let SEND_ARTICLE_TO_TRANSFER</a> = 335;</td></tr>
+<tr class="memdesc:a9f867dbdcd6df48f58de95a7b5ec266e"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a9f867dbdcd6df48f58de95a7b5ec266e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1dc373273bf6099042525f9c7cd388e6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a1dc373273bf6099042525f9c7cd388e6">static let SEND_ARTICLE_TO_POST</a> = 340;</td></tr>
+<tr class="memdesc:a1dc373273bf6099042525f9c7cd388e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a1dc373273bf6099042525f9c7cd388e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a467364012c0aa57e00d93ca8a411a3ef"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a467364012c0aa57e00d93ca8a411a3ef">static let MORE_AUTH_INFO_REQUIRED</a> = 381;</td></tr>
+<tr class="memdesc:a467364012c0aa57e00d93ca8a411a3ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a467364012c0aa57e00d93ca8a411a3ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a198282fe69b598c6a38709615a5149fb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a198282fe69b598c6a38709615a5149fb">static let SERVICE_DISCONTINUED</a> = 400;</td></tr>
+<tr class="memdesc:a198282fe69b598c6a38709615a5149fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a198282fe69b598c6a38709615a5149fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aeeed2d33c38cfdac0ffdbfcd8c076a3a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#aeeed2d33c38cfdac0ffdbfcd8c076a3a">static let NO_SUCH_NEWSGROUP</a> = 411;</td></tr>
+<tr class="memdesc:aeeed2d33c38cfdac0ffdbfcd8c076a3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:aeeed2d33c38cfdac0ffdbfcd8c076a3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a02b82f6b7f6366285c709f2b88e886da"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a02b82f6b7f6366285c709f2b88e886da">static let NO_NEWSGROUP_SELECTED</a> = 412;</td></tr>
+<tr class="memdesc:a02b82f6b7f6366285c709f2b88e886da"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a02b82f6b7f6366285c709f2b88e886da"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4ecd095a63f7c4da1288e7b6ffc4d197"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a4ecd095a63f7c4da1288e7b6ffc4d197">static let NO_CURRENT_ARTICLE_SELECTED</a> = 420;</td></tr>
+<tr class="memdesc:a4ecd095a63f7c4da1288e7b6ffc4d197"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a4ecd095a63f7c4da1288e7b6ffc4d197"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3174097c45950b34c47e227eb8331e2b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a3174097c45950b34c47e227eb8331e2b">static let NO_NEXT_ARTICLE</a> = 421;</td></tr>
+<tr class="memdesc:a3174097c45950b34c47e227eb8331e2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a3174097c45950b34c47e227eb8331e2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad3ca4a2f059a69cee3fa2568aa2c4d87"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#ad3ca4a2f059a69cee3fa2568aa2c4d87">static let NO_PREVIOUS_ARTICLE</a> = 422;</td></tr>
+<tr class="memdesc:ad3ca4a2f059a69cee3fa2568aa2c4d87"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:ad3ca4a2f059a69cee3fa2568aa2c4d87"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a765049678e250b73eeb4233463f82e12"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a765049678e250b73eeb4233463f82e12">static let NO_SUCH_ARTICLE_NUMBER</a> = 423;</td></tr>
+<tr class="memdesc:a765049678e250b73eeb4233463f82e12"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a765049678e250b73eeb4233463f82e12"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a50978f11d54486eb4e9a587ca57444ad"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a50978f11d54486eb4e9a587ca57444ad">static let NO_SUCH_ARTICLE_FOUND</a> = 430;</td></tr>
+<tr class="memdesc:a50978f11d54486eb4e9a587ca57444ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a50978f11d54486eb4e9a587ca57444ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a99e639f453381cd38266357188ac17c4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a99e639f453381cd38266357188ac17c4">static let ARTICLE_NOT_WANTED</a> = 435;</td></tr>
+<tr class="memdesc:a99e639f453381cd38266357188ac17c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a99e639f453381cd38266357188ac17c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae2a98f9f1a43a1ede8bdf72fda0f85e7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#ae2a98f9f1a43a1ede8bdf72fda0f85e7">static let TRANSFER_FAILED</a> = 436;</td></tr>
+<tr class="memdesc:ae2a98f9f1a43a1ede8bdf72fda0f85e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:ae2a98f9f1a43a1ede8bdf72fda0f85e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a83ea6e4f5183c761f553433003b59e34"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a83ea6e4f5183c761f553433003b59e34">static let ARTICLE_REJECTED</a> = 437;</td></tr>
+<tr class="memdesc:a83ea6e4f5183c761f553433003b59e34"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a83ea6e4f5183c761f553433003b59e34"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4f09c0dd32571f5dc20236c489fc18a6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a4f09c0dd32571f5dc20236c489fc18a6">static let POSTING_NOT_ALLOWED</a> = 440;</td></tr>
+<tr class="memdesc:a4f09c0dd32571f5dc20236c489fc18a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a4f09c0dd32571f5dc20236c489fc18a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaa743c6d54d17f43ef0aef31eb21de3a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#aaa743c6d54d17f43ef0aef31eb21de3a">static let POSTING_FAILED</a> = 441;</td></tr>
+<tr class="memdesc:aaa743c6d54d17f43ef0aef31eb21de3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:aaa743c6d54d17f43ef0aef31eb21de3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0656c6e028cadc2b22546f6f5c5a485d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a0656c6e028cadc2b22546f6f5c5a485d">static let AUTHENTICATION_REQUIRED</a> = 480;</td></tr>
+<tr class="memdesc:a0656c6e028cadc2b22546f6f5c5a485d"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a0656c6e028cadc2b22546f6f5c5a485d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a60e39f07b766010ad3b2327574225fc7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a60e39f07b766010ad3b2327574225fc7">static let AUTHENTICATION_REJECTED</a> = 482;</td></tr>
+<tr class="memdesc:a60e39f07b766010ad3b2327574225fc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a60e39f07b766010ad3b2327574225fc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a423dfae0a771285e597ac0682f904e33"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a423dfae0a771285e597ac0682f904e33">static let COMMAND_NOT_RECOGNIZED</a> = 500;</td></tr>
+<tr class="memdesc:a423dfae0a771285e597ac0682f904e33"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a423dfae0a771285e597ac0682f904e33"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2a6e6ec24e7873d6c497bfa245454541"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a2a6e6ec24e7873d6c497bfa245454541">static let COMMAND_SYNTAX_ERROR</a> = 501;</td></tr>
+<tr class="memdesc:a2a6e6ec24e7873d6c497bfa245454541"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a2a6e6ec24e7873d6c497bfa245454541"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a123d6134207f160439e2fe1cfb17233d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a123d6134207f160439e2fe1cfb17233d">static let PERMISSION_DENIED</a> = 502;</td></tr>
+<tr class="memdesc:a123d6134207f160439e2fe1cfb17233d"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a123d6134207f160439e2fe1cfb17233d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a906a07927110b52c79b8a6d22a9a0c26"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html#a906a07927110b52c79b8a6d22a9a0c26">static let PROGRAM_FAULT</a> = 503;</td></tr>
+<tr class="memdesc:a906a07927110b52c79b8a6d22a9a0c26"><td class="mdescLeft">&#160;</td><td class="mdescRight">NNTP reply code {@value}.  <br /></td></tr>
 <tr class="separator:a906a07927110b52c79b8a6d22a9a0c26"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><p>NNTPReply类记录了NNTP响应码的一组常量，含义参考RFC 977. </p>
 </div><h2 class="groupheader">成员函数说明</h2>
-<a id="ac9c2bf002d693767ab9f8ab4a2fda767" name="ac9c2bf002d693767ab9f8ab4a2fda767"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac9c2bf002d693767ab9f8ab4a2fda767">&#9670;&#160;</a></span>isInformational()</h2>
+<a id="ad2f48b96dc9ad2cd45235be556e68f49" name="ad2f48b96dc9ad2cd45235be556e68f49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2f48b96dc9ad2cd45235be556e68f49">&#9670;&#160;</a></span>isInformational()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -191,7 +260,8 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>测试响应码是否为信息性响应。所有以1开头的代码都是积极的信息响应。信息性响应用于提供人类可读的信息，例如帮助文本。</p>
+
+<p>测试响应码是否为信息性响应。所有以1开头的代码都是积极的信息响应。信息性响应用于提供人类可读的信息，例如帮助文本。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">reply</td><td>要测试的响应码 </td></tr>
@@ -202,8 +272,8 @@ Public 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="afcf22aa1792fb973b7175926c1728b07" name="afcf22aa1792fb973b7175926c1728b07"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afcf22aa1792fb973b7175926c1728b07">&#9670;&#160;</a></span>isNegativePermanent()</h2>
+<a id="ae95d708167d9f7fdd11e9584a2582897" name="ae95d708167d9f7fdd11e9584a2582897"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae95d708167d9f7fdd11e9584a2582897">&#9670;&#160;</a></span>isNegativePermanent()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -217,7 +287,8 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>测试响应码是否为否定的永久响应。所有以5开头的代码都是否定的永久响应。当NNTP服务器没有实现命令、命令格式不正确或发生严重的程序错误时，会产生否定的永久响应。</p>
+
+<p>测试响应码是否为否定的永久响应。所有以5开头的代码都是否定的永久响应。当NNTP服务器没有实现命令、命令格式不正确或发生严重的程序错误时，会产生否定的永久响应。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">reply</td><td>要测试的响应码 </td></tr>
@@ -228,8 +299,8 @@ Public 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="aef0e124caf8fa5ad1691c8bda66a2c32" name="aef0e124caf8fa5ad1691c8bda66a2c32"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aef0e124caf8fa5ad1691c8bda66a2c32">&#9670;&#160;</a></span>isNegativeTransient()</h2>
+<a id="a86ab8cee16f4c50baca7ff1a966dffd6" name="a86ab8cee16f4c50baca7ff1a966dffd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86ab8cee16f4c50baca7ff1a966dffd6">&#9670;&#160;</a></span>isNegativeTransient()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -243,8 +314,9 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>测试响应码是否为否定的瞬态响应。所有以4开头的代码都是否定的瞬态响应。当NNTP服务器由于某种原因无法执行格式正确的命令，将发送否定的瞬态响应。<br  />
- 例如，检索不存在的项目将导致否定的瞬态响应。</p>
+ 例如，检索不存在的项目将导致否定的瞬态响应。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">reply</td><td>要测试的响应码 </td></tr>
@@ -255,8 +327,8 @@ Public 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a612632e58271e45e5a9c9e4805dad889" name="a612632e58271e45e5a9c9e4805dad889"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a612632e58271e45e5a9c9e4805dad889">&#9670;&#160;</a></span>isPositiveCompletion()</h2>
+<a id="a2dc6180a3b494706101ce116ea3054f8" name="a2dc6180a3b494706101ce116ea3054f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2dc6180a3b494706101ce116ea3054f8">&#9670;&#160;</a></span>isPositiveCompletion()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -270,7 +342,8 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>测试响应码是否为肯定的完成响应。所有以2开头的代码都是肯定的完成响应。NNTP服务器将在命令最终成功完成时发送肯定的完成响应。</p>
+
+<p>测试响应码是否为肯定的完成响应。所有以2开头的代码都是肯定的完成响应。NNTP服务器将在命令最终成功完成时发送肯定的完成响应。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">reply</td><td>要测试的响应码 </td></tr>
@@ -281,8 +354,8 @@ Public 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="aeacc57690351d781360f6187e9208005" name="aeacc57690351d781360f6187e9208005"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeacc57690351d781360f6187e9208005">&#9670;&#160;</a></span>isPositiveIntermediate()</h2>
+<a id="adf8261ac0e6922edceb9d0c56efc7808" name="adf8261ac0e6922edceb9d0c56efc7808"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf8261ac0e6922edceb9d0c56efc7808">&#9670;&#160;</a></span>isPositiveIntermediate()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -296,7 +369,8 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>测试响应码是否为肯定的中间响应。所有以3开头的代码都是肯定的中间响应。NNTP服务器将在成功完成多部分命令或命令序列的一部分时发送肯定的中间响应。例如，在成功的POST命令之后，将发送一个肯定的中间响应，以指示服务器已准备好接收要发布的文章。</p>
+
+<p>测试响应码是否为肯定的中间响应。所有以3开头的代码都是肯定的中间响应。NNTP服务器将在成功完成多部分命令或命令序列的一部分时发送肯定的中间响应。例如，在成功的POST命令之后，将发送一个肯定的中间响应，以指示服务器已准备好接收要发布的文章。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">reply</td><td>要测试的响应码 </td></tr>
@@ -319,6 +393,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -334,6 +409,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -349,6 +425,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -364,6 +441,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -379,6 +457,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -394,6 +473,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -409,6 +489,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -424,6 +505,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -439,6 +521,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -454,6 +537,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -469,6 +553,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -484,6 +569,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -499,6 +585,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -514,6 +601,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -529,6 +617,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -544,6 +633,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -559,6 +649,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -574,6 +665,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -589,6 +681,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -604,6 +697,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -619,6 +713,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -634,6 +729,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -649,6 +745,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -664,6 +761,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -679,6 +777,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -694,6 +793,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -709,6 +809,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -724,6 +825,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -739,6 +841,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -754,6 +857,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -769,6 +873,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -784,6 +889,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -799,6 +905,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -814,6 +921,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -829,6 +937,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -844,6 +953,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -859,6 +969,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -874,6 +985,7 @@ Public 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>NNTP reply code {@value}. </p>
 
 </div>
@@ -882,9 +994,13 @@ Public 属性</h2></td></tr>
 <li>src/nntp/<a class="el" href="nntp__reply_8cj.html">nntp_reply.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1nntp.html">nntp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1nntp_1_1NNTPReply.html">NNTPReply</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

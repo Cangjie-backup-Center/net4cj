@@ -6,6 +6,7 @@ import std.net.TcpSocket
 
 /**
  * DiscardTCPClient 类是实现了 RFC 863 中描述的 Discard 协议的 TCP 客户端。
+ *
  * 要使用此类，只需通过  connect() 方法和服务器建立连接，然后调用 {@link #getSocket() getSocket()} 获取 Discard 协议的使用的套接字，可以用于写入数据。
  * 在完成写入后，请不要关闭输出流，而应调用 disconnect() 方法来进行适当的清理和关闭。
  *
@@ -24,6 +25,7 @@ public open class DiscardTCPClient <: SocketClient {
 
     /**
      * 返回一个 Socket ，通过它您可以向服务器写入数据和读取数据。
+     *
      * 在完成读取后，调用 disconnect() 方法进行适当的清理和关闭端口。
      *
      * @return 一个 Socket ，通过它可以向服务器写入数据和读取数据

@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.nntp.Article类 参考</title>
+<title>COMMONS-NET: commonsNet.nntp.Article类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1nntp_1_1Article.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1nntp.html">nntp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html">Article</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
@@ -82,30 +104,38 @@ $(function() {
   <div class="headertitle"><div class="title">commonsNet.nntp.Article类 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>包含消息检索和线程处理所需的基本状态的类。  
+ <a href="classcommonsNet_1_1nntp_1_1Article.html#details">更多...</a></p>
 <div class="dynheader">
 类 commonsNet.nntp.Article 继承关系图:</div>
 <div class="dyncontent">
  <div class="center">
   <img src="classcommonsNet_1_1nntp_1_1Article.png" usemap="#commonsNet.nntp.Article_map" alt=""/>
   <map id="commonsNet.nntp.Article_map" name="commonsNet.nntp.Article_map">
-<area href="interfacecommonsNet_1_1nntp_1_1Threadable.html" alt="commonsNet.nntp.Threadable" shape="rect" coords="0,0,179,24"/>
+<area href="interfacecommonsNet_1_1nntp_1_1Threadable.html" title="A placeholder interface for threadable message objects Author: Rory Winston (rwinston@checkfree...." alt="commonsNet.nntp.Threadable" shape="rect" coords="0,0,179,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a2e56f1abc989bf164ad27551e0ce9ca3"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a2e56f1abc989bf164ad27551e0ce9ca3">printThread</a> (<a class="el" href="classcommonsNet_1_1nntp_1_1Article.html">Article</a> article):Unit</td></tr>
-<tr class="separator:a2e56f1abc989bf164ad27551e0ce9ca3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae50cc27c179934a2f618cbc1b7789178"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#ae50cc27c179934a2f618cbc1b7789178">printThread</a> (<a class="el" href="classcommonsNet_1_1nntp_1_1Article.html">Article</a> article, Int64 depth):Unit</td></tr>
-<tr class="separator:ae50cc27c179934a2f618cbc1b7789178"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adadb7b172622a5f88f1695757c74f93e"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#adadb7b172622a5f88f1695757c74f93e">printThread</a> (<a class="el" href="classcommonsNet_1_1nntp_1_1Article.html">Article</a> article, Int64 depth, OutputStream out):Unit</td></tr>
-<tr class="separator:adadb7b172622a5f88f1695757c74f93e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:affa575d79ccb90eb76d218e2bbb3ddba"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#affa575d79ccb90eb76d218e2bbb3ddba">printThread</a> (<a class="el" href="classcommonsNet_1_1nntp_1_1Article.html">Article</a> article, OutputStream out)</td></tr>
-<tr class="separator:affa575d79ccb90eb76d218e2bbb3ddba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6ef654f6c9d20f9aaec5213f3d2117c"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#ab6ef654f6c9d20f9aaec5213f3d2117c">printThread</a> (article: <a class="el" href="classcommonsNet_1_1nntp_1_1Article.html">Article</a>): Unit</td></tr>
+<tr class="memdesc:ab6ef654f6c9d20f9aaec5213f3d2117c"><td class="mdescLeft">&#160;</td><td class="mdescRight">遍历已连接的Article对象的线程树并将其打印出来的递归方法。  <br /></td></tr>
+<tr class="separator:ab6ef654f6c9d20f9aaec5213f3d2117c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af81fb9619da04c3e329e1ef8bf761c72"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#af81fb9619da04c3e329e1ef8bf761c72">printThread</a> (article: <a class="el" href="classcommonsNet_1_1nntp_1_1Article.html">Article</a>, depth: Int64): Unit</td></tr>
+<tr class="memdesc:af81fb9619da04c3e329e1ef8bf761c72"><td class="mdescLeft">&#160;</td><td class="mdescRight">遍历已连接的Article对象的线程树并将其打印出来的递归方法。  <br /></td></tr>
+<tr class="separator:af81fb9619da04c3e329e1ef8bf761c72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8275b011752c4898c3880f586d98fcb2"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a8275b011752c4898c3880f586d98fcb2">printThread</a> (article: <a class="el" href="classcommonsNet_1_1nntp_1_1Article.html">Article</a>, depth: Int64, out: OutputStream): Unit</td></tr>
+<tr class="memdesc:a8275b011752c4898c3880f586d98fcb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">遍历已连接的Article对象的线程树并将其打印出来的递归方法。  <br /></td></tr>
+<tr class="separator:a8275b011752c4898c3880f586d98fcb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10460d34397ff3ec96ebd01433de1873"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a10460d34397ff3ec96ebd01433de1873">printThread</a> (article: <a class="el" href="classcommonsNet_1_1nntp_1_1Article.html">Article</a>, out: OutputStream)</td></tr>
+<tr class="memdesc:a10460d34397ff3ec96ebd01433de1873"><td class="mdescLeft">&#160;</td><td class="mdescRight">遍历已连接的Article对象的线程树并将其打印出来的递归方法。  <br /></td></tr>
+<tr class="separator:a10460d34397ff3ec96ebd01433de1873"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aca90c5fb0ee2fd3d1ad01935bfa2dba1"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#aca90c5fb0ee2fd3d1ad01935bfa2dba1">init</a> ()</td></tr>
 <tr class="separator:aca90c5fb0ee2fd3d1ad01935bfa2dba1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a06a6128e5dcdff91c97b24f5596f1bde"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a06a6128e5dcdff91c97b24f5596f1bde">addReference</a> (String msgId)</td></tr>
-<tr class="separator:a06a6128e5dcdff91c97b24f5596f1bde"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae51dacb84b720413df9273716d5f74df"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#ae51dacb84b720413df9273716d5f74df">addReference</a> (msgId: String)</td></tr>
+<tr class="memdesc:ae51dacb84b720413df9273716d5f74df"><td class="mdescLeft">&#160;</td><td class="mdescRight">将消息id添加到此消息的引用列表（即回复）  <br /></td></tr>
+<tr class="separator:ae51dacb84b720413df9273716d5f74df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af7ea43d11955dca55ba1456da2ecee84"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#af7ea43d11955dca55ba1456da2ecee84">getArticleId</a> ()</td></tr>
 <tr class="separator:af7ea43d11955dca55ba1456da2ecee84"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acd99591c0a2a9f15c0afe1d857112fd6"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#acd99591c0a2a9f15c0afe1d857112fd6">getArticleNumber</a> ()</td></tr>
@@ -114,54 +144,55 @@ Public 成员函数</h2></td></tr>
 <tr class="separator:a7db767c1996becff5cedcf8db52a0b7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3080b880c570c29eec3338a12e512ae8"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a3080b880c570c29eec3338a12e512ae8">getFrom</a> ()</td></tr>
 <tr class="separator:a3080b880c570c29eec3338a12e512ae8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adcd71987c28a0001281183bb830bb4f4"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#adcd71987c28a0001281183bb830bb4f4">getReferences</a> ():Array&lt; String &gt;</td></tr>
-<tr class="separator:adcd71987c28a0001281183bb830bb4f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a557d2cd0e011767b32e2084cd5156d0a"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a557d2cd0e011767b32e2084cd5156d0a">getReferences</a> (): Array&lt;String&gt;</td></tr>
+<tr class="memdesc:a557d2cd0e011767b32e2084cd5156d0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">以字符串数组的形式返回引用的消息id  <br /></td></tr>
+<tr class="separator:a557d2cd0e011767b32e2084cd5156d0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7bd6e5a20e10a2edea3a9fa48e74fadc"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a7bd6e5a20e10a2edea3a9fa48e74fadc">getSubject</a> ()</td></tr>
 <tr class="separator:a7bd6e5a20e10a2edea3a9fa48e74fadc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2c08fc994247ca52e56e51146ae66bf2"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a2c08fc994247ca52e56e51146ae66bf2">isDummy</a> ()</td></tr>
 <tr class="separator:a2c08fc994247ca52e56e51146ae66bf2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab8a248da293d66f2b988117961d58707"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#ab8a248da293d66f2b988117961d58707">makeDummy</a> ():<a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a></td></tr>
-<tr class="separator:ab8a248da293d66f2b988117961d58707"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20202431768ad4b277b40ce9403a3f9e"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a20202431768ad4b277b40ce9403a3f9e">makeDummy</a> (): <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a></td></tr>
+<tr class="separator:a20202431768ad4b277b40ce9403a3f9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3696232677734dc526ceb37f378d7386"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a3696232677734dc526ceb37f378d7386">messageThreadId</a> ()</td></tr>
 <tr class="separator:a3696232677734dc526ceb37f378d7386"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3f944f1222e3164fddb840dd0b2cd390"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a3f944f1222e3164fddb840dd0b2cd390">messageThreadReferences</a> ()</td></tr>
 <tr class="separator:a3f944f1222e3164fddb840dd0b2cd390"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6a5041b6d289a10ea2ad6af4b5b6b9a6"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a6a5041b6d289a10ea2ad6af4b5b6b9a6">setArticleId</a> (String string):Unit</td></tr>
-<tr class="separator:a6a5041b6d289a10ea2ad6af4b5b6b9a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad9b50c59e372317f05993cb2a2c6ee1f"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#ad9b50c59e372317f05993cb2a2c6ee1f">setArticleNumber</a> (Int64 num):Unit</td></tr>
-<tr class="separator:ad9b50c59e372317f05993cb2a2c6ee1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae64b862c5efb34e9445c16ee45601c3a"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#ae64b862c5efb34e9445c16ee45601c3a">setChild</a> (?<a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a> child):Unit</td></tr>
-<tr class="separator:ae64b862c5efb34e9445c16ee45601c3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8e380fba9521a4c96afdb09e88f527d2"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a8e380fba9521a4c96afdb09e88f527d2">setDate</a> (String str):Unit</td></tr>
-<tr class="separator:a8e380fba9521a4c96afdb09e88f527d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5f4dfc16a2c8b4a089b6f64bf802a683"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a5f4dfc16a2c8b4a089b6f64bf802a683">setFrom</a> (String str):Unit</td></tr>
-<tr class="separator:a5f4dfc16a2c8b4a089b6f64bf802a683"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a65e62e898727cc64f771e33604bf0f00"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a65e62e898727cc64f771e33604bf0f00">setNext</a> (?<a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a> next):Unit</td></tr>
-<tr class="separator:a65e62e898727cc64f771e33604bf0f00"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a95aa10565c86586c0b386d3e709919ed"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a95aa10565c86586c0b386d3e709919ed">setSubject</a> (String sub):Unit</td></tr>
-<tr class="separator:a95aa10565c86586c0b386d3e709919ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab6f2af464f5e643e40cb31bebd600ede"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#ab6f2af464f5e643e40cb31bebd600ede">simplifiedSubject</a> ():String</td></tr>
-<tr class="separator:ab6f2af464f5e643e40cb31bebd600ede"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7710cf3c64ef4e504eaac43b17289b50"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a7710cf3c64ef4e504eaac43b17289b50">setArticleId</a> (string: String): Unit</td></tr>
+<tr class="separator:a7710cf3c64ef4e504eaac43b17289b50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a229e030ae7b2bd28c1337ed92d287a20"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a229e030ae7b2bd28c1337ed92d287a20">setArticleNumber</a> (num: Int64): Unit</td></tr>
+<tr class="separator:a229e030ae7b2bd28c1337ed92d287a20"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aadbbbc6861d837f35dbb1382e3066efb"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#aadbbbc6861d837f35dbb1382e3066efb">setChild</a> (child: ?<a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a>): Unit</td></tr>
+<tr class="separator:aadbbbc6861d837f35dbb1382e3066efb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b8a39956ad73ae29523c3c197e74812"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a8b8a39956ad73ae29523c3c197e74812">setDate</a> (str: String): Unit</td></tr>
+<tr class="separator:a8b8a39956ad73ae29523c3c197e74812"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3604d75cbcd7438b183b5c7079aa4c6"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#aa3604d75cbcd7438b183b5c7079aa4c6">setFrom</a> (str: String): Unit</td></tr>
+<tr class="separator:aa3604d75cbcd7438b183b5c7079aa4c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd76565518ca3d76d5602147fa658b19"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#acd76565518ca3d76d5602147fa658b19">setNext</a> (next: ?<a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a>): Unit</td></tr>
+<tr class="separator:acd76565518ca3d76d5602147fa658b19"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b27b2eea2a9499fb857ec192d21fac0"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a4b27b2eea2a9499fb857ec192d21fac0">setSubject</a> (sub: String): Unit</td></tr>
+<tr class="separator:a4b27b2eea2a9499fb857ec192d21fac0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a96973c6a959f1a329dcada6b11c123"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a7a96973c6a959f1a329dcada6b11c123">simplifiedSubject</a> (): String</td></tr>
+<tr class="separator:a7a96973c6a959f1a329dcada6b11c123"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac42bde0673922fd616b9cbec23a8ba1f"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#ac42bde0673922fd616b9cbec23a8ba1f">subjectIsReply</a> ()</td></tr>
 <tr class="separator:ac42bde0673922fd616b9cbec23a8ba1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7b205f0ff9fdc6411bcdb4fa84d7f6fb"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a7b205f0ff9fdc6411bcdb4fa84d7f6fb">toString</a> ()</td></tr>
 <tr class="separator:a7b205f0ff9fdc6411bcdb4fa84d7f6fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4be2e701afd9939ea76a273b76ee17a0"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a4be2e701afd9939ea76a273b76ee17a0">isDummy</a> ():Bool</td></tr>
-<tr class="separator:a4be2e701afd9939ea76a273b76ee17a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9ff2bcb1267de9de8e989b7221519fe4"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a9ff2bcb1267de9de8e989b7221519fe4">makeDummy</a> ():<a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a></td></tr>
-<tr class="separator:a9ff2bcb1267de9de8e989b7221519fe4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa076ccad06ef587957fc9aa681d3911b"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#aa076ccad06ef587957fc9aa681d3911b">messageThreadId</a> ():String</td></tr>
-<tr class="separator:aa076ccad06ef587957fc9aa681d3911b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acd73aa2e44256f913c0b07745833ad40"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#acd73aa2e44256f913c0b07745833ad40">messageThreadReferences</a> ():Array&lt; String &gt;</td></tr>
-<tr class="separator:acd73aa2e44256f913c0b07745833ad40"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adb11351865f615be462ae031d87471e8"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#adb11351865f615be462ae031d87471e8">setChild</a> (?<a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a> child):Unit</td></tr>
-<tr class="separator:adb11351865f615be462ae031d87471e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a199acee6c0eac5eab2c4693e6438fabd"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a199acee6c0eac5eab2c4693e6438fabd">setNext</a> (?<a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a> next):Unit</td></tr>
-<tr class="separator:a199acee6c0eac5eab2c4693e6438fabd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a41cfb7cad3118f9bfeef3cd4c7feb1c4"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a41cfb7cad3118f9bfeef3cd4c7feb1c4">simplifiedSubject</a> ():String</td></tr>
-<tr class="separator:a41cfb7cad3118f9bfeef3cd4c7feb1c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aed453726d9adfcfbaa6602dc885c392e"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#aed453726d9adfcfbaa6602dc885c392e">subjectIsReply</a> ():Bool</td></tr>
-<tr class="separator:aed453726d9adfcfbaa6602dc885c392e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7049d04df1941f74cf32b5873fc29c3b"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a7049d04df1941f74cf32b5873fc29c3b">isDummy</a> (): Bool</td></tr>
+<tr class="separator:a7049d04df1941f74cf32b5873fc29c3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05c51fa00103d61e8daf80673347c1ff"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a05c51fa00103d61e8daf80673347c1ff">makeDummy</a> (): <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a></td></tr>
+<tr class="separator:a05c51fa00103d61e8daf80673347c1ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0377c00799b12be62a40672554b445f"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#ac0377c00799b12be62a40672554b445f">messageThreadId</a> (): String</td></tr>
+<tr class="separator:ac0377c00799b12be62a40672554b445f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a89571d8a770390c73a31726b7bdcbc7a"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a89571d8a770390c73a31726b7bdcbc7a">messageThreadReferences</a> (): Array&lt;String&gt;</td></tr>
+<tr class="separator:a89571d8a770390c73a31726b7bdcbc7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ec240ab401d737513d9ea3013650a44"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a8ec240ab401d737513d9ea3013650a44">setChild</a> (child: ?<a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a>): Unit</td></tr>
+<tr class="separator:a8ec240ab401d737513d9ea3013650a44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d9959e4582a8d0ff9237033e216c1a0"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a2d9959e4582a8d0ff9237033e216c1a0">setNext</a> (next: ?<a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a>): Unit</td></tr>
+<tr class="separator:a2d9959e4582a8d0ff9237033e216c1a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f7f11b7e130eef4454e7fbe85a3838f"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a6f7f11b7e130eef4454e7fbe85a3838f">simplifiedSubject</a> (): String</td></tr>
+<tr class="separator:a6f7f11b7e130eef4454e7fbe85a3838f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a701de471781c8681a27dac0ef34c1041"><td class="memItemLeft" align="right" valign="top">func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a701de471781c8681a27dac0ef34c1041">subjectIsReply</a> (): Bool</td></tr>
+<tr class="separator:a701de471781c8681a27dac0ef34c1041"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
@@ -173,9 +204,11 @@ Public 属性</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private 成员函数</h2></td></tr>
 <tr class="memitem:a9aa9d806a94821de184cd92b059185f9"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a9aa9d806a94821de184cd92b059185f9">flushSubjectCache</a> ()</td></tr>
+<tr class="memdesc:a9aa9d806a94821de184cd92b059185f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">清除主题缓存  <br /></td></tr>
 <tr class="separator:a9aa9d806a94821de184cd92b059185f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1e78059af36544b92c2ce106d25e24ca"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a1e78059af36544b92c2ce106d25e24ca">simplifySubject</a> ():Unit</td></tr>
-<tr class="separator:a1e78059af36544b92c2ce106d25e24ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15ecfac8e829c068e42887bcc7ecc76c"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html#a15ecfac8e829c068e42887bcc7ecc76c">simplifySubject</a> (): Unit</td></tr>
+<tr class="memdesc:a15ecfac8e829c068e42887bcc7ecc76c"><td class="mdescLeft">&#160;</td><td class="mdescRight">尝试解析主题行中的一些典型回复标志，并将其删除  <br /></td></tr>
+<tr class="separator:a15ecfac8e829c068e42887bcc7ecc76c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private 属性</h2></td></tr>
@@ -217,8 +250,8 @@ Private 属性</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">成员函数说明</h2>
-<a id="a06a6128e5dcdff91c97b24f5596f1bde" name="a06a6128e5dcdff91c97b24f5596f1bde"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a06a6128e5dcdff91c97b24f5596f1bde">&#9670;&#160;</a></span>addReference()</h2>
+<a id="ae51dacb84b720413df9273716d5f74df" name="ae51dacb84b720413df9273716d5f74df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae51dacb84b720413df9273716d5f74df">&#9670;&#160;</a></span>addReference()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -232,7 +265,9 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>将消息id添加到此消息的引用列表（即回复） </p><dl class="params"><dt>参数</dt><dd>
+
+<p>将消息id添加到此消息的引用列表（即回复） </p>
+<dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">msgId</td><td>要添加的消息id </td></tr>
   </table>
@@ -263,6 +298,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>清除主题缓存 </p>
 
 </div>
@@ -335,8 +371,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="adcd71987c28a0001281183bb830bb4f4" name="adcd71987c28a0001281183bb830bb4f4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adcd71987c28a0001281183bb830bb4f4">&#9670;&#160;</a></span>getReferences()</h2>
+<a id="a557d2cd0e011767b32e2084cd5156d0a" name="a557d2cd0e011767b32e2084cd5156d0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a557d2cd0e011767b32e2084cd5156d0a">&#9670;&#160;</a></span>getReferences()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -349,7 +385,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>以字符串数组的形式返回引用的消息id</p>
+
+<p>以字符串数组的形式返回引用的消息id </p>
 <dl class="section return"><dt>返回</dt><dd>消息id数组 </dd></dl>
 
 </div>
@@ -386,12 +423,12 @@ Private 属性</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a4be2e701afd9939ea76a273b76ee17a0">commonsNet.nntp.Threadable</a>.</p>
+<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a7049d04df1941f74cf32b5873fc29c3b">commonsNet.nntp.Threadable</a>.</p>
 
 </div>
 </div>
-<a id="ab8a248da293d66f2b988117961d58707" name="ab8a248da293d66f2b988117961d58707"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab8a248da293d66f2b988117961d58707">&#9670;&#160;</a></span>makeDummy()</h2>
+<a id="a20202431768ad4b277b40ce9403a3f9e" name="a20202431768ad4b277b40ce9403a3f9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20202431768ad4b277b40ce9403a3f9e">&#9670;&#160;</a></span>makeDummy()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -405,7 +442,7 @@ Private 属性</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a9ff2bcb1267de9de8e989b7221519fe4">commonsNet.nntp.Threadable</a>.</p>
+<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a05c51fa00103d61e8daf80673347c1ff">commonsNet.nntp.Threadable</a>.</p>
 
 </div>
 </div>
@@ -424,7 +461,7 @@ Private 属性</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#aa076ccad06ef587957fc9aa681d3911b">commonsNet.nntp.Threadable</a>.</p>
+<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#ac0377c00799b12be62a40672554b445f">commonsNet.nntp.Threadable</a>.</p>
 
 </div>
 </div>
@@ -443,12 +480,12 @@ Private 属性</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#acd73aa2e44256f913c0b07745833ad40">commonsNet.nntp.Threadable</a>.</p>
+<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a89571d8a770390c73a31726b7bdcbc7a">commonsNet.nntp.Threadable</a>.</p>
 
 </div>
 </div>
-<a id="a2e56f1abc989bf164ad27551e0ce9ca3" name="a2e56f1abc989bf164ad27551e0ce9ca3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2e56f1abc989bf164ad27551e0ce9ca3">&#9670;&#160;</a></span>printThread() <span class="overload">[1/4]</span></h2>
+<a id="ab6ef654f6c9d20f9aaec5213f3d2117c" name="ab6ef654f6c9d20f9aaec5213f3d2117c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6ef654f6c9d20f9aaec5213f3d2117c">&#9670;&#160;</a></span>printThread() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -462,7 +499,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>遍历已连接的Article对象的线程树并将其打印出来的递归方法。</p>
+
+<p>遍历已连接的Article对象的线程树并将其打印出来的递归方法。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">article</td><td>文章树的根 </td></tr>
@@ -472,8 +510,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ae50cc27c179934a2f618cbc1b7789178" name="ae50cc27c179934a2f618cbc1b7789178"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae50cc27c179934a2f618cbc1b7789178">&#9670;&#160;</a></span>printThread() <span class="overload">[2/4]</span></h2>
+<a id="af81fb9619da04c3e329e1ef8bf761c72" name="af81fb9619da04c3e329e1ef8bf761c72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af81fb9619da04c3e329e1ef8bf761c72">&#9670;&#160;</a></span>printThread() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -497,7 +535,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>遍历已连接的Article对象的线程树并将其打印出来的递归方法。</p>
+
+<p>遍历已连接的Article对象的线程树并将其打印出来的递归方法。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">article</td><td>文章树的根 </td></tr>
@@ -508,8 +547,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="adadb7b172622a5f88f1695757c74f93e" name="adadb7b172622a5f88f1695757c74f93e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adadb7b172622a5f88f1695757c74f93e">&#9670;&#160;</a></span>printThread() <span class="overload">[3/4]</span></h2>
+<a id="a8275b011752c4898c3880f586d98fcb2" name="a8275b011752c4898c3880f586d98fcb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8275b011752c4898c3880f586d98fcb2">&#9670;&#160;</a></span>printThread() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -539,7 +578,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>遍历已连接的Article对象的线程树并将其打印出来的递归方法。</p>
+
+<p>遍历已连接的Article对象的线程树并将其打印出来的递归方法。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">article</td><td>文章树的根 </td></tr>
@@ -551,8 +591,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="affa575d79ccb90eb76d218e2bbb3ddba" name="affa575d79ccb90eb76d218e2bbb3ddba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#affa575d79ccb90eb76d218e2bbb3ddba">&#9670;&#160;</a></span>printThread() <span class="overload">[4/4]</span></h2>
+<a id="a10460d34397ff3ec96ebd01433de1873" name="a10460d34397ff3ec96ebd01433de1873"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10460d34397ff3ec96ebd01433de1873">&#9670;&#160;</a></span>printThread() <span class="overload">[4/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -576,7 +616,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>遍历已连接的Article对象的线程树并将其打印出来的递归方法。</p>
+
+<p>遍历已连接的Article对象的线程树并将其打印出来的递归方法。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">article</td><td>文章树的根 </td></tr>
@@ -587,8 +628,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a6a5041b6d289a10ea2ad6af4b5b6b9a6" name="a6a5041b6d289a10ea2ad6af4b5b6b9a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6a5041b6d289a10ea2ad6af4b5b6b9a6">&#9670;&#160;</a></span>setArticleId()</h2>
+<a id="a7710cf3c64ef4e504eaac43b17289b50" name="a7710cf3c64ef4e504eaac43b17289b50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7710cf3c64ef4e504eaac43b17289b50">&#9670;&#160;</a></span>setArticleId()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -605,8 +646,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ad9b50c59e372317f05993cb2a2c6ee1f" name="ad9b50c59e372317f05993cb2a2c6ee1f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad9b50c59e372317f05993cb2a2c6ee1f">&#9670;&#160;</a></span>setArticleNumber()</h2>
+<a id="a229e030ae7b2bd28c1337ed92d287a20" name="a229e030ae7b2bd28c1337ed92d287a20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a229e030ae7b2bd28c1337ed92d287a20">&#9670;&#160;</a></span>setArticleNumber()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -623,8 +664,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ae64b862c5efb34e9445c16ee45601c3a" name="ae64b862c5efb34e9445c16ee45601c3a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae64b862c5efb34e9445c16ee45601c3a">&#9670;&#160;</a></span>setChild()</h2>
+<a id="aadbbbc6861d837f35dbb1382e3066efb" name="aadbbbc6861d837f35dbb1382e3066efb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadbbbc6861d837f35dbb1382e3066efb">&#9670;&#160;</a></span>setChild()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -639,12 +680,12 @@ Private 属性</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#adb11351865f615be462ae031d87471e8">commonsNet.nntp.Threadable</a>.</p>
+<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a8ec240ab401d737513d9ea3013650a44">commonsNet.nntp.Threadable</a>.</p>
 
 </div>
 </div>
-<a id="a8e380fba9521a4c96afdb09e88f527d2" name="a8e380fba9521a4c96afdb09e88f527d2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8e380fba9521a4c96afdb09e88f527d2">&#9670;&#160;</a></span>setDate()</h2>
+<a id="a8b8a39956ad73ae29523c3c197e74812" name="a8b8a39956ad73ae29523c3c197e74812"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b8a39956ad73ae29523c3c197e74812">&#9670;&#160;</a></span>setDate()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -661,8 +702,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a5f4dfc16a2c8b4a089b6f64bf802a683" name="a5f4dfc16a2c8b4a089b6f64bf802a683"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5f4dfc16a2c8b4a089b6f64bf802a683">&#9670;&#160;</a></span>setFrom()</h2>
+<a id="aa3604d75cbcd7438b183b5c7079aa4c6" name="aa3604d75cbcd7438b183b5c7079aa4c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3604d75cbcd7438b183b5c7079aa4c6">&#9670;&#160;</a></span>setFrom()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -679,8 +720,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a65e62e898727cc64f771e33604bf0f00" name="a65e62e898727cc64f771e33604bf0f00"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a65e62e898727cc64f771e33604bf0f00">&#9670;&#160;</a></span>setNext()</h2>
+<a id="acd76565518ca3d76d5602147fa658b19" name="acd76565518ca3d76d5602147fa658b19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd76565518ca3d76d5602147fa658b19">&#9670;&#160;</a></span>setNext()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -695,12 +736,12 @@ Private 属性</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a199acee6c0eac5eab2c4693e6438fabd">commonsNet.nntp.Threadable</a>.</p>
+<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a2d9959e4582a8d0ff9237033e216c1a0">commonsNet.nntp.Threadable</a>.</p>
 
 </div>
 </div>
-<a id="a95aa10565c86586c0b386d3e709919ed" name="a95aa10565c86586c0b386d3e709919ed"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a95aa10565c86586c0b386d3e709919ed">&#9670;&#160;</a></span>setSubject()</h2>
+<a id="a4b27b2eea2a9499fb857ec192d21fac0" name="a4b27b2eea2a9499fb857ec192d21fac0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b27b2eea2a9499fb857ec192d21fac0">&#9670;&#160;</a></span>setSubject()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -717,8 +758,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ab6f2af464f5e643e40cb31bebd600ede" name="ab6f2af464f5e643e40cb31bebd600ede"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab6f2af464f5e643e40cb31bebd600ede">&#9670;&#160;</a></span>simplifiedSubject()</h2>
+<a id="a7a96973c6a959f1a329dcada6b11c123" name="a7a96973c6a959f1a329dcada6b11c123"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a96973c6a959f1a329dcada6b11c123">&#9670;&#160;</a></span>simplifiedSubject()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -732,12 +773,12 @@ Private 属性</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a41cfb7cad3118f9bfeef3cd4c7feb1c4">commonsNet.nntp.Threadable</a>.</p>
+<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a6f7f11b7e130eef4454e7fbe85a3838f">commonsNet.nntp.Threadable</a>.</p>
 
 </div>
 </div>
-<a id="a1e78059af36544b92c2ce106d25e24ca" name="a1e78059af36544b92c2ce106d25e24ca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1e78059af36544b92c2ce106d25e24ca">&#9670;&#160;</a></span>simplifySubject()</h2>
+<a id="a15ecfac8e829c068e42887bcc7ecc76c" name="a15ecfac8e829c068e42887bcc7ecc76c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15ecfac8e829c068e42887bcc7ecc76c">&#9670;&#160;</a></span>simplifySubject()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -758,6 +799,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>尝试解析主题行中的一些典型回复标志，并将其删除 </p>
 
 </div>
@@ -777,7 +819,7 @@ Private 属性</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#aed453726d9adfcfbaa6602dc885c392e">commonsNet.nntp.Threadable</a>.</p>
+<p>实现了 <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html#a701de471781c8681a27dac0ef34c1041">commonsNet.nntp.Threadable</a>.</p>
 
 </div>
 </div>
@@ -1007,9 +1049,13 @@ Private 属性</h2></td></tr>
 <li>src/nntp/<a class="el" href="article_8cj.html">article.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1nntp.html">nntp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1nntp_1_1Article.html">Article</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

@@ -9,6 +9,7 @@ import commonsNet.SocketClient
 
 /**
  * RExecClient实现了在4.2BSD Unix中的rexec()功能。
+ *
  * 此类可能仅用于连接到Unix系统，并且仅在rexecd守护进程配置为运行时使用，这在当今是罕见的，因为涉及到安全风险。
  * 但是，rexec（）对于在防火墙后面的网络上执行管理任务非常有用。\n
  *
@@ -125,6 +126,7 @@ public open class RExecClient <: SocketClient {
 
     /**
      * 通过与RExecClient连接的服务器上的rexecd守护进程远程执行命令。
+     *
      * 调用此方法后，您可以通过远程进程的标准输入、输出和错误流与远程进程进行交互。
      *  您通常能够在远程进程的标准输出（可通过getInputStream()访问）到达文件末尾后检测到远程进程的终止。
      * 在到达文件末尾之前断开与服务器的连接或关闭进程流并不一定会终止远程进程。\n

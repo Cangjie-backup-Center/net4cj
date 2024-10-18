@@ -6,6 +6,7 @@ import std.net.TcpSocket
 
 /**
  * DiscardUDPClient 类是实现了 RFC 863 中描述的 Discard 协议的 UDP 客户端。
+ *
  * 要使用此类，只需打开本地的 UDP 端口（使用 open() 方法），然后调用 {@link #send() send} 方法向服务器发送数据。
  * 在完成发送丢弃数据后，请调用 close() 方法进行适当的清理。
  *

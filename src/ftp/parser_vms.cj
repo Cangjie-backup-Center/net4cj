@@ -8,7 +8,8 @@ import std.core.StringBuilder
 import std.regex.Regex
 
 /** 
- * 一个用于 VMS 操作系统的 FTP 文件条目解析器的实现类。\n
+ * 一个用于 VMS 操作系统的 FTP 文件条目解析器的实现类。
+ *
  * 处理的输出行示例如下：\n
  * <pre>
  *  "1-JUN.LIS;1              9/9           2-JUN-1998 07:32:04  [GROUP,OWNER]    (RWED,RWED,RWED,RE)",
@@ -75,24 +76,6 @@ public class VMSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     protected override func getDefaultConfiguration(): FTPClientConfig {
         return FTPClientConfig(FTPClientConfig.SYST_VMS, DEFAULT_DATE_FORMAT, None)
     }
-
-    /*
-     * DO NOT USE
-     *
-     * @param listStream the stream
-     * @return the array of files
-     * @throws IOException on error
-     * @deprecated (2.2) No other FTPFileEntryParser implementations have this method.
-     */
-
-    /*
-       @Deprecated
-       public FTPFile[] parseFileList(final java.io.InputStream listStream) throws IOException {
-        final org.apache.commons.net.ftp.FTPListParseEngine engine = new org.apache.commons.net.ftp.FTPListParseEngine(this);
-        engine.readServerList(listStream, null);
-        return engine.getFiles();
-       }
-     */
 
     /**
      * 解析 VMS FTP 服务器文件列表中的一行，并将其转换为 {@link FTPFile} 实例。如果文件列表行不描述文件，则返回 None 。
@@ -179,41 +162,9 @@ public class VMSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
         return None
     }
 
-    // DEPRECATED METHODS - for API compatibility only - DO NOT USE
-
-    /*
-     * Reads the next entry using the supplied BufferedReader object up to whatever delimits one entry from the next. This parser cannot use the default
-     * implementation of simply calling BufferedReader.readLine(), because one entry may span multiple lines.
-     *
-     * @param reader The BufferedReader object from which entries are to be read.
-     *
-     * @return A string representing the next ftp entry or null if none found.
-     * @throws IOException thrown on any IO Error reading from the reader.
-     */
-
-    // public override func readNextEntry(reader: StringReader<InputStream>): ?String {
-    //     var line: ?String = reader.readln()
-    //     let entry = StringBuilder()
-    //     while (line != None) {
-    //         if (line.getOrThrow().startsWith("Directory") || line.getOrThrow().startsWith("Total")) {
-    //             line = reader.readln()
-    //             continue
-    //         }
-
-    //         entry.append(line)
-    //         if (line.getOrThrow().trimAscii().endsWith(")")) {
-    //             break
-    //         }
-    //         line = reader.readln()
-    //     }
-    //     return if (entry.size == 0) {
-    //         None
-    //     } else {
-    //         entry.toString()
-    //     }
-    // }    
     /**
-     * 用于预解析文件列表。\n
+     * 用于预解析文件列表。
+     *
      * 如果需要进行版本控制，会首先找到条目中的最新版本，然后删除掉版本号小于最新版本的条目。
      *
      * @param original 从服务器流创建的原始 FTPFileList

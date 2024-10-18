@@ -1,0 +1,26 @@
+var classcommonsNet_1_1imap_1_1IMAPReply =
+[
+    [ "getReplyCode", "classcommonsNet_1_1imap_1_1IMAPReply.html#a421e0cfaeab561f05455a022055f3e60", null ],
+    [ "getReplyCode", "classcommonsNet_1_1imap_1_1IMAPReply.html#a578049ae2d8ba5a139a356e88dbe54c3", null ],
+    [ "getUntaggedReplyCode", "classcommonsNet_1_1imap_1_1IMAPReply.html#a1ae49970a4115de9ec11eba40102f2aa", null ],
+    [ "isContinuation", "classcommonsNet_1_1imap_1_1IMAPReply.html#a029218ac226f2990f96288222f6f484b", null ],
+    [ "isContinuation", "classcommonsNet_1_1imap_1_1IMAPReply.html#a9538d1be851375e09bcaddb4849874f2", null ],
+    [ "isSuccess", "classcommonsNet_1_1imap_1_1IMAPReply.html#aa8a4dd5fcd7b4847e531bd7999b95896", null ],
+    [ "isUntagged", "classcommonsNet_1_1imap_1_1IMAPReply.html#acc66a97c4f2b65228ba784ff5a97e986", null ],
+    [ "literalCount", "classcommonsNet_1_1imap_1_1IMAPReply.html#a4f416d99a8ee61a81307aadb7b8e4f6a", null ],
+    [ "static let BAD", "classcommonsNet_1_1imap_1_1IMAPReply.html#ac843ae1bc0132385df11d37ba36c5e19", null ],
+    [ "static let CONT", "classcommonsNet_1_1imap_1_1IMAPReply.html#a35dfedcfd126a1b2eaa42c5e0655b133", null ],
+    [ "static let IMAP_BAD", "classcommonsNet_1_1imap_1_1IMAPReply.html#a2ecb0e91ac2af19f38f3b37afef30848", null ],
+    [ "static let IMAP_CONTINUATION_PREFIX", "classcommonsNet_1_1imap_1_1IMAPReply.html#a289163223a2a8bdba736dd4dbdb91bdb", null ],
+    [ "static let IMAP_NO", "classcommonsNet_1_1imap_1_1IMAPReply.html#a7c5156d371b2eb99ca5b83096c760a6f", null ],
+    [ "static let IMAP_OK", "classcommonsNet_1_1imap_1_1IMAPReply.html#a8341430c9f53647cd691bc430d869fe1", null ],
+    [ "static let IMAP_UNTAGGED_PREFIX", "classcommonsNet_1_1imap_1_1IMAPReply.html#a63b10acc06b41c701464d85a3662fa7e", null ],
+    [ "static let LITERAL_PATTERN", "classcommonsNet_1_1imap_1_1IMAPReply.html#af9146343925cdf94007cfad405ff45e2", null ],
+    [ "static let NO", "classcommonsNet_1_1imap_1_1IMAPReply.html#a1a7e9d4e3b20a82c0b590788b5b13dae", null ],
+    [ "static let OK", "classcommonsNet_1_1imap_1_1IMAPReply.html#a635e49a0c903dd711f6a19f5ca319dc9", null ],
+    [ "static let PARTIAL", "classcommonsNet_1_1imap_1_1IMAPReply.html#a3b151ed093384a7d30fb2c912ced08ae", null ],
+    [ "static let TAGGED_PATTERN", "classcommonsNet_1_1imap_1_1IMAPReply.html#af74abc25d84c1e8afa06110ad8b203d7", null ],
+    [ "static let TAGGED_RESPONSE", "classcommonsNet_1_1imap_1_1IMAPReply.html#affa1a5e7ac8727b4d2aa113ed5feee50", null ],
+    [ "static let UNTAGGED_PATTERN", "classcommonsNet_1_1imap_1_1IMAPReply.html#ad119a80cb1c5f84f2bc77397c6d0a724", null ],
+    [ "static let UNTAGGED_RESPONSE", "classcommonsNet_1_1imap_1_1IMAPReply.html#a63483f119ab5654cda5a793b76444491", null ]
+];

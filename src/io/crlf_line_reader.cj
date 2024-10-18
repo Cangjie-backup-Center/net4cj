@@ -6,7 +6,10 @@ import std.io.InputStream
 import std.sync.ReentrantMutex
 import std.collection.ArrayList
 
+/** 读取以CRLF作为行结束符的一行内容 */
 public interface CRLFLineReader {
+    
+    /** 读取以CRLF作为行结束符的一行内容 */
     func readUntilCRLF(): ?String
 }
 

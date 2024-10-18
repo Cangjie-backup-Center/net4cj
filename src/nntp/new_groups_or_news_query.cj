@@ -4,6 +4,7 @@ import std.time.DateTime
 
 /**
  * 用于NNTP NEWGROUPS和NEWNEWS查询的类，分别对应于listNewNewsGroups和listNewNews。避免手动格式化date、time、distribution、newgroup参数。
+ *
  * 可以像下面这样使用：
  * <pre>
  * query = NewsGroupsOrNewsQuery(DateTime.of(year: 97,month: 11,dayOfMonth: 15), false);
@@ -37,7 +38,8 @@ public class NewGroupsOrNewsQuery {
     }
 
     /**
-     * 向查询中添加一个distribution。新闻组的distribution部分时是名称第一个点前面的片段（例如comp，alt，rec）。\n
+     * 向查询中添加一个distribution。新闻组的distribution部分时是名称第一个点前面的片段（例如comp，alt，rec）。
+     *
      * 只有匹配distributions中的一个的新闻组，或者在NEWNEWS的情况下，只有匹配的新闻组文章，才会作为查询结果。\n
      * 添加的distributions是可选的。
      *
@@ -53,7 +55,9 @@ public class NewGroupsOrNewsQuery {
     }
 
     /**
-     * 添加要查询的新闻组。以这种方式添加的新闻组仅对NEWNEWS命令有意义。新闻组名称可以包括<code>*</code>通配符，如<code>comp.lang.*</code>。\n
+     * 添加要查询的新闻组。以这种方式添加的新闻组仅对NEWNEWS命令有意义。
+     *
+     * 新闻组名称可以包括<code>*</code>通配符，如<code>comp.lang.*</code>。\n
      * 对于NEWNEWS命令必须至少添加一个新闻组。
      *
      * @param newsgroup 要添加的新闻组。
@@ -113,7 +117,9 @@ public class NewGroupsOrNewsQuery {
     }
 
     /**
-     * 添加查询中要忽略的新闻组。以这种方式添加的新闻组仅对NEWNEWS命令有意义。新闻组名称可以包括<code>*</code>通配符，如<code>comp.lang.*</code>。\n
+     * 添加查询中要忽略的新闻组。以这种方式添加的新闻组仅对NEWNEWS命令有意义。
+     *
+     * 新闻组名称可以包括<code>*</code>通配符，如<code>comp.lang.*</code>。\n
      * 下面创建一个查询，用于搜索所有comp.lang新闻组中除了comp.lang.test组中的新新闻：
      * <pre>
      * query.addNewsgroup("comp.lang.*")

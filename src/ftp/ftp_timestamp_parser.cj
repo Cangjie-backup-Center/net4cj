@@ -55,7 +55,8 @@ public class FTPTimestampParserImpl <: FTPTimestampParser & Configurable {
     }
 
     /**
-     * 实现 FTPTimestampParser 接口中的 {@link FTPTimestampParser#parseTimestamp() parseTimestamp(timestampStr: String) }方法。\n
+     * 实现 FTPTimestampParser 接口中的 {@link FTPTimestampParser#parseTimestamp() parseTimestamp(timestampStr: String) }方法。
+     *
      * 如果已定义 {@link recentDateFormatString} 成员，则尝试使用它解析提供的字符串。如果解析失败，或者未定义该成员，则尝试使用 {@link defaultDateFormat} 成员进行解析。如果仍然失败，抛出异常。\n
      * 此方法假设服务器时间与本地时间相同。
      *
@@ -71,6 +72,8 @@ public class FTPTimestampParserImpl <: FTPTimestampParser & Configurable {
     }
 
     /**
+     * 解析时间戳
+     *
      * 如果已定义 {@link recentDateFormatString} 成员，则尝试使用它解析提供的字符串。如果解析失败，或者未定义该成员，则尝试使用 {@link defaultDateFormat} 成员进行解析。如果仍然失败，抛出异常。\n
      * 此方法允许传入一个表示服务器当前时间的 DateTime 实例。
      *
@@ -80,7 +83,7 @@ public class FTPTimestampParserImpl <: FTPTimestampParser & Configurable {
      * @throws TimeParseException 当无法正常解析时，或存在同一 format 的多次取值
      * @throws IllegalArgumentException format格式不正确
      */
-    public func parseTimestamp(timestamp: String, serverTime: DateTime): DateTime { // TODO java 代码中这一部分做了更多的操作，不确定目前这样写是否能应对一些特殊情况
+    public func parseTimestamp(timestamp: String, serverTime: DateTime): DateTime { // TODO java 代码中这一部分做了更多的操作，不确定是否能应对一些特殊情况
         let timestampStr = Regex("\\s+").matcher(timestamp).replaceAll(" ")
         let now = serverTime.inTimeZone(serverTimeZone)
         if (let Some(recentFormatStr) <- recentDateFormatString) { // 尝试使用近期格式解析

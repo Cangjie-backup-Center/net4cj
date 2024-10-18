@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: 成员列表</title>
+<title>COMMONS-NET: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1tftp_1_1TFTPPacket.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1tftp.html">tftp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">TFTPPacket</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="headertitle"><div class="title">commonsNet.tftp.TFTPPacket 成员列表</div></div>
 </div><!--header-->
@@ -79,14 +101,14 @@ $(function() {
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a>,包括所有继承而来的类成员</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#ad0d21bef8f46af4722d4ef7962592df2">getAddress</a>():String</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a90e01d228da6c6fe0b273f6c956729e1">getPacketType</a>():Int64</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a4f7ea22813092edc32f3ebad71c6c16f">getPort</a>():UInt16</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a90abd55e203786f5e5995d36ec3b20db">init</a>(Int64 packettype, String address, UInt16 port)</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"><span class="mlabel">package</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#aef676bb4e07f094cd1863c5ae1b0fd94">newData</a>():Array&lt; Byte &gt;</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a4c77e21251ce2937233ba4c0cd1e71c0">newTFTPPacket</a>(Array&lt; Byte &gt; datagram, String address, UInt16 port):TFTPPacket</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a3ffa10c7f44a55e39c2a632bcd25aa42">setAddress</a>(String address):Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a6ab07f89bd1849593d73ecb9e62106ed">setPort</a>(UInt16 port):Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#af865694cdd78af54d3d0775a887cf5ed">getAddress</a>(): String</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a0ac725cc37ddee6a29e93c6d16205f73">getPacketType</a>(): Int64</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a27e7a619dfec5ab08d65079a57c58657">getPort</a>(): UInt16</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#ad3f5a4b401a490faa07781b1565a6b74">init</a>(packettype: Int64, address: String, port: UInt16)</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"><span class="mlabel">package</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a5e78b2bfd31eec2d9b33ead235374370">newData</a>(): Array&lt;Byte&gt;</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a449be75d783028d271f3e1af62f970a9">newTFTPPacket</a>(datagram: Array&lt;Byte&gt;, address: String, port: UInt16): TFTPPacket</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a027e8d3541a9ff74cf75639a1251d092">setAddress</a>(address: String): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#ab907b12cf65da8783e9dfb81ea18e5c4">setPort</a>(port: UInt16): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#aef344f92fab5c92ba4cc7794804bbbc0">static let ACKNOWLEDGEMENT</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a8f98d56c20097453a986157c881bf5ea">static let DATA</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#aa636305b5ea4afa869b03bdad53fa2e9">static let ERROR</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
@@ -94,14 +116,17 @@ $(function() {
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a1b9d01dc44fc4d498b613e4c8f0b606d">static let READ_REQUEST</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#ae23de23646555553bcebb5a748af38c5">static let SEGMENT_SIZE</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#ae400dc7ae167e2886890feefe6b9385e">static let WRITE_REQUEST</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#ac6bc40fdcd9be9986ba7d316fa056f2f">toString</a>():String</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a4aad5bc8e980f2256d2bbe3baa9d746b">toString</a>(): String</td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a52ba3da7a0bb6c6109adf8991feeba70">var address</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a07c6d1b18aac77659150f70b9ee91e96">var packettype</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#af5ba7e699cd0b2c8cb2a70ab81bd800c">var port</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
 </table></div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

@@ -4,8 +4,6 @@ package commonsNet.tftp
  * 用于表示在创建TFTP数据包时发生错误的异常类。
  */
 public class TFTPPacketException <: Exception {
-    /**用于版本控制序列化。*/
-    private static let serialVersionUID: Int64 = -8114699256840851439;
 
     /**
      * 构造一个默认的 TFTPPacketException 实例，默认异常信息为空。

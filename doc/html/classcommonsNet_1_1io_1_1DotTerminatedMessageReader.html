@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.io.DotTerminatedMessageReader&lt; T &gt; 模板类 参考</title>
+<title>COMMONS-NET: commonsNet.io.DotTerminatedMessageReader&lt;T&gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,22 +94,20 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1io.html">io</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">DotTerminatedMessageReader</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
 <a href="#pri-methods">Private 成员函数</a> &#124;
 <a href="#pri-attribs">Private 属性</a> &#124;
 <a href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader-members.html">所有成员列表</a>  </div>
-  <div class="headertitle"><div class="title">commonsNet.io.DotTerminatedMessageReader&lt; T &gt; 模板类 参考</div></div>
+  <div class="headertitle"><div class="title">commonsNet.io.DotTerminatedMessageReader&lt;T&gt; 模板类 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>DotTerminatedMessageReader是一个用于从服务器读取消息的类，这些消息以单个点后跟&lt;CR&gt;&lt;LF&gt;序列结尾  
+ <a href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#details">更多...</a></p>
 <div class="dynheader">
-类 commonsNet.io.DotTerminatedMessageReader&lt; T &gt; 继承关系图:</div>
+类 commonsNet.io.DotTerminatedMessageReader&lt;T&gt; 继承关系图:</div>
 <div class="dyncontent">
  <div class="center">
   <img src="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.png" alt=""/>
@@ -90,57 +115,61 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a7346436057ea93379e0f4295bffad9f2"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a7346436057ea93379e0f4295bffad9f2">init</a> (<a class="el" href="classcommonsNet_1_1io_1_1StringReader.html">StringReader</a>&lt; T &gt; reader)</td></tr>
-<tr class="separator:a7346436057ea93379e0f4295bffad9f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8b1b3998709fe034bd6ac216567aa2e1"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a8b1b3998709fe034bd6ac216567aa2e1">read</a> ():?Rune</td></tr>
-<tr class="separator:a8b1b3998709fe034bd6ac216567aa2e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac5a2d71c88746d2a5e1c2c61709394f9"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#ac5a2d71c88746d2a5e1c2c61709394f9">readln</a> ():?String</td></tr>
-<tr class="separator:ac5a2d71c88746d2a5e1c2c61709394f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8c6da255297d9577eec17ed30d2c3755"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a8c6da255297d9577eec17ed30d2c3755">close</a> ()</td></tr>
-<tr class="separator:a8c6da255297d9577eec17ed30d2c3755"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adb8a916acb1f19fdc23573e4779c0435"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#adb8a916acb1f19fdc23573e4779c0435">isClosed</a> ()</td></tr>
-<tr class="separator:adb8a916acb1f19fdc23573e4779c0435"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2ee83e45ddb93cbead513be2a8f927c"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#ab2ee83e45ddb93cbead513be2a8f927c">init</a> (reader: <a class="el" href="classcommonsNet_1_1io_1_1StringReader.html">StringReader</a>&lt;T&gt;)</td></tr>
+<tr class="memdesc:ab2ee83e45ddb93cbead513be2a8f927c"><td class="mdescLeft">&#160;</td><td class="mdescRight">包装一个输入源来创建一个DotTerminatedMessageReader实例  <br /></td></tr>
+<tr class="separator:ab2ee83e45ddb93cbead513be2a8f927c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca5f34825e159a41908596ad649046b5"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#aca5f34825e159a41908596ad649046b5">read</a> (): ?Rune</td></tr>
+<tr class="memdesc:aca5f34825e159a41908596ad649046b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取一个字符  <br /></td></tr>
+<tr class="separator:aca5f34825e159a41908596ad649046b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a105a9286f61743e16343a075a7224870"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a105a9286f61743e16343a075a7224870">readln</a> (): ?String</td></tr>
+<tr class="memdesc:a105a9286f61743e16343a075a7224870"><td class="mdescLeft">&#160;</td><td class="mdescRight">读取一行内容  <br /></td></tr>
+<tr class="separator:a105a9286f61743e16343a075a7224870"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39cb8c094d85854fe8d289dd1e89ffa6"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a39cb8c094d85854fe8d289dd1e89ffa6">close</a> ()</td></tr>
+<tr class="memdesc:a39cb8c094d85854fe8d289dd1e89ffa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">结束读消息，但并不会实际关闭底层流，底层流仍然可以用于与服务器通信。  <br /></td></tr>
+<tr class="separator:a39cb8c094d85854fe8d289dd1e89ffa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af68a7963e77569631ac4f9cf81abf542"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#af68a7963e77569631ac4f9cf81abf542">isClosed</a> ()</td></tr>
+<tr class="separator:af68a7963e77569631ac4f9cf81abf542"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private 成员函数</h2></td></tr>
-<tr class="memitem:a158b4097b88b7b9af82516a45aab2a35"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a158b4097b88b7b9af82516a45aab2a35">_read</a> ():?Rune</td></tr>
-<tr class="separator:a158b4097b88b7b9af82516a45aab2a35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a6da0c56416d3521f0f98cb1174e87e"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a1a6da0c56416d3521f0f98cb1174e87e">_read</a> (): ?Rune</td></tr>
+<tr class="separator:a1a6da0c56416d3521f0f98cb1174e87e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private 属性</h2></td></tr>
-<tr class="memitem:ac923267a00c534e8b8a22d38cb939931"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#ac923267a00c534e8b8a22d38cb939931">static let LF</a> = r'\n'</td></tr>
-<tr class="separator:ac923267a00c534e8b8a22d38cb939931"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adc35b8a019ba37eac376439f72c1d3cd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#adc35b8a019ba37eac376439f72c1d3cd">static let CR</a> = r'\r'</td></tr>
-<tr class="separator:adc35b8a019ba37eac376439f72c1d3cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af1df87fa7bd7860d6975cb09f51a2ead"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#af1df87fa7bd7860d6975cb09f51a2ead">static let DOT</a> = r'.'</td></tr>
-<tr class="separator:af1df87fa7bd7860d6975cb09f51a2ead"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae3949835fad38eb458c1d0c26c62d799"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#ae3949835fad38eb458c1d0c26c62d799">let lock</a> = ReentrantMutex()</td></tr>
-<tr class="separator:ae3949835fad38eb458c1d0c26c62d799"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0f53e01d998dbfb6a5931faebbbc8c4b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a0f53e01d998dbfb6a5931faebbbc8c4b">let reader</a> : <a class="el" href="classcommonsNet_1_1io_1_1StringReader.html">StringReader</a>&lt;T&gt;</td></tr>
-<tr class="separator:a0f53e01d998dbfb6a5931faebbbc8c4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeab6d7d4a4a92979e30c7984a1caea0b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#aeab6d7d4a4a92979e30c7984a1caea0b">let cache</a> = LinkedList&lt;Rune&gt;()</td></tr>
-<tr class="separator:aeab6d7d4a4a92979e30c7984a1caea0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a476fdb0e7b026f934c46a935309a4d0f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a476fdb0e7b026f934c46a935309a4d0f">var atBeginning</a> = true</td></tr>
-<tr class="separator:a476fdb0e7b026f934c46a935309a4d0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9c23da0c90da5bd1fae1b99635b33b48"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a9c23da0c90da5bd1fae1b99635b33b48">var eof</a> = false</td></tr>
-<tr class="separator:a9c23da0c90da5bd1fae1b99635b33b48"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a610e6b0ca79f91bfcc2632652f6d5e12"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a610e6b0ca79f91bfcc2632652f6d5e12">var seenCR</a> = false</td></tr>
-<tr class="separator:a610e6b0ca79f91bfcc2632652f6d5e12"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeacacd5c439aea2852b94c185492f768"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#aeacacd5c439aea2852b94c185492f768">static let LF</a> = r'\n'</td></tr>
+<tr class="separator:aeacacd5c439aea2852b94c185492f768"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a53cfeef80f6bcaf0f1d686bc344830"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a0a53cfeef80f6bcaf0f1d686bc344830">static let CR</a> = r'\r'</td></tr>
+<tr class="separator:a0a53cfeef80f6bcaf0f1d686bc344830"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6db38309dd219f50165755b177cd5c70"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a6db38309dd219f50165755b177cd5c70">static let DOT</a> = r'.'</td></tr>
+<tr class="separator:a6db38309dd219f50165755b177cd5c70"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac58fa8ffe5210cc3201569e67edce858"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#ac58fa8ffe5210cc3201569e67edce858">let lock</a> = ReentrantMutex()</td></tr>
+<tr class="separator:ac58fa8ffe5210cc3201569e67edce858"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad49e793734787075fd911163ddcb58d3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#ad49e793734787075fd911163ddcb58d3">let reader</a> : <a class="el" href="classcommonsNet_1_1io_1_1StringReader.html">StringReader</a>&lt;T&gt;</td></tr>
+<tr class="separator:ad49e793734787075fd911163ddcb58d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa5c9a4beea3cba42e3147e91572cbe6f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#aa5c9a4beea3cba42e3147e91572cbe6f">let cache</a> = LinkedList&lt;Rune&gt;()</td></tr>
+<tr class="separator:aa5c9a4beea3cba42e3147e91572cbe6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa928e94180ec8792b7338a0e3a13551a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#aa928e94180ec8792b7338a0e3a13551a">var atBeginning</a> = true</td></tr>
+<tr class="separator:aa928e94180ec8792b7338a0e3a13551a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af40a9624e2a13924dfdf8682f8112315"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#af40a9624e2a13924dfdf8682f8112315">var eof</a> = false</td></tr>
+<tr class="separator:af40a9624e2a13924dfdf8682f8112315"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2be48cd426baf368f72feb6cb038352f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a2be48cd426baf368f72feb6cb038352f">var seenCR</a> = false</td></tr>
+<tr class="separator:a2be48cd426baf368f72feb6cb038352f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p>DotTerminatedMessageReader是一个用于从服务器读取消息的类，这些消息以单个点后跟&lt;CR&gt;&lt;LF&gt;序列结尾，在不表示消息结束<br  />
- 但以点开头的行的开头出现两个点。各种互联网协议，如NNTP和POP3，都会产生这种类型的消息。<br  />
+<div class="textblock"><p>DotTerminatedMessageReader是一个用于从服务器读取消息的类，这些消息以单个点后跟&lt;CR&gt;&lt;LF&gt;序列结尾 </p>
+<p>在不表示消息结束但以点开头的行的开头出现两个点。各种互联网协议，如NNTP和POP3，都会产生这种类型的消息。<br  />
  这个类剔除以句点开始的行开头重复的句点，并确保您不能读到超过消息的末尾。<br  />
  只有DOT CR LF作为EOF。 </p>
 </div><h2 class="groupheader">构造及析构函数说明</h2>
-<a id="a7346436057ea93379e0f4295bffad9f2" name="a7346436057ea93379e0f4295bffad9f2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7346436057ea93379e0f4295bffad9f2">&#9670;&#160;</a></span>init()</h2>
+<a id="ab2ee83e45ddb93cbead513be2a8f927c" name="ab2ee83e45ddb93cbead513be2a8f927c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2ee83e45ddb93cbead513be2a8f927c">&#9670;&#160;</a></span>init()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">public <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.init </td>
+          <td class="memname">public <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.init </td>
           <td>(</td>
           <td class="paramname"><em>reader</em>:&#160;</td>
           <td class="paramtype">StringReader&lt;T&gt;</td><td>)</td>
@@ -148,7 +177,9 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>包装一个输入源来创建一个DotTerminatedMessageReader实例 </p><dl class="params"><dt>参数</dt><dd>
+
+<p>包装一个输入源来创建一个DotTerminatedMessageReader实例 </p>
+<dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">reader</td><td>StringReader输入源 </td></tr>
   </table>
@@ -158,8 +189,8 @@ Private 属性</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">成员函数说明</h2>
-<a id="a158b4097b88b7b9af82516a45aab2a35" name="a158b4097b88b7b9af82516a45aab2a35"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a158b4097b88b7b9af82516a45aab2a35">&#9670;&#160;</a></span>_read()</h2>
+<a id="a1a6da0c56416d3521f0f98cb1174e87e" name="a1a6da0c56416d3521f0f98cb1174e87e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a6da0c56416d3521f0f98cb1174e87e">&#9670;&#160;</a></span>_read()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -168,7 +199,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">private func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;._read </td>
+          <td class="memname">private func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;._read </td>
           <td>(</td>
           <td class="paramtype"></td><td>)</td>
           <td>: ?Rune </td>
@@ -183,34 +214,35 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a8c6da255297d9577eec17ed30d2c3755" name="a8c6da255297d9577eec17ed30d2c3755"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8c6da255297d9577eec17ed30d2c3755">&#9670;&#160;</a></span>close()</h2>
+<a id="a39cb8c094d85854fe8d289dd1e89ffa6" name="a39cb8c094d85854fe8d289dd1e89ffa6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39cb8c094d85854fe8d289dd1e89ffa6">&#9670;&#160;</a></span>close()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">public override func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.close </td>
+          <td class="memname">public override func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.close </td>
           <td>(</td>
           <td class="paramtype"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>结束读消息，但并不会实际关闭底层流，底层流仍然可以用于与服务器通信。<br  />
- 如果尚未到达消息的末尾，则此方法将读取消息的其余部分，直到消息到达末尾，以便可以继续正确使用底层流与服务器进行通信。<br  />
+
+<p>结束读消息，但并不会实际关闭底层流，底层流仍然可以用于与服务器通信。 </p>
+<p>如果尚未到达消息的末尾，则此方法将读取消息的其余部分，直到消息到达末尾，以便可以继续正确使用底层流与服务器进行通信。<br  />
  如果您没有读完消息，您必须关闭它，否则您的程序可能会挂起或行为不正常。 </p>
 
 </div>
 </div>
-<a id="adb8a916acb1f19fdc23573e4779c0435" name="adb8a916acb1f19fdc23573e4779c0435"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adb8a916acb1f19fdc23573e4779c0435">&#9670;&#160;</a></span>isClosed()</h2>
+<a id="af68a7963e77569631ac4f9cf81abf542" name="af68a7963e77569631ac4f9cf81abf542"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af68a7963e77569631ac4f9cf81abf542">&#9670;&#160;</a></span>isClosed()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">public override func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.isClosed </td>
+          <td class="memname">public override func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.isClosed </td>
           <td>(</td>
           <td class="paramtype"></td><td>)</td>
           <td></td>
@@ -220,45 +252,49 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a8b1b3998709fe034bd6ac216567aa2e1" name="a8b1b3998709fe034bd6ac216567aa2e1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8b1b3998709fe034bd6ac216567aa2e1">&#9670;&#160;</a></span>read()</h2>
+<a id="aca5f34825e159a41908596ad649046b5" name="aca5f34825e159a41908596ad649046b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca5f34825e159a41908596ad649046b5">&#9670;&#160;</a></span>read()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">public func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.read </td>
+          <td class="memname">public func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.read </td>
           <td>(</td>
           <td class="paramtype"></td><td>)</td>
           <td>: ?Rune </td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>读取一个字符 </p><dl class="section return"><dt>返回</dt><dd>返回读取的字符，没有内容可读返回None </dd></dl>
+
+<p>读取一个字符 </p>
+<dl class="section return"><dt>返回</dt><dd>返回读取的字符，没有内容可读返回None </dd></dl>
 
 </div>
 </div>
-<a id="ac5a2d71c88746d2a5e1c2c61709394f9" name="ac5a2d71c88746d2a5e1c2c61709394f9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac5a2d71c88746d2a5e1c2c61709394f9">&#9670;&#160;</a></span>readln()</h2>
+<a id="a105a9286f61743e16343a075a7224870" name="a105a9286f61743e16343a075a7224870"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a105a9286f61743e16343a075a7224870">&#9670;&#160;</a></span>readln()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">public func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.readln </td>
+          <td class="memname">public func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.readln </td>
           <td>(</td>
           <td class="paramtype"></td><td>)</td>
           <td>: ?String </td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>读取一行内容 </p><dl class="section return"><dt>返回</dt><dd>返回读取的一行字符串，没有内容可读返回None </dd></dl>
+
+<p>读取一行内容 </p>
+<dl class="section return"><dt>返回</dt><dd>返回读取的一行字符串，没有内容可读返回None </dd></dl>
 
 </div>
 </div>
 <h2 class="groupheader">类成员变量说明</h2>
-<a id="aeab6d7d4a4a92979e30c7984a1caea0b" name="aeab6d7d4a4a92979e30c7984a1caea0b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeab6d7d4a4a92979e30c7984a1caea0b">&#9670;&#160;</a></span>let cache</h2>
+<a id="aa5c9a4beea3cba42e3147e91572cbe6f" name="aa5c9a4beea3cba42e3147e91572cbe6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5c9a4beea3cba42e3147e91572cbe6f">&#9670;&#160;</a></span>let cache</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -267,7 +303,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.let cache = LinkedList&lt;Rune&gt;()</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.let cache = LinkedList&lt;Rune&gt;()</td>
         </tr>
       </table>
   </td>
@@ -279,8 +315,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ae3949835fad38eb458c1d0c26c62d799" name="ae3949835fad38eb458c1d0c26c62d799"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae3949835fad38eb458c1d0c26c62d799">&#9670;&#160;</a></span>let lock</h2>
+<a id="ac58fa8ffe5210cc3201569e67edce858" name="ac58fa8ffe5210cc3201569e67edce858"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac58fa8ffe5210cc3201569e67edce858">&#9670;&#160;</a></span>let lock</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -289,7 +325,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.let lock = ReentrantMutex()</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.let lock = ReentrantMutex()</td>
         </tr>
       </table>
   </td>
@@ -301,8 +337,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a0f53e01d998dbfb6a5931faebbbc8c4b" name="a0f53e01d998dbfb6a5931faebbbc8c4b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0f53e01d998dbfb6a5931faebbbc8c4b">&#9670;&#160;</a></span>let reader</h2>
+<a id="ad49e793734787075fd911163ddcb58d3" name="ad49e793734787075fd911163ddcb58d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad49e793734787075fd911163ddcb58d3">&#9670;&#160;</a></span>let reader</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -311,7 +347,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.let reader : <a class="el" href="classcommonsNet_1_1io_1_1StringReader.html">StringReader</a>&lt;T&gt;</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.let reader : <a class="el" href="classcommonsNet_1_1io_1_1StringReader.html">StringReader</a>&lt;T&gt;</td>
         </tr>
       </table>
   </td>
@@ -323,8 +359,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="adc35b8a019ba37eac376439f72c1d3cd" name="adc35b8a019ba37eac376439f72c1d3cd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adc35b8a019ba37eac376439f72c1d3cd">&#9670;&#160;</a></span>static let CR</h2>
+<a id="a0a53cfeef80f6bcaf0f1d686bc344830" name="a0a53cfeef80f6bcaf0f1d686bc344830"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a53cfeef80f6bcaf0f1d686bc344830">&#9670;&#160;</a></span>static let CR</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -333,7 +369,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.static let CR = r'\r'</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.static let CR = r'\r'</td>
         </tr>
       </table>
   </td>
@@ -345,8 +381,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="af1df87fa7bd7860d6975cb09f51a2ead" name="af1df87fa7bd7860d6975cb09f51a2ead"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af1df87fa7bd7860d6975cb09f51a2ead">&#9670;&#160;</a></span>static let DOT</h2>
+<a id="a6db38309dd219f50165755b177cd5c70" name="a6db38309dd219f50165755b177cd5c70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6db38309dd219f50165755b177cd5c70">&#9670;&#160;</a></span>static let DOT</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -355,7 +391,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.static let DOT = r'.'</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.static let DOT = r'.'</td>
         </tr>
       </table>
   </td>
@@ -367,8 +403,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ac923267a00c534e8b8a22d38cb939931" name="ac923267a00c534e8b8a22d38cb939931"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac923267a00c534e8b8a22d38cb939931">&#9670;&#160;</a></span>static let LF</h2>
+<a id="aeacacd5c439aea2852b94c185492f768" name="aeacacd5c439aea2852b94c185492f768"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeacacd5c439aea2852b94c185492f768">&#9670;&#160;</a></span>static let LF</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -377,7 +413,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.static let LF = r'\n'</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.static let LF = r'\n'</td>
         </tr>
       </table>
   </td>
@@ -389,8 +425,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a476fdb0e7b026f934c46a935309a4d0f" name="a476fdb0e7b026f934c46a935309a4d0f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a476fdb0e7b026f934c46a935309a4d0f">&#9670;&#160;</a></span>var atBeginning</h2>
+<a id="aa928e94180ec8792b7338a0e3a13551a" name="aa928e94180ec8792b7338a0e3a13551a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa928e94180ec8792b7338a0e3a13551a">&#9670;&#160;</a></span>var atBeginning</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -399,7 +435,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.var atBeginning = true</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.var atBeginning = true</td>
         </tr>
       </table>
   </td>
@@ -411,8 +447,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a9c23da0c90da5bd1fae1b99635b33b48" name="a9c23da0c90da5bd1fae1b99635b33b48"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9c23da0c90da5bd1fae1b99635b33b48">&#9670;&#160;</a></span>var eof</h2>
+<a id="af40a9624e2a13924dfdf8682f8112315" name="af40a9624e2a13924dfdf8682f8112315"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af40a9624e2a13924dfdf8682f8112315">&#9670;&#160;</a></span>var eof</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -421,7 +457,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.var eof = false</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.var eof = false</td>
         </tr>
       </table>
   </td>
@@ -433,8 +469,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a610e6b0ca79f91bfcc2632652f6d5e12" name="a610e6b0ca79f91bfcc2632652f6d5e12"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a610e6b0ca79f91bfcc2632652f6d5e12">&#9670;&#160;</a></span>var seenCR</h2>
+<a id="a2be48cd426baf368f72feb6cb038352f" name="a2be48cd426baf368f72feb6cb038352f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2be48cd426baf368f72feb6cb038352f">&#9670;&#160;</a></span>var seenCR</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -443,7 +479,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt; T &gt;.var seenCR = false</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">commonsNet.io.DotTerminatedMessageReader</a>&lt;T&gt;.var seenCR = false</td>
         </tr>
       </table>
   </td>
@@ -459,9 +495,13 @@ Private 属性</h2></td></tr>
 <li>src/io/<a class="el" href="dot__terminated__message__reader_8cj.html">dot_terminated_message_reader.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1io.html">io</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html">DotTerminatedMessageReader</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

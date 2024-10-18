@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: 类成员</title>
+<title>COMMONS-NET: 类成员</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,18 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('functions_r.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
-</div><!-- top -->
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -72,73 +98,76 @@ $(function() {
 <div class="textblock">这里列出了所有类成员，并附带类的详细说明:</div>
 
 <h3><a id="index_r" name="index_r"></a>- r -</h3><ul>
-<li>rcommand()&#160;:&#160;<a class="el" href="classcommonsNet_1_1bsd_1_1RCommandClient.html#a44f37f7ba8aeca553976d15641b920cd">commonsNet.bsd.RCommandClient</a></li>
-<li>rcpt()&#160;:&#160;<a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#a5409ae377421d4fda06236b5ed8dadaf">commonsNet.smtp.SMTP</a></li>
-<li>read()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a058804d88c7a51acca89d7f8568aca9a">commonsNet.ftp.FTPListParseEngine</a>, <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a8b1b3998709fe034bd6ac216567aa2e1">commonsNet.io.DotTerminatedMessageReader&lt; T &gt;</a>, <a class="el" href="classcommonsNet_1_1io_1_1FromNetAsciiInputStream.html#ae96d9659fdbee5c5ec0a0ad9f7fb9f15">commonsNet.io.FromNetAsciiInputStream&lt; T &gt;</a>, <a class="el" href="classcommonsNet_1_1io_1_1ToNetAsciiInputStream.html#abca117deb601156e756e33e40d5ca19b">commonsNet.io.ToNetAsciiInputStream&lt; T &gt;</a>, <a class="el" href="classcommonsNet_1_1telnet_1_1TelnetInputStream.html#a4bef4a9c52a495a9946dbf2be46bc0ca">commonsNet.telnet.TelnetInputStream&lt; T &gt;</a></li>
-<li>readln()&#160;:&#160;<a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#ac5a2d71c88746d2a5e1c2c61709394f9">commonsNet.io.DotTerminatedMessageReader&lt; T &gt;</a></li>
-<li>readNewsgroupListing()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NNTPClient.html#ab3789b6e895d0e61898bcbe4a0241d53">commonsNet.nntp.NNTPClient</a></li>
-<li>readNextEntry()&#160;:&#160;<a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html#ad82f4ef9cae5a11a043e17c0fb85d5e6">commonsNet.ftp.FTPFileEntryParser</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl.html#a575d4b32b9b44810b8b33cabb5d5f0ce">commonsNet.ftp.FTPFileEntryParserImpl</a></li>
-<li>readServerList()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#ae9d11a50ad1e4db78e6bd4a762347174">commonsNet.ftp.FTPListParseEngine</a></li>
-<li>readTimeout()&#160;:&#160;<a class="el" href="classcommonsNet_1_1SocketClient.html#a786cc1c001634a27f2699caa435eec3b">commonsNet.SocketClient</a></li>
-<li>readUntilCRLF()&#160;:&#160;<a class="el" href="interfacecommonsNet_1_1io_1_1CRLFLineReader.html#a6529e2e8592967e177b66693f4055486">commonsNet.io.CRLFLineReader</a>, <a class="el" href="classcommonsNet_1_1io_1_1StringReader.html#a7baad71e1d9400c8c9b049403a052ae7">commonsNet.io.StringReader&lt; T &gt;</a></li>
-<li>receive()&#160;:&#160;<a class="el" href="classcommonsNet_1_1chargen_1_1CharGenUDPClient.html#ab34d441ffdede6d9fcea5950d3cef9c0">commonsNet.chargen.CharGenUDPClient</a>, <a class="el" href="classcommonsNet_1_1echo_1_1EchoUDPClient.html#a83b07c3d332b43a5bf5fbbe7d555f45e">commonsNet.echo.EchoUDPClient</a>, <a class="el" href="classcommonsNet_1_1tftp_1_1TFTP.html#adc28f1ef8cee16f3a4e5a89cc0202a8b">commonsNet.tftp.TFTP</a></li>
-<li>receivedNegotiation()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1TelnetNotificationHandler.html#af7bf82ffb556f6b4dcf0a0023e4e4746">commonsNet.telnet.TelnetNotificationHandler</a></li>
-<li>receiveFile()&#160;:&#160;<a class="el" href="classcommonsNet_1_1tftp_1_1TFTPClient.html#a9b696c9fa4974a30bc8b1f7e4a784ce6">commonsNet.tftp.TFTPClient</a></li>
-<li>receiveTimeout()&#160;:&#160;<a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#ad3207b0abf408d48b903f709263968a2">commonsNet.DatagramSocketClient</a></li>
-<li>registerInputListener()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1TelnetClient.html#a592188a4b45250d0fb92db485801563f">commonsNet.telnet.TelnetClient</a></li>
-<li>registerNotifHandler()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#abe50a8e94903df7e1f51b4df014ce1b3">commonsNet.telnet.Telnet</a>, <a class="el" href="classcommonsNet_1_1telnet_1_1TelnetClient.html#a42f10adc57c2ddfb51344c232e15739d">commonsNet.telnet.TelnetClient</a></li>
-<li>registerSpyStream()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1TelnetClient.html#a105c37d53d5d74719a150348c0ba10e3">commonsNet.telnet.TelnetClient</a></li>
+<li>rcommand()&#160;:&#160;<a class="el" href="classcommonsNet_1_1bsd_1_1RCommandClient.html#ac4213f78ce3a0069f49e1b12c5c8d09f">commonsNet.bsd.RCommandClient</a></li>
+<li>rcpt()&#160;:&#160;<a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#aacd59096917c26fe92dcb3ed74330ff1">commonsNet.smtp.SMTP</a></li>
+<li>read()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a0c3d259aaf343f0fe3779763f8888d58">commonsNet.ftp.FTPListParseEngine</a>, <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#aca5f34825e159a41908596ad649046b5">commonsNet.io.DotTerminatedMessageReader&lt;T&gt;</a>, <a class="el" href="classcommonsNet_1_1io_1_1FromNetAsciiInputStream.html#adeaa1c12957880003485c4a9ebbf64de">commonsNet.io.FromNetAsciiInputStream&lt;T&gt;</a>, <a class="el" href="classcommonsNet_1_1io_1_1ToNetAsciiInputStream.html#af1f0111b038e77344bb07167b551f2ba">commonsNet.io.ToNetAsciiInputStream&lt;T&gt;</a>, <a class="el" href="classcommonsNet_1_1telnet_1_1TelnetInputStream.html#a00270274dfb07beecf65bf8ca8f9a934">commonsNet.telnet.TelnetInputStream&lt;T&gt;</a></li>
+<li>readln()&#160;:&#160;<a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html#a105a9286f61743e16343a075a7224870">commonsNet.io.DotTerminatedMessageReader&lt;T&gt;</a></li>
+<li>readNewsgroupListing()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NNTPClient.html#aeed223a7cd387f762004093a0179ce62">commonsNet.nntp.NNTPClient</a></li>
+<li>readNextEntry()&#160;:&#160;<a class="el" href="interfacecommonsNet_1_1ftp_1_1FTPFileEntryParser.html#a98cb0a6f3b1ae6cf9d29e87fbf8b2ec7">commonsNet.ftp.FTPFileEntryParser</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1FTPFileEntryParserImpl.html#a6b57440d6f60396d5bcc440a397e30fc">commonsNet.ftp.FTPFileEntryParserImpl</a></li>
+<li>readServerList()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a4308aeeba62f73e45320d06c419dd511">commonsNet.ftp.FTPListParseEngine</a></li>
+<li>readTimeout()&#160;:&#160;<a class="el" href="classcommonsNet_1_1SocketClient.html#a87551917056355777424650106857aaa">commonsNet.SocketClient</a></li>
+<li>readUntilCRLF()&#160;:&#160;<a class="el" href="interfacecommonsNet_1_1io_1_1CRLFLineReader.html#acbe4813f8889dec35b924f7a51ac907a">commonsNet.io.CRLFLineReader</a>, <a class="el" href="classcommonsNet_1_1io_1_1StringReader.html#a0aedefc3a7f5db367661683cc9c63adb">commonsNet.io.StringReader&lt;T&gt;</a></li>
+<li>receive()&#160;:&#160;<a class="el" href="classcommonsNet_1_1chargen_1_1CharGenUDPClient.html#a90cc9c34c7019d307a7c4c4207d2773a">commonsNet.chargen.CharGenUDPClient</a>, <a class="el" href="classcommonsNet_1_1echo_1_1EchoUDPClient.html#a45cd29f0b30fb5ad15bce2b2442958bc">commonsNet.echo.EchoUDPClient</a>, <a class="el" href="classcommonsNet_1_1tftp_1_1TFTP.html#adc28f1ef8cee16f3a4e5a89cc0202a8b">commonsNet.tftp.TFTP</a></li>
+<li>receivedNegotiation()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1TelnetNotificationHandler.html#aab1e5ed8897e628bdc227db2cf4fa9f2">commonsNet.telnet.TelnetNotificationHandler</a></li>
+<li>receiveFile()&#160;:&#160;<a class="el" href="classcommonsNet_1_1tftp_1_1TFTPClient.html#ada1f5c5fd6777ed163d178f471d219ac">commonsNet.tftp.TFTPClient</a></li>
+<li>receiveTimeout()&#160;:&#160;<a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a0a94deac969cd5a4cea9634d9195d658">commonsNet.DatagramSocketClient</a></li>
+<li>registerInputListener()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1TelnetClient.html#abd8d62824fc7c04b0c36b4cb9de1a259">commonsNet.telnet.TelnetClient</a></li>
+<li>registerNotifHandler()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a2a6ede6d8612e8c67f5b15f49a0882f0">commonsNet.telnet.Telnet</a>, <a class="el" href="classcommonsNet_1_1telnet_1_1TelnetClient.html#a905cb21fefc468abfa556ead4be8014d">commonsNet.telnet.TelnetClient</a></li>
+<li>registerSpyStream()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1TelnetClient.html#a29fb76a848ee1242fb212699d7b68ec4">commonsNet.telnet.TelnetClient</a></li>
 <li>rein()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTP.html#a8130eec126a5f9a810273ba8226994c6">commonsNet.ftp.FTP</a></li>
-<li>reinitialize()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a068f08117b05a8f8a55940a23ac30f32">commonsNet.ftp.FTPClient</a></li>
-<li>remoteAddress()&#160;:&#160;<a class="el" href="classcommonsNet_1_1SocketClient.html#ac0a4613407f5f8a0fd90cf6111ec9676">commonsNet.SocketClient</a></li>
-<li>remoteAppend()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a4cafb04754be9f18810ef13b90639c55">commonsNet.ftp.FTPClient</a></li>
-<li>remotePort()&#160;:&#160;<a class="el" href="classcommonsNet_1_1SocketClient.html#abb4ec53c488f830bfcaf48440e97e6a6">commonsNet.SocketClient</a></li>
-<li>remoteRetrieve()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a9ed721c2e5d084596a6752e0dbd919c1">commonsNet.ftp.FTPClient</a></li>
-<li>remoteStore()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a8e387d56579e774a5d189abd1ae93014">commonsNet.ftp.FTPClient</a></li>
-<li>remoteStoreUnique()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#aada2b645c18a28d713dc82e1d71cb505">commonsNet.ftp.FTPClient</a></li>
-<li>removeCopyStreamListener()&#160;:&#160;<a class="el" href="classcommonsNet_1_1io_1_1CopyStreamAdapter.html#a27ddef8e563797d2aa4b7d1994148fc0">commonsNet.io.CopyStreamAdapter</a></li>
-<li>removeDirectory()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#ad22862649053fc0b67ae135bbcd79278">commonsNet.ftp.FTPClient</a></li>
-<li>removeProtocolCommandListener()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ProtocolCommandSupport.html#aec4b42a9555e3b2de551c4bd91c95bab">commonsNet.ProtocolCommandSupport</a>, <a class="el" href="classcommonsNet_1_1SocketClient.html#a92d47c324cf7dceabcf744184033a10e">commonsNet.SocketClient</a></li>
-<li>rename()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a8590a73bcb36d894c0e91d4588d21639">commonsNet.ftp.FTPClient</a>, <a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#a6a9dfd414e46fab665154ca8b479b7e3">commonsNet.imap.IMAPClient</a></li>
-<li>replyCode()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ProtocolCommandEvent.html#a02a50a83ee177b3a7fde5abb9fd27951">commonsNet.ProtocolCommandEvent</a></li>
-<li>requestDo()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a4535a76a3c068861179c0f4d357da31d">commonsNet.telnet.Telnet</a></li>
-<li>requestDont()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a60cde19ccc9ed1bc069dd46819a902e9">commonsNet.telnet.Telnet</a></li>
-<li>requestedDo()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a20af8849e9a7943fa0bf0e7e644298db">commonsNet.telnet.Telnet</a></li>
-<li>requestedDont()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a52098ea580592cf5a4c19b8eff9bb0ff">commonsNet.telnet.Telnet</a></li>
-<li>requestedWill()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a0964abd57945b51cc66b353ba58c5456">commonsNet.telnet.Telnet</a></li>
-<li>requestedWont()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a806ac5fdd610fce506cf42a010a44658">commonsNet.telnet.Telnet</a></li>
-<li>requestWill()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a27ab4c08d1af8bdd3a01782552295085">commonsNet.telnet.Telnet</a></li>
-<li>requestWont()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#af69149d556fbeb315b762fde53562c76">commonsNet.telnet.Telnet</a></li>
-<li>reset()&#160;:&#160;<a class="el" href="classcommonsNet_1_1pop3_1_1POP3Client.html#a4c90044d87698573f806810c9214d2a6">commonsNet.pop3.POP3Client</a>, <a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#ab5c3584b9b7532a72c0f30425deb929d">commonsNet.smtp.SMTPClient</a></li>
-<li>resetIterator()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a62ffbee8d6f1efb73d2a82696e6beae2">commonsNet.ftp.FTPListParseEngine</a></li>
-<li>resolve()&#160;:&#160;<a class="el" href="interfacecommonsNet_1_1ftp_1_1HostnameResolver.html#a1ab351c00c50a50e0c515848959c7b8d">commonsNet.ftp.HostnameResolver</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1NatServerResolverImpl.html#a4217f65d42f50269f8d46effa5c9d68e">commonsNet.ftp.NatServerResolverImpl</a></li>
-<li>resource()&#160;:&#160;<a class="el" href="classcommonsNet_1_1io_1_1FromNetAsciiInputStream.html#a040eddabad8e6c226178c8676c2ed4be">commonsNet.io.FromNetAsciiInputStream&lt; T &gt;</a>, <a class="el" href="classcommonsNet_1_1io_1_1FromNetAsciiOutputStream.html#aabaa989a86d74e8068cf221325bac876">commonsNet.io.FromNetAsciiOutputStream&lt; T &gt;</a>, <a class="el" href="classcommonsNet_1_1io_1_1ToNetAsciiInputStream.html#a4da50cfe27fd461b1440151781f01e26">commonsNet.io.ToNetAsciiInputStream&lt; T &gt;</a>, <a class="el" href="classcommonsNet_1_1io_1_1ToNetAsciiOutputStream.html#aa53153e8b2adfee0b9f741935c20674f">commonsNet.io.ToNetAsciiOutputStream&lt; T &gt;</a></li>
-<li>rest()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTP.html#a88ee3a245cfdb0a1450c5b51bf6bbd92">commonsNet.ftp.FTP</a></li>
-<li>restart()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#ab1c3075e2448a5444f4c52b3b2071088">commonsNet.ftp.FTPClient</a></li>
-<li>retr()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTP.html#a0602d96f17775c03df4a9e1405a3ad94">commonsNet.ftp.FTP</a></li>
-<li>retrieve()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NNTPClient.html#a001808525ce9c30dfe57304df6b6012a">commonsNet.nntp.NNTPClient</a></li>
+<li>reinitialize()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a17832b0068c322bcad0189d026a44716">commonsNet.ftp.FTPClient</a></li>
+<li>remoteAddress()&#160;:&#160;<a class="el" href="classcommonsNet_1_1SocketClient.html#a6356afd60138e32bd7b05c8be35149d6">commonsNet.SocketClient</a></li>
+<li>remoteAppend()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#af736c568b14d4dba7a9da4cb05bc2cc7">commonsNet.ftp.FTPClient</a></li>
+<li>remotePort()&#160;:&#160;<a class="el" href="classcommonsNet_1_1SocketClient.html#a48b65614c29c5816bddc0c0b6d9bf2df">commonsNet.SocketClient</a></li>
+<li>remoteRetrieve()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a5b839be93c709f5cd000ddf3c0831611">commonsNet.ftp.FTPClient</a></li>
+<li>remoteStore()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#ac75a58211fafbbd1393ff130ea7cddd6">commonsNet.ftp.FTPClient</a></li>
+<li>remoteStoreUnique()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a98302cc9067fb7ddea5611f53a5473ec">commonsNet.ftp.FTPClient</a></li>
+<li>removeCopyStreamListener()&#160;:&#160;<a class="el" href="classcommonsNet_1_1io_1_1CopyStreamAdapter.html#a0d2463257d5c7cd3589c2b5aab9f4be3">commonsNet.io.CopyStreamAdapter</a></li>
+<li>removeDirectory()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a5b640ca9306bfb8edfe81862467edd39">commonsNet.ftp.FTPClient</a></li>
+<li>removeProtocolCommandListener()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ProtocolCommandSupport.html#a3f0610a8a890bc9378bc44d8630d62fa">commonsNet.ProtocolCommandSupport</a>, <a class="el" href="classcommonsNet_1_1SocketClient.html#a644174b37f378552318c6b93e44ae0e3">commonsNet.SocketClient</a></li>
+<li>rename()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a72bf4f141cf0275f4e63a8ba4a1a8329">commonsNet.ftp.FTPClient</a>, <a class="el" href="classcommonsNet_1_1imap_1_1IMAPClient.html#afbc61838c2f7a50d23d562f5460d97c8">commonsNet.imap.IMAPClient</a></li>
+<li>replyCode()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ProtocolCommandEvent.html#a0b28eb828570c46bd2a61bfde1172846">commonsNet.ProtocolCommandEvent</a></li>
+<li>requestDo()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ab097a7e039bd295020dd18ffede5a7a6">commonsNet.telnet.Telnet</a></li>
+<li>requestDont()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a2daf3ae644a4cec03cf0e48fe8405cd1">commonsNet.telnet.Telnet</a></li>
+<li>requestedDo()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a446bf7e4c4498691c49b9bf000282a3b">commonsNet.telnet.Telnet</a></li>
+<li>requestedDont()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a41f9b4609115feb7ab43abf1ff7af45f">commonsNet.telnet.Telnet</a></li>
+<li>requestedWill()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a363a3ab61e861653a30e11690a5f9469">commonsNet.telnet.Telnet</a></li>
+<li>requestedWont()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#a96d660eff3ca618024322564670f83d6">commonsNet.telnet.Telnet</a></li>
+<li>requestWill()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#ab3871c30c9ce35276f6664268a83ccd8">commonsNet.telnet.Telnet</a></li>
+<li>requestWont()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1Telnet.html#abbaa708fd901086a4d3612ac413e1847">commonsNet.telnet.Telnet</a></li>
+<li>reset()&#160;:&#160;<a class="el" href="classcommonsNet_1_1pop3_1_1POP3Client.html#ad4c0700a075fb9e584463663fe95ad91">commonsNet.pop3.POP3Client</a>, <a class="el" href="classcommonsNet_1_1smtp_1_1SMTPClient.html#af5dd153158766c61a8e00892b2e0c4ee">commonsNet.smtp.SMTPClient</a></li>
+<li>resetIterator()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#ac7339a7cc13e0ebc9af0ee7b331197e5">commonsNet.ftp.FTPListParseEngine</a></li>
+<li>resolve()&#160;:&#160;<a class="el" href="interfacecommonsNet_1_1ftp_1_1HostnameResolver.html#a6f1f2d49ea4c3508748562bd07fd3c99">commonsNet.ftp.HostnameResolver</a>, <a class="el" href="classcommonsNet_1_1ftp_1_1NatServerResolverImpl.html#a2524557ee3b9a9ecf3dfde09fa0ce65a">commonsNet.ftp.NatServerResolverImpl</a></li>
+<li>resource()&#160;:&#160;<a class="el" href="classcommonsNet_1_1io_1_1FromNetAsciiInputStream.html#a535917186ed5483f4bafad35117f6d19">commonsNet.io.FromNetAsciiInputStream&lt;T&gt;</a>, <a class="el" href="classcommonsNet_1_1io_1_1FromNetAsciiOutputStream.html#a7e9e6d795b8ca447994e6c8fd969da2e">commonsNet.io.FromNetAsciiOutputStream&lt;T&gt;</a>, <a class="el" href="classcommonsNet_1_1io_1_1ToNetAsciiInputStream.html#abf212a6a6c7bdc9f45830de09cca8c61">commonsNet.io.ToNetAsciiInputStream&lt;T&gt;</a>, <a class="el" href="classcommonsNet_1_1io_1_1ToNetAsciiOutputStream.html#abad84f7a11290d15babf2a459f57c2e5">commonsNet.io.ToNetAsciiOutputStream&lt;T&gt;</a></li>
+<li>rest()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTP.html#a4321be6b6af29cbb8ce6508223414ee7">commonsNet.ftp.FTP</a></li>
+<li>restart()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a61ac9da235c35dbc051969a1938d3082">commonsNet.ftp.FTPClient</a></li>
+<li>retr()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTP.html#add363e6d8c13fbcad0d2d087a6a2423a">commonsNet.ftp.FTP</a></li>
+<li>retrieve()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NNTPClient.html#ab9913831364fcf8c882d6c486f75698d">commonsNet.nntp.NNTPClient</a></li>
 <li>retrieveArticle()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NNTPClient.html#a8f7f825b0782087a26899568d6d35076">commonsNet.nntp.NNTPClient</a></li>
-<li>retrieveArticleBody()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NNTPClient.html#a45500b5fcf67663a8bb48e13d12eee27">commonsNet.nntp.NNTPClient</a></li>
+<li>retrieveArticleBody()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NNTPClient.html#ae886b5d68345556fdca859419cbb1951">commonsNet.nntp.NNTPClient</a></li>
 <li>retrieveArticleHeader()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NNTPClient.html#a52bb68f343c0293312378d167396fd4b">commonsNet.nntp.NNTPClient</a></li>
-<li>retrieveArticleInfo()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NNTPClient.html#a1cdce9a76be918f7c1b471f39094cf6d">commonsNet.nntp.NNTPClient</a></li>
-<li>retrieveFile()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a5c035fb9ba6e711d2a62c25b93aa4f8f">commonsNet.ftp.FTPClient</a></li>
-<li>retrieveFileStream()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a6cc7fb5c75110450d7a186ba2f6ada49">commonsNet.ftp.FTPClient</a></li>
-<li>retrieveHeader()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NNTPClient.html#a3e9fb00740a94962ae111e678029e980">commonsNet.nntp.NNTPClient</a></li>
-<li>retrieveMessage()&#160;:&#160;<a class="el" href="classcommonsNet_1_1pop3_1_1POP3Client.html#ad2287c08d6cdfbf585e3e7e5feea3879">commonsNet.pop3.POP3Client</a></li>
-<li>retrieveMessageTop()&#160;:&#160;<a class="el" href="classcommonsNet_1_1pop3_1_1POP3Client.html#ac195f5b9b47a9b2ee2c9437d1305b4d0">commonsNet.pop3.POP3Client</a></li>
-<li>reverseChildren()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NntpThreadContainer.html#a24a0223c7a493d3b04857d52a60d2613">commonsNet.nntp.NntpThreadContainer</a></li>
-<li>rexec()&#160;:&#160;<a class="el" href="classcommonsNet_1_1bsd_1_1RExecClient.html#aeeaf84dec0d927558293cf5872c5e3a0">commonsNet.bsd.RExecClient</a></li>
-<li>rlogin()&#160;:&#160;<a class="el" href="classcommonsNet_1_1bsd_1_1RLoginClient.html#af2a3bc966b59af25db4226b0f82f3fce">commonsNet.bsd.RLoginClient</a></li>
-<li>rmd()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTP.html#a0e55c0c14fa9cf63b79155f1e2b1b512">commonsNet.ftp.FTP</a></li>
-<li>rnfr()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTP.html#ae77c789b1f45caea6238b6b82b0b3ead">commonsNet.ftp.FTP</a></li>
-<li>rnto()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTP.html#a1c3de479b3a35aa81d3716a13ba085a6">commonsNet.ftp.FTP</a></li>
+<li>retrieveArticleInfo()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NNTPClient.html#a286f846ea7d8cdebcb8720c6d6f7a2ad">commonsNet.nntp.NNTPClient</a></li>
+<li>retrieveFile()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#a9729e88b453279d6a0417c5e97a6740b">commonsNet.ftp.FTPClient</a></li>
+<li>retrieveFileStream()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTPClient.html#af244f4e1e53dd457a460160d71eda1c6">commonsNet.ftp.FTPClient</a></li>
+<li>retrieveHeader()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NNTPClient.html#a95a24110f87b56a325e3e182785c69bf">commonsNet.nntp.NNTPClient</a></li>
+<li>retrieveMessage()&#160;:&#160;<a class="el" href="classcommonsNet_1_1pop3_1_1POP3Client.html#a3414533b88079fb88497b3a3c8af6214">commonsNet.pop3.POP3Client</a></li>
+<li>retrieveMessageTop()&#160;:&#160;<a class="el" href="classcommonsNet_1_1pop3_1_1POP3Client.html#ad6fec61490b1d72f6cfd5b74559b5646">commonsNet.pop3.POP3Client</a></li>
+<li>reverseChildren()&#160;:&#160;<a class="el" href="classcommonsNet_1_1nntp_1_1NntpThreadContainer.html#a2e6c5f15e088b3dfdc0e80a62ba96599">commonsNet.nntp.NntpThreadContainer</a></li>
+<li>rexec()&#160;:&#160;<a class="el" href="classcommonsNet_1_1bsd_1_1RExecClient.html#acc925c1c499afe0cb5b9ba74c299f28e">commonsNet.bsd.RExecClient</a></li>
+<li>rlogin()&#160;:&#160;<a class="el" href="classcommonsNet_1_1bsd_1_1RLoginClient.html#aba8cf2aa17262e12d2f65407cd80f59e">commonsNet.bsd.RLoginClient</a></li>
+<li>rmd()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTP.html#a81075977d54e0e74908e214dbaee7be7">commonsNet.ftp.FTP</a></li>
+<li>rnfr()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTP.html#a7cfcf9917047811df82f47d7e90786aa">commonsNet.ftp.FTP</a></li>
+<li>rnto()&#160;:&#160;<a class="el" href="classcommonsNet_1_1ftp_1_1FTP.html#a0fb2bcf2760996ee81556b9be8dbd7aa">commonsNet.ftp.FTP</a></li>
 <li>rset()&#160;:&#160;<a class="el" href="classcommonsNet_1_1smtp_1_1SMTP.html#ab84fbb52a515aa4ad6394726926499a3">commonsNet.smtp.SMTP</a></li>
-<li>run()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1TelnetInputStream.html#abca7475e006e4954431a33177df4c492">commonsNet.telnet.TelnetInputStream&lt; T &gt;</a></li>
+<li>run()&#160;:&#160;<a class="el" href="classcommonsNet_1_1telnet_1_1TelnetInputStream.html#ad8d7d5cde75f8eef0a25d8dbba163d8c">commonsNet.telnet.TelnetInputStream&lt;T&gt;</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

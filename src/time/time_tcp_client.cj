@@ -8,6 +8,7 @@ import std.format.*
 
 /**
  * TimeTCPClient 类是基于 TCP 的时间协议客户端实现，遵循 RFC 868 规范。
+ *
  * 使用这个类时，只需通过 connect 方法建立连接，然后调用 {@link #getTime getTime()} 或 {@link #getDateTime() getDateTime()} 方法获取时间，
  * 最后调用 disconnect 方法正确关闭连接。
  *
@@ -32,6 +33,7 @@ public class TimeTCPClient <: SocketClient {
 
     /**
      * 从服务器检索时间并返回一个包含转换为本地时区时间的 DateTime 对象。
+     *
      * 在调用这个方法后，服务器将关闭连接，所以你应该在调用这个方法后调用 disconnect() 方法显式的关闭连接。
      * 要检索另一个时间，必须在再次调用 getTime() 之前先通过 connect 方法重新建立连接。
      *

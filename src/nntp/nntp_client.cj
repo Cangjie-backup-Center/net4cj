@@ -11,8 +11,9 @@ import std.convert.Parsable
 import std.collection.ArrayList
 
 /**
- * NNTPClient封装了在NNTP服务器发布和检索文章所需的所有功能。与从SocketClient类派生的所有类一样，
- * 在执行任何操作之前，必须先使用connect连接到服务器，最后在与服务器完成交互后使用disconnect断开连接。isAllowedToPost方法是在NNTP中定义的。\n
+ * NNTPClient封装了在NNTP服务器发布和检索文章所需的所有功能。
+ *
+ * 与从SocketClient类派生的所有类一样，在执行任何操作之前，必须先使用connect连接到服务器，最后在与服务器完成交互后使用disconnect断开连接。isAllowedToPost方法是在NNTP中定义的。\n
  *
  * 如果客户端空闲时间超过给定时间段，或者服务器被操作员或其他原因关闭，则NNTP服务器可能会选择提前关闭连接。
  * 当NNTPClient类接收到服务器连接对命令响应的NNTPReply.SERVICE_DISCONTINUED时，将检测到提前关闭的NNTP连接，遇到该回复的方法将抛出NNTPConnectionClosedException。
@@ -142,6 +143,8 @@ public class NNTPClient <: NNTP {
     }
 
     /**
+     * 接收当前命令的响应信息。
+     *
      * 有一些NNTPClient方法不能完成整个NNTP命令序列事务。这些命令需要一些
      * 在接收到肯定的初步命令之后的动作。完成代码操作后，必须调用该
      * 方法从服务器接收完成回复并验证整个事务的成功。\n
@@ -186,7 +189,9 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-     * 使用“NEWNEWS”命令，根据指定查询的条件，列出自特定日期以来添加到NNTP服务器的所有新文章。如果没有发现新的消息，不会返回任何条目。必须向查询中至少添加一个新闻组，否则命令将失败。
+     * 使用“NEWNEWS”命令，根据指定查询的条件，列出自特定日期以来添加到NNTP服务器的所有新文章。
+     *
+     * 如果没有发现新的消息，不会返回任何条目。必须向查询中至少添加一个新闻组，否则命令将失败。
      * 返回的每个字符串都是唯一的消息标识符，包括封闭的&lt；以及&gt；。
      *
      * @param query 限制如何搜索新新闻的查询。必须至少向查询中添加一个新闻组。
@@ -251,6 +256,7 @@ public class NNTPClient <: NNTP {
 
     /**
      * 列出与给定模式匹配的新闻组。使用“LIST ACTIVE”命令。
+     *
      * @param wildmat 一个伪正则表达式模式(RFC 2980)
      * @return 字符串的可迭代项，包含NNTP服务器所服务的与所提供的模式相对应的每个新闻组的原始信息。如果没有此类新闻组已送达，不会返回任何条目。
      */
@@ -272,6 +278,7 @@ public class NNTPClient <: NNTP {
 
     /**
      * 列出与给定模式匹配的新闻组。使用“LIST ACTIVE”命令。
+     *
      * @param wildmat 一个伪正则表达式模式(RFC 2980)
      * @return NewsgroupInfo的可迭代项，包含NNTP服务器所服务的每个新闻组信息。如果没有新闻组，则不会提供任何条目返回。
      */
@@ -305,7 +312,8 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-     * 据指定查询的条件，列出自特定日期以来添加到NNTP服务器的所有新文章。如果没有发现新消息将返回零长度数组。\n
+     * 据指定查询的条件，列出自特定日期以来添加到NNTP服务器的所有新文章。如果没有发现新消息将返回零长度数组。
+     *
      * 如果命令失败，将返回None。必须向查询中至少添加一个新闻组，否则命令将失败。\n
      * 返回数组中的每个String都是唯一的消息标识符，包括封闭的&lt；以及&gt；。使用“NEWNEWS”命令。
      *
@@ -330,7 +338,9 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-     * 据指定查询的条件，列出自特定日期以来添加到NNTP服务器的所有新新闻组。如果没有新的新闻组添加，将返回一个零长度的数组。如果命令失败，将返回None。使用“NEWGROUPS”命令。
+     * 据指定查询的条件，列出自特定日期以来添加到NNTP服务器的所有新新闻组。
+     *
+     * 如果没有新的新闻组添加，将返回一个零长度的数组。如果命令失败，将返回None。使用“NEWGROUPS”命令。
      *
      * @param query 限制如何搜索新新闻组的查询。
      * @return NewsgroupInfo实例的数组，包含添加到NNTP服务器的每个新新闻组的信息。如果没有添加新闻组，则将返回零长度数组。如果命令失败，将返回None。
@@ -426,7 +436,8 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-     * 将文章发布到NNTP服务器。此方法返回一个DotTerminatedMessageWriter实例，可以向该实例写入文章。如果尝试发布失败，返回None。\n
+     * 将文章发布到NNTP服务器。此方法返回一个DotTerminatedMessageWriter实例，可以向该实例写入文章。如果尝试发布失败，返回None。
+     * 
      * 在尝试发布之前，您应该检查｛@link NNTP#isAllowedToPost isAllowedToPost()｝。标头格式不正确也可能会导致尝试发布失败。\n
      * <p>
      * 在完成对返回的Writer实例的写入并关闭它之前，不得向NNTP服务器发出任何命令（即调用任何（其他方法））。
@@ -508,8 +519,9 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-
-     * 从当前选定的新闻组中获取一篇文章。这篇文章是根据文章id引用的，包括封闭的&lt；以及&gt；。在服务器中响应中包含的编号和id通过ArticleInfo返回。\n
+     * 从当前选定的新闻组中获取一篇文章。
+     *
+     * 这篇文章是根据文章id引用的，包括封闭的&lt；以及&gt；。在服务器中响应中包含的编号和id通过ArticleInfo返回。\n
      * ArticleInfo的<code>articleId</code>字段不总是可信的，因为某些NNTP服务器没有正确遵循RFC 977回复格式。
      *
      * 返回一个可以从中读取文章的DotTerminatedMessageReader实例。如果文章不存在，则返回None。\n
@@ -535,7 +547,9 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-     * 从当前选定的新闻组中获取一篇文章。这篇文章是根据文章编号引用的。在服务器中响应中包含的编号和id通过ArticleInfo返回。\n
+     * 从当前选定的新闻组中获取一篇文章。这篇文章是根据文章编号引用的。
+     *
+     * 在服务器中响应中包含的编号和id通过ArticleInfo返回。\n
      * ArticleInfo的<code>articleId</code>字段不总是可信的，因为某些NNTP服务器没有正确遵循RFC 977回复格式。
      *
      * 返回一个可以从中读取文章的DotTerminatedMessageReader实例。如果文章不存在，则返回None。\n
@@ -570,7 +584,9 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-     * 从NNTP服务器获取文章正文。文章由其唯一的文章标识符（包括括起来的&lt；和&gt；）引用。服务器响应中包含的文章编号和id通过ArticleInfo返回。\n
+     * 从NNTP服务器获取文章正文。文章由其唯一的文章标识符（包括括起来的&lt；和&gt；）引用。
+     *
+     * 服务器响应中包含的文章编号和id通过ArticleInfo返回。\n
      * ArticleInfo的＜code＞articleId＜/code＞字段不总是可信的，因为某些NNTP服务器没有正确遵循RFC 977回复格式。\n
      *
      * 返回一个可以从中读取文章的DotTerminatedMessageReader实例。如果文章不存在，则返回None。\n
@@ -597,7 +613,8 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-     * 从NNTP服务器获取文章正文。文章由其编号引用。服务器响应中包含的文章编号和id通过ArticleInfo返回。\n
+     * 从NNTP服务器获取文章正文。文章由其编号引用。服务器响应中包含的文章编号和id通过ArticleInfo返回。
+     *
      * ArticleInfo的＜code＞articleId＜/code＞字段不总是可信的，因为某些NNTP服务器没有正确遵循RFC 977回复格式。\n
      *
      * 返回一个可以从中读取文章的DotTerminatedMessageReader实例。如果文章不存在，则返回None。\n
@@ -630,7 +647,8 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-     * 从NNTP服务器获取文章头。文章由其唯一的文章标识符（包括括起来的&lt；和&gt；）引用。服务器响应中包含的文章编号和id通过ArticleInfo返回。\n
+     * 从NNTP服务器获取文章头。文章由其唯一的文章标识符（包括括起来的&lt；和&gt；）引用。服务器响应中包含的文章编号和id通过ArticleInfo返回。
+     *
      * ArticleInfo的＜code＞articleId＜/code＞字段不总是可信的，因为某些NNTP服务器没有正确遵循RFC 977回复格式。\n
      *
      * 返回一个可以从中读取文章的DotTerminatedMessageReader实例。如果文章不存在，则返回None。\n
@@ -657,7 +675,8 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-     * 从NNTP服务器获取文章头。文章由其编号引用。服务器响应中包含的文章编号和id通过ArticleInfo返回。\n
+     * 从NNTP服务器获取文章头。文章由其编号引用。服务器响应中包含的文章编号和id通过ArticleInfo返回。
+     *
      * ArticleInfo的＜code＞articleId＜/code＞字段不总是可信的，因为某些NNTP服务器没有正确遵循RFC 977回复格式。\n
      *
      * 返回一个可以从中读取文章的DotTerminatedMessageReader实例。如果文章不存在，则返回None。\n
@@ -684,6 +703,7 @@ public class NNTPClient <: NNTP {
 
     /**
      * 获取lowArticleNumber和highArticleNumber之间（包括）所有文章的头信息。使用XOVER命令。
+     *
      * @param lowArticleNumber 低编号
      * @param highArticleNumber 高编号
      * @return 如果成功，返回一个DotTerminatedMessageReader，否则为None
@@ -720,6 +740,7 @@ public class NNTPClient <: NNTP {
 
     /**
      * 获取lowArticleNumber和highArticleNumber之间（包括）所有文章的指定文章标头。
+     *
      * @param lowArticleNumber 低编号
      * @param highArticleNumber 高编号
      * @return 如果成功，返回一个DotTerminatedMessageReader，否则为None
@@ -764,7 +785,8 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-     * 通过唯一标识符（包括括起来的&lt；和&gt；）选择文章。并通过pointer参数返回其文章编号和id。通过STAT命令实现。\n
+     * 通过唯一标识符（包括括起来的&lt；和&gt；）选择文章。并通过pointer参数返回其文章编号和id。通过STAT命令实现。
+     *
      * 根据RFC 977，这将不会在服务器上设置当前文章指针。要做到这一点，您必须使用文章的编号。
      *
      * @param articleId 要选择的文章的唯一项目标识符。如果此参数为空，则当前文章的正文被选中。
@@ -792,7 +814,8 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-     * 在当前选定的新闻组中按编号选择一篇文章。并通过pointer参数返回其文章编号和id。通过STAT命令实现。\n
+     * 在当前选定的新闻组中按编号选择一篇文章。并通过pointer参数返回其文章编号和id。通过STAT命令实现。
+     *
      * 根据RFC 977，这将在服务器上设置当前文章指针。在获取文章内容或者获取指定编号的文章的唯一标识符之前使用此命令选择它。
      *
      * @param articleNumber 要从当前选定的新闻组中选择的文章的编号。
@@ -846,7 +869,8 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-     * 在当前选定的新闻组中，选择当前选定文章后面的文章，并通过pointer参数返回其编号和唯一id。由于服务器的不同实现，articleId信息不总是可信。\n
+     * 在当前选定的新闻组中，选择当前选定文章后面的文章，并通过pointer参数返回其编号和唯一id。由于服务器的不同实现，articleId信息不总是可信。
+     *
      * 要获取文章标识符，在随后使用selectArticle(pointer.articleNumber, pointer)。
      *
      * @param pointer 用于返回文章的编号和id信息。articleId字段并不总是可信的，因为有些服务器响应格式与RFC 977有所偏差。如果你不需要返回文章信息，可以将该参数设为None。
@@ -872,7 +896,8 @@ public class NNTPClient <: NNTP {
     }
 
     /**
-     * 在当前选定的新闻组中，选择当前选定文章前面的文章，并通过pointer参数返回其编号和唯一id。由于服务器的不同实现，articleId信息不总是可信。\n
+     * 在当前选定的新闻组中，选择当前选定文章前面的文章，并通过pointer参数返回其编号和唯一id。由于服务器的不同实现，articleId信息不总是可信。
+     *
      * 要获取文章标识符，在随后使用selectArticle(pointer.articleNumber, pointer)。
      *
      * @param pointer 用于返回文章的编号和id信息。articleId字段并不总是可信的，因为有些服务器响应格式与RFC 977有所偏差。如果你不需要返回文章信息，可以将该参数设为None。

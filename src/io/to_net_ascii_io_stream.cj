@@ -3,6 +3,9 @@ package commonsNet.io
 import std.io.InputStream
 import std.io.OutputStream
 
+/**
+* 将本地换行符转换为NetAscii换行符
+*/
 public class ToNetAsciiInputStream<T> <: InputStream where T <: InputStream {
     private let source: T
     private var lastByte: Byte = 0
@@ -67,6 +70,10 @@ public class ToNetAsciiInputStream<T> <: InputStream where T <: InputStream {
     }
 }
 
+
+/**
+* 将本地换行符转换为NetAscii换行符
+*/
 public class ToNetAsciiOutputStream<T> <: OutputStream where T <: OutputStream {
     private var lastWasCr: Bool
     private let out: T

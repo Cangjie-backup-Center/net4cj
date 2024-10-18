@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.pop3.POP3Command类 参考</title>
+<title>COMMONS-NET: commonsNet.pop3.POP3Command类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1pop3_1_1POP3Command.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1pop3.html">pop3</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html">POP3Command</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
@@ -82,41 +104,59 @@ $(function() {
   <div class="headertitle"><div class="title">commonsNet.pop3.POP3Command类 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>POP3命令存储POP3命令代码常量  
+ <a href="classcommonsNet_1_1pop3_1_1POP3Command.html#details">更多...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:aca7f9cc9066ad40b08483fc4d4f6c91f"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#aca7f9cc9066ad40b08483fc4d4f6c91f">getCommand</a> (Int64 command):String</td></tr>
-<tr class="separator:aca7f9cc9066ad40b08483fc4d4f6c91f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a81b74bef5539798ab8a77cbaa3dc70da"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#a81b74bef5539798ab8a77cbaa3dc70da">getCommand</a> (command: Int64): String</td></tr>
+<tr class="memdesc:a81b74bef5539798ab8a77cbaa3dc70da"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取与命令代码相对应的POP3协议字符串命令  <br /></td></tr>
+<tr class="separator:a81b74bef5539798ab8a77cbaa3dc70da"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
 <tr class="memitem:aa36fd2e245ddad95990b018126ad3d11"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#aa36fd2e245ddad95990b018126ad3d11">static let USER</a> = 0</td></tr>
+<tr class="memdesc:aa36fd2e245ddad95990b018126ad3d11"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送用户名  <br /></td></tr>
 <tr class="separator:aa36fd2e245ddad95990b018126ad3d11"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aadd03bca49a8adadbc5bfc2763f59412"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#aadd03bca49a8adadbc5bfc2763f59412">static let PASS</a> = 1</td></tr>
+<tr class="memdesc:aadd03bca49a8adadbc5bfc2763f59412"><td class="mdescLeft">&#160;</td><td class="mdescRight">发送密码  <br /></td></tr>
 <tr class="separator:aadd03bca49a8adadbc5bfc2763f59412"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5e38310cb33977a08686e2a8dcdcd4e5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#a5e38310cb33977a08686e2a8dcdcd4e5">static let QUIT</a> = 2</td></tr>
+<tr class="memdesc:a5e38310cb33977a08686e2a8dcdcd4e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">退出会话  <br /></td></tr>
 <tr class="separator:a5e38310cb33977a08686e2a8dcdcd4e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7503b59fb2673b886469e91264dc2546"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#a7503b59fb2673b886469e91264dc2546">static let STAT</a> = 3</td></tr>
+<tr class="memdesc:a7503b59fb2673b886469e91264dc2546"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取状态  <br /></td></tr>
 <tr class="separator:a7503b59fb2673b886469e91264dc2546"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa982e594c49b300e16490b1494d3cafe"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#aa982e594c49b300e16490b1494d3cafe">static let LIST</a> = 4</td></tr>
+<tr class="memdesc:aa982e594c49b300e16490b1494d3cafe"><td class="mdescLeft">&#160;</td><td class="mdescRight">列出邮件  <br /></td></tr>
 <tr class="separator:aa982e594c49b300e16490b1494d3cafe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8f9f6a00e92c37da034d43fa05897fb1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#a8f9f6a00e92c37da034d43fa05897fb1">static let RETR</a> = 5</td></tr>
+<tr class="memdesc:a8f9f6a00e92c37da034d43fa05897fb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">检索邮件  <br /></td></tr>
 <tr class="separator:a8f9f6a00e92c37da034d43fa05897fb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a261290f6de411e268e0529e1f517c6fa"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#a261290f6de411e268e0529e1f517c6fa">static let DELE</a> = 6</td></tr>
+<tr class="memdesc:a261290f6de411e268e0529e1f517c6fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除邮件  <br /></td></tr>
 <tr class="separator:a261290f6de411e268e0529e1f517c6fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3f3f3c69144fa74f2e951f5af46069c9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#a3f3f3c69144fa74f2e951f5af46069c9">static let NOOP</a> = 7</td></tr>
+<tr class="memdesc:a3f3f3c69144fa74f2e951f5af46069c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">无操作。用作会话保持活动。  <br /></td></tr>
 <tr class="separator:a3f3f3c69144fa74f2e951f5af46069c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aec5c03df8a123ebb10c12b41ba4e70b9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#aec5c03df8a123ebb10c12b41ba4e70b9">static let RSET</a> = 8</td></tr>
+<tr class="memdesc:aec5c03df8a123ebb10c12b41ba4e70b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">重置会话  <br /></td></tr>
 <tr class="separator:aec5c03df8a123ebb10c12b41ba4e70b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3a443d4fd913837daedd13f6d0c5556a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#a3a443d4fd913837daedd13f6d0c5556a">static let APOP</a> = 9</td></tr>
+<tr class="memdesc:a3a443d4fd913837daedd13f6d0c5556a"><td class="mdescLeft">&#160;</td><td class="mdescRight">批准  <br /></td></tr>
 <tr class="separator:a3a443d4fd913837daedd13f6d0c5556a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abe6354fcce8a0094b1aa47d8b82a0d61"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#abe6354fcce8a0094b1aa47d8b82a0d61">static let TOP</a> = 10</td></tr>
+<tr class="memdesc:abe6354fcce8a0094b1aa47d8b82a0d61"><td class="mdescLeft">&#160;</td><td class="mdescRight">从邮件中检索前几行  <br /></td></tr>
 <tr class="separator:abe6354fcce8a0094b1aa47d8b82a0d61"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac54fa6f7557bcd48d0d77addeffc8cc2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#ac54fa6f7557bcd48d0d77addeffc8cc2">static let UIDL</a> = 11</td></tr>
+<tr class="memdesc:ac54fa6f7557bcd48d0d77addeffc8cc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">列出唯一的消息标识符  <br /></td></tr>
 <tr class="separator:ac54fa6f7557bcd48d0d77addeffc8cc2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4f280b5eb831b9d66264a691ce713b6c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#a4f280b5eb831b9d66264a691ce713b6c">static let CAPA</a> = 12</td></tr>
+<tr class="memdesc:a4f280b5eb831b9d66264a691ce713b6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">功能命令  <br /></td></tr>
 <tr class="separator:a4f280b5eb831b9d66264a691ce713b6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aba868157191691e4e58c4fdd79a6f45f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html#aba868157191691e4e58c4fdd79a6f45f">static let AUTH</a> = 13</td></tr>
+<tr class="memdesc:aba868157191691e4e58c4fdd79a6f45f"><td class="mdescLeft">&#160;</td><td class="mdescRight">身份验证  <br /></td></tr>
 <tr class="separator:aba868157191691e4e58c4fdd79a6f45f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
@@ -160,8 +200,8 @@ Private 属性</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">成员函数说明</h2>
-<a id="aca7f9cc9066ad40b08483fc4d4f6c91f" name="aca7f9cc9066ad40b08483fc4d4f6c91f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aca7f9cc9066ad40b08483fc4d4f6c91f">&#9670;&#160;</a></span>getCommand()</h2>
+<a id="a81b74bef5539798ab8a77cbaa3dc70da" name="a81b74bef5539798ab8a77cbaa3dc70da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81b74bef5539798ab8a77cbaa3dc70da">&#9670;&#160;</a></span>getCommand()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -175,7 +215,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取与命令代码相对应的POP3协议字符串命令</p>
+
+<p>获取与命令代码相对应的POP3协议字符串命令 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">command</td><td>命令代码</td></tr>
@@ -198,6 +239,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>批准 </p>
 
 </div>
@@ -213,6 +255,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>身份验证 </p>
 
 </div>
@@ -228,6 +271,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>功能命令 </p>
 
 </div>
@@ -265,6 +309,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>删除邮件 </p>
 
 </div>
@@ -280,6 +325,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>列出邮件 </p>
 
 </div>
@@ -317,6 +363,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>无操作。用作会话保持活动。 </p>
 
 </div>
@@ -332,6 +379,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>发送密码 </p>
 
 </div>
@@ -347,6 +395,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>退出会话 </p>
 
 </div>
@@ -362,6 +411,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>检索邮件 </p>
 
 </div>
@@ -377,6 +427,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>重置会话 </p>
 
 </div>
@@ -392,6 +443,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>获取状态 </p>
 
 </div>
@@ -407,6 +459,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>从邮件中检索前几行 </p>
 
 </div>
@@ -422,6 +475,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>列出唯一的消息标识符 </p>
 
 </div>
@@ -437,6 +491,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>发送用户名 </p>
 
 </div>
@@ -445,9 +500,13 @@ Private 属性</h2></td></tr>
 <li>src/pop3/<a class="el" href="pop3__command_8cj.html">pop3_command.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1pop3.html">pop3</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1pop3_1_1POP3Command.html">POP3Command</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

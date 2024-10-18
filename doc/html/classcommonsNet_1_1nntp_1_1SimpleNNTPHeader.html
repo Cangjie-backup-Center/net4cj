@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.nntp.SimpleNNTPHeader类 参考</title>
+<title>COMMONS-NET: commonsNet.nntp.SimpleNNTPHeader类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1nntp_1_1SimpleNNTPHeader.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1nntp.html">nntp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1nntp_1_1SimpleNNTPHeader.html">SimpleNNTPHeader</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
@@ -80,6 +102,9 @@ $(function() {
   <div class="headertitle"><div class="title">commonsNet.nntp.SimpleNNTPHeader类 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>此类用于构造大多数新闻阅读器可接受的最小标头。  
+ <a href="classcommonsNet_1_1nntp_1_1SimpleNNTPHeader.html#details">更多...</a></p>
 <div class="dynheader">
 类 commonsNet.nntp.SimpleNNTPHeader 继承关系图:</div>
 <div class="dyncontent">
@@ -89,18 +114,24 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:aa47d12d34d55d8e78ecbe169dce3497e"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1SimpleNNTPHeader.html#aa47d12d34d55d8e78ecbe169dce3497e">addHeaderField</a> (String headerField, String value):Unit</td></tr>
-<tr class="separator:aa47d12d34d55d8e78ecbe169dce3497e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8b225580de27b072364fd29ebda24d93"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1SimpleNNTPHeader.html#a8b225580de27b072364fd29ebda24d93">addNewsgroup</a> (String newsgroup)</td></tr>
-<tr class="separator:a8b225580de27b072364fd29ebda24d93"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fbd21c7b2758487fa9a05cd1e7ac782"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1SimpleNNTPHeader.html#a0fbd21c7b2758487fa9a05cd1e7ac782">addHeaderField</a> (headerField: String, value: String): Unit</td></tr>
+<tr class="memdesc:a0fbd21c7b2758487fa9a05cd1e7ac782"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建一个新的SimpleNNTPHeader实例，该实例使用给定的from和subject标头字段值初始化。  <br /></td></tr>
+<tr class="separator:a0fbd21c7b2758487fa9a05cd1e7ac782"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c20927e22955b304b376adf4e7f7202"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1SimpleNNTPHeader.html#a5c20927e22955b304b376adf4e7f7202">addNewsgroup</a> (newsgroup: String)</td></tr>
+<tr class="memdesc:a5c20927e22955b304b376adf4e7f7202"><td class="mdescLeft">&#160;</td><td class="mdescRight">将新闻组添加到<code>Newsgroups: </code>字段中。  <br /></td></tr>
+<tr class="separator:a5c20927e22955b304b376adf4e7f7202"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a06eb8c20a0612d9e27f94e2939df7f4e"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1SimpleNNTPHeader.html#a06eb8c20a0612d9e27f94e2939df7f4e">getFromAddress</a> ()</td></tr>
+<tr class="memdesc:a06eb8c20a0612d9e27f94e2939df7f4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回<code>From:</code>标头字段中的地址。  <br /></td></tr>
 <tr class="separator:a06eb8c20a0612d9e27f94e2939df7f4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a15281994337a7fb76b309698daeda9aa"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1SimpleNNTPHeader.html#a15281994337a7fb76b309698daeda9aa">getNewsgroups</a> ()</td></tr>
+<tr class="memdesc:a15281994337a7fb76b309698daeda9aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回<code>Newsgroups:</code>字段的内容。  <br /></td></tr>
 <tr class="separator:a15281994337a7fb76b309698daeda9aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abc3db8c01687b1c6e1e5aa978442acef"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1SimpleNNTPHeader.html#abc3db8c01687b1c6e1e5aa978442acef">getSubject</a> ()</td></tr>
+<tr class="memdesc:abc3db8c01687b1c6e1e5aa978442acef"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回<code>Subject:</code>字段中的主题。  <br /></td></tr>
 <tr class="separator:abc3db8c01687b1c6e1e5aa978442acef"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9aa6ab78de3f233dcfee0e03d022ebe0"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1SimpleNNTPHeader.html#a9aa6ab78de3f233dcfee0e03d022ebe0">toString</a> ():String</td></tr>
-<tr class="separator:a9aa6ab78de3f233dcfee0e03d022ebe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aebfb5c05717921a76ac762ea11191913"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1SimpleNNTPHeader.html#aebfb5c05717921a76ac762ea11191913">toString</a> (): String</td></tr>
+<tr class="memdesc:aebfb5c05717921a76ac762ea11191913"><td class="mdescLeft">&#160;</td><td class="mdescRight">将SimpleNNTPHeader转换为字符串形式的格式化的标头，包括用于将标头与文章正文分隔开的空行。  <br /></td></tr>
+<tr class="separator:aebfb5c05717921a76ac762ea11191913"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private 属性</h2></td></tr>
@@ -116,7 +147,8 @@ Private 属性</h2></td></tr>
 <tr class="separator:a524827f0bfeda9c28b6f462d333b1e89"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p>此类用于构造大多数新闻阅读器可接受的最小标头。要构建更复杂的头，您应该参考RFC 822。<br  />
+<div class="textblock"><p>此类用于构造大多数新闻阅读器可接受的最小标头。 </p>
+<p>要构建更复杂的头，您应该参考RFC 822。<br  />
  该类的主要目的是简化文章发布过程，使程序员不必显式地格式化文章标题。 例如：<br  />
  </p><pre>
  let writer = client.postArticle()
@@ -132,8 +164,8 @@ Private 属性</h2></td></tr>
      return false
  </pre><dl class="section see"><dt>参见</dt><dd>NNTPClient </dd></dl>
 </div><h2 class="groupheader">成员函数说明</h2>
-<a id="aa47d12d34d55d8e78ecbe169dce3497e" name="aa47d12d34d55d8e78ecbe169dce3497e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa47d12d34d55d8e78ecbe169dce3497e">&#9670;&#160;</a></span>addHeaderField()</h2>
+<a id="a0fbd21c7b2758487fa9a05cd1e7ac782" name="a0fbd21c7b2758487fa9a05cd1e7ac782"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fbd21c7b2758487fa9a05cd1e7ac782">&#9670;&#160;</a></span>addHeaderField()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -157,7 +189,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>创建一个新的SimpleNNTPHeader实例，该实例使用给定的from和subject标头字段值初始化。</p>
+
+<p>创建一个新的SimpleNNTPHeader实例，该实例使用给定的from和subject标头字段值初始化。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">from</td><td><code>From:</code>字段的值。这应该是文章发布者的电子邮件地址。 </td></tr>
@@ -165,7 +198,8 @@ Private 属性</h2></td></tr>
   </table>
   </dd>
 </dl>
-<p>将具有给定值的任意字段添加到标头信息中。当SimpleNNTPHeader转换为字符串时，这些头信息将写在From、Newsgroups和Subject字段之后。 例如：<br  />
+<p>将具有给定值的任意字段添加到标头信息中。当SimpleNNTPHeader转换为字符串时，这些头信息将写在From、Newsgroups和Subject字段之后。</p>
+<p>例如：<br  />
  </p><pre>
  header.addHeaderField("Organization", "Foobar, Inc.")
  </pre><dl class="params"><dt>参数</dt><dd>
@@ -178,8 +212,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a8b225580de27b072364fd29ebda24d93" name="a8b225580de27b072364fd29ebda24d93"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8b225580de27b072364fd29ebda24d93">&#9670;&#160;</a></span>addNewsgroup()</h2>
+<a id="a5c20927e22955b304b376adf4e7f7202" name="a5c20927e22955b304b376adf4e7f7202"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c20927e22955b304b376adf4e7f7202">&#9670;&#160;</a></span>addNewsgroup()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -193,7 +227,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>将新闻组添加到<code>Newsgroups: </code>字段中。</p>
+
+<p>将新闻组添加到<code>Newsgroups: </code>字段中。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">newsgroup</td><td>要添加到新闻组表中的新闻组。 </td></tr>
@@ -217,7 +252,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>返回<code>From:</code>标头字段中的地址。</p>
+
+<p>返回<code>From:</code>标头字段中的地址。 </p>
 <dl class="section return"><dt>返回</dt><dd>发件人地址。 </dd></dl>
 
 </div>
@@ -236,7 +272,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>返回<code>Newsgroups:</code>字段的内容。</p>
+
+<p>返回<code>Newsgroups:</code>字段的内容。 </p>
 <dl class="section return"><dt>返回</dt><dd>文章要发布到的新闻组的逗号分隔列表。 </dd></dl>
 
 </div>
@@ -255,13 +292,14 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>返回<code>Subject:</code>字段中的主题。</p>
+
+<p>返回<code>Subject:</code>字段中的主题。 </p>
 <dl class="section return"><dt>返回</dt><dd>主题 </dd></dl>
 
 </div>
 </div>
-<a id="a9aa6ab78de3f233dcfee0e03d022ebe0" name="a9aa6ab78de3f233dcfee0e03d022ebe0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9aa6ab78de3f233dcfee0e03d022ebe0">&#9670;&#160;</a></span>toString()</h2>
+<a id="aebfb5c05717921a76ac762ea11191913" name="aebfb5c05717921a76ac762ea11191913"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebfb5c05717921a76ac762ea11191913">&#9670;&#160;</a></span>toString()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -274,7 +312,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>将SimpleNNTPHeader转换为字符串形式的格式化的标头，包括用于将标头与文章正文分隔开的空行。</p>
+
+<p>将SimpleNNTPHeader转换为字符串形式的格式化的标头，包括用于将标头与文章正文分隔开的空行。 </p>
 <dl class="section return"><dt>返回</dt><dd>字符串形式的标头信息。 </dd></dl>
 
 </div>
@@ -394,9 +433,13 @@ Private 属性</h2></td></tr>
 <li>src/nntp/<a class="el" href="simple__nntp__header_8cj.html">simple_nntp_header.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1nntp.html">nntp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1nntp_1_1SimpleNNTPHeader.html">SimpleNNTPHeader</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

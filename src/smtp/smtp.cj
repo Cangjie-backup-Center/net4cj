@@ -17,6 +17,7 @@ import commonsNet.io.CRLFLineReader
 
 /**
  * SMTP类提供实现SMTP客户端所需的基本功能，提供一组与命令名称对应的方法以便于实现SMTP客户端。
+ *
  * 没有特殊需要，应该使用SMTPClient类而不是直接使用SMTP类。\n
  *
  * SMTP服务器可能因为各种原因提前关闭连接，SMTP类的方法在检测到服务器响应的SMTPReply.SERVICE_NOT_AVAILABLE时，
@@ -58,6 +59,7 @@ public open class SMTP <: SocketClient {
 
     /**
      * 关闭与SMTP服务器的连接，并将某些内部数据设置为None。
+     *
      * 最后一个命令的回复文本和代码信息将被清空。
      */
     public func disconnect() {

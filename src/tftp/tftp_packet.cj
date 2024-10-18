@@ -4,6 +4,7 @@ import std.net.IPSocketAddress
 
 /**
  * TFTPPacket 是一个抽象类，封装了五种类型的 TFTP 数据包共有的功能。它还提供了一个静态工厂方法，用于根据数据报创建正确的 TFTP 数据包实例。
+ *
  * 这样可以避免程序员自己去解析数据报中包含的 TFTP 数据包类型，并手动创建它。
  * TFTP协议的详细信息和 TFTP 数据包的格式可以在 RFC 783 中找到。
  *

@@ -8,6 +8,10 @@ import crypto.digest.*
 import encoding.hex.*
 import commonsNet.io.DotTerminatedMessageReader
 
+
+/**
+* POP3客户端类。
+*/
 public open class POP3Client <: POP3 {
     private static func parseStatus(line: String): ?POP3MessageInfo {
         var num: Int64 = 0
@@ -71,7 +75,9 @@ public open class POP3Client <: POP3 {
     }
 
     /**
-     * 从POP3服务器删除邮件。该消息仅由服务器标记为删除。如果决定取消标记邮件，则必须发出reset 命令。
+     * 从POP3服务器删除邮件。
+     *
+     * 该消息仅由服务器标记为删除。如果决定取消标记邮件，则必须发出reset 命令。
      * 标记为删除的消息仅由服务器在 logout 时删除。
      * 只有当客户端位于TRANSACTION/STATE中时，删除尝试才能成功。
      *
@@ -131,6 +137,7 @@ public open class POP3Client <: POP3 {
 
     /**
      * 列出消息的唯一标识符。只有当客户端位于TRANSACTION_STATE 才能成功.
+     *
      * @param messageId 消息列表的编号
      * @return POP3MessageInfo实例，包含所列消息的编号和该消息的唯一标识符。如果列表为空，则返回None
      * @throws IOException 如果在发送列表唯一标识符命令的过程中发生网络I/O错误
@@ -172,6 +179,7 @@ public open class POP3Client <: POP3 {
 
     /**
      * 使用给定的用户和密码登录POP3服务器。
+     *
      * 在尝试登录之前，您必须首先使用connect连接到服务器。只有当客户端位于AUTHORIZATION_STATE中时，登录尝试才有效。
      * 登录后，客户端设置TRANSACTION_STATE。
      *
@@ -200,6 +208,7 @@ public open class POP3Client <: POP3 {
 
     /**
      * 注销POP3服务器。要完全断开与服务器的连接，必须调用disconnect。注销尝试在任何状态下都有效。
+     *
      * 如果客户端位于TRANSACTION_STATE 中，则在成功注销时，它将进入UPDATE_STATE。
      *
      * @return 如果注销尝试成功，则为True，否则为false。
@@ -215,6 +224,7 @@ public open class POP3Client <: POP3 {
 
     /**
      * 向POP3服务器发送NOOP命令。这对于保持连接有效非常有用，因为大多数POP3服务器将在10分钟后超时不活动。
+     *
      * 只有当客户端位于TRANSACTION_STATE 中时，noop尝试才会成功。
      * @return 如果noop尝试成功，则为True，否则为false。
      * @throws IOException 如果在发送NOOP命令的过程中发生网络I/O错误。
@@ -228,6 +238,7 @@ public open class POP3Client <: POP3 {
 
     /**
      * 重置POP3会话。这对于撤消可能已执行的任何邮件删除非常有用。
+     *
      * 只有当客户端位于TRANSACTION_STATE 中时，重置尝试才能成功。
      *
      * @return 如果重置尝试成功，则为True，否则为false。

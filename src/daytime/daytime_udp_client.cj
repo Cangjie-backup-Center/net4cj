@@ -5,6 +5,7 @@ import commonsNet.DatagramSocketClient
 
 /**
  * DaytimeUDPClient 类是 Daytime 协议（在 RFC 867 中描述）的 UDP 客户端实现。
+ *
  * 要使用此类，只需使用 open() 方法打开本地数据报套接字，然后调用 getTime() 方法以检索日期时间字符串，
  * 然后调用 close() 方法正确关闭连接。
  * 与 DaytimeTCPClient 不同，连续调用 {@link #getTime() getTime } 不需要重新建立连接。
@@ -34,6 +35,7 @@ public class DaytimeUDPClient <: DatagramSocketClient {
 
     /** 
      * 从指定的服务器和端口检索时间字符串并返回。
+     *
      * @param host 服务器的地址
      * @param port 服务的端口
      *

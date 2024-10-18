@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: 成员列表</title>
+<title>COMMONS-NET: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1ftp_1_1FTPListParseEngine.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1ftp.html">ftp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">FTPListParseEngine</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="headertitle"><div class="title">commonsNet.ftp.FTPListParseEngine 成员列表</div></div>
 </div><!--header-->
@@ -79,24 +101,27 @@ $(function() {
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a>,包括所有继承而来的类成员</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a8754d66dd8207bdf3044570e9669cd4f">getFileList</a>((?FTPFile) -&gt; Bool fileFilter)</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a1d4170d0dacef4a953d2a0d2626862b8">getFiles</a>():Array&lt; FTPFile &gt;</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#aa9dfe6aab2ba4517912e5129966e3bc3">getFiles</a>((?FTPFile) -&gt; Bool filter):Array&lt;?FTPFile &gt;</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a12be1f83c083211902f3ee5277eab002">getNext</a>(Int64 quantityRequested):Array&lt;?FTPFile &gt;</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#ac98fc4306a71a7cc652e3481675633d4">init</a>(FTPFileEntryParser parser)</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#ad767d70d03c62edbc9161cbb4589d6b4">init</a>(FTPFileEntryParser parser, ?FTPClientConfig configuration)</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"><span class="mlabel">package</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#aa7b4d6b668fd1f22a3775c487f22bc22">getFileList</a>(fileFilter: (?FTPFile) -&gt; Bool)</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a1133dfd518546ad407f8c8b93218c561">getFiles</a>(): Array&lt;FTPFile&gt;</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a34b343a51225e5448a5a3a58085deabd">getFiles</a>(filter: (?FTPFile) -&gt; Bool): Array&lt;?FTPFile&gt;</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a03c5069ac72a60e2600bb577b1c1747d">getNext</a>(quantityRequested: Int64): Array&lt;?FTPFile&gt;</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a62de2e2cfe8c29305cb24f94f8b461a6">init</a>(parser: FTPFileEntryParser)</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a438348b5cc687ed569532dc73466e868">init</a>(parser: FTPFileEntryParser, configuration: ?FTPClientConfig)</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"><span class="mlabel">package</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#ae4e6af1bf29f6580d54cc537518dc3d8">let parser</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#af9f237b0aa4d57d2135a3fae765fe38d">let saveUnparseableEntries</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a058804d88c7a51acca89d7f8568aca9a">read</a>(InputStream inputStream):Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#ae9d11a50ad1e4db78e6bd4a762347174">readServerList</a>(InputStream inputStream):Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a62ffbee8d6f1efb73d2a82696e6beae2">resetIterator</a>():Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a0c3d259aaf343f0fe3779763f8888d58">read</a>(inputStream: InputStream): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a4308aeeba62f73e45320d06c419dd511">readServerList</a>(inputStream: InputStream): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#ac7339a7cc13e0ebc9af0ee7b331197e5">resetIterator</a>(): Unit</td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#af5f4e0030315f32d3a538c4b189a5cc4">static let EMPTY_FTP_FILE_ARRAY</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#a51e133f0d617ce3451273b946d6e29fb">var entries</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html#afb16ec49f4dbacac64a4b2c010744922">var internalIterator</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPListParseEngine.html">commonsNet.ftp.FTPListParseEngine</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
 </table></div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

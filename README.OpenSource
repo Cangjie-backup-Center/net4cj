@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "commons-net",
+        "License": " Apache-2.0 license ",
+        "License File": " LICENSE ",
+        "Version Number": " v3.10.0 ",
+        "Owner": "Apache",
+        "Upstream URL": "https://github.com/apache/commons-net.git",
+        "Description": "Apache Commons Net library contains a collection of network utilities and protocol implementations. Supported protocols include Echo, Finger, FTP, NNTP, NTP, POP3(S), SMTP(S), Telnet, and Whois."
+    }
+]

@@ -7,6 +7,7 @@ import commonsNet.DatagramSocketClient
 
 /**
  * TimeUDPClient 类是一个实现了 RFC 868 时间协议的 UDP 客户端。
+ *
  * 使用该类，只需使用 open 方法打开一个本地数据报套接字，然后调用 {@link #getTime() getTime()}
  * 或 {@link #getDateTime() getDateTime()} 方法来获取时间。随后，调用 close 方法来正确关闭连接。
  * 与 TimeTCPClient 不同的是，UDP 是无连接的协议，而时间协议是无状态的，因此允许在不重新建立连接的情况下进行连续的 getTime 或 getDate getDate 调用。

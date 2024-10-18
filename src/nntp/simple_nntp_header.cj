@@ -1,7 +1,9 @@
 package commonsNet.nntp
 
 /**
- * 此类用于构造大多数新闻阅读器可接受的最小标头。要构建更复杂的头，您应该参考RFC 822。\n
+ * 此类用于构造大多数新闻阅读器可接受的最小标头。
+ *
+ * 要构建更复杂的头，您应该参考RFC 822。\n
  * 该类的主要目的是简化文章发布过程，使程序员不必显式地格式化文章标题。
  * 例如：\n
  * <pre>
@@ -43,6 +45,7 @@ public class SimpleNNTPHeader <: ToString {
 
     /**
      * 将具有给定值的任意字段添加到标头信息中。当SimpleNNTPHeader转换为字符串时，这些头信息将写在From、Newsgroups和Subject字段之后。
+     *
      * 例如：\n
      *
      * <pre>

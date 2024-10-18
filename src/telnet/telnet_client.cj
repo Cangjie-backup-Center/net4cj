@@ -3,8 +3,9 @@ package commonsNet.telnet
 import std.io.*
 
 /**
- * 该类可以通过首先使用SocketClient方法连接到服务器来使用。
- * 然后获得用于通过Telnet连接发送和接收数据的InputStream和OutputStream。当你使用完流后，你必须调用disconnect关闭。
+ * Telnet客户端类。
+ *
+ * 该类可以通过首先使用SocketClient方法连接到服务器来使用。然后获得用于通过Telnet连接发送和接收数据的InputStream和OutputStream。当你使用完流后，你必须调用disconnect关闭。
  */
 public class TelnetClient <: Telnet {
     private static let DEFAULT_MAX_SUBNEGOTIATION_LENGTH = 512;

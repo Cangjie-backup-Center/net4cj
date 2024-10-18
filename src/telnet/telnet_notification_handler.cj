@@ -2,6 +2,7 @@ package commonsNet.telnet
 
 /**
  * TelnetNotificationHandler接口可用于处理在telnet会话上收到的选项协商命令的通知。
+ *
  * 用户可以实现此接口，并使用TelnetClient注册TelnetNotificationHandler，以接收选项协商命令的通知。
  */
 public abstract class TelnetNotificationHandler {

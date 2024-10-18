@@ -15,7 +15,8 @@ public class FTPClientConfig {
     public static let SYST_UNIX = "UNIX";
 
     /**
-     * 备用的 Unix 操作系统的 FTP 服务器标识符。\n
+     * 备用的 Unix 操作系统的 FTP 服务器标识符。
+     *
      * 与 {@link SYST_UNIX} 相同，但是这种解析器会删除文件名中的前导空格。
      */
     public static let SYST_UNIX_TRIM_LEADING = "UNIX_LTRIM";
@@ -40,7 +41,8 @@ public class FTPClientConfig {
 
     /**
      * 一些服务器在响应 SYST 命令时返回一个 "UNKNOWN Type: L8" 的消息。这可能发生在所涉及的 FTP 服务器编译时没有包含系统信息的情况下。
-     * 此时会将这些服务器设置为 Unix 类型。\n
+     * 此时会将这些服务器设置为 Unix 类型。
+     *
      * 本标识符用于表示这类的 FTP 服务器。
      */
     public static let SYST_L8 = "TYPE: L8";
@@ -59,7 +61,8 @@ public class FTPClientConfig {
     private var defaultDateFormatStr: ?String = None
 
     /** 
-     * 用于解析器解析文件时间戳的辅助日期格式。\n
+     * 用于解析器解析文件时间戳的辅助日期格式。
+     *
      * 通常用于解析不到一年的时间戳，使用在基于 Unix 的系统上。\n
      * 如果为None，将不会使用此格式进行解析。
      */
@@ -72,13 +75,15 @@ public class FTPClientConfig {
     private var lenientFutureDates = true; // NET-407
 
     /**
-     * 表示所使用的 ISO-639 语言代码的字符串，用于配置文件时间戳解析器所使用的月份名称集合。\n
+     * 表示所使用的 ISO-639 语言代码的字符串，用于配置文件时间戳解析器所使用的月份名称集合。
+     *
      * 如果提供的代码不被支持，解析器会使用 en_US 月份名称集合。
      */
     private var serverLanguageCode: String = ""
 
     /** 
-     * 用户自定义一组与 {@link #serverLanguageCode} 所指定不同月份名称。\n
+     * 用户自定义一组与 {@link #serverLanguageCode} 所指定不同月份名称。
+     *
      * 此属性为一个包含12个字符串的字符串，每个小字符串由三个字符（只支持8位ASCII字符）组成，之间用管道符 '|' 分隔。\n
      * 例如，可以假设 FTP 服务器使用的月份名称集合为 "jan|feb|mar|apr|maí|jún|júl|ágú|sep|okt|nóv|des" 。
      */
@@ -94,7 +99,8 @@ public class FTPClientConfig {
     private var saveUnparseableEntries: Bool = false
 
     /**
-     * 无参构造函数，构造一个 FTPClientConfig 实例，系统类型默认设置为 Unix 。\n
+     * 无参构造函数，构造一个 FTPClientConfig 实例，系统类型默认设置为 Unix 。
+     *
      * 主要使用在测试中。
      */
     public init() {
@@ -111,7 +117,6 @@ public class FTPClientConfig {
     }
 
     /**
-     * 复制构造函数。
      *
      * @param config 源配置
      */
@@ -126,10 +131,7 @@ public class FTPClientConfig {
         this.shortMonthNames = config.shortMonthNames
     }
 
-    // Copy constructor, intended for use by FTPClient only
-
     /**
-     * 复制构造函数。
      *
      * @param systemKey 所连接服务器的系统类型
      * @param config 源配置
@@ -244,7 +246,8 @@ public class FTPClientConfig {
     }
 
     /**
-     * 获取服务器系统类型。\n
+     * 获取服务器系统类型。
+     *
      * 返回值应为 FTPClientConfig.SYST_* 中的一个，或者为实现了 FTPFileEntryParser 和 Configurable 接口的解析器的完全限定类名。
      *
      * @return 表示服务器系统类型的字符串
@@ -272,7 +275,9 @@ public class FTPClientConfig {
     }
 
     /**
-     * 当解析失败会创建 {@link FTPFile FTPFile} 条目时，返回 true 。其中 FTPFile 将只包含未解析的条目，{@link FTPFile#isValid()}会返回 false 。否则返回 false 。
+     * 当解析失败会创建 {@link FTPFile FTPFile} 条目时，返回 true 。
+     *
+     * 其中 FTPFile 将只包含未解析的条目，{@link FTPFile#isValid()}会返回 false 。否则返回 false 。
      *
      * @return 当解析失败会创建 FTPFile 条目时，返回 true 。否则，返回 false 。
      */
@@ -290,7 +295,8 @@ public class FTPClientConfig {
     }
 
     /**
-     * 设置默认日期格式 defaultDateFormatStr 。\n
+     * 设置默认日期格式 defaultDateFormatStr 。
+     *
      * 这个属性指定了一个主要的日期格式，该格式将由使用次配置的解析器用于解析文件时间戳。\n
      * 如果出入参数为 None ，解析器将使用在 en_US 区域设置下的最常用日期格式作为默认值。\n
      * 此日期格式应符合java.text.SimpleDateFormat中描述的格式要求。(https://www.example.com/server-utils-docs)
@@ -302,7 +308,9 @@ public class FTPClientConfig {
     }
 
     /**
-     * 设置属性 lenientFutureDates 的值。该属性为 Bool 类型，默认为 true ，并且只有当属性 recentDateFormatStr 不为 None 时，它的值才有意义。\n
+     * 设置属性 lenientFutureDates 的值。
+     *
+     * 该属性为 Bool 类型，默认为 true ，并且只有当属性 recentDateFormatStr 不为 None 时，它的值才有意义。\n
      * 如果将该属性设置为 true ，那么当解析器遇到一个可以用最近日期格式解析的日期时，只有当解析到的日期超过当前日期一天时（如：本地的日期为2024-7-3，而解析到的日期为2024-7-4），解析器才会将其归类为前一年的日期。
      * 这样使得在服务器时间不同步的情况下也能解析正确。主要用于 Unix 系统。
      *

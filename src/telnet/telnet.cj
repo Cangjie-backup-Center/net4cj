@@ -7,6 +7,10 @@ import std.sync.ReentrantMutex
 import std.sync.Monitor
 import commonsNet.SocketClient
 
+
+/**
+* 实现Telnet的基本功能。
+*/
 public open class Telnet <: SocketClient {
     static let COMMAND_DO = [UInt8(TelnetCommand.IAC), UInt8(TelnetCommand.DO)]
 

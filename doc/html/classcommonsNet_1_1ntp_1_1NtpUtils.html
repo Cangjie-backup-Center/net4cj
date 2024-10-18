@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.ntp.NtpUtils类 参考</title>
+<title>COMMONS-NET: commonsNet.ntp.NtpUtils类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1ntp_1_1NtpUtils.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1ntp.html">ntp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html">NtpUtils</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
@@ -79,29 +101,39 @@ $(function() {
   <div class="headertitle"><div class="title">commonsNet.ntp.NtpUtils类 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>NtpUtils 是一个常用的 NTP 工具类，提供了多个静态方法来处理 NTP（Network Time Protocol）相关的操作。  
+ <a href="classcommonsNet_1_1ntp_1_1NtpUtils.html#details">更多...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:adbb80eba18985384a8ad365b8d38f474"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#adbb80eba18985384a8ad365b8d38f474">getHostAddress</a> (Int32 address):String</td></tr>
-<tr class="separator:adbb80eba18985384a8ad365b8d38f474"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a782eda5775eb5392fad13833984e4738"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#a782eda5775eb5392fad13833984e4738">getModeName</a> (UInt32 mode):String</td></tr>
-<tr class="separator:a782eda5775eb5392fad13833984e4738"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7583c29a4f11d64cadebf2d83e4193d2"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#a7583c29a4f11d64cadebf2d83e4193d2">getRefAddress</a> (?<a class="el" href="classcommonsNet_1_1ntp_1_1NtpV3Packet.html">NtpV3Packet</a> packet):String</td></tr>
-<tr class="separator:a7583c29a4f11d64cadebf2d83e4193d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a95c04a596d6a828f57a867a529aa15fb"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#a95c04a596d6a828f57a867a529aa15fb">getReferenceClock</a> (?<a class="el" href="classcommonsNet_1_1ntp_1_1NtpV3Packet.html">NtpV3Packet</a> message):String</td></tr>
-<tr class="separator:a95c04a596d6a828f57a867a529aa15fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a157f619dd79486f357194ef27dd4a8e0"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#a157f619dd79486f357194ef27dd4a8e0">UInt32toInt32</a> (UInt32 orinumber):Int32</td></tr>
-<tr class="separator:a157f619dd79486f357194ef27dd4a8e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a45616c53aaa289a2438c592c75ab632d"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#a45616c53aaa289a2438c592c75ab632d">UInt64toInt64</a> (UInt64 orinumber):Int64</td></tr>
-<tr class="separator:a45616c53aaa289a2438c592c75ab632d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1fdce1b7ccd0142ce12fd718d8a75d22"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#a1fdce1b7ccd0142ce12fd718d8a75d22">UInt8toInt8</a> (UInt8 orinumber):Int8</td></tr>
-<tr class="separator:a1fdce1b7ccd0142ce12fd718d8a75d22"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad5e384887ec5b43e98599bf9455f0ba6"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#ad5e384887ec5b43e98599bf9455f0ba6">getHostAddress</a> (address: Int32): String</td></tr>
+<tr class="memdesc:ad5e384887ec5b43e98599bf9455f0ba6"><td class="mdescLeft">&#160;</td><td class="mdescRight">将 32 位整数地址转换为 IPv4 地址字符串格式 "%d.%d.%d.%d"。  <br /></td></tr>
+<tr class="separator:ad5e384887ec5b43e98599bf9455f0ba6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e5986864a72772302ff5d781ba9b450"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#a5e5986864a72772302ff5d781ba9b450">getModeName</a> (mode: UInt32): String</td></tr>
+<tr class="memdesc:a5e5986864a72772302ff5d781ba9b450"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回消息模式类型（RFC 1305）的字符串表示。  <br /></td></tr>
+<tr class="separator:a5e5986864a72772302ff5d781ba9b450"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e3c28357c2531d2412e462c5c7f5ac3"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#a6e3c28357c2531d2412e462c5c7f5ac3">getRefAddress</a> (packet: ?<a class="el" href="classcommonsNet_1_1ntp_1_1NtpV3Packet.html">NtpV3Packet</a>): String</td></tr>
+<tr class="memdesc:a6e3c28357c2531d2412e462c5c7f5ac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">将 NTP 数据包的参考标识符作为 IP 地址返回。  <br /></td></tr>
+<tr class="separator:a6e3c28357c2531d2412e462c5c7f5ac3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba786e7e55cd955a49a9b278766393e4"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#aba786e7e55cd955a49a9b278766393e4">getReferenceClock</a> (message: ?<a class="el" href="classcommonsNet_1_1ntp_1_1NtpV3Packet.html">NtpV3Packet</a>): String</td></tr>
+<tr class="memdesc:aba786e7e55cd955a49a9b278766393e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取参考时钟字符串（如 GPS、WWV、LCL）。如果字符串无效（非 ASCII 字符），则返回空字符串 ""。  <br /></td></tr>
+<tr class="separator:aba786e7e55cd955a49a9b278766393e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6cf6034aa483324a487d141d82881411"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#a6cf6034aa483324a487d141d82881411">UInt32toInt32</a> (orinumber: UInt32): Int32</td></tr>
+<tr class="memdesc:a6cf6034aa483324a487d141d82881411"><td class="mdescLeft">&#160;</td><td class="mdescRight">将一个 UInt32 类型的整数转换为相同16进制表示的 Int32 类型整数。  <br /></td></tr>
+<tr class="separator:a6cf6034aa483324a487d141d82881411"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a789ad4f2d08679058e79dd9a7ee176"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#a7a789ad4f2d08679058e79dd9a7ee176">UInt64toInt64</a> (orinumber: UInt64): Int64</td></tr>
+<tr class="memdesc:a7a789ad4f2d08679058e79dd9a7ee176"><td class="mdescLeft">&#160;</td><td class="mdescRight">将一个 UInt64 类型的整数转换为相同16进制表示的 Int64 类型整数。  <br /></td></tr>
+<tr class="separator:a7a789ad4f2d08679058e79dd9a7ee176"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f0233f58df0f2527fc1cb8dc67aef68"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html#a4f0233f58df0f2527fc1cb8dc67aef68">UInt8toInt8</a> (orinumber: UInt8): Int8</td></tr>
+<tr class="memdesc:a4f0233f58df0f2527fc1cb8dc67aef68"><td class="mdescLeft">&#160;</td><td class="mdescRight">将一个 UInt8 类型的整数转换为相同16进制表示的 Int8 类型整数。  <br /></td></tr>
+<tr class="separator:a4f0233f58df0f2527fc1cb8dc67aef68"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><p>NtpUtils 是一个常用的 NTP 工具类，提供了多个静态方法来处理 NTP（Network Time Protocol）相关的操作。 </p>
 </div><h2 class="groupheader">成员函数说明</h2>
-<a id="adbb80eba18985384a8ad365b8d38f474" name="adbb80eba18985384a8ad365b8d38f474"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adbb80eba18985384a8ad365b8d38f474">&#9670;&#160;</a></span>getHostAddress()</h2>
+<a id="ad5e384887ec5b43e98599bf9455f0ba6" name="ad5e384887ec5b43e98599bf9455f0ba6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5e384887ec5b43e98599bf9455f0ba6">&#9670;&#160;</a></span>getHostAddress()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -115,7 +147,8 @@ Public 成员函数</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>将 32 位整数地址转换为 IPv4 地址字符串格式 "%d.%d.%d.%d"。</p>
+
+<p>将 32 位整数地址转换为 IPv4 地址字符串格式 "%d.%d.%d.%d"。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">address</td><td>32 位地址 </td></tr>
@@ -126,8 +159,8 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="a782eda5775eb5392fad13833984e4738" name="a782eda5775eb5392fad13833984e4738"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a782eda5775eb5392fad13833984e4738">&#9670;&#160;</a></span>getModeName()</h2>
+<a id="a5e5986864a72772302ff5d781ba9b450" name="a5e5986864a72772302ff5d781ba9b450"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e5986864a72772302ff5d781ba9b450">&#9670;&#160;</a></span>getModeName()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -141,7 +174,8 @@ Public 成员函数</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>返回消息模式类型（RFC 1305）的字符串表示。</p>
+
+<p>返回消息模式类型（RFC 1305）的字符串表示。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">mode</td><td>模式类型 </td></tr>
@@ -152,8 +186,8 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="a7583c29a4f11d64cadebf2d83e4193d2" name="a7583c29a4f11d64cadebf2d83e4193d2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7583c29a4f11d64cadebf2d83e4193d2">&#9670;&#160;</a></span>getRefAddress()</h2>
+<a id="a6e3c28357c2531d2412e462c5c7f5ac3" name="a6e3c28357c2531d2412e462c5c7f5ac3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e3c28357c2531d2412e462c5c7f5ac3">&#9670;&#160;</a></span>getRefAddress()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -167,7 +201,8 @@ Public 成员函数</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>将 NTP 数据包的参考标识符作为 IP 地址返回。</p>
+
+<p>将 NTP 数据包的参考标识符作为 IP 地址返回。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">packet</td><td>NTP 数据包 </td></tr>
@@ -178,8 +213,8 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="a95c04a596d6a828f57a867a529aa15fb" name="a95c04a596d6a828f57a867a529aa15fb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a95c04a596d6a828f57a867a529aa15fb">&#9670;&#160;</a></span>getReferenceClock()</h2>
+<a id="aba786e7e55cd955a49a9b278766393e4" name="aba786e7e55cd955a49a9b278766393e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba786e7e55cd955a49a9b278766393e4">&#9670;&#160;</a></span>getReferenceClock()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -193,7 +228,9 @@ Public 成员函数</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取参考时钟字符串（如 GPS、WWV、LCL）。如果字符串无效（非 ASCII 字符），则返回空字符串 ""。 可参考http:</p>
+
+<p>获取参考时钟字符串（如 GPS、WWV、LCL）。如果字符串无效（非 ASCII 字符），则返回空字符串 ""。 </p>
+<p>可参考http:</p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">message</td><td>要检查的消息 </td></tr>
@@ -204,8 +241,8 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="a157f619dd79486f357194ef27dd4a8e0" name="a157f619dd79486f357194ef27dd4a8e0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a157f619dd79486f357194ef27dd4a8e0">&#9670;&#160;</a></span>UInt32toInt32()</h2>
+<a id="a6cf6034aa483324a487d141d82881411" name="a6cf6034aa483324a487d141d82881411"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cf6034aa483324a487d141d82881411">&#9670;&#160;</a></span>UInt32toInt32()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -219,7 +256,9 @@ Public 成员函数</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>将一个 UInt32 类型的整数转换为相同16进制表示的 Int32 类型整数。 </p><dl class="params"><dt>参数</dt><dd>
+
+<p>将一个 UInt32 类型的整数转换为相同16进制表示的 Int32 类型整数。 </p>
+<dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">orinumber</td><td>原 UInt32 类型整数 </td></tr>
   </table>
@@ -229,8 +268,8 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="a45616c53aaa289a2438c592c75ab632d" name="a45616c53aaa289a2438c592c75ab632d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a45616c53aaa289a2438c592c75ab632d">&#9670;&#160;</a></span>UInt64toInt64()</h2>
+<a id="a7a789ad4f2d08679058e79dd9a7ee176" name="a7a789ad4f2d08679058e79dd9a7ee176"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a789ad4f2d08679058e79dd9a7ee176">&#9670;&#160;</a></span>UInt64toInt64()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -244,7 +283,9 @@ Public 成员函数</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>将一个 UInt64 类型的整数转换为相同16进制表示的 Int64 类型整数。 </p><dl class="params"><dt>参数</dt><dd>
+
+<p>将一个 UInt64 类型的整数转换为相同16进制表示的 Int64 类型整数。 </p>
+<dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">orinumber</td><td>原 UInt64 类型整数 </td></tr>
   </table>
@@ -254,8 +295,8 @@ Public 成员函数</h2></td></tr>
 
 </div>
 </div>
-<a id="a1fdce1b7ccd0142ce12fd718d8a75d22" name="a1fdce1b7ccd0142ce12fd718d8a75d22"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1fdce1b7ccd0142ce12fd718d8a75d22">&#9670;&#160;</a></span>UInt8toInt8()</h2>
+<a id="a4f0233f58df0f2527fc1cb8dc67aef68" name="a4f0233f58df0f2527fc1cb8dc67aef68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f0233f58df0f2527fc1cb8dc67aef68">&#9670;&#160;</a></span>UInt8toInt8()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -269,7 +310,9 @@ Public 成员函数</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>将一个 UInt8 类型的整数转换为相同16进制表示的 Int8 类型整数。 </p><dl class="params"><dt>参数</dt><dd>
+
+<p>将一个 UInt8 类型的整数转换为相同16进制表示的 Int8 类型整数。 </p>
+<dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">orinumber</td><td>原 UInt8 类型整数 </td></tr>
   </table>
@@ -283,9 +326,13 @@ Public 成员函数</h2></td></tr>
 <li>src/ntp/<a class="el" href="ntp__utils_8cj.html">ntp_utils.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1ntp.html">ntp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1ntp_1_1NtpUtils.html">NtpUtils</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

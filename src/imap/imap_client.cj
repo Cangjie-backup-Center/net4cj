@@ -151,7 +151,8 @@ public open class IMAPClient <: IMAP {
     }
 
     /**
-     * 使用给定的用户和密码登录IMAP服务器。您必须在尝试登录之前首先使用connect连接到服务器。\n
+     * 使用给定的用户和密码登录IMAP服务器。您必须在尝试登录之前首先使用connect连接到服务器。
+     *
      * 只有当客户端处于NOT_AUTH_STATE状态时，登录尝试才有效。登录后，客户端进入AUTH_STATE。
      *
      * @param user 要登录的帐户名。
@@ -173,7 +174,8 @@ public open class IMAPClient <: IMAP {
     }
 
     /**
-     * 向服务器发送LOGOUT命令。\n
+     * 向服务器发送LOGOUT命令。
+     *
      * 要完全断开与服务器的连接，必须调用disconnect()。注销尝试在任何状态下都是可用的。
      * 如果客户端处于未验证或已验证状态，则在成功注销时进入注销状态。
      *

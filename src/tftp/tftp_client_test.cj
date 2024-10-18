@@ -5,48 +5,47 @@ import std.unittest.testmacro.*
 import std.fs.File
 import std.fs.OpenOption
 import std.fs.Path
-
-let ip = "192.168.3.8"
+import std.random.Random
 
 @Test
 class TFTPClientTest {
-    @TestCase
-    public func testreceive(): Unit {
-        var filepath: Path = Path("./doc/test/server1.txt")
-        if (File.exists(filepath)) {
-            File.delete(filepath)
-        }
-
-        var photopath: Path = Path("./doc/test/photo1.jpg")
-        if (File.exists(photopath)) {
-            File.delete(photopath)
-        }
-
-        var receivefile: File = File(filepath, OpenOption.Create(true))
-        var receivephpto: File = File(photopath, OpenOption.Create(true))
-        var testtftp: TFTPClient = TFTPClient()
-        testtftp.open()
-
-        var receivenumber1 = testtftp.receiveFile("server1.txt", 0, receivefile, ip)
-        @Assert(testtftp.getTotalBytesReceived(),receivenumber1)
-        var receivenumber2 = testtftp.receiveFile("photo1.jpg", 1, receivephpto, ip)
-        @Assert(testtftp.getTotalBytesReceived(),receivenumber2)
-        @Assert(testtftp.getMaxTimeouts(),5)
-        testtftp.close()
-    }
+    let ip = "192.168.3.8"
+    let text = "./doc/user_manual.md"
+    let photo = "./doc/readme-image/readme-icon-introduction.png"
 
     @TestCase
-    public func testsend(): Unit {
-        var testfile: File = File("./doc/test/server1.txt", OpenOption.Open(true, true))
-        var testphoto: File = File("./doc/test/photo1.jpg", OpenOption.Open(true, true))
-        var testtftp: TFTPClient = TFTPClient()
-        testtftp.open()
-        testtftp.setMaxTimeouts(6)
-        @Assert(testtftp.getMaxTimeouts(),6)
-        testtftp.sendFile("sendtest.txt", 0, testfile, ip)
-        @Assert(testtftp.getTotalBytesSent()>0)
-        testtftp.sendFile("sendphoto.jpg", 1, testphoto, ip)
-        @Assert(testtftp.getTotalBytesSent()>0)
-        testtftp.close()
+    public func testSendAndReceive(): Unit {
+        let client = TFTPClient()
+        client.open()
+        client.setMaxTimeouts(6)
+        @Assert(client.getMaxTimeouts(),6)
+
+        let textName = "./tftp_test_" + Random().nextInt64().toString() + ".txt"
+        let textFile = File(text, OpenOption.Open(true, false))
+
+        client.sendFile(textName, 0, textFile, ip)
+        textFile.close()
+        @Assert(client.getTotalBytesSent() > 0)
+
+        let photoName = "./tftp_test_" + Random().nextInt64().toString() + ".png"
+        let photoFile = File(photo, OpenOption.Open(true, false))
+
+        client.sendFile(photoName, 0, photoFile, ip)
+        photoFile.close()
+        @Assert(client.getTotalBytesSent() > 0)
+
+        let textLocal = File(textName, OpenOption.Create(true))
+        let receivenumber1 = client.receiveFile(textName, 0, textLocal, ip)
+        textLocal.close()
+        @Assert(client.getTotalBytesReceived(), receivenumber1)
+
+        let photoLocal = File(photoName, OpenOption.Create(true))
+        let receivenumber2 = client.receiveFile(photoName, 1, photoLocal, ip)
+        photoLocal.close()
+        @Assert(client.getTotalBytesReceived(), receivenumber2)
+        
+        File.delete(textName)
+        File.delete(photoName)
+        client.close()
     }
 }

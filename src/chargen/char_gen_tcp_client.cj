@@ -4,8 +4,8 @@ import std.io.InputStream
 import commonsNet.SocketClient
 
 /**
- *
  * CharGenTCPClient类是RFC 864中描述的字符生成器协议的客户端的TCP实现。
+ *
  * 它也可以用于Systat（RFC 866）、Quote of the Day（RFC 865）和netstat（端口15）。
  * 所有这些协议都涉及到连接到适当的端口，并从输入流中读取数据。\n
  *
@@ -34,8 +34,9 @@ public class CharGenTCPClient <: SocketClient {
     }
 
     /**
-     * 返回一个InputStream，可以从中读取服务器生成的数据。您不应该在完成对InputStream的阅读后关闭它。
-     * 相反，您应该调用disconnect来正确清理。
+     * 返回一个InputStream，可以从中读取服务器生成的数据。
+     *
+     * 您不应该在完成对InputStream的阅读后关闭它。相反，您应该调用disconnect来正确清理。
      *
      * @return 可以从中读取服务器生成的数据的InputStream。
      */

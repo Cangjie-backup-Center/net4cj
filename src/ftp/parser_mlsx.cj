@@ -5,7 +5,8 @@ import std.time.TimeParseException
 import std.convert.Parsable
 
 /**
- * 用于处理MSLT和MLSD响应的解析器类。参见RFC 3659。\n
+ * 用于处理MSLT和MLSD响应的解析器类。参见RFC 3659。
+ *
  * 响应内容格式如下：\n
  * entry            = [ facts ] SP pathname \n
  * facts            = 1*( fact ";" ) \n

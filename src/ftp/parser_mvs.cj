@@ -31,7 +31,9 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     static let DEFAULT_DATE_FORMAT = "yyyy/MM/dd HH:mm" // 2001/09/18
 
     /**
-     * 文件列表条目正则表达式。可以参阅：(https://www.ibm.com/support/knowledgecenter/zosbasics/com.ibm.zos.zconcepts/zconcepts_159.htm)\n
+     * 文件列表条目正则表达式。
+     * 
+     * 可以参阅：(https://www.ibm.com/support/knowledgecenter/zosbasics/com.ibm.zos.zconcepts/zconcepts_159.htm)\n
      * 匹配条目示例如下：\n
      * <pre>
      *  Volume Unit    Referred Ext Used Recfm Lrecl BlkSz Dsorg Dsname
@@ -53,7 +55,8 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             "(\\S+)\\s*" // Dataset Name (file name)
 
     /**
-     * 成员列表条目正则表达式。\n
+     * 成员列表条目正则表达式。
+     *
      * 匹配条目示例如下：\n
      * <pre>
      *   Name      VV.MM   Created       Changed      Size  Init   Mod   Id
@@ -71,7 +74,8 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
             "\\S+\\s*" // id of user who modified (ignored)
 
     /**
-     * JES一级列表条目正则表达式，没有标题行。\n
+     * JES一级列表条目正则表达式，没有标题行。
+     *
      * 匹配条目示例如下：\n
      * <pre>
      *   IBMUSER1  JOB01906  OUTPUT    3 Spool Files
@@ -87,7 +91,8 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
         "(\\S+)\\s*" // Text "Files" ignored
 
     /**
-     * JES二级列表条目正则表达式。\n
+     * JES二级列表条目正则表达式。
+     *
      * 匹配条目示例如下：\n
      * <pre>
      * JOBNAME  JOBID    OWNER    STATUS CLASS
@@ -152,8 +157,8 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     }
 
     /**
-     * 解析与ZOS/MVS文件相关的数据集条目，并将其转换为 {@link FTPFile} 实例。如果相应内容不描述文件或格式错误，则返回 None 。\n
-     * \n
+     * 解析与ZOS/MVS文件相关的数据集条目，并将其转换为 {@link FTPFile} 实例。如果相应内容不描述文件或格式错误，则返回 None 。
+     *
      * ZOS/MVS文件列表格式如下:\n
      * <pre>
      * Format of ZOS/MVS file list: 1 2 3 4 5 6 7 8 9 10
@@ -317,7 +322,8 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     }
 
     /**
-     * 用于预解析文件列表。\n
+     * 用于预解析文件列表。
+     *
      * 它根据输入的文件列表类型来设置相应的正则表达式和解析器。另外，如果列表类型不是 {@link JES_LEVEL_1_LIST_TYPE} ，它会从原始列表中删除头部信息。
      *
      * @param orig 从服务器流创建的原始 FTP 文件列表 FTPFileList

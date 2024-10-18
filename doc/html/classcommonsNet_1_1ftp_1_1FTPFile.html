@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.ftp.FTPFile类 参考</title>
+<title>COMMONS-NET: commonsNet.ftp.FTPFile类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1ftp_1_1FTPFile.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1ftp.html">ftp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
@@ -82,6 +104,9 @@ $(function() {
   <div class="headertitle"><div class="title">commonsNet.ftp.FTPFile类 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>用于表示存储在 FTP 服务器上的文件信息。  
+ <a href="classcommonsNet_1_1ftp_1_1FTPFile.html#details">更多...</a></p>
 <div class="dynheader">
 类 commonsNet.ftp.FTPFile 继承关系图:</div>
 <div class="dyncontent">
@@ -92,121 +117,173 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
 <tr class="memitem:ae091f737d39f00370228e5c1e4ea4f15"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#ae091f737d39f00370228e5c1e4ea4f15">init</a> ()</td></tr>
+<tr class="memdesc:ae091f737d39f00370228e5c1e4ea4f15"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造函数，创建一个空的 FTPFile 对象，权限都设置为无。  <br /></td></tr>
 <tr class="separator:ae091f737d39f00370228e5c1e4ea4f15"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ace1bf088480245353d72e7b7ebd16bef"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#ace1bf088480245353d72e7b7ebd16bef">init</a> (String RawListing)</td></tr>
-<tr class="separator:ace1bf088480245353d72e7b7ebd16bef"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2c9b6cf0a135009b67268d0e68ad971a"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a2c9b6cf0a135009b67268d0e68ad971a">getGroup</a> ():String</td></tr>
-<tr class="separator:a2c9b6cf0a135009b67268d0e68ad971a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a22eb2ee504000c1531ae3acfafdae4ad"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a22eb2ee504000c1531ae3acfafdae4ad">getHardLinkCount</a> ():Int64</td></tr>
-<tr class="separator:a22eb2ee504000c1531ae3acfafdae4ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a278317a94e6457701dddcd2de9c31536"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a278317a94e6457701dddcd2de9c31536">getLink</a> ():String</td></tr>
-<tr class="separator:a278317a94e6457701dddcd2de9c31536"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a29f9addfa252f3d161debf3143556510"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a29f9addfa252f3d161debf3143556510">getName</a> ():String</td></tr>
-<tr class="separator:a29f9addfa252f3d161debf3143556510"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aefee69897ce26b721e46bdf325d77bcb"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#aefee69897ce26b721e46bdf325d77bcb">getRawListing</a> ():String</td></tr>
-<tr class="separator:aefee69897ce26b721e46bdf325d77bcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5dfa3a7d2b81221892cc8ab51b1dce8e"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a5dfa3a7d2b81221892cc8ab51b1dce8e">getSize</a> ():Int64</td></tr>
-<tr class="separator:a5dfa3a7d2b81221892cc8ab51b1dce8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1658524f3b17e1c3d3edde638da988fa"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a1658524f3b17e1c3d3edde638da988fa">getTimestamp</a> ():?DateTime</td></tr>
-<tr class="separator:a1658524f3b17e1c3d3edde638da988fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a74c2739302c81675ab38ec4502368fb9"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a74c2739302c81675ab38ec4502368fb9">getType</a> ():Int64</td></tr>
-<tr class="separator:a74c2739302c81675ab38ec4502368fb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6a701c092506363c8567235907953eff"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a6a701c092506363c8567235907953eff">getUser</a> ():String</td></tr>
-<tr class="separator:a6a701c092506363c8567235907953eff"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae551cbeedafbb7ec534204aa3f18ee47"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#ae551cbeedafbb7ec534204aa3f18ee47">hasPermission</a> (Int64 access, Int64 permission):Bool</td></tr>
-<tr class="separator:ae551cbeedafbb7ec534204aa3f18ee47"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae78a06cb2c0ce2cb1e545141af78fa79"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#ae78a06cb2c0ce2cb1e545141af78fa79">isDirectory</a> ():Bool</td></tr>
-<tr class="separator:ae78a06cb2c0ce2cb1e545141af78fa79"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa093a12a3a427ed860316f39e31bc0fb"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#aa093a12a3a427ed860316f39e31bc0fb">isFile</a> ():Bool</td></tr>
-<tr class="separator:aa093a12a3a427ed860316f39e31bc0fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa972a1c963d72b111281cdad6878c94c"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#aa972a1c963d72b111281cdad6878c94c">isSymbolicLink</a> ():Bool</td></tr>
-<tr class="separator:aa972a1c963d72b111281cdad6878c94c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aee078dfdc3dd9918ef1292b05ebfbbe5"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#aee078dfdc3dd9918ef1292b05ebfbbe5">isUnknown</a> ():Bool</td></tr>
-<tr class="separator:aee078dfdc3dd9918ef1292b05ebfbbe5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a00d0e27efa4ddf5296bd59c728476d30"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a00d0e27efa4ddf5296bd59c728476d30">isValid</a> ():Bool</td></tr>
-<tr class="separator:a00d0e27efa4ddf5296bd59c728476d30"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a10eb1951f265e29ca1e99897377ddff9"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a10eb1951f265e29ca1e99897377ddff9">setGroup</a> (String group):Unit</td></tr>
-<tr class="separator:a10eb1951f265e29ca1e99897377ddff9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a54835ac898849a50c957904ac36f4372"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a54835ac898849a50c957904ac36f4372">setHardLinkCount</a> (Int64 links):Unit</td></tr>
-<tr class="separator:a54835ac898849a50c957904ac36f4372"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a65d6d3ec5f20ef2194946fc16347f88c"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a65d6d3ec5f20ef2194946fc16347f88c">setLink</a> (String link):Unit</td></tr>
-<tr class="separator:a65d6d3ec5f20ef2194946fc16347f88c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a67fb97b53371fc1e0a5467fc1fbaa3c0"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a67fb97b53371fc1e0a5467fc1fbaa3c0">setName</a> (String name):Unit</td></tr>
-<tr class="separator:a67fb97b53371fc1e0a5467fc1fbaa3c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a17f2a68e5b967721c0bb6289e9f0c1f2"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a17f2a68e5b967721c0bb6289e9f0c1f2">setPermission</a> (Int64 access, Int64 permission, Bool value):Unit</td></tr>
-<tr class="separator:a17f2a68e5b967721c0bb6289e9f0c1f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a32afc126a44cb9229e464866ce58f904"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a32afc126a44cb9229e464866ce58f904">setRawListing</a> (String rawListing):Unit</td></tr>
-<tr class="separator:a32afc126a44cb9229e464866ce58f904"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad96616e2047381a8f0480c3c691cdc56"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#ad96616e2047381a8f0480c3c691cdc56">setSize</a> (Int64 size):Unit</td></tr>
-<tr class="separator:ad96616e2047381a8f0480c3c691cdc56"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7e649b046026a0d1f558b3ac1c3466c1"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a7e649b046026a0d1f558b3ac1c3466c1">setTimestamp</a> (?DateTime date):Unit</td></tr>
-<tr class="separator:a7e649b046026a0d1f558b3ac1c3466c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a07567b93d360ad823acc31d7de7d4120"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a07567b93d360ad823acc31d7de7d4120">setType</a> (Int64 Type):Unit</td></tr>
-<tr class="separator:a07567b93d360ad823acc31d7de7d4120"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a18eaadf1ee5c037893382f014068c0e0"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a18eaadf1ee5c037893382f014068c0e0">setUser</a> (String user):Unit</td></tr>
-<tr class="separator:a18eaadf1ee5c037893382f014068c0e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7a943e3a04082d8805257e26571d9130"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a7a943e3a04082d8805257e26571d9130">toFormattedString</a> ():String</td></tr>
-<tr class="separator:a7a943e3a04082d8805257e26571d9130"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a748174e6d80b970fee72a7cf3fb24589"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a748174e6d80b970fee72a7cf3fb24589">toFormattedString</a> (?String timezone):String</td></tr>
-<tr class="separator:a748174e6d80b970fee72a7cf3fb24589"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a67bd0db71ef2aef8ab5d2f4c9ae86c4c"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a67bd0db71ef2aef8ab5d2f4c9ae86c4c">toString</a> ():String</td></tr>
-<tr class="separator:a67bd0db71ef2aef8ab5d2f4c9ae86c4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae01b0ef17e9bb9e52b7c738fb46f951"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#aae01b0ef17e9bb9e52b7c738fb46f951">init</a> (RawListing: String)</td></tr>
+<tr class="memdesc:aae01b0ef17e9bb9e52b7c738fb46f951"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于在解析失败时创建一个 FTPFile 对象的实例。主要用于 <code><a class="el" href="">FTPListParseEngine</a></code> 。  <br /></td></tr>
+<tr class="separator:aae01b0ef17e9bb9e52b7c738fb46f951"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abba63d7e8cf598a14bcdee6456fa6fad"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#abba63d7e8cf598a14bcdee6456fa6fad">getGroup</a> (): String</td></tr>
+<tr class="memdesc:abba63d7e8cf598a14bcdee6456fa6fad"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取拥有文件的组的名称。有时字符串表示的为组号。  <br /></td></tr>
+<tr class="separator:abba63d7e8cf598a14bcdee6456fa6fad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e0ef168dae9819d88a244bd07805618"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a5e0ef168dae9819d88a244bd07805618">getHardLinkCount</a> (): Int64</td></tr>
+<tr class="memdesc:a5e0ef168dae9819d88a244bd07805618"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取该文件的硬链接数。  <br /></td></tr>
+<tr class="separator:a5e0ef168dae9819d88a244bd07805618"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66c2c33e653a2db25610971a77011370"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a66c2c33e653a2db25610971a77011370">getLink</a> (): String</td></tr>
+<tr class="memdesc:a66c2c33e653a2db25610971a77011370"><td class="mdescLeft">&#160;</td><td class="mdescRight">如果FTPFile是符号链接，此方法返回符号链接指向的文件的名称。否则，返回String.empty。  <br /></td></tr>
+<tr class="separator:a66c2c33e653a2db25610971a77011370"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9096eb3162f8f529fc85a2c268cf78ce"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a9096eb3162f8f529fc85a2c268cf78ce">getName</a> (): String</td></tr>
+<tr class="memdesc:a9096eb3162f8f529fc85a2c268cf78ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取文件的名称。  <br /></td></tr>
+<tr class="separator:a9096eb3162f8f529fc85a2c268cf78ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b0c21a741c727e02184b635a8a8d91e"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a2b0c21a741c727e02184b635a8a8d91e">getRawListing</a> (): String</td></tr>
+<tr class="memdesc:a2b0c21a741c727e02184b635a8a8d91e"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取用于初始化FTPFile的原始FTP服务器列表条目。  <br /></td></tr>
+<tr class="separator:a2b0c21a741c727e02184b635a8a8d91e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38517a89385d910f037ef85ea169ac8f"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a38517a89385d910f037ef85ea169ac8f">getSize</a> (): Int64</td></tr>
+<tr class="memdesc:a38517a89385d910f037ef85ea169ac8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取文件的大小（以字节为单位）。  <br /></td></tr>
+<tr class="separator:a38517a89385d910f037ef85ea169ac8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e13d099a9347b6deb7d41c1f580b85f"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a6e13d099a9347b6deb7d41c1f580b85f">getTimestamp</a> (): ?DateTime</td></tr>
+<tr class="memdesc:a6e13d099a9347b6deb7d41c1f580b85f"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取文件的时间戳。这通常是最后修改时间。  <br /></td></tr>
+<tr class="separator:a6e13d099a9347b6deb7d41c1f580b85f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a134d8240980965f000bce9d24c9250a0"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a134d8240980965f000bce9d24c9250a0">getType</a> (): Int64</td></tr>
+<tr class="memdesc:a134d8240980965f000bce9d24c9250a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取文件的类型（ _TYPE 常量之一），可以为目录、普通文件或符号链接。  <br /></td></tr>
+<tr class="separator:a134d8240980965f000bce9d24c9250a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a8ca4f2b3f11072af6dde5a2ec5dff8"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a4a8ca4f2b3f11072af6dde5a2ec5dff8">getUser</a> (): String</td></tr>
+<tr class="memdesc:a4a8ca4f2b3f11072af6dde5a2ec5dff8"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取拥有文件的用户名。有时表示的为用户编号。  <br /></td></tr>
+<tr class="separator:a4a8ca4f2b3f11072af6dde5a2ec5dff8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6afd12a592022502230abbdbb677e246"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a6afd12a592022502230abbdbb677e246">hasPermission</a> (access: Int64, permission: Int64): Bool</td></tr>
+<tr class="memdesc:a6afd12a592022502230abbdbb677e246"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断给定访问组（ _ACCESS 常量之一）是否具有给定访问权限（ _PERMISSION 常量之一）。  <br /></td></tr>
+<tr class="separator:a6afd12a592022502230abbdbb677e246"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad76e3eaa8dff6bd9778b21d84d831390"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#ad76e3eaa8dff6bd9778b21d84d831390">isDirectory</a> (): Bool</td></tr>
+<tr class="memdesc:ad76e3eaa8dff6bd9778b21d84d831390"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断文件是否为目录。  <br /></td></tr>
+<tr class="separator:ad76e3eaa8dff6bd9778b21d84d831390"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a242480c20cac851181178c8e183465ca"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a242480c20cac851181178c8e183465ca">isFile</a> (): Bool</td></tr>
+<tr class="memdesc:a242480c20cac851181178c8e183465ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断文件是否为普通文件。  <br /></td></tr>
+<tr class="separator:a242480c20cac851181178c8e183465ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af2dcef45e8ffd2970b4a8904f16f205e"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#af2dcef45e8ffd2970b4a8904f16f205e">isSymbolicLink</a> (): Bool</td></tr>
+<tr class="memdesc:af2dcef45e8ffd2970b4a8904f16f205e"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断文件是否为符号链接。  <br /></td></tr>
+<tr class="separator:af2dcef45e8ffd2970b4a8904f16f205e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb8a260732046d3d1f13b6d92360c017"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#aeb8a260732046d3d1f13b6d92360c017">isUnknown</a> (): Bool</td></tr>
+<tr class="memdesc:aeb8a260732046d3d1f13b6d92360c017"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断文件类型是否为未知。  <br /></td></tr>
+<tr class="separator:aeb8a260732046d3d1f13b6d92360c017"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a017899f4aa1f17891e09ab5daeabe58b"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a017899f4aa1f17891e09ab5daeabe58b">isValid</a> (): Bool</td></tr>
+<tr class="memdesc:a017899f4aa1f17891e09ab5daeabe58b"><td class="mdescLeft">&#160;</td><td class="mdescRight">判断条目是否有效。如果条目无效，只有 <code><a class="el" href="">getRawListing()</a></code> 方法有用，其他方法可能会失败。  <br /></td></tr>
+<tr class="separator:a017899f4aa1f17891e09ab5daeabe58b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a991a4b63c17b0f74fa293238c9f9af11"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a991a4b63c17b0f74fa293238c9f9af11">setGroup</a> (group: String): Unit</td></tr>
+<tr class="memdesc:a991a4b63c17b0f74fa293238c9f9af11"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置文件所属组的名称，也可能是一个表示组编号的字符串。  <br /></td></tr>
+<tr class="separator:a991a4b63c17b0f74fa293238c9f9af11"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a481712924a0950370c0f16bb42abc7e0"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a481712924a0950370c0f16bb42abc7e0">setHardLinkCount</a> (links: Int64): Unit</td></tr>
+<tr class="memdesc:a481712924a0950370c0f16bb42abc7e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置此文件的硬链接数。  <br /></td></tr>
+<tr class="separator:a481712924a0950370c0f16bb42abc7e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9141563890daef548bfe42abaa845d7"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#ae9141563890daef548bfe42abaa845d7">setLink</a> (link: String): Unit</td></tr>
+<tr class="memdesc:ae9141563890daef548bfe42abaa845d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">如果 FTPFile 是一个符号链接，使用此方法设置被符号链接指向的文件的名称。  <br /></td></tr>
+<tr class="separator:ae9141563890daef548bfe42abaa845d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43773c63cd26a1d5bd372ab1350fa715"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a43773c63cd26a1d5bd372ab1350fa715">setName</a> (name: String): Unit</td></tr>
+<tr class="memdesc:a43773c63cd26a1d5bd372ab1350fa715"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置文件的名称。  <br /></td></tr>
+<tr class="separator:a43773c63cd26a1d5bd372ab1350fa715"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae463c62e2a536b779e44bf9cf9d30c61"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#ae463c62e2a536b779e44bf9cf9d30c61">setPermission</a> (access: Int64, permission: Int64, value: Bool): Unit</td></tr>
+<tr class="memdesc:ae463c62e2a536b779e44bf9cf9d30c61"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置给定访问组（ _ACCESS 常量之一）是否具有对文件的给定访问权限（ _PERMISSION 常量之一）。  <br /></td></tr>
+<tr class="separator:ae463c62e2a536b779e44bf9cf9d30c61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bb5fab51c6014f4e4f211d78e0e4942"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a5bb5fab51c6014f4e4f211d78e0e4942">setRawListing</a> (rawListing: String): Unit</td></tr>
+<tr class="memdesc:a5bb5fab51c6014f4e4f211d78e0e4942"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置FTPFile创建时的原始FTP服务器列表。  <br /></td></tr>
+<tr class="separator:a5bb5fab51c6014f4e4f211d78e0e4942"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3345291ab83e341d6a093614bb914569"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a3345291ab83e341d6a093614bb914569">setSize</a> (size: Int64): Unit</td></tr>
+<tr class="memdesc:a3345291ab83e341d6a093614bb914569"><td class="mdescLeft">&#160;</td><td class="mdescRight">以字节为单位设置文件大小。  <br /></td></tr>
+<tr class="separator:a3345291ab83e341d6a093614bb914569"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ecfd5fb5d6255bccd921a8b1fddd039"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a1ecfd5fb5d6255bccd921a8b1fddd039">setTimestamp</a> (date: ?DateTime): Unit</td></tr>
+<tr class="memdesc:a1ecfd5fb5d6255bccd921a8b1fddd039"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置文件时间戳。这通常指最后修改时间。  <br /></td></tr>
+<tr class="separator:a1ecfd5fb5d6255bccd921a8b1fddd039"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a144a4429ffb715c5bf72ba778b01e650"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a144a4429ffb715c5bf72ba778b01e650">setType</a> (Type: Int64): Unit</td></tr>
+<tr class="memdesc:a144a4429ffb715c5bf72ba778b01e650"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置文件的类型（ <code><a class="el" href="">DIRECTORY_TYPE</a></code> 、 <code><a class="el" href="">FILE_TYPE</a></code> 等）。  <br /></td></tr>
+<tr class="separator:a144a4429ffb715c5bf72ba778b01e650"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99e3474c9a5185b5895849de1affa385"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a99e3474c9a5185b5895849de1affa385">setUser</a> (user: String): Unit</td></tr>
+<tr class="memdesc:a99e3474c9a5185b5895849de1affa385"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置拥有文件的用户的名称。这可能是表示用户编号的字符串。  <br /></td></tr>
+<tr class="separator:a99e3474c9a5185b5895849de1affa385"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a418921b84d52591e506185dce84c47f8"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a418921b84d52591e506185dce84c47f8">toFormattedString</a> (): String</td></tr>
+<tr class="memdesc:a418921b84d52591e506185dce84c47f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取FTPFile信息的字符串表示形式，模仿Unix列表格式。  <br /></td></tr>
+<tr class="separator:a418921b84d52591e506185dce84c47f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae210ba5ba5545a1c335c8eff76650aa6"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#ae210ba5ba5545a1c335c8eff76650aa6">toFormattedString</a> (timezone: ?String): String</td></tr>
+<tr class="memdesc:ae210ba5ba5545a1c335c8eff76650aa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取FTPFile信息的字符串表示形式，允许修改时区。目前模仿Unix列表格式。  <br /></td></tr>
+<tr class="separator:ae210ba5ba5545a1c335c8eff76650aa6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a915035fdb0da35b5ee12c532d70a9a50"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a915035fdb0da35b5ee12c532d70a9a50">toString</a> (): String</td></tr>
+<tr class="memdesc:a915035fdb0da35b5ee12c532d70a9a50"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取 FTPFile 信息的字符串表示形式。  <br /></td></tr>
+<tr class="separator:a915035fdb0da35b5ee12c532d70a9a50"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
 <tr class="memitem:a4fcc79d8af8ce49b6e2cd26de5b44b8f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a4fcc79d8af8ce49b6e2cd26de5b44b8f">static let FILE_TYPE</a> : Int64 = 0</td></tr>
+<tr class="memdesc:a4fcc79d8af8ce49b6e2cd26de5b44b8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量，表示 FTPFile 是一个文件。  <br /></td></tr>
 <tr class="separator:a4fcc79d8af8ce49b6e2cd26de5b44b8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9b5bf7da6e22050d571e413b1c41077b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a9b5bf7da6e22050d571e413b1c41077b">static let DIRECTORY_TYPE</a> : Int64 = 1</td></tr>
+<tr class="memdesc:a9b5bf7da6e22050d571e413b1c41077b"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量，表示 FTPFile 是一个目录。  <br /></td></tr>
 <tr class="separator:a9b5bf7da6e22050d571e413b1c41077b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8483fa485f6d7b9e5c9bae129968eb8c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a8483fa485f6d7b9e5c9bae129968eb8c">static let SYMBOLIC_LINK_TYPE</a> : Int64 = 2</td></tr>
+<tr class="memdesc:a8483fa485f6d7b9e5c9bae129968eb8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量，表示 FTPFile 是一个符号链接。  <br /></td></tr>
 <tr class="separator:a8483fa485f6d7b9e5c9bae129968eb8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acf11edbf5d6210f251fbe66e9f50bbbb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#acf11edbf5d6210f251fbe66e9f50bbbb">static let UNKNOWN_TYPE</a> : Int64 = 3</td></tr>
+<tr class="memdesc:acf11edbf5d6210f251fbe66e9f50bbbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量，表示 FTPFile 类型未知。  <br /></td></tr>
 <tr class="separator:acf11edbf5d6210f251fbe66e9f50bbbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6c52f64f70f8e85e5e9d4663cfc20ec6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a6c52f64f70f8e85e5e9d4663cfc20ec6">static let USER_ACCESS</a> : Int64 = 0</td></tr>
+<tr class="memdesc:a6c52f64f70f8e85e5e9d4663cfc20ec6"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量，表示用户访问权限。  <br /></td></tr>
 <tr class="separator:a6c52f64f70f8e85e5e9d4663cfc20ec6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abda62dd47f3776acd3ea0dca92f30e24"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#abda62dd47f3776acd3ea0dca92f30e24">static let GROUP_ACCESS</a> : Int64 = 1</td></tr>
+<tr class="memdesc:abda62dd47f3776acd3ea0dca92f30e24"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量，表示组访问权限。  <br /></td></tr>
 <tr class="separator:abda62dd47f3776acd3ea0dca92f30e24"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2ca1e00ed49678f72a79bbcbad96ed65"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a2ca1e00ed49678f72a79bbcbad96ed65">static let WORLD_ACCESS</a> : Int64 = 2</td></tr>
+<tr class="memdesc:a2ca1e00ed49678f72a79bbcbad96ed65"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量，表示其他用户访问权限。  <br /></td></tr>
 <tr class="separator:a2ca1e00ed49678f72a79bbcbad96ed65"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3fbab9bfbde9b360a51214aaf5575f60"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a3fbab9bfbde9b360a51214aaf5575f60">static let READ_PERMISSION</a> : Int64 = 0</td></tr>
+<tr class="memdesc:a3fbab9bfbde9b360a51214aaf5575f60"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量，表示文件/目录读取权限。  <br /></td></tr>
 <tr class="separator:a3fbab9bfbde9b360a51214aaf5575f60"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a69586a54c791d4db5f8af1f51831dce2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a69586a54c791d4db5f8af1f51831dce2">static let WRITE_PERMISSION</a> : Int64 = 1</td></tr>
+<tr class="memdesc:a69586a54c791d4db5f8af1f51831dce2"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量，表示文件/目录写权限。  <br /></td></tr>
 <tr class="separator:a69586a54c791d4db5f8af1f51831dce2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a55d85b1a9f9c3c87429812bb31a2abe2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a55d85b1a9f9c3c87429812bb31a2abe2">static let EXECUTE_PERMISSION</a> : Int64 = 2</td></tr>
+<tr class="memdesc:a55d85b1a9f9c3c87429812bb31a2abe2"><td class="mdescLeft">&#160;</td><td class="mdescRight">常量，表示文件/目录执行权限。  <br /></td></tr>
 <tr class="separator:a55d85b1a9f9c3c87429812bb31a2abe2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private 成员函数</h2></td></tr>
-<tr class="memitem:a7c33c6dc5f6c3c84bc4d5b255a5ce95d"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a7c33c6dc5f6c3c84bc4d5b255a5ce95d">formatType</a> ():Rune</td></tr>
-<tr class="separator:a7c33c6dc5f6c3c84bc4d5b255a5ce95d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7c2d59c7340951249b55b2df7632679c"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a7c2d59c7340951249b55b2df7632679c">permissionToString</a> (Int64 access):String</td></tr>
-<tr class="separator:a7c2d59c7340951249b55b2df7632679c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afcc4fb76da5e1a3dda4f3d82b187e746"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#afcc4fb76da5e1a3dda4f3d82b187e746">formatType</a> (): Rune</td></tr>
+<tr class="memdesc:afcc4fb76da5e1a3dda4f3d82b187e746"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取文件类型对应的格式字符。  <br /></td></tr>
+<tr class="separator:afcc4fb76da5e1a3dda4f3d82b187e746"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06740700e44979ade9cfa5ab9b8699b5"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a06740700e44979ade9cfa5ab9b8699b5">permissionToString</a> (access: Int64): String</td></tr>
+<tr class="memdesc:a06740700e44979ade9cfa5ab9b8699b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">将给定访问组的权限转换为字符串表示形式。  <br /></td></tr>
+<tr class="separator:a06740700e44979ade9cfa5ab9b8699b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private 属性</h2></td></tr>
 <tr class="memitem:a3d54f31c77348a1b9b834db9167b2aa7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a3d54f31c77348a1b9b834db9167b2aa7">var _type</a> : Int64 = UNKNOWN_TYPE</td></tr>
+<tr class="memdesc:a3d54f31c77348a1b9b834db9167b2aa7"><td class="mdescLeft">&#160;</td><td class="mdescRight">文件类型，默认为未知类型。  <br /></td></tr>
 <tr class="separator:a3d54f31c77348a1b9b834db9167b2aa7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad3f716a788142ba82610896f3a227456"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#ad3f716a788142ba82610896f3a227456">var hardLinkCount</a> : Int64 = 0</td></tr>
+<tr class="memdesc:ad3f716a788142ba82610896f3a227456"><td class="mdescLeft">&#160;</td><td class="mdescRight">硬链接数，0表示无效。  <br /></td></tr>
 <tr class="separator:ad3f716a788142ba82610896f3a227456"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af3898ed6a3f9109b5bd4ff845fb1a67e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#af3898ed6a3f9109b5bd4ff845fb1a67e">var size</a> : Int64 = -1</td></tr>
+<tr class="memdesc:af3898ed6a3f9109b5bd4ff845fb1a67e"><td class="mdescLeft">&#160;</td><td class="mdescRight">文件大小，-1表示大小未知。  <br /></td></tr>
 <tr class="separator:af3898ed6a3f9109b5bd4ff845fb1a67e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a56e0b8a80f492e83a86bdf3c56943d53"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a56e0b8a80f492e83a86bdf3c56943d53">var rawListing</a> : String</td></tr>
+<tr class="memdesc:a56e0b8a80f492e83a86bdf3c56943d53"><td class="mdescLeft">&#160;</td><td class="mdescRight">原始列表信息。  <br /></td></tr>
 <tr class="separator:a56e0b8a80f492e83a86bdf3c56943d53"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae4a85d9c408a36b6362cef7fec02d620"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#ae4a85d9c408a36b6362cef7fec02d620">var user</a> : String = &quot;&quot;</td></tr>
+<tr class="memdesc:ae4a85d9c408a36b6362cef7fec02d620"><td class="mdescLeft">&#160;</td><td class="mdescRight">文件所有者。  <br /></td></tr>
 <tr class="separator:ae4a85d9c408a36b6362cef7fec02d620"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9251a451f4b090865a9e70e1b6776e77"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a9251a451f4b090865a9e70e1b6776e77">var group</a> : String = &quot;&quot;</td></tr>
+<tr class="memdesc:a9251a451f4b090865a9e70e1b6776e77"><td class="mdescLeft">&#160;</td><td class="mdescRight">所属组。  <br /></td></tr>
 <tr class="separator:a9251a451f4b090865a9e70e1b6776e77"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adaa110b53b8a0914a4fd87b19ac95678"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#adaa110b53b8a0914a4fd87b19ac95678">var name</a> : String = &quot;&quot;</td></tr>
+<tr class="memdesc:adaa110b53b8a0914a4fd87b19ac95678"><td class="mdescLeft">&#160;</td><td class="mdescRight">文件名。  <br /></td></tr>
 <tr class="separator:adaa110b53b8a0914a4fd87b19ac95678"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acf4e6b5a42879cd5defaa9c6e59fbca2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#acf4e6b5a42879cd5defaa9c6e59fbca2">var link</a> : String = &quot;&quot;</td></tr>
+<tr class="memdesc:acf4e6b5a42879cd5defaa9c6e59fbca2"><td class="mdescLeft">&#160;</td><td class="mdescRight">符号链接指向文件名。  <br /></td></tr>
 <tr class="separator:acf4e6b5a42879cd5defaa9c6e59fbca2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2fd750ee09172350ccc496c663c9b132"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a2fd750ee09172350ccc496c663c9b132">var calendar</a> : ?DateTime = None</td></tr>
+<tr class="memdesc:a2fd750ee09172350ccc496c663c9b132"><td class="mdescLeft">&#160;</td><td class="mdescRight">文件修改时间。  <br /></td></tr>
 <tr class="separator:a2fd750ee09172350ccc496c663c9b132"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0bbcc92fbb7dcc29c92e69bc0be23042"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html#a0bbcc92fbb7dcc29c92e69bc0be23042">let permissions</a> : ?Array&lt;Array&lt;Bool&gt;&gt;</td></tr>
+<tr class="memdesc:a0bbcc92fbb7dcc29c92e69bc0be23042"><td class="mdescLeft">&#160;</td><td class="mdescRight">表示权限的二维数组。如果为 None ，表示文件解析失败。  <br /></td></tr>
 <tr class="separator:a0bbcc92fbb7dcc29c92e69bc0be23042"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p>用于表示存储在 FTP 服务器上的文件信息。</p>
+<div class="textblock"><p>用于表示存储在 FTP 服务器上的文件信息。 </p>
 <dl class="section see"><dt>参见</dt><dd>FTPFileEntryParser </dd>
 <dd>
 FTPClient::listFiles </dd></dl>
@@ -225,12 +302,13 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>构造函数，创建一个空的 FTPFile 对象，权限都设置为无。 </p>
 
 </div>
 </div>
-<a id="ace1bf088480245353d72e7b7ebd16bef" name="ace1bf088480245353d72e7b7ebd16bef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ace1bf088480245353d72e7b7ebd16bef">&#9670;&#160;</a></span>init() <span class="overload">[2/2]</span></h2>
+<a id="aae01b0ef17e9bb9e52b7c738fb46f951" name="aae01b0ef17e9bb9e52b7c738fb46f951"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae01b0ef17e9bb9e52b7c738fb46f951">&#9670;&#160;</a></span>init() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -244,7 +322,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>用于在解析失败时创建一个 FTPFile 对象的实例。主要用于 <code><a class="el" href="">FTPListParseEngine</a></code> 。</p>
+
+<p>用于在解析失败时创建一个 FTPFile 对象的实例。主要用于 <code><a class="el" href="">FTPListParseEngine</a></code> 。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">RawListing</td><td>无法解析的条目行 </td></tr>
@@ -255,8 +334,8 @@ FTPClient::listFiles </dd></dl>
 </div>
 </div>
 <h2 class="groupheader">成员函数说明</h2>
-<a id="a7c33c6dc5f6c3c84bc4d5b255a5ce95d" name="a7c33c6dc5f6c3c84bc4d5b255a5ce95d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7c33c6dc5f6c3c84bc4d5b255a5ce95d">&#9670;&#160;</a></span>formatType()</h2>
+<a id="afcc4fb76da5e1a3dda4f3d82b187e746" name="afcc4fb76da5e1a3dda4f3d82b187e746"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcc4fb76da5e1a3dda4f3d82b187e746">&#9670;&#160;</a></span>formatType()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -277,12 +356,14 @@ FTPClient::listFiles </dd></dl>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>获取文件类型对应的格式字符。 </p><dl class="section return"><dt>返回</dt><dd>文件类型对应的格式字符 </dd></dl>
+
+<p>获取文件类型对应的格式字符。 </p>
+<dl class="section return"><dt>返回</dt><dd>文件类型对应的格式字符 </dd></dl>
 
 </div>
 </div>
-<a id="a2c9b6cf0a135009b67268d0e68ad971a" name="a2c9b6cf0a135009b67268d0e68ad971a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2c9b6cf0a135009b67268d0e68ad971a">&#9670;&#160;</a></span>getGroup()</h2>
+<a id="abba63d7e8cf598a14bcdee6456fa6fad" name="abba63d7e8cf598a14bcdee6456fa6fad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abba63d7e8cf598a14bcdee6456fa6fad">&#9670;&#160;</a></span>getGroup()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -295,13 +376,14 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取拥有文件的组的名称。有时字符串表示的为组号。</p>
+
+<p>获取拥有文件的组的名称。有时字符串表示的为组号。 </p>
 <dl class="section return"><dt>返回</dt><dd>拥有文件的组的名称 </dd></dl>
 
 </div>
 </div>
-<a id="a22eb2ee504000c1531ae3acfafdae4ad" name="a22eb2ee504000c1531ae3acfafdae4ad"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a22eb2ee504000c1531ae3acfafdae4ad">&#9670;&#160;</a></span>getHardLinkCount()</h2>
+<a id="a5e0ef168dae9819d88a244bd07805618" name="a5e0ef168dae9819d88a244bd07805618"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e0ef168dae9819d88a244bd07805618">&#9670;&#160;</a></span>getHardLinkCount()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -314,13 +396,14 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取该文件的硬链接数。</p>
+
+<p>获取该文件的硬链接数。 </p>
 <dl class="section return"><dt>返回</dt><dd>该文件的硬链接数 </dd></dl>
 
 </div>
 </div>
-<a id="a278317a94e6457701dddcd2de9c31536" name="a278317a94e6457701dddcd2de9c31536"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a278317a94e6457701dddcd2de9c31536">&#9670;&#160;</a></span>getLink()</h2>
+<a id="a66c2c33e653a2db25610971a77011370" name="a66c2c33e653a2db25610971a77011370"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66c2c33e653a2db25610971a77011370">&#9670;&#160;</a></span>getLink()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -333,13 +416,14 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>如果FTPFile是符号链接，此方法返回符号链接指向的文件的名称。否则，返回String.empty。</p>
+
+<p>如果FTPFile是符号链接，此方法返回符号链接指向的文件的名称。否则，返回String.empty。 </p>
 <dl class="section return"><dt>返回</dt><dd>符号链接指向的文件（如果FTPFile不是符号链接，则为String.empty）。 </dd></dl>
 
 </div>
 </div>
-<a id="a29f9addfa252f3d161debf3143556510" name="a29f9addfa252f3d161debf3143556510"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a29f9addfa252f3d161debf3143556510">&#9670;&#160;</a></span>getName()</h2>
+<a id="a9096eb3162f8f529fc85a2c268cf78ce" name="a9096eb3162f8f529fc85a2c268cf78ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9096eb3162f8f529fc85a2c268cf78ce">&#9670;&#160;</a></span>getName()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -352,13 +436,14 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取文件的名称。</p>
+
+<p>获取文件的名称。 </p>
 <dl class="section return"><dt>返回</dt><dd>文件的名称 </dd></dl>
 
 </div>
 </div>
-<a id="aefee69897ce26b721e46bdf325d77bcb" name="aefee69897ce26b721e46bdf325d77bcb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aefee69897ce26b721e46bdf325d77bcb">&#9670;&#160;</a></span>getRawListing()</h2>
+<a id="a2b0c21a741c727e02184b635a8a8d91e" name="a2b0c21a741c727e02184b635a8a8d91e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b0c21a741c727e02184b635a8a8d91e">&#9670;&#160;</a></span>getRawListing()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -371,13 +456,14 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取用于初始化FTPFile的原始FTP服务器列表条目。</p>
+
+<p>获取用于初始化FTPFile的原始FTP服务器列表条目。 </p>
 <dl class="section return"><dt>返回</dt><dd>用于初始化FTPFile的原始FTP服务器列表条目 </dd></dl>
 
 </div>
 </div>
-<a id="a5dfa3a7d2b81221892cc8ab51b1dce8e" name="a5dfa3a7d2b81221892cc8ab51b1dce8e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5dfa3a7d2b81221892cc8ab51b1dce8e">&#9670;&#160;</a></span>getSize()</h2>
+<a id="a38517a89385d910f037ef85ea169ac8f" name="a38517a89385d910f037ef85ea169ac8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38517a89385d910f037ef85ea169ac8f">&#9670;&#160;</a></span>getSize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -390,13 +476,14 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取文件的大小（以字节为单位）。</p>
+
+<p>获取文件的大小（以字节为单位）。 </p>
 <dl class="section return"><dt>返回</dt><dd>文件的大小（以字节为单位） </dd></dl>
 
 </div>
 </div>
-<a id="a1658524f3b17e1c3d3edde638da988fa" name="a1658524f3b17e1c3d3edde638da988fa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1658524f3b17e1c3d3edde638da988fa">&#9670;&#160;</a></span>getTimestamp()</h2>
+<a id="a6e13d099a9347b6deb7d41c1f580b85f" name="a6e13d099a9347b6deb7d41c1f580b85f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e13d099a9347b6deb7d41c1f580b85f">&#9670;&#160;</a></span>getTimestamp()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -409,13 +496,14 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取文件的时间戳。这通常是最后修改时间。</p>
+
+<p>获取文件的时间戳。这通常是最后修改时间。 </p>
 <dl class="section return"><dt>返回</dt><dd>表示文件时间戳的 DateTime 实例。 </dd></dl>
 
 </div>
 </div>
-<a id="a74c2739302c81675ab38ec4502368fb9" name="a74c2739302c81675ab38ec4502368fb9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a74c2739302c81675ab38ec4502368fb9">&#9670;&#160;</a></span>getType()</h2>
+<a id="a134d8240980965f000bce9d24c9250a0" name="a134d8240980965f000bce9d24c9250a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a134d8240980965f000bce9d24c9250a0">&#9670;&#160;</a></span>getType()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -428,13 +516,14 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取文件的类型（ _TYPE 常量之一），可以为目录、普通文件或符号链接。</p>
+
+<p>获取文件的类型（ _TYPE 常量之一），可以为目录、普通文件或符号链接。 </p>
 <dl class="section return"><dt>返回</dt><dd>文件的类型。 </dd></dl>
 
 </div>
 </div>
-<a id="a6a701c092506363c8567235907953eff" name="a6a701c092506363c8567235907953eff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6a701c092506363c8567235907953eff">&#9670;&#160;</a></span>getUser()</h2>
+<a id="a4a8ca4f2b3f11072af6dde5a2ec5dff8" name="a4a8ca4f2b3f11072af6dde5a2ec5dff8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a8ca4f2b3f11072af6dde5a2ec5dff8">&#9670;&#160;</a></span>getUser()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -447,13 +536,14 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取拥有文件的用户名。有时表示的为用户编号。</p>
+
+<p>获取拥有文件的用户名。有时表示的为用户编号。 </p>
 <dl class="section return"><dt>返回</dt><dd>拥有文件的用户名。 </dd></dl>
 
 </div>
 </div>
-<a id="ae551cbeedafbb7ec534204aa3f18ee47" name="ae551cbeedafbb7ec534204aa3f18ee47"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae551cbeedafbb7ec534204aa3f18ee47">&#9670;&#160;</a></span>hasPermission()</h2>
+<a id="a6afd12a592022502230abbdbb677e246" name="a6afd12a592022502230abbdbb677e246"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6afd12a592022502230abbdbb677e246">&#9670;&#160;</a></span>hasPermission()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -477,7 +567,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>判断给定访问组（ _ACCESS 常量之一）是否具有给定访问权限（ _PERMISSION 常量之一）。</p>
+
+<p>判断给定访问组（ _ACCESS 常量之一）是否具有给定访问权限（ _PERMISSION 常量之一）。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">access</td><td>访问组（ _ACCESS 常量之一） </td></tr>
@@ -489,8 +580,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="ae78a06cb2c0ce2cb1e545141af78fa79" name="ae78a06cb2c0ce2cb1e545141af78fa79"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae78a06cb2c0ce2cb1e545141af78fa79">&#9670;&#160;</a></span>isDirectory()</h2>
+<a id="ad76e3eaa8dff6bd9778b21d84d831390" name="ad76e3eaa8dff6bd9778b21d84d831390"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad76e3eaa8dff6bd9778b21d84d831390">&#9670;&#160;</a></span>isDirectory()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -503,13 +594,14 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>判断文件是否为目录。</p>
+
+<p>判断文件是否为目录。 </p>
 <dl class="section return"><dt>返回</dt><dd>如果文件类型为 <code><a class="el" href="">DIRECTORY_TYPE</a></code> ，则为 true ；否则为 false 。 </dd></dl>
 
 </div>
 </div>
-<a id="aa093a12a3a427ed860316f39e31bc0fb" name="aa093a12a3a427ed860316f39e31bc0fb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa093a12a3a427ed860316f39e31bc0fb">&#9670;&#160;</a></span>isFile()</h2>
+<a id="a242480c20cac851181178c8e183465ca" name="a242480c20cac851181178c8e183465ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a242480c20cac851181178c8e183465ca">&#9670;&#160;</a></span>isFile()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -522,13 +614,14 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>判断文件是否为普通文件。</p>
+
+<p>判断文件是否为普通文件。 </p>
 <dl class="section return"><dt>返回</dt><dd>如果文件类型为 <code><a class="el" href="">FILE_TYPE</a></code> ，则为 true ；否则为 false 。 </dd></dl>
 
 </div>
 </div>
-<a id="aa972a1c963d72b111281cdad6878c94c" name="aa972a1c963d72b111281cdad6878c94c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa972a1c963d72b111281cdad6878c94c">&#9670;&#160;</a></span>isSymbolicLink()</h2>
+<a id="af2dcef45e8ffd2970b4a8904f16f205e" name="af2dcef45e8ffd2970b4a8904f16f205e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2dcef45e8ffd2970b4a8904f16f205e">&#9670;&#160;</a></span>isSymbolicLink()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -541,13 +634,14 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>判断文件是否为符号链接。</p>
+
+<p>判断文件是否为符号链接。 </p>
 <dl class="section return"><dt>返回</dt><dd>如果文件类型为 <code><a class="el" href="">SYMBOLIC_LINK_TYPE</a></code> ，则为 true ；否则为 false 。 </dd></dl>
 
 </div>
 </div>
-<a id="aee078dfdc3dd9918ef1292b05ebfbbe5" name="aee078dfdc3dd9918ef1292b05ebfbbe5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aee078dfdc3dd9918ef1292b05ebfbbe5">&#9670;&#160;</a></span>isUnknown()</h2>
+<a id="aeb8a260732046d3d1f13b6d92360c017" name="aeb8a260732046d3d1f13b6d92360c017"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb8a260732046d3d1f13b6d92360c017">&#9670;&#160;</a></span>isUnknown()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -560,13 +654,14 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>判断文件类型是否为未知。</p>
+
+<p>判断文件类型是否为未知。 </p>
 <dl class="section return"><dt>返回</dt><dd>如果文件类型为 <code><a class="el" href="">UNKNOWN_TYPE</a></code> ，则为 true ；否则为 false 。 </dd></dl>
 
 </div>
 </div>
-<a id="a00d0e27efa4ddf5296bd59c728476d30" name="a00d0e27efa4ddf5296bd59c728476d30"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a00d0e27efa4ddf5296bd59c728476d30">&#9670;&#160;</a></span>isValid()</h2>
+<a id="a017899f4aa1f17891e09ab5daeabe58b" name="a017899f4aa1f17891e09ab5daeabe58b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a017899f4aa1f17891e09ab5daeabe58b">&#9670;&#160;</a></span>isValid()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -579,14 +674,15 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>判断条目是否有效。如果条目无效，只有 <code><a class="el" href="">getRawListing()</a></code> 方法有用，其他方法可能会失败。</p>
+
+<p>判断条目是否有效。如果条目无效，只有 <code><a class="el" href="">getRawListing()</a></code> 方法有用，其他方法可能会失败。 </p>
 <dl class="section return"><dt>返回</dt><dd>如果条目有效，则为 true ；否则为 false</dd></dl>
 <dl class="section see"><dt>参见</dt><dd>FTPClientConfig::setUnparseableEntries() </dd></dl>
 
 </div>
 </div>
-<a id="a7c2d59c7340951249b55b2df7632679c" name="a7c2d59c7340951249b55b2df7632679c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7c2d59c7340951249b55b2df7632679c">&#9670;&#160;</a></span>permissionToString()</h2>
+<a id="a06740700e44979ade9cfa5ab9b8699b5" name="a06740700e44979ade9cfa5ab9b8699b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06740700e44979ade9cfa5ab9b8699b5">&#9670;&#160;</a></span>permissionToString()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -608,7 +704,8 @@ FTPClient::listFiles </dd></dl>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>将给定访问组的权限转换为字符串表示形式。</p>
+
+<p>将给定访问组的权限转换为字符串表示形式。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">access</td><td>访问组 </td></tr>
@@ -619,8 +716,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="a10eb1951f265e29ca1e99897377ddff9" name="a10eb1951f265e29ca1e99897377ddff9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a10eb1951f265e29ca1e99897377ddff9">&#9670;&#160;</a></span>setGroup()</h2>
+<a id="a991a4b63c17b0f74fa293238c9f9af11" name="a991a4b63c17b0f74fa293238c9f9af11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a991a4b63c17b0f74fa293238c9f9af11">&#9670;&#160;</a></span>setGroup()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -634,7 +731,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>设置文件所属组的名称，也可能是一个表示组编号的字符串。</p>
+
+<p>设置文件所属组的名称，也可能是一个表示组编号的字符串。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">group</td><td>文件所属组的名称 </td></tr>
@@ -644,8 +742,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="a54835ac898849a50c957904ac36f4372" name="a54835ac898849a50c957904ac36f4372"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a54835ac898849a50c957904ac36f4372">&#9670;&#160;</a></span>setHardLinkCount()</h2>
+<a id="a481712924a0950370c0f16bb42abc7e0" name="a481712924a0950370c0f16bb42abc7e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a481712924a0950370c0f16bb42abc7e0">&#9670;&#160;</a></span>setHardLinkCount()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -659,7 +757,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>设置此文件的硬链接数。</p>
+
+<p>设置此文件的硬链接数。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">links</td><td>此文件的硬链接数 </td></tr>
@@ -669,8 +768,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="a65d6d3ec5f20ef2194946fc16347f88c" name="a65d6d3ec5f20ef2194946fc16347f88c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a65d6d3ec5f20ef2194946fc16347f88c">&#9670;&#160;</a></span>setLink()</h2>
+<a id="ae9141563890daef548bfe42abaa845d7" name="ae9141563890daef548bfe42abaa845d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9141563890daef548bfe42abaa845d7">&#9670;&#160;</a></span>setLink()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -684,7 +783,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>如果 FTPFile 是一个符号链接，使用此方法设置被符号链接指向的文件的名称。</p>
+
+<p>如果 FTPFile 是一个符号链接，使用此方法设置被符号链接指向的文件的名称。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">link</td><td>被符号链接指向的文件 </td></tr>
@@ -694,8 +794,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="a67fb97b53371fc1e0a5467fc1fbaa3c0" name="a67fb97b53371fc1e0a5467fc1fbaa3c0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a67fb97b53371fc1e0a5467fc1fbaa3c0">&#9670;&#160;</a></span>setName()</h2>
+<a id="a43773c63cd26a1d5bd372ab1350fa715" name="a43773c63cd26a1d5bd372ab1350fa715"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43773c63cd26a1d5bd372ab1350fa715">&#9670;&#160;</a></span>setName()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -709,7 +809,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>设置文件的名称。</p>
+
+<p>设置文件的名称。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">name</td><td>文件的名称 </td></tr>
@@ -719,8 +820,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="a17f2a68e5b967721c0bb6289e9f0c1f2" name="a17f2a68e5b967721c0bb6289e9f0c1f2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a17f2a68e5b967721c0bb6289e9f0c1f2">&#9670;&#160;</a></span>setPermission()</h2>
+<a id="ae463c62e2a536b779e44bf9cf9d30c61" name="ae463c62e2a536b779e44bf9cf9d30c61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae463c62e2a536b779e44bf9cf9d30c61">&#9670;&#160;</a></span>setPermission()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -750,7 +851,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>设置给定访问组（ _ACCESS 常量之一）是否具有对文件的给定访问权限（ _PERMISSION 常量之一）。</p>
+
+<p>设置给定访问组（ _ACCESS 常量之一）是否具有对文件的给定访问权限（ _PERMISSION 常量之一）。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">access</td><td>访问组（ _ACCESS 常量之一） </td></tr>
@@ -768,8 +870,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="a32afc126a44cb9229e464866ce58f904" name="a32afc126a44cb9229e464866ce58f904"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32afc126a44cb9229e464866ce58f904">&#9670;&#160;</a></span>setRawListing()</h2>
+<a id="a5bb5fab51c6014f4e4f211d78e0e4942" name="a5bb5fab51c6014f4e4f211d78e0e4942"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bb5fab51c6014f4e4f211d78e0e4942">&#9670;&#160;</a></span>setRawListing()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -783,7 +885,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>设置FTPFile创建时的原始FTP服务器列表。</p>
+
+<p>设置FTPFile创建时的原始FTP服务器列表。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">rawListing</td><td>原始FTP服务器列表 </td></tr>
@@ -793,8 +896,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="ad96616e2047381a8f0480c3c691cdc56" name="ad96616e2047381a8f0480c3c691cdc56"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad96616e2047381a8f0480c3c691cdc56">&#9670;&#160;</a></span>setSize()</h2>
+<a id="a3345291ab83e341d6a093614bb914569" name="a3345291ab83e341d6a093614bb914569"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3345291ab83e341d6a093614bb914569">&#9670;&#160;</a></span>setSize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -808,7 +911,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>以字节为单位设置文件大小。</p>
+
+<p>以字节为单位设置文件大小。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">size</td><td>文件大小（以字节为单位） </td></tr>
@@ -818,8 +922,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="a7e649b046026a0d1f558b3ac1c3466c1" name="a7e649b046026a0d1f558b3ac1c3466c1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7e649b046026a0d1f558b3ac1c3466c1">&#9670;&#160;</a></span>setTimestamp()</h2>
+<a id="a1ecfd5fb5d6255bccd921a8b1fddd039" name="a1ecfd5fb5d6255bccd921a8b1fddd039"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ecfd5fb5d6255bccd921a8b1fddd039">&#9670;&#160;</a></span>setTimestamp()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -833,7 +937,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>设置文件时间戳。这通常指最后修改时间。</p>
+
+<p>设置文件时间戳。这通常指最后修改时间。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">date</td><td>表示文件时间戳的 DateTime 实例。 </td></tr>
@@ -843,8 +948,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="a07567b93d360ad823acc31d7de7d4120" name="a07567b93d360ad823acc31d7de7d4120"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a07567b93d360ad823acc31d7de7d4120">&#9670;&#160;</a></span>setType()</h2>
+<a id="a144a4429ffb715c5bf72ba778b01e650" name="a144a4429ffb715c5bf72ba778b01e650"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a144a4429ffb715c5bf72ba778b01e650">&#9670;&#160;</a></span>setType()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -858,7 +963,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>设置文件的类型（ <code><a class="el" href="">DIRECTORY_TYPE</a></code> 、 <code><a class="el" href="">FILE_TYPE</a></code> 等）。</p>
+
+<p>设置文件的类型（ <code><a class="el" href="">DIRECTORY_TYPE</a></code> 、 <code><a class="el" href="">FILE_TYPE</a></code> 等）。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">type</td><td>表示文件类型的整数代码 </td></tr>
@@ -868,8 +974,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="a18eaadf1ee5c037893382f014068c0e0" name="a18eaadf1ee5c037893382f014068c0e0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a18eaadf1ee5c037893382f014068c0e0">&#9670;&#160;</a></span>setUser()</h2>
+<a id="a99e3474c9a5185b5895849de1affa385" name="a99e3474c9a5185b5895849de1affa385"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99e3474c9a5185b5895849de1affa385">&#9670;&#160;</a></span>setUser()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -883,7 +989,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>设置拥有文件的用户的名称。这可能是表示用户编号的字符串。</p>
+
+<p>设置拥有文件的用户的名称。这可能是表示用户编号的字符串。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">user</td><td>拥有文件的用户的名称 </td></tr>
@@ -893,8 +1000,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="a7a943e3a04082d8805257e26571d9130" name="a7a943e3a04082d8805257e26571d9130"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7a943e3a04082d8805257e26571d9130">&#9670;&#160;</a></span>toFormattedString() <span class="overload">[1/2]</span></h2>
+<a id="a418921b84d52591e506185dce84c47f8" name="a418921b84d52591e506185dce84c47f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a418921b84d52591e506185dce84c47f8">&#9670;&#160;</a></span>toFormattedString() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -907,7 +1014,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取FTPFile信息的字符串表示形式，模仿Unix列表格式。</p>
+
+<p>获取FTPFile信息的字符串表示形式，模仿Unix列表格式。 </p>
 <dl class="section return"><dt>返回</dt><dd>FTPFile信息的字符串表示形式</dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
@@ -919,8 +1027,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="a748174e6d80b970fee72a7cf3fb24589" name="a748174e6d80b970fee72a7cf3fb24589"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a748174e6d80b970fee72a7cf3fb24589">&#9670;&#160;</a></span>toFormattedString() <span class="overload">[2/2]</span></h2>
+<a id="ae210ba5ba5545a1c335c8eff76650aa6" name="ae210ba5ba5545a1c335c8eff76650aa6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae210ba5ba5545a1c335c8eff76650aa6">&#9670;&#160;</a></span>toFormattedString() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -934,7 +1042,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取FTPFile信息的字符串表示形式，允许修改时区。目前模仿Unix列表格式。</p>
+
+<p>获取FTPFile信息的字符串表示形式，允许修改时区。目前模仿Unix列表格式。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">timezone</td><td>将要替换的时区id的字符串表示 </td></tr>
@@ -945,8 +1054,8 @@ FTPClient::listFiles </dd></dl>
 
 </div>
 </div>
-<a id="a67bd0db71ef2aef8ab5d2f4c9ae86c4c" name="a67bd0db71ef2aef8ab5d2f4c9ae86c4c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a67bd0db71ef2aef8ab5d2f4c9ae86c4c">&#9670;&#160;</a></span>toString()</h2>
+<a id="a915035fdb0da35b5ee12c532d70a9a50" name="a915035fdb0da35b5ee12c532d70a9a50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a915035fdb0da35b5ee12c532d70a9a50">&#9670;&#160;</a></span>toString()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -959,7 +1068,8 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>获取 FTPFile 信息的字符串表示形式。</p>
+
+<p>获取 FTPFile 信息的字符串表示形式。 </p>
 <dl class="section return"><dt>返回</dt><dd>FTPFile信息的字符串表示形式 </dd></dl>
 <dl class="section see"><dt>参见</dt><dd>#getRawListing() </dd></dl>
 
@@ -985,6 +1095,7 @@ FTPClient::listFiles </dd></dl>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>表示权限的二维数组。如果为 None ，表示文件解析失败。 </p>
 
 </div>
@@ -1000,6 +1111,7 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>常量，表示 FTPFile 是一个目录。 </p>
 
 </div>
@@ -1015,6 +1127,7 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>常量，表示文件/目录执行权限。 </p>
 
 </div>
@@ -1030,6 +1143,7 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>常量，表示 FTPFile 是一个文件。 </p>
 
 </div>
@@ -1045,6 +1159,7 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>常量，表示组访问权限。 </p>
 
 </div>
@@ -1060,6 +1175,7 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>常量，表示文件/目录读取权限。 </p>
 
 </div>
@@ -1075,6 +1191,7 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>常量，表示 FTPFile 是一个符号链接。 </p>
 
 </div>
@@ -1090,6 +1207,7 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>常量，表示 FTPFile 类型未知。 </p>
 
 </div>
@@ -1105,6 +1223,7 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>常量，表示用户访问权限。 </p>
 
 </div>
@@ -1120,6 +1239,7 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>常量，表示其他用户访问权限。 </p>
 
 </div>
@@ -1135,6 +1255,7 @@ FTPClient::listFiles </dd></dl>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>常量，表示文件/目录写权限。 </p>
 
 </div>
@@ -1158,6 +1279,7 @@ FTPClient::listFiles </dd></dl>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>文件类型，默认为未知类型。 </p>
 
 </div>
@@ -1181,6 +1303,7 @@ FTPClient::listFiles </dd></dl>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>文件修改时间。 </p>
 
 </div>
@@ -1204,6 +1327,7 @@ FTPClient::listFiles </dd></dl>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>所属组。 </p>
 
 </div>
@@ -1227,6 +1351,7 @@ FTPClient::listFiles </dd></dl>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>硬链接数，0表示无效。 </p>
 
 </div>
@@ -1250,6 +1375,7 @@ FTPClient::listFiles </dd></dl>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>符号链接指向文件名。 </p>
 
 </div>
@@ -1273,6 +1399,7 @@ FTPClient::listFiles </dd></dl>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>文件名。 </p>
 
 </div>
@@ -1296,6 +1423,7 @@ FTPClient::listFiles </dd></dl>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>原始列表信息。 </p>
 
 </div>
@@ -1319,6 +1447,7 @@ FTPClient::listFiles </dd></dl>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>文件大小，-1表示大小未知。 </p>
 
 </div>
@@ -1342,6 +1471,7 @@ FTPClient::listFiles </dd></dl>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>文件所有者。 </p>
 
 </div>
@@ -1350,9 +1480,13 @@ FTPClient::listFiles </dd></dl>
 <li>src/ftp/<a class="el" href="ftp__file_8cj.html">ftp_file.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1ftp.html">ftp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1ftp_1_1FTPFile.html">FTPFile</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

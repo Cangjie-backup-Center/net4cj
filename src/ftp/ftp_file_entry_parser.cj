@@ -14,7 +14,8 @@ import std.time.DateTime
 /**FTP文件条目解析器。*/
 public interface FTPFileEntryParser {
     /**
-     * 解析FTP服务器文件列表的一行，并将其转换为 FTPFile 实例形式。\n
+     * 解析FTP服务器文件列表的一行，并将其转换为 FTPFile 实例形式。
+     *
      * 如果文件列表行描述的不是一个文件，则应返回 None ，否则将返回表示文本行描述对应的 FTPFile 实例。
      *
      * @param listEntry 来自文件列表的文本行
@@ -24,7 +25,8 @@ public interface FTPFileEntryParser {
     func parseFTPEntry(listEntry: String): ?FTPFile
 
     /**
-     * 为接口的实现者（如 VMSVersioningFTPEntryParser ，或其他实现）提供钩子。\n
+     * 为接口的实现者（如 VMSVersioningFTPEntryParser ，或其他实现）提供钩子。
+     *
      * 可以执行一些操作，这些操作作用于从服务器流创建 {@link FTPFileList} 后，但在任何客户端看到 FTPFileList 之前。\n
      * 默认实现为空。
      *
@@ -34,7 +36,9 @@ public interface FTPFileEntryParser {
     func preParse(original: LinkedList<String>): LinkedList<String>
 
     /**
-     * 从提供的对象中读取下一个条目内容，直到遇到条目的分隔符。特定的 ftp 系统的文件条目解析器必须实现这个方法，在一般情况下，可以直接调用 StringReader<StreamingSocket>.readln() 来实现。
+     * 从提供的对象中读取下一个条目内容，直到遇到条目的分隔符。
+     *
+     * 特定的 ftp 系统的文件条目解析器必须实现这个方法，在一般情况下，可以直接调用 StringReader<StreamingSocket>.readln() 来实现。
      *
      * @param reader 从中读取条目的 StringReader 对象
      *
@@ -48,7 +52,8 @@ public interface FTPFileEntryParser {
  */
 public abstract class FTPFileEntryParserImpl <: FTPFileEntryParser {
     /**
-     * 为接口的实现者（如 VMSVersioningFTPEntryParser ，或其他实现）提供钩子。\n
+     * 为接口的实现者（如 VMSVersioningFTPEntryParser ，或其他实现）提供钩子。
+     *
      * 可以执行一些操作，这些操作作用于从服务器流创建 {@link FTPFileList} 后，但在任何客户端看到 FTPFileList 之前。\n
      * 默认实现为空。
      *
@@ -78,6 +83,7 @@ public abstract class FTPFileEntryParserImpl <: FTPFileEntryParser {
 
 /**
  * 这个类将多个 FileEntryParser 组合在一起，用于处理返回目录样式不明确的情况。
+ *
  * 匹配上的解析器会被缓存。另外，如果服务器的目录样式改变，会重新缓存匹配上的解析器。
  */
 public class CompositeFileEntryParser <: FTPFileEntryParserImpl {
@@ -97,7 +103,8 @@ public class CompositeFileEntryParser <: FTPFileEntryParserImpl {
     }
 
     /**
-     * 解析FTP服务器文件列表的一行，并将其转换为 FTPFile 实例形式。\n
+     * 解析FTP服务器文件列表的一行，并将其转换为 FTPFile 实例形式。
+     *
      * 首先如果已经有匹配上的解析器，直接使用这个解析器对条目进行解析，转换为 FTPFile 实例。否则，依次使用解析器数组中记录的解析器对条目进行解析，
      * 当能够正确解析时，除了将条目转换为 FTPFile 实例外，还会缓存匹配上的解析器在成员变量 cachedFtpFileEntryParser 中。
      *
@@ -245,7 +252,8 @@ public abstract class RegexFTPFileEntryParserImpl <: FTPFileEntryParserImpl {
 }
 
 /**
- * 实现了所有具体解析器常用的时间戳解析算法的抽象类。\n
+ * 实现了所有具体解析器常用的时间戳解析算法的抽象类。
+ *
  * 从这个类派生的类将通过提供的正则表达式解析文件列表，该正则表达式将日期部分作为单独的字符串提取出来，然后传递给底层的 FTPTimestampParser 委托来处理文件时间戳的解析。\n
  * 这个类还实现了Configurable接口，允许从外部配置解析器。
  */
@@ -280,7 +288,8 @@ public abstract class ConfigurableFTPFileEntryParserImpl <: RegexFTPFileEntryPar
     }
 
     /**
-     * 实现Configurable接口中的方法，用于配置解析器。\n
+     * 实现Configurable接口中的方法，用于配置解析器。
+     *
      * 如果传入的 FTPClientConfig 对象为 None ，则使用默认配置;否则，将传入的配置应用到 timestampParser 对象上。
      *
      * @param config 用于配置此解析器的 FTPClientConfig

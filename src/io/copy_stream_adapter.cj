@@ -4,6 +4,7 @@ import std.collection.ArrayList
 
 /**
  * 当调用CopyStreamAdapter的任何一个bytesTransfered（）方法时，CopyStreamAdapter将把CopyStreamEvents中继到侦听器列表。
+ *
  * 其目的是便于将communs.io.Util中的静态copyStream（）方法之一执行的复制操作的进度通知给多个侦听器。
  * 出于性能原因，静态copyStream（）方法调用CopyStreamListener的bytesTransfered（long，int），也因为这些方法是静态的，无法注册多个监听器。
  *
@@ -26,6 +27,7 @@ public class CopyStreamAdapter <: CopyStreamListener {
 
     /**
      * CopyStreamEvent源在从流中复制字节块后调用此方法。
+     *
      * CopyStreamEvent将包含到目前为止传输的总字节数和上次写入时传输的字节数。CopyStreamAdapater将把事件转发给所有注册的侦听器，并将自己列为偶数的来源
      *
      * @param event 复制字节块时引发的CopyStreamEvent
@@ -37,7 +39,8 @@ public class CopyStreamAdapter <: CopyStreamListener {
     }
 
     /**
-     * 此方法不是JavaBeans模型的一部分，由communs.io.Util类中的静态方法使用，以提高效率。
+     * CopyStreamEvent源在从流中复制字节块后调用此方法。
+     *
      * 它在一个字节块之后被调用，以通知侦听器传输。CopyStreamAdapater将根据参数创建一个CopyStreamEvent，并将该事件转发给其所有注册的侦听器，将其自身列为事件的源。
      *
      * @param totalBytesTransferred 复制操作迄今为止传输的总字节数

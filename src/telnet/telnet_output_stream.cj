@@ -4,6 +4,7 @@ import std.io.OutputStream
 
 /**
  * 包装输出流。
+ *
  * 在二进制模式下，唯一的转换是将 IAC 加倍。
  * 在 ASCII 模式下，如果 convertCRtoCRLF 为真，则任何 CR 都会转换为 CRLF。IAC 会加倍。此外，裸 LF 会转换为 CRLF，裸 CR 会转换为 CR\0
  */

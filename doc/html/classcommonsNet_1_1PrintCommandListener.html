@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.PrintCommandListener类 参考</title>
+<title>COMMONS-NET: commonsNet.PrintCommandListener类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1PrintCommandListener.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">PrintCommandListener</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
@@ -81,42 +103,52 @@ $(function() {
   <div class="headertitle"><div class="title">commonsNet.PrintCommandListener类 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>用于输出交互信息的命令监听器，可以指定目标输出流，是否屏蔽登录信息，为EOL添加标记，显示命令方向等。  
+ <a href="classcommonsNet_1_1PrintCommandListener.html#details">更多...</a></p>
 <div class="dynheader">
 类 commonsNet.PrintCommandListener 继承关系图:</div>
 <div class="dyncontent">
  <div class="center">
   <img src="classcommonsNet_1_1PrintCommandListener.png" usemap="#commonsNet.PrintCommandListener_map" alt=""/>
   <map id="commonsNet.PrintCommandListener_map" name="commonsNet.PrintCommandListener_map">
-<area href="classcommonsNet_1_1ProtocolCommandListener.html" alt="commonsNet.ProtocolCommandListener" shape="rect" coords="0,0,234,24"/>
+<area href="classcommonsNet_1_1ProtocolCommandListener.html" title="ProtocolCommandListener监听器类" alt="commonsNet.ProtocolCommandListener" shape="rect" coords="0,0,234,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
 <tr class="memitem:a18f71c098d8e5f42809cb75c5034451e"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a18f71c098d8e5f42809cb75c5034451e">init</a> ()</td></tr>
+<tr class="memdesc:a18f71c098d8e5f42809cb75c5034451e"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造输出到标准输出的监听器  <br /></td></tr>
 <tr class="separator:a18f71c098d8e5f42809cb75c5034451e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a362b9066ffde75c785cd1eb88282dba4"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a362b9066ffde75c785cd1eb88282dba4">init</a> (OutputStream writer)</td></tr>
-<tr class="separator:a362b9066ffde75c785cd1eb88282dba4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a732884b16cd58a9ea91bcf5b7b5dc6a4"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a732884b16cd58a9ea91bcf5b7b5dc6a4">init</a> (OutputStream writer, Bool suppressLogin)</td></tr>
-<tr class="separator:a732884b16cd58a9ea91bcf5b7b5dc6a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa67304094716ecd5fa4daddb3d8d90f8"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#aa67304094716ecd5fa4daddb3d8d90f8">init</a> (OutputStream writer, Bool suppressLogin, ?Rune eolMarker)</td></tr>
-<tr class="separator:aa67304094716ecd5fa4daddb3d8d90f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a462ff827f6a3176d7853687b7d553234"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a462ff827f6a3176d7853687b7d553234">init</a> (OutputStream writer, Bool suppressLogin, ?Rune eolMarker, Bool showDirection)</td></tr>
-<tr class="separator:a462ff827f6a3176d7853687b7d553234"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2437c2831ce95df732a99e6f414c0c32"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a2437c2831ce95df732a99e6f414c0c32">protocolCommandSent</a> (<a class="el" href="classcommonsNet_1_1ProtocolCommandEvent.html">ProtocolCommandEvent</a> event)</td></tr>
-<tr class="separator:a2437c2831ce95df732a99e6f414c0c32"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad5cd08152b6c16222546ebd3678c1ba9"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#ad5cd08152b6c16222546ebd3678c1ba9">protocolReplyReceived</a> (<a class="el" href="classcommonsNet_1_1ProtocolCommandEvent.html">ProtocolCommandEvent</a> event)</td></tr>
-<tr class="separator:ad5cd08152b6c16222546ebd3678c1ba9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae480bdab5a9e48762ff8cf45015a1abb"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#ae480bdab5a9e48762ff8cf45015a1abb">init</a> (writer: OutputStream)</td></tr>
+<tr class="memdesc:ae480bdab5a9e48762ff8cf45015a1abb"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造输出到指定输出的监听器  <br /></td></tr>
+<tr class="separator:ae480bdab5a9e48762ff8cf45015a1abb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8dfddd631a72209647f6bb81ba1937cf"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a8dfddd631a72209647f6bb81ba1937cf">init</a> (writer: OutputStream, suppressLogin: Bool)</td></tr>
+<tr class="memdesc:a8dfddd631a72209647f6bb81ba1937cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造输出到指定输出的监听器  <br /></td></tr>
+<tr class="separator:a8dfddd631a72209647f6bb81ba1937cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6bc0f6bd692c08f06853a0eea959f3c4"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a6bc0f6bd692c08f06853a0eea959f3c4">init</a> (writer: OutputStream, suppressLogin: Bool, eolMarker: ?Rune)</td></tr>
+<tr class="memdesc:a6bc0f6bd692c08f06853a0eea959f3c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造输出到指定输出的监听器  <br /></td></tr>
+<tr class="separator:a6bc0f6bd692c08f06853a0eea959f3c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08c7b1f3f70e13c2e6e750468b306c8e"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a08c7b1f3f70e13c2e6e750468b306c8e">init</a> (writer: OutputStream, suppressLogin: Bool, eolMarker: ?Rune, showDirection: Bool)</td></tr>
+<tr class="memdesc:a08c7b1f3f70e13c2e6e750468b306c8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造输出到指定输出的监听器  <br /></td></tr>
+<tr class="separator:a08c7b1f3f70e13c2e6e750468b306c8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa6465f8dc600b51eb9102e6d0b31e940"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#aa6465f8dc600b51eb9102e6d0b31e940">protocolCommandSent</a> (event: <a class="el" href="classcommonsNet_1_1ProtocolCommandEvent.html">ProtocolCommandEvent</a>)</td></tr>
+<tr class="separator:aa6465f8dc600b51eb9102e6d0b31e940"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20741ccc0fb9b479a5455eddbbbb9ffa"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a20741ccc0fb9b479a5455eddbbbb9ffa">protocolReplyReceived</a> (event: <a class="el" href="classcommonsNet_1_1ProtocolCommandEvent.html">ProtocolCommandEvent</a>)</td></tr>
+<tr class="separator:a20741ccc0fb9b479a5455eddbbbb9ffa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classcommonsNet_1_1ProtocolCommandListener"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcommonsNet_1_1ProtocolCommandListener')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html">commonsNet.ProtocolCommandListener</a></td></tr>
-<tr class="memitem:a880e97fbbceb56b766f32fb8c616653f inherit pub_methods_classcommonsNet_1_1ProtocolCommandListener"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html#a880e97fbbceb56b766f32fb8c616653f">protocolCommandSent</a> (<a class="el" href="classcommonsNet_1_1ProtocolCommandEvent.html">ProtocolCommandEvent</a> event):Unit</td></tr>
-<tr class="separator:a880e97fbbceb56b766f32fb8c616653f inherit pub_methods_classcommonsNet_1_1ProtocolCommandListener"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abf4317a6fa46b198e11e6ac396fe2be6 inherit pub_methods_classcommonsNet_1_1ProtocolCommandListener"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html#abf4317a6fa46b198e11e6ac396fe2be6">protocolReplyReceived</a> (<a class="el" href="classcommonsNet_1_1ProtocolCommandEvent.html">ProtocolCommandEvent</a> event):Unit</td></tr>
-<tr class="separator:abf4317a6fa46b198e11e6ac396fe2be6 inherit pub_methods_classcommonsNet_1_1ProtocolCommandListener"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9ad3b387ae18533276bc25c14ce663d inherit pub_methods_classcommonsNet_1_1ProtocolCommandListener"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html#aa9ad3b387ae18533276bc25c14ce663d">protocolCommandSent</a> (event: <a class="el" href="classcommonsNet_1_1ProtocolCommandEvent.html">ProtocolCommandEvent</a>): Unit</td></tr>
+<tr class="memdesc:aa9ad3b387ae18533276bc25c14ce663d inherit pub_methods_classcommonsNet_1_1ProtocolCommandListener"><td class="mdescLeft">&#160;</td><td class="mdescRight">向服务器发送协议命令时调用此方法  <br /></td></tr>
+<tr class="separator:aa9ad3b387ae18533276bc25c14ce663d inherit pub_methods_classcommonsNet_1_1ProtocolCommandListener"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa356bc8807c90e32bf317309fffea6f8 inherit pub_methods_classcommonsNet_1_1ProtocolCommandListener"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1ProtocolCommandListener.html#aa356bc8807c90e32bf317309fffea6f8">protocolReplyReceived</a> (event: <a class="el" href="classcommonsNet_1_1ProtocolCommandEvent.html">ProtocolCommandEvent</a>): Unit</td></tr>
+<tr class="memdesc:aa356bc8807c90e32bf317309fffea6f8 inherit pub_methods_classcommonsNet_1_1ProtocolCommandListener"><td class="mdescLeft">&#160;</td><td class="mdescRight">收到服务器回复时调用此方法  <br /></td></tr>
+<tr class="separator:aa356bc8807c90e32bf317309fffea6f8 inherit pub_methods_classcommonsNet_1_1ProtocolCommandListener"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private 成员函数</h2></td></tr>
-<tr class="memitem:a12a7080eedd2d473b085ee90a3f5031a"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a12a7080eedd2d473b085ee90a3f5031a">getPrintableString</a> (String msg)</td></tr>
-<tr class="separator:a12a7080eedd2d473b085ee90a3f5031a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c52287df12255169ac279a526df5862"><td class="memItemLeft" align="right" valign="top">private func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html#a0c52287df12255169ac279a526df5862">getPrintableString</a> (msg: String)</td></tr>
+<tr class="separator:a0c52287df12255169ac279a526df5862"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private 属性</h2></td></tr>
@@ -146,12 +178,13 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>构造输出到标准输出的监听器 </p>
 
 </div>
 </div>
-<a id="a362b9066ffde75c785cd1eb88282dba4" name="a362b9066ffde75c785cd1eb88282dba4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a362b9066ffde75c785cd1eb88282dba4">&#9670;&#160;</a></span>init() <span class="overload">[2/5]</span></h2>
+<a id="ae480bdab5a9e48762ff8cf45015a1abb" name="ae480bdab5a9e48762ff8cf45015a1abb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae480bdab5a9e48762ff8cf45015a1abb">&#9670;&#160;</a></span>init() <span class="overload">[2/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -165,7 +198,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>构造输出到指定输出的监听器</p>
+
+<p>构造输出到指定输出的监听器 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">writer</td><td>输出目标 </td></tr>
@@ -175,8 +209,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a732884b16cd58a9ea91bcf5b7b5dc6a4" name="a732884b16cd58a9ea91bcf5b7b5dc6a4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a732884b16cd58a9ea91bcf5b7b5dc6a4">&#9670;&#160;</a></span>init() <span class="overload">[3/5]</span></h2>
+<a id="a8dfddd631a72209647f6bb81ba1937cf" name="a8dfddd631a72209647f6bb81ba1937cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8dfddd631a72209647f6bb81ba1937cf">&#9670;&#160;</a></span>init() <span class="overload">[3/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -200,7 +234,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>构造输出到指定输出的监听器</p>
+
+<p>构造输出到指定输出的监听器 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">writer</td><td>输出目标 </td></tr>
@@ -211,8 +246,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="aa67304094716ecd5fa4daddb3d8d90f8" name="aa67304094716ecd5fa4daddb3d8d90f8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa67304094716ecd5fa4daddb3d8d90f8">&#9670;&#160;</a></span>init() <span class="overload">[4/5]</span></h2>
+<a id="a6bc0f6bd692c08f06853a0eea959f3c4" name="a6bc0f6bd692c08f06853a0eea959f3c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bc0f6bd692c08f06853a0eea959f3c4">&#9670;&#160;</a></span>init() <span class="overload">[4/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -242,7 +277,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>构造输出到指定输出的监听器</p>
+
+<p>构造输出到指定输出的监听器 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">writer</td><td>输出目标 </td></tr>
@@ -254,8 +290,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a462ff827f6a3176d7853687b7d553234" name="a462ff827f6a3176d7853687b7d553234"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a462ff827f6a3176d7853687b7d553234">&#9670;&#160;</a></span>init() <span class="overload">[5/5]</span></h2>
+<a id="a08c7b1f3f70e13c2e6e750468b306c8e" name="a08c7b1f3f70e13c2e6e750468b306c8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08c7b1f3f70e13c2e6e750468b306c8e">&#9670;&#160;</a></span>init() <span class="overload">[5/5]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -291,7 +327,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>构造输出到指定输出的监听器</p>
+
+<p>构造输出到指定输出的监听器 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">writer</td><td>输出目标 </td></tr>
@@ -305,8 +342,8 @@ Private 属性</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">成员函数说明</h2>
-<a id="a12a7080eedd2d473b085ee90a3f5031a" name="a12a7080eedd2d473b085ee90a3f5031a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a12a7080eedd2d473b085ee90a3f5031a">&#9670;&#160;</a></span>getPrintableString()</h2>
+<a id="a0c52287df12255169ac279a526df5862" name="a0c52287df12255169ac279a526df5862"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c52287df12255169ac279a526df5862">&#9670;&#160;</a></span>getPrintableString()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -331,8 +368,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a2437c2831ce95df732a99e6f414c0c32" name="a2437c2831ce95df732a99e6f414c0c32"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2437c2831ce95df732a99e6f414c0c32">&#9670;&#160;</a></span>protocolCommandSent()</h2>
+<a id="aa6465f8dc600b51eb9102e6d0b31e940" name="aa6465f8dc600b51eb9102e6d0b31e940"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6465f8dc600b51eb9102e6d0b31e940">&#9670;&#160;</a></span>protocolCommandSent()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -349,8 +386,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ad5cd08152b6c16222546ebd3678c1ba9" name="ad5cd08152b6c16222546ebd3678c1ba9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad5cd08152b6c16222546ebd3678c1ba9">&#9670;&#160;</a></span>protocolReplyReceived()</h2>
+<a id="a20741ccc0fb9b479a5455eddbbbb9ffa" name="a20741ccc0fb9b479a5455eddbbbb9ffa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20741ccc0fb9b479a5455eddbbbb9ffa">&#9670;&#160;</a></span>protocolReplyReceived()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -460,9 +497,13 @@ Private 属性</h2></td></tr>
 <li>src/<a class="el" href="print__command__listener_8cj.html">print_command_listener.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1PrintCommandListener.html">PrintCommandListener</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

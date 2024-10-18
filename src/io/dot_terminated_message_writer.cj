@@ -6,8 +6,9 @@ import std.io.IOException
 import std.sync.ReentrantMutex
 
 /**
- * DotTerminatedMessageWriter是一个用于向服务器写入消息的类，这些消息以单个点后跟<CR><LF>序列结尾，在不表示消息结束\n
- * 但以点开头的行的开头出现两个点。各种互联网协议，如NNTP和POP3，都会产生这种类型的消息。\n
+ * DotTerminatedMessageWriter是一个用于向服务器写入消息的类，这些消息以单个点后跟<CR><LF>序列结尾
+ * 
+ * 在不表示消息结束但以点开头的行的开头出现两个点。各种互联网协议，如NNTP和POP3，都会产生这种类型的消息。\n
  * 这个类处理行开头的点为两个点，将换行转换为NETASCII换行，并在关闭时发送最后的消息终止符点和NETASCII换行序列。
  */
 public class DotTerminatedMessageWriter<T> <: Resource where T <: OutputStream {

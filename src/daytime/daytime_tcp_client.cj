@@ -8,6 +8,7 @@ import commonsNet.SocketClient
 
 /**
  * DaytimeTCPClient 类是 Daytime 协议（在 RFC 867 中描述）的 TCP 客户端实现。
+ *
  * 要使用此类，只需使用 connect() 方法建立连接，
  * 然后调用 {@link #getTime getTime() } 方法以检索日期时间字符串，然后调用  disconnect() 方法正确关闭连接。
  *
@@ -28,7 +29,9 @@ public class DaytimeTCPClient <: SocketClient {
     }
 
     /**
-     * 从服务器检索时间字符串并返回。服务器会在返回时间后主动关闭连接，此时你需要确保调用 disconnect() 方法来显式地关闭客户端与服务器之间的连接。
+     * 从服务器检索时间字符串并返回。
+     *
+     * 服务器会在返回时间后主动关闭连接，此时你需要确保调用 disconnect() 方法来显式地关闭客户端与服务器之间的连接。
      * 如果你想要获取另一个时间（即进行另一次请求），你需要重新建立连接。
      *
      * @return 从服务器检索到的时间字符串

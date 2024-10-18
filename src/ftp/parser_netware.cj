@@ -5,6 +5,7 @@ import std.convert.Parsable
 
 /**
  * 一个用于Netware操作系统的 FTP 文件条目解析器的实现类。
+ *
  * 一些针对Novell特定操作的专有扩展不受支持。更多信息参见(http://www.novell.com/documentation/nw65/index.html?page=/documentation/nw65/ftp_enu/data/fbhbgcfa.html)
  */
 public class NetwareFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
@@ -45,7 +46,7 @@ public class NetwareFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
 
     /**
      * 解析 Netware FTP 服务器文件列表中的一行，并将其转换为 {@link FTPFile} 实例。如果文件列表行不描述文件，则返回 None 。
-     * <p>
+     *
      * Netware文件权限格式为：RWCEAFMS，解释如下：
      * <ul>
      * <li><b>S</b> - 超级用户；所有权利。

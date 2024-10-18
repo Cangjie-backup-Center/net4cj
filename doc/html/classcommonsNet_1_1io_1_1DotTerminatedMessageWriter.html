@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.io.DotTerminatedMessageWriter&lt; T &gt; 模板类 参考</title>
+<title>COMMONS-NET: commonsNet.io.DotTerminatedMessageWriter&lt;T&gt; 模板类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,22 +94,20 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1io.html">io</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">DotTerminatedMessageWriter</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
 <a href="#pri-methods">Private 成员函数</a> &#124;
 <a href="#pri-attribs">Private 属性</a> &#124;
 <a href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter-members.html">所有成员列表</a>  </div>
-  <div class="headertitle"><div class="title">commonsNet.io.DotTerminatedMessageWriter&lt; T &gt; 模板类 参考</div></div>
+  <div class="headertitle"><div class="title">commonsNet.io.DotTerminatedMessageWriter&lt;T&gt; 模板类 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>DotTerminatedMessageWriter是一个用于向服务器写入消息的类，这些消息以单个点后跟&lt;CR&gt;&lt;LF&gt;序列结尾  
+ <a href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#details">更多...</a></p>
 <div class="dynheader">
-类 commonsNet.io.DotTerminatedMessageWriter&lt; T &gt; 继承关系图:</div>
+类 commonsNet.io.DotTerminatedMessageWriter&lt;T&gt; 继承关系图:</div>
 <div class="dyncontent">
  <div class="center">
   <img src="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.png" alt=""/>
@@ -90,64 +115,72 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a0c0906f295f29e19a7454311516a866e"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a0c0906f295f29e19a7454311516a866e">init</a> (StringWriter&lt; T &gt; <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a2dfdae8fdbd8e8c29ce8f7a454ae325f">writer</a>)</td></tr>
-<tr class="separator:a0c0906f295f29e19a7454311516a866e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0d682f7e8955c9b9dbc4acb9c92055ed"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a0d682f7e8955c9b9dbc4acb9c92055ed">flush</a> ()</td></tr>
-<tr class="separator:a0d682f7e8955c9b9dbc4acb9c92055ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a47934913a3426c332e8e5d2276207e08"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a47934913a3426c332e8e5d2276207e08">close</a> ()</td></tr>
-<tr class="separator:a47934913a3426c332e8e5d2276207e08"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a96a65acb371bb1eef94984b3414a7c1b"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a96a65acb371bb1eef94984b3414a7c1b">isClosed</a> ()</td></tr>
-<tr class="separator:a96a65acb371bb1eef94984b3414a7c1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acac69e683a8e7d8b70ee7ddcd4c35738"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#acac69e683a8e7d8b70ee7ddcd4c35738">write</a> (Rune ch):Unit</td></tr>
-<tr class="separator:acac69e683a8e7d8b70ee7ddcd4c35738"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1394a9c82844c38fdf9d0e4da1a19bb9"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a1394a9c82844c38fdf9d0e4da1a19bb9">write</a> (String s):Unit</td></tr>
-<tr class="separator:a1394a9c82844c38fdf9d0e4da1a19bb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a85a3a3d1aa2a01fd0bad8876261697ae"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a85a3a3d1aa2a01fd0bad8876261697ae">write</a> (ToString s):Unit</td></tr>
-<tr class="separator:a85a3a3d1aa2a01fd0bad8876261697ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f093125471bc096e7168a88f1daa2c5"><td class="memItemLeft" align="right" valign="top">public&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a1f093125471bc096e7168a88f1daa2c5">init</a> (writer: StringWriter&lt;T&gt;)</td></tr>
+<tr class="memdesc:a1f093125471bc096e7168a88f1daa2c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">包装一个输出目标来创建一个DotTerminatedMessageWriter实例  <br /></td></tr>
+<tr class="separator:a1f093125471bc096e7168a88f1daa2c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9b4e43b7b082df3e11138c2b77b2229"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#ae9b4e43b7b082df3e11138c2b77b2229">flush</a> ()</td></tr>
+<tr class="memdesc:ae9b4e43b7b082df3e11138c2b77b2229"><td class="mdescLeft">&#160;</td><td class="mdescRight">清空缓存区写入到目标  <br /></td></tr>
+<tr class="separator:ae9b4e43b7b082df3e11138c2b77b2229"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1fcc68a591f30b287b748ddece6b060"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#ad1fcc68a591f30b287b748ddece6b060">close</a> ()</td></tr>
+<tr class="memdesc:ad1fcc68a591f30b287b748ddece6b060"><td class="mdescLeft">&#160;</td><td class="mdescRight">结束写消息，清空缓存区写入到目标，但并不会实际关闭底层流，底层流仍然可以用于与服务器通信。  <br /></td></tr>
+<tr class="separator:ad1fcc68a591f30b287b748ddece6b060"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2f5cf26a6b43a9d8612dcbbd1951dc98"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a2f5cf26a6b43a9d8612dcbbd1951dc98">isClosed</a> ()</td></tr>
+<tr class="separator:a2f5cf26a6b43a9d8612dcbbd1951dc98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa670cc6c6f0d1bb4ad9931c98c72c3e2"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#aa670cc6c6f0d1bb4ad9931c98c72c3e2">write</a> (ch: Rune): Unit</td></tr>
+<tr class="memdesc:aa670cc6c6f0d1bb4ad9931c98c72c3e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入一个字符到输出目标  <br /></td></tr>
+<tr class="separator:aa670cc6c6f0d1bb4ad9931c98c72c3e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafd63a551fe10d41995975711c563add"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#aafd63a551fe10d41995975711c563add">write</a> (s: String): Unit</td></tr>
+<tr class="memdesc:aafd63a551fe10d41995975711c563add"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入一个字符串到输出目标  <br /></td></tr>
+<tr class="separator:aafd63a551fe10d41995975711c563add"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a828269f190c8c0a32c09a38bec00bf74"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a828269f190c8c0a32c09a38bec00bf74">write</a> (s: ToString): Unit</td></tr>
+<tr class="memdesc:a828269f190c8c0a32c09a38bec00bf74"><td class="mdescLeft">&#160;</td><td class="mdescRight">写入一个可以转字符串的类型到输出目标  <br /></td></tr>
+<tr class="separator:a828269f190c8c0a32c09a38bec00bf74"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private 成员函数</h2></td></tr>
-<tr class="memitem:a2dfdae8fdbd8e8c29ce8f7a454ae325f"><td class="memItemLeft" align="right" valign="top">private prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a2dfdae8fdbd8e8c29ce8f7a454ae325f">writer</a> :StringWriter&lt; T &gt;</td></tr>
-<tr class="separator:a2dfdae8fdbd8e8c29ce8f7a454ae325f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8aae27bd33d7470abd174aeae796e5a6"><td class="memItemLeft" align="right" valign="top">private prop&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a8aae27bd33d7470abd174aeae796e5a6">writer</a> : StringWriter&lt;T&gt;</td></tr>
+<tr class="separator:a8aae27bd33d7470abd174aeae796e5a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private 属性</h2></td></tr>
-<tr class="memitem:a02539d62071395ebbf18a3066b493bae"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a02539d62071395ebbf18a3066b493bae">static let NOTHING_SPECIAL_STATE</a> = 0</td></tr>
-<tr class="separator:a02539d62071395ebbf18a3066b493bae"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af22e296e56ede08803f2c4777750e59e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#af22e296e56ede08803f2c4777750e59e">static let LAST_WAS_CR_STATE</a> = 1</td></tr>
-<tr class="separator:af22e296e56ede08803f2c4777750e59e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a80c9dc55fae1229f92a4dba11b5a7598"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a80c9dc55fae1229f92a4dba11b5a7598">static let LAST_WAS_NL_STATE</a> = 2</td></tr>
-<tr class="separator:a80c9dc55fae1229f92a4dba11b5a7598"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af863cc4e9f493cfd59c999b542c2fd5c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#af863cc4e9f493cfd59c999b542c2fd5c">let lock</a> = ReentrantMutex()</td></tr>
-<tr class="separator:af863cc4e9f493cfd59c999b542c2fd5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0fb92c285713c0b7e750272dc5a0910a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a0fb92c285713c0b7e750272dc5a0910a">var state</a> : Int64 = NOTHING_SPECIAL_STATE</td></tr>
-<tr class="separator:a0fb92c285713c0b7e750272dc5a0910a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5700d89825373514f0177b353b5d5874"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a5700d89825373514f0177b353b5d5874">let _writer</a> : StringWriter&lt;T&gt;</td></tr>
-<tr class="separator:a5700d89825373514f0177b353b5d5874"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac170ddb2f9e3cd6c182d3046d17107f9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#ac170ddb2f9e3cd6c182d3046d17107f9">var closed</a> = false</td></tr>
-<tr class="separator:ac170ddb2f9e3cd6c182d3046d17107f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fc5fa2aaad8f80bce5a692d4e1dac32"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a1fc5fa2aaad8f80bce5a692d4e1dac32">static let NOTHING_SPECIAL_STATE</a> = 0</td></tr>
+<tr class="separator:a1fc5fa2aaad8f80bce5a692d4e1dac32"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a76986a90bdfb617cb5dc8fbde749c1ae"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a76986a90bdfb617cb5dc8fbde749c1ae">static let LAST_WAS_CR_STATE</a> = 1</td></tr>
+<tr class="separator:a76986a90bdfb617cb5dc8fbde749c1ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61610cd4b265500c4a750751b97a30ef"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a61610cd4b265500c4a750751b97a30ef">static let LAST_WAS_NL_STATE</a> = 2</td></tr>
+<tr class="separator:a61610cd4b265500c4a750751b97a30ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a872e384fbb6090cb3d2856e2ef1b7643"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a872e384fbb6090cb3d2856e2ef1b7643">let lock</a> = ReentrantMutex()</td></tr>
+<tr class="separator:a872e384fbb6090cb3d2856e2ef1b7643"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a496704d4de90377b315662f01b5ef0f2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a496704d4de90377b315662f01b5ef0f2">var state</a> : Int64 = NOTHING_SPECIAL_STATE</td></tr>
+<tr class="separator:a496704d4de90377b315662f01b5ef0f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e9a37ba715e8f7a8d3a9e488b9a65b1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a5e9a37ba715e8f7a8d3a9e488b9a65b1">let _writer</a> : StringWriter&lt;T&gt;</td></tr>
+<tr class="separator:a5e9a37ba715e8f7a8d3a9e488b9a65b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a507fb3d69efe084262c7b7ef099e8772"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a507fb3d69efe084262c7b7ef099e8772">var closed</a> = false</td></tr>
+<tr class="separator:a507fb3d69efe084262c7b7ef099e8772"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p>DotTerminatedMessageWriter是一个用于向服务器写入消息的类，这些消息以单个点后跟&lt;CR&gt;&lt;LF&gt;序列结尾，在不表示消息结束<br  />
- 但以点开头的行的开头出现两个点。各种互联网协议，如NNTP和POP3，都会产生这种类型的消息。<br  />
+<div class="textblock"><p>DotTerminatedMessageWriter是一个用于向服务器写入消息的类，这些消息以单个点后跟&lt;CR&gt;&lt;LF&gt;序列结尾 </p>
+<p>在不表示消息结束但以点开头的行的开头出现两个点。各种互联网协议，如NNTP和POP3，都会产生这种类型的消息。<br  />
  这个类处理行开头的点为两个点，将换行转换为NETASCII换行，并在关闭时发送最后的消息终止符点和NETASCII换行序列。 </p>
 </div><h2 class="groupheader">构造及析构函数说明</h2>
-<a id="a0c0906f295f29e19a7454311516a866e" name="a0c0906f295f29e19a7454311516a866e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0c0906f295f29e19a7454311516a866e">&#9670;&#160;</a></span>init()</h2>
+<a id="a1f093125471bc096e7168a88f1daa2c5" name="a1f093125471bc096e7168a88f1daa2c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f093125471bc096e7168a88f1daa2c5">&#9670;&#160;</a></span>init()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">public <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.init </td>
+          <td class="memname">public <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.init </td>
           <td>(</td>
-          <td class="paramname"><em><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a2dfdae8fdbd8e8c29ce8f7a454ae325f">writer</a></em>:&#160;</td>
+          <td class="paramname"><em><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html#a8aae27bd33d7470abd174aeae796e5a6">writer</a></em>:&#160;</td>
           <td class="paramtype">StringWriter&lt;T&gt;</td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>包装一个输出目标来创建一个DotTerminatedMessageWriter实例 </p><dl class="params"><dt>参数</dt><dd>
+
+<p>包装一个输出目标来创建一个DotTerminatedMessageWriter实例 </p>
+<dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">writer</td><td>StringWriter输出目标 </td></tr>
   </table>
@@ -157,50 +190,52 @@ Private 属性</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">成员函数说明</h2>
-<a id="a47934913a3426c332e8e5d2276207e08" name="a47934913a3426c332e8e5d2276207e08"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a47934913a3426c332e8e5d2276207e08">&#9670;&#160;</a></span>close()</h2>
+<a id="ad1fcc68a591f30b287b748ddece6b060" name="ad1fcc68a591f30b287b748ddece6b060"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1fcc68a591f30b287b748ddece6b060">&#9670;&#160;</a></span>close()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">public override func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.close </td>
+          <td class="memname">public override func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.close </td>
           <td>(</td>
           <td class="paramtype"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>结束写消息，清空缓存区写入到目标，但并不会实际关闭底层流，底层流仍然可以用于与服务器通信。 </p>
 
 </div>
 </div>
-<a id="a0d682f7e8955c9b9dbc4acb9c92055ed" name="a0d682f7e8955c9b9dbc4acb9c92055ed"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0d682f7e8955c9b9dbc4acb9c92055ed">&#9670;&#160;</a></span>flush()</h2>
+<a id="ae9b4e43b7b082df3e11138c2b77b2229" name="ae9b4e43b7b082df3e11138c2b77b2229"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9b4e43b7b082df3e11138c2b77b2229">&#9670;&#160;</a></span>flush()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">public func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.flush </td>
+          <td class="memname">public func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.flush </td>
           <td>(</td>
           <td class="paramtype"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>清空缓存区写入到目标 </p>
 
 </div>
 </div>
-<a id="a96a65acb371bb1eef94984b3414a7c1b" name="a96a65acb371bb1eef94984b3414a7c1b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a96a65acb371bb1eef94984b3414a7c1b">&#9670;&#160;</a></span>isClosed()</h2>
+<a id="a2f5cf26a6b43a9d8612dcbbd1951dc98" name="a2f5cf26a6b43a9d8612dcbbd1951dc98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f5cf26a6b43a9d8612dcbbd1951dc98">&#9670;&#160;</a></span>isClosed()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">public override func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.isClosed </td>
+          <td class="memname">public override func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.isClosed </td>
           <td>(</td>
           <td class="paramtype"></td><td>)</td>
           <td></td>
@@ -210,14 +245,14 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="acac69e683a8e7d8b70ee7ddcd4c35738" name="acac69e683a8e7d8b70ee7ddcd4c35738"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acac69e683a8e7d8b70ee7ddcd4c35738">&#9670;&#160;</a></span>write() <span class="overload">[1/3]</span></h2>
+<a id="aa670cc6c6f0d1bb4ad9931c98c72c3e2" name="aa670cc6c6f0d1bb4ad9931c98c72c3e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa670cc6c6f0d1bb4ad9931c98c72c3e2">&#9670;&#160;</a></span>write() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">public func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.write </td>
+          <td class="memname">public func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.write </td>
           <td>(</td>
           <td class="paramname"><em>ch</em>:&#160;</td>
           <td class="paramtype">Rune</td><td>)</td>
@@ -225,7 +260,9 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>写入一个字符到输出目标 </p><dl class="params"><dt>参数</dt><dd>
+
+<p>写入一个字符到输出目标 </p>
+<dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">ch</td><td>要写入的字符 </td></tr>
   </table>
@@ -234,14 +271,14 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a1394a9c82844c38fdf9d0e4da1a19bb9" name="a1394a9c82844c38fdf9d0e4da1a19bb9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1394a9c82844c38fdf9d0e4da1a19bb9">&#9670;&#160;</a></span>write() <span class="overload">[2/3]</span></h2>
+<a id="aafd63a551fe10d41995975711c563add" name="aafd63a551fe10d41995975711c563add"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafd63a551fe10d41995975711c563add">&#9670;&#160;</a></span>write() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">public func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.write </td>
+          <td class="memname">public func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.write </td>
           <td>(</td>
           <td class="paramname"><em>s</em>:&#160;</td>
           <td class="paramtype">String</td><td>)</td>
@@ -249,7 +286,9 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>写入一个字符串到输出目标 </p><dl class="params"><dt>参数</dt><dd>
+
+<p>写入一个字符串到输出目标 </p>
+<dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">s</td><td>要写入的字符串 </td></tr>
   </table>
@@ -258,14 +297,14 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a85a3a3d1aa2a01fd0bad8876261697ae" name="a85a3a3d1aa2a01fd0bad8876261697ae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a85a3a3d1aa2a01fd0bad8876261697ae">&#9670;&#160;</a></span>write() <span class="overload">[3/3]</span></h2>
+<a id="a828269f190c8c0a32c09a38bec00bf74" name="a828269f190c8c0a32c09a38bec00bf74"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a828269f190c8c0a32c09a38bec00bf74">&#9670;&#160;</a></span>write() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">public func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.write </td>
+          <td class="memname">public func <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.write </td>
           <td>(</td>
           <td class="paramname"><em>s</em>:&#160;</td>
           <td class="paramtype">ToString</td><td>)</td>
@@ -273,7 +312,9 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>写入一个可以转字符串的类型到输出目标 </p><dl class="params"><dt>参数</dt><dd>
+
+<p>写入一个可以转字符串的类型到输出目标 </p>
+<dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">s</td><td>要写入的内容 </td></tr>
   </table>
@@ -282,8 +323,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a2dfdae8fdbd8e8c29ce8f7a454ae325f" name="a2dfdae8fdbd8e8c29ce8f7a454ae325f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2dfdae8fdbd8e8c29ce8f7a454ae325f">&#9670;&#160;</a></span>writer()</h2>
+<a id="a8aae27bd33d7470abd174aeae796e5a6" name="a8aae27bd33d7470abd174aeae796e5a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8aae27bd33d7470abd174aeae796e5a6">&#9670;&#160;</a></span>writer()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -292,7 +333,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">private prop <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.writer</td>
+          <td class="memname">private prop <a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.writer</td>
         </tr>
       </table>
   </td>
@@ -305,8 +346,8 @@ Private 属性</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">类成员变量说明</h2>
-<a id="a5700d89825373514f0177b353b5d5874" name="a5700d89825373514f0177b353b5d5874"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5700d89825373514f0177b353b5d5874">&#9670;&#160;</a></span>let _writer</h2>
+<a id="a5e9a37ba715e8f7a8d3a9e488b9a65b1" name="a5e9a37ba715e8f7a8d3a9e488b9a65b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e9a37ba715e8f7a8d3a9e488b9a65b1">&#9670;&#160;</a></span>let _writer</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -315,7 +356,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.let _writer : StringWriter&lt;T&gt;</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.let _writer : StringWriter&lt;T&gt;</td>
         </tr>
       </table>
   </td>
@@ -327,8 +368,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="af863cc4e9f493cfd59c999b542c2fd5c" name="af863cc4e9f493cfd59c999b542c2fd5c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af863cc4e9f493cfd59c999b542c2fd5c">&#9670;&#160;</a></span>let lock</h2>
+<a id="a872e384fbb6090cb3d2856e2ef1b7643" name="a872e384fbb6090cb3d2856e2ef1b7643"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a872e384fbb6090cb3d2856e2ef1b7643">&#9670;&#160;</a></span>let lock</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -337,7 +378,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.let lock = ReentrantMutex()</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.let lock = ReentrantMutex()</td>
         </tr>
       </table>
   </td>
@@ -349,8 +390,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="af22e296e56ede08803f2c4777750e59e" name="af22e296e56ede08803f2c4777750e59e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af22e296e56ede08803f2c4777750e59e">&#9670;&#160;</a></span>static let LAST_WAS_CR_STATE</h2>
+<a id="a76986a90bdfb617cb5dc8fbde749c1ae" name="a76986a90bdfb617cb5dc8fbde749c1ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76986a90bdfb617cb5dc8fbde749c1ae">&#9670;&#160;</a></span>static let LAST_WAS_CR_STATE</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -359,7 +400,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.static let LAST_WAS_CR_STATE = 1</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.static let LAST_WAS_CR_STATE = 1</td>
         </tr>
       </table>
   </td>
@@ -371,8 +412,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a80c9dc55fae1229f92a4dba11b5a7598" name="a80c9dc55fae1229f92a4dba11b5a7598"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a80c9dc55fae1229f92a4dba11b5a7598">&#9670;&#160;</a></span>static let LAST_WAS_NL_STATE</h2>
+<a id="a61610cd4b265500c4a750751b97a30ef" name="a61610cd4b265500c4a750751b97a30ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61610cd4b265500c4a750751b97a30ef">&#9670;&#160;</a></span>static let LAST_WAS_NL_STATE</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -381,7 +422,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.static let LAST_WAS_NL_STATE = 2</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.static let LAST_WAS_NL_STATE = 2</td>
         </tr>
       </table>
   </td>
@@ -393,8 +434,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a02539d62071395ebbf18a3066b493bae" name="a02539d62071395ebbf18a3066b493bae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a02539d62071395ebbf18a3066b493bae">&#9670;&#160;</a></span>static let NOTHING_SPECIAL_STATE</h2>
+<a id="a1fc5fa2aaad8f80bce5a692d4e1dac32" name="a1fc5fa2aaad8f80bce5a692d4e1dac32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fc5fa2aaad8f80bce5a692d4e1dac32">&#9670;&#160;</a></span>static let NOTHING_SPECIAL_STATE</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -403,7 +444,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.static let NOTHING_SPECIAL_STATE = 0</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.static let NOTHING_SPECIAL_STATE = 0</td>
         </tr>
       </table>
   </td>
@@ -415,8 +456,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="ac170ddb2f9e3cd6c182d3046d17107f9" name="ac170ddb2f9e3cd6c182d3046d17107f9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac170ddb2f9e3cd6c182d3046d17107f9">&#9670;&#160;</a></span>var closed</h2>
+<a id="a507fb3d69efe084262c7b7ef099e8772" name="a507fb3d69efe084262c7b7ef099e8772"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a507fb3d69efe084262c7b7ef099e8772">&#9670;&#160;</a></span>var closed</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -425,7 +466,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.var closed = false</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.var closed = false</td>
         </tr>
       </table>
   </td>
@@ -437,8 +478,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a0fb92c285713c0b7e750272dc5a0910a" name="a0fb92c285713c0b7e750272dc5a0910a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0fb92c285713c0b7e750272dc5a0910a">&#9670;&#160;</a></span>var state</h2>
+<a id="a496704d4de90377b315662f01b5ef0f2" name="a496704d4de90377b315662f01b5ef0f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a496704d4de90377b315662f01b5ef0f2">&#9670;&#160;</a></span>var state</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -447,7 +488,7 @@ Private 属性</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt; T &gt;.var state : Int64 = NOTHING_SPECIAL_STATE</td>
+          <td class="memname"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">commonsNet.io.DotTerminatedMessageWriter</a>&lt;T&gt;.var state : Int64 = NOTHING_SPECIAL_STATE</td>
         </tr>
       </table>
   </td>
@@ -463,9 +504,13 @@ Private 属性</h2></td></tr>
 <li>src/io/<a class="el" href="dot__terminated__message__writer_8cj.html">dot_terminated_message_writer.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1io.html">io</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1io_1_1DotTerminatedMessageWriter.html">DotTerminatedMessageWriter</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

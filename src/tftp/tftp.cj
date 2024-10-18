@@ -7,7 +7,8 @@ import std.collection.ArrayList
 import commonsNet.DatagramSocketClient
 
 /**
- * TFTP 类提供了直接与 TFTP（Trivial File Transfer Protocol）协议交互的方法。它扩展了 DatagramSocketClient 。\n
+ * TFTP 类提供了直接与 TFTP（Trivial File Transfer Protocol）协议交互的方法。它扩展了 DatagramSocketClient 。
+ *
  * 大多数用户只需关注 {@link #open()}、{@link #close()} 方法以及可能的 {@link #setDefaultTimeout(Duration)} 进行性能调优。
  * TFTP 协议和数据包格式的详细信息可在 RFC 783 中找到。
  *
@@ -76,7 +77,8 @@ public open class TFTP <: DatagramSocketClient {
     }
 
     /**
-     * 通过丢弃可能存在于本地套接字缓冲区中的所有数据包来同步连接。通常用于自定义TFTP客户端或服务器的实现。\n
+     * 通过丢弃可能存在于本地套接字缓冲区中的所有数据包来同步连接。通常用于自定义TFTP客户端或服务器的实现。
+     *
      * 此方法会在套接字上设置非常短的1毫秒超时，以确保快速丢弃数据包。然后，它会持续尝试从套接字接收数据包，并将每个接收到的数据包丢弃，直到没有更多数据包可用或超时发生。完成后，会恢复原始的超时设置。
      *
      * @notice 使用此方法时需谨慎，如果在TFTP通信的上下文中不恰当地使用，可能会导致丢失预期的数据包。
@@ -132,7 +134,8 @@ public open class TFTP <: DatagramSocketClient {
     }
 
     /**
-     * 跟踪功能，此实现不执行任何操作。\n
+     * 跟踪功能，此实现不执行任何操作。
+     *
      * 可以重写此方法以跟踪数据，例如：\n
      * println(direction + " " + packet.toString());
      *

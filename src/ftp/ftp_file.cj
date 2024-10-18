@@ -68,8 +68,6 @@ public class FTPFile <: ToString {
     /**符号链接指向文件名。*/
     private var link: String = ""
 
-    // TODO Consider changing internal representation to java.time.
-    //仓颉没有calender类型，用datatime代替
     /**文件修改时间。*/
     private var calendar: ?DateTime = None
 
@@ -274,10 +272,6 @@ public class FTPFile <: ToString {
         return sb.toString()
     }
 
-    // private func readObject(In: InputStream): Unit {
-    //     throw UnsupportedOperationException("Serialization is not supported")
-    // }
-
     /**
      * 设置文件所属组的名称，也可能是一个表示组编号的字符串。
      *
@@ -443,10 +437,6 @@ public class FTPFile <: ToString {
         return sb.toString()
     }
 
-    /*
-     * Serialization is unnecessary for this class. Reject attempts to do so until such time as the Serializable attribute can be dropped.
-     */
-
     /**
      * 获取 FTPFile 信息的字符串表示形式。
      *
@@ -456,8 +446,4 @@ public class FTPFile <: ToString {
     public func toString(): String {
         return getRawListing()
     }
-
-    // private func writeObject(out: OutputStream): Unit {
-    //     throw UnsupportedOperationException("Serialization is not supported")
-    // }
 }

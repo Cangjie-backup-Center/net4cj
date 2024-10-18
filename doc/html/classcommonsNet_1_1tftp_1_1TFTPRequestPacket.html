@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.tftp.TFTPRequestPacket类 参考</title>
+<title>COMMONS-NET: commonsNet.tftp.TFTPRequestPacket类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1tftp.html">tftp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html">TFTPRequestPacket</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
@@ -81,84 +103,110 @@ $(function() {
   <div class="headertitle"><div class="title">commonsNet.tftp.TFTPRequestPacket类 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>TFTPRequestPacket 是从 TFTPPacket 派生的类，定义了 TFTP 请求数据包类型。  
+ <a href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#details">更多...</a></p>
 <div class="dynheader">
 类 commonsNet.tftp.TFTPRequestPacket 继承关系图:</div>
 <div class="dyncontent">
  <div class="center">
   <img src="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.png" usemap="#commonsNet.tftp.TFTPRequestPacket_map" alt=""/>
   <map id="commonsNet.tftp.TFTPRequestPacket_map" name="commonsNet.tftp.TFTPRequestPacket_map">
-<area href="classcommonsNet_1_1tftp_1_1TFTPPacket.html" alt="commonsNet.tftp.TFTPPacket" shape="rect" coords="129,0,378,24"/>
-<area href="classcommonsNet_1_1tftp_1_1TFTPReadRequestPacket.html" alt="commonsNet.tftp.TFTPReadRequestPacket" shape="rect" coords="0,112,249,136"/>
-<area href="classcommonsNet_1_1tftp_1_1TFTPWriteRequestPacket.html" alt="commonsNet.tftp.TFTPWriteRequestPacket" shape="rect" coords="259,112,508,136"/>
+<area href="classcommonsNet_1_1tftp_1_1TFTPPacket.html" title="TFTPPacket 是一个抽象类，封装了五种类型的 TFTP 数据包共有的功能。它还提供了一个静态工厂方法，用于根据数据报创建正确的 TFTP 数据包实例。" alt="commonsNet.tftp.TFTPPacket" shape="rect" coords="129,0,378,24"/>
+<area href="classcommonsNet_1_1tftp_1_1TFTPReadRequestPacket.html" title="TFTPReadRequestPacket 是从 TFTPPacket 派生的类，定义了 TFTP 读取请求数据包类型。" alt="commonsNet.tftp.TFTPReadRequestPacket" shape="rect" coords="0,112,249,136"/>
+<area href="classcommonsNet_1_1tftp_1_1TFTPWriteRequestPacket.html" title="TFTPWriteRequestPacket 是从 TFTPPacket 派生的类，定义了 TFTP 写请求数据包类型。" alt="commonsNet.tftp.TFTPWriteRequestPacket" shape="rect" coords="259,112,508,136"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a27f80d2c635dd575baf88b0667c0e568"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#a27f80d2c635dd575baf88b0667c0e568">getFilename</a> ():String</td></tr>
-<tr class="separator:a27f80d2c635dd575baf88b0667c0e568"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a121c866825c6f7a65a7ce4237f32d3a9"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#a121c866825c6f7a65a7ce4237f32d3a9">getMode</a> ():Int64</td></tr>
-<tr class="separator:a121c866825c6f7a65a7ce4237f32d3a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a43fef3a60810cc20a1cf1416b8b83ea4"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#a43fef3a60810cc20a1cf1416b8b83ea4">newData</a> ():Array&lt; Byte &gt;</td></tr>
-<tr class="separator:a43fef3a60810cc20a1cf1416b8b83ea4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7448bf79b94f0f5ef845b357f6cd727c"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#a7448bf79b94f0f5ef845b357f6cd727c">getFilename</a> (): String</td></tr>
+<tr class="memdesc:a7448bf79b94f0f5ef845b357f6cd727c"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回请求的文件名。  <br /></td></tr>
+<tr class="separator:a7448bf79b94f0f5ef845b357f6cd727c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32b30ed576717fe2a4eb285114dfa3bb"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#a32b30ed576717fe2a4eb285114dfa3bb">getMode</a> (): Int64</td></tr>
+<tr class="memdesc:a32b30ed576717fe2a4eb285114dfa3bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回请求的传输模式。  <br /></td></tr>
+<tr class="separator:a32b30ed576717fe2a4eb285114dfa3bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a880247266e86361eaa1ff76334ea073a"><td class="memItemLeft" align="right" valign="top">public override func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#a880247266e86361eaa1ff76334ea073a">newData</a> (): Array&lt;Byte&gt;</td></tr>
+<tr class="memdesc:a880247266e86361eaa1ff76334ea073a"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建一个UDP数据报，其中包含所有TFTP请求数据包数据的正确格式。  <br /></td></tr>
+<tr class="separator:a880247266e86361eaa1ff76334ea073a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket')"><img src="closed.png" alt="-"/>&#160;Public 成员函数 继承自 <a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td></tr>
-<tr class="memitem:a4c77e21251ce2937233ba4c0cd1e71c0 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a4c77e21251ce2937233ba4c0cd1e71c0">newTFTPPacket</a> (Array&lt; Byte &gt; datagram, String address, UInt16 port):<a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">TFTPPacket</a></td></tr>
-<tr class="separator:a4c77e21251ce2937233ba4c0cd1e71c0 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad0d21bef8f46af4722d4ef7962592df2 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#ad0d21bef8f46af4722d4ef7962592df2">getAddress</a> ():String</td></tr>
-<tr class="separator:ad0d21bef8f46af4722d4ef7962592df2 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4f7ea22813092edc32f3ebad71c6c16f inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a4f7ea22813092edc32f3ebad71c6c16f">getPort</a> ():UInt16</td></tr>
-<tr class="separator:a4f7ea22813092edc32f3ebad71c6c16f inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a90e01d228da6c6fe0b273f6c956729e1 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a90e01d228da6c6fe0b273f6c956729e1">getPacketType</a> ():Int64</td></tr>
-<tr class="separator:a90e01d228da6c6fe0b273f6c956729e1 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aef676bb4e07f094cd1863c5ae1b0fd94 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#aef676bb4e07f094cd1863c5ae1b0fd94">newData</a> ():Array&lt; Byte &gt;</td></tr>
-<tr class="separator:aef676bb4e07f094cd1863c5ae1b0fd94 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3ffa10c7f44a55e39c2a632bcd25aa42 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a3ffa10c7f44a55e39c2a632bcd25aa42">setAddress</a> (String address):Unit</td></tr>
-<tr class="separator:a3ffa10c7f44a55e39c2a632bcd25aa42 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6ab07f89bd1849593d73ecb9e62106ed inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a6ab07f89bd1849593d73ecb9e62106ed">setPort</a> (UInt16 port):Unit</td></tr>
-<tr class="separator:a6ab07f89bd1849593d73ecb9e62106ed inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac6bc40fdcd9be9986ba7d316fa056f2f inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#ac6bc40fdcd9be9986ba7d316fa056f2f">toString</a> ():String</td></tr>
-<tr class="separator:ac6bc40fdcd9be9986ba7d316fa056f2f inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a449be75d783028d271f3e1af62f970a9 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a449be75d783028d271f3e1af62f970a9">newTFTPPacket</a> (datagram: Array&lt;Byte&gt;, address: String, port: UInt16): <a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">TFTPPacket</a></td></tr>
+<tr class="memdesc:a449be75d783028d271f3e1af62f970a9 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">当接收到一个预期为 TFTP 数据包的数据报时，使用此工厂方法创建正确的 TFTPPacket 对象，封装在该数据报中的数据。  <br /></td></tr>
+<tr class="separator:a449be75d783028d271f3e1af62f970a9 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af865694cdd78af54d3d0775a887cf5ed inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#af865694cdd78af54d3d0775a887cf5ed">getAddress</a> (): String</td></tr>
+<tr class="memdesc:af865694cdd78af54d3d0775a887cf5ed inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取数据包的来源或将要发送的目标主机地址。  <br /></td></tr>
+<tr class="separator:af865694cdd78af54d3d0775a887cf5ed inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a27e7a619dfec5ab08d65079a57c58657 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a27e7a619dfec5ab08d65079a57c58657">getPort</a> (): UInt16</td></tr>
+<tr class="memdesc:a27e7a619dfec5ab08d65079a57c58657 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">获取数据包的来源或将要发送的目标端口。  <br /></td></tr>
+<tr class="separator:a27e7a619dfec5ab08d65079a57c58657 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ac725cc37ddee6a29e93c6d16205f73 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a0ac725cc37ddee6a29e93c6d16205f73">getPacketType</a> (): Int64</td></tr>
+<tr class="memdesc:a0ac725cc37ddee6a29e93c6d16205f73 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">返回数据包的类型。  <br /></td></tr>
+<tr class="separator:a0ac725cc37ddee6a29e93c6d16205f73 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e78b2bfd31eec2d9b33ead235374370 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a5e78b2bfd31eec2d9b33ead235374370">newData</a> (): Array&lt;Byte&gt;</td></tr>
+<tr class="memdesc:a5e78b2bfd31eec2d9b33ead235374370 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建一个正确格式的 TFTP 数据包数据。  <br /></td></tr>
+<tr class="separator:a5e78b2bfd31eec2d9b33ead235374370 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a027e8d3541a9ff74cf75639a1251d092 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a027e8d3541a9ff74cf75639a1251d092">setAddress</a> (address: String): Unit</td></tr>
+<tr class="memdesc:a027e8d3541a9ff74cf75639a1251d092 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置数据包要发送到的主机地址。  <br /></td></tr>
+<tr class="separator:a027e8d3541a9ff74cf75639a1251d092 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab907b12cf65da8783e9dfb81ea18e5c4 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#ab907b12cf65da8783e9dfb81ea18e5c4">setPort</a> (port: UInt16): Unit</td></tr>
+<tr class="memdesc:ab907b12cf65da8783e9dfb81ea18e5c4 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">设置数据包要发送的端口。  <br /></td></tr>
+<tr class="separator:ab907b12cf65da8783e9dfb81ea18e5c4 inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4aad5bc8e980f2256d2bbe3baa9d746b inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">public open func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a4aad5bc8e980f2256d2bbe3baa9d746b">toString</a> (): String</td></tr>
+<tr class="memdesc:a4aad5bc8e980f2256d2bbe3baa9d746b inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于调试，返回对象的字符串表示，包括地址、端口、类型。  <br /></td></tr>
+<tr class="separator:a4aad5bc8e980f2256d2bbe3baa9d746b inherit pub_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 包函数</h2></td></tr>
-<tr class="memitem:aca5998c33b25d1613d67c09463748170"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#aca5998c33b25d1613d67c09463748170">init</a> (String destination, UInt16 port, Int64 packettype, String fileName, Int64 mode)</td></tr>
-<tr class="separator:aca5998c33b25d1613d67c09463748170"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a38704589a8b8c6867ac274ea0d74e2c4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#a38704589a8b8c6867ac274ea0d74e2c4">init</a> (Int64 packettype, Array&lt; Byte &gt; data, IPSocketAddress datagram)</td></tr>
-<tr class="separator:a38704589a8b8c6867ac274ea0d74e2c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a768828f5df1cb2da08facb0c80f7972e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#a768828f5df1cb2da08facb0c80f7972e">init</a> (destination: String, port: UInt16, packettype: Int64, fileName: String, mode: Int64)</td></tr>
+<tr class="memdesc:a768828f5df1cb2da08facb0c80f7972e"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建一个指定类型的请求数据包，用于通过TFTP（Trivial File Transfer Protocol）发送到指定主机和端口， 可以指定请求的文件名和传输模式。  <br /></td></tr>
+<tr class="separator:a768828f5df1cb2da08facb0c80f7972e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e291ef94c4c3e18a6dd9faada2201fd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#a7e291ef94c4c3e18a6dd9faada2201fd">init</a> (packettype: Int64, data: Array&lt;Byte&gt;, datagram: IPSocketAddress)</td></tr>
+<tr class="memdesc:a7e291ef94c4c3e18a6dd9faada2201fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">根据接收到的数据报创建一个给定类型的请求数据包。假定数据报至少长度为4，否则可能会抛出 IndexOutOfBoundsException 。  <br /></td></tr>
+<tr class="separator:a7e291ef94c4c3e18a6dd9faada2201fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pac_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td colspan="2" onclick="javascript:toggleInherit('pac_methods_classcommonsNet_1_1tftp_1_1TFTPPacket')"><img src="closed.png" alt="-"/>&#160;包函数 继承自 <a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td></tr>
-<tr class="memitem:a90abd55e203786f5e5995d36ec3b20db inherit pac_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a90abd55e203786f5e5995d36ec3b20db">init</a> (Int64 packettype, String address, UInt16 port)</td></tr>
-<tr class="separator:a90abd55e203786f5e5995d36ec3b20db inherit pac_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3f5a4b401a490faa07781b1565a6b74 inherit pac_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#ad3f5a4b401a490faa07781b1565a6b74">init</a> (packettype: Int64, address: String, port: UInt16)</td></tr>
+<tr class="memdesc:ad3f5a4b401a490faa07781b1565a6b74 inherit pac_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">构造一个 TFTPPacket 对象。  <br /></td></tr>
+<tr class="separator:ad3f5a4b401a490faa07781b1565a6b74 inherit pac_methods_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private 属性</h2></td></tr>
 <tr class="memitem:a6995fcb16c0d3d77284988cfe1bb37be"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#a6995fcb16c0d3d77284988cfe1bb37be">static let modeStrings</a> : Array&lt;String&gt; = [&quot;netascii&quot;, &quot;octet&quot;]</td></tr>
+<tr class="memdesc:a6995fcb16c0d3d77284988cfe1bb37be"><td class="mdescLeft">&#160;</td><td class="mdescRight">存储传输模式的字符串表示数组  <br /></td></tr>
 <tr class="separator:a6995fcb16c0d3d77284988cfe1bb37be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a004df4a77f205fefce8626629a7cd849"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#a004df4a77f205fefce8626629a7cd849">static let modeBytes</a> : Array&lt;Array&lt;Byte&gt;&gt; = [[b'n', b'e', b't', b'a', b's', b'c', b'i', b'i', 0],</td></tr>
+<tr class="memdesc:a004df4a77f205fefce8626629a7cd849"><td class="mdescLeft">&#160;</td><td class="mdescRight">存储传输模式的 ASCII 字节表示，用于创建 TFTP 请求数据包  <br /></td></tr>
 <tr class="separator:a004df4a77f205fefce8626629a7cd849"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1a0cc9ab1b1fbd7408738cedf9b40d78"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html#a1a0cc9ab1b1fbd7408738cedf9b40d78">var fileName</a> : String = &quot;&quot;;</td></tr>
+<tr class="memdesc:a1a0cc9ab1b1fbd7408738cedf9b40d78"><td class="mdescLeft">&#160;</td><td class="mdescRight">请求的文件名  <br /></td></tr>
 <tr class="separator:a1a0cc9ab1b1fbd7408738cedf9b40d78"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
 额外继承的成员函数</h2></td></tr>
 <tr class="inherit_header pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td colspan="2" onclick="javascript:toggleInherit('pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket')"><img src="closed.png" alt="-"/>&#160;Public 属性 继承自 <a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html">commonsNet.tftp.TFTPPacket</a></td></tr>
 <tr class="memitem:a1b9d01dc44fc4d498b613e4c8f0b606d inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a1b9d01dc44fc4d498b613e4c8f0b606d">static let READ_REQUEST</a> = 1;</td></tr>
+<tr class="memdesc:a1b9d01dc44fc4d498b613e4c8f0b606d inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">TFTP 规范标识符，等于1。 <code><a class="el" href="">getType()</a></code> 返回的标识符，表示读请求数据包。  <br /></td></tr>
 <tr class="separator:a1b9d01dc44fc4d498b613e4c8f0b606d inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae400dc7ae167e2886890feefe6b9385e inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#ae400dc7ae167e2886890feefe6b9385e">static let WRITE_REQUEST</a> = 2;</td></tr>
+<tr class="memdesc:ae400dc7ae167e2886890feefe6b9385e inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">TFTP 规范标识符，等于2。 <code><a class="el" href="">getType()</a></code> 返回的标识符，表示写请求数据包。  <br /></td></tr>
 <tr class="separator:ae400dc7ae167e2886890feefe6b9385e inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8f98d56c20097453a986157c881bf5ea inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#a8f98d56c20097453a986157c881bf5ea">static let DATA</a> = 3;</td></tr>
+<tr class="memdesc:a8f98d56c20097453a986157c881bf5ea inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">TFTP 规范标识符，等于3。 <code><a class="el" href="">getType()</a></code> 返回的标识符，表示数据数据包。  <br /></td></tr>
 <tr class="separator:a8f98d56c20097453a986157c881bf5ea inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aef344f92fab5c92ba4cc7794804bbbc0 inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#aef344f92fab5c92ba4cc7794804bbbc0">static let ACKNOWLEDGEMENT</a> = 4;</td></tr>
+<tr class="memdesc:aef344f92fab5c92ba4cc7794804bbbc0 inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">TFTP 规范标识符，等于4。 <code><a class="el" href="">getType()</a></code> 返回的标识符，表示确认数据包。  <br /></td></tr>
 <tr class="separator:aef344f92fab5c92ba4cc7794804bbbc0 inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa636305b5ea4afa869b03bdad53fa2e9 inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#aa636305b5ea4afa869b03bdad53fa2e9">static let ERROR</a> = 5;</td></tr>
+<tr class="memdesc:aa636305b5ea4afa869b03bdad53fa2e9 inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">TFTP 规范标识符，等于5。 <code><a class="el" href="">getType()</a></code> 返回的标识符，表示错误数据包。  <br /></td></tr>
 <tr class="separator:aa636305b5ea4afa869b03bdad53fa2e9 inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae23de23646555553bcebb5a748af38c5 inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPPacket.html#ae23de23646555553bcebb5a748af38c5">static let SEGMENT_SIZE</a> = 512;</td></tr>
+<tr class="memdesc:ae23de23646555553bcebb5a748af38c5 inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="mdescLeft">&#160;</td><td class="mdescRight">TFTP 数据包的最大段大小，为 512 字节。  <br /></td></tr>
 <tr class="separator:ae23de23646555553bcebb5a748af38c5 inherit pub_attribs_classcommonsNet_1_1tftp_1_1TFTPPacket"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><p>TFTPRequestPacket 是从 TFTPPacket 派生的类，定义了 TFTP 请求数据包类型。 </p>
 </div><h2 class="groupheader">构造及析构函数说明</h2>
-<a id="aca5998c33b25d1613d67c09463748170" name="aca5998c33b25d1613d67c09463748170"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aca5998c33b25d1613d67c09463748170">&#9670;&#160;</a></span>init() <span class="overload">[1/2]</span></h2>
+<a id="a768828f5df1cb2da08facb0c80f7972e" name="a768828f5df1cb2da08facb0c80f7972e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a768828f5df1cb2da08facb0c80f7972e">&#9670;&#160;</a></span>init() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -208,7 +256,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>创建一个指定类型的请求数据包，用于通过TFTP（Trivial File Transfer Protocol）发送到指定主机和端口， 可以指定请求的文件名和传输模式。</p>
+
+<p>创建一个指定类型的请求数据包，用于通过TFTP（Trivial File Transfer Protocol）发送到指定主机和端口， 可以指定请求的文件名和传输模式。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">destination</td><td>数据包所来自的主机或将要发送到的主机 </td></tr>
@@ -222,8 +271,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a38704589a8b8c6867ac274ea0d74e2c4" name="a38704589a8b8c6867ac274ea0d74e2c4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a38704589a8b8c6867ac274ea0d74e2c4">&#9670;&#160;</a></span>init() <span class="overload">[2/2]</span></h2>
+<a id="a7e291ef94c4c3e18a6dd9faada2201fd" name="a7e291ef94c4c3e18a6dd9faada2201fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e291ef94c4c3e18a6dd9faada2201fd">&#9670;&#160;</a></span>init() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -261,7 +310,8 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>根据接收到的数据报创建一个给定类型的请求数据包。假定数据报至少长度为4，否则可能会抛出 IndexOutOfBoundsException 。</p>
+
+<p>根据接收到的数据报创建一个给定类型的请求数据包。假定数据报至少长度为4，否则可能会抛出 IndexOutOfBoundsException 。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">packettype</td><td>请求的类型（可以是 TFTPPacket.READ_REQUEST 或 TFTPPacket.WRITE_REQUEST ） </td></tr>
@@ -280,8 +330,8 @@ Private 属性</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">成员函数说明</h2>
-<a id="a27f80d2c635dd575baf88b0667c0e568" name="a27f80d2c635dd575baf88b0667c0e568"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a27f80d2c635dd575baf88b0667c0e568">&#9670;&#160;</a></span>getFilename()</h2>
+<a id="a7448bf79b94f0f5ef845b357f6cd727c" name="a7448bf79b94f0f5ef845b357f6cd727c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7448bf79b94f0f5ef845b357f6cd727c">&#9670;&#160;</a></span>getFilename()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -294,13 +344,14 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>返回请求的文件名。</p>
+
+<p>返回请求的文件名。 </p>
 <dl class="section return"><dt>返回</dt><dd>请求的文件名。 </dd></dl>
 
 </div>
 </div>
-<a id="a121c866825c6f7a65a7ce4237f32d3a9" name="a121c866825c6f7a65a7ce4237f32d3a9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a121c866825c6f7a65a7ce4237f32d3a9">&#9670;&#160;</a></span>getMode()</h2>
+<a id="a32b30ed576717fe2a4eb285114dfa3bb" name="a32b30ed576717fe2a4eb285114dfa3bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32b30ed576717fe2a4eb285114dfa3bb">&#9670;&#160;</a></span>getMode()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -313,13 +364,14 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>返回请求的传输模式。</p>
+
+<p>返回请求的传输模式。 </p>
 <dl class="section return"><dt>返回</dt><dd>请求的传输模式。 </dd></dl>
 
 </div>
 </div>
-<a id="a43fef3a60810cc20a1cf1416b8b83ea4" name="a43fef3a60810cc20a1cf1416b8b83ea4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a43fef3a60810cc20a1cf1416b8b83ea4">&#9670;&#160;</a></span>newData()</h2>
+<a id="a880247266e86361eaa1ff76334ea073a" name="a880247266e86361eaa1ff76334ea073a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a880247266e86361eaa1ff76334ea073a">&#9670;&#160;</a></span>newData()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -332,7 +384,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>创建一个UDP数据报，其中包含所有TFTP请求数据包数据的正确格式。</p>
+
+<p>创建一个UDP数据报，其中包含所有TFTP请求数据包数据的正确格式。 </p>
 <dl class="section return"><dt>返回</dt><dd>包含TFTP请求数据包的UDP数据报 </dd></dl>
 <dl class="exception"><dt>异常</dt><dd>
   <table class="exception">
@@ -363,6 +416,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>存储传输模式的 ASCII 字节表示，用于创建 TFTP 请求数据包 </p>
 
 </div>
@@ -386,6 +440,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>存储传输模式的字符串表示数组 </p>
 
 </div>
@@ -409,6 +464,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>请求的文件名 </p>
 
 </div>
@@ -417,9 +473,13 @@ Private 属性</h2></td></tr>
 <li>src/tftp/<a class="el" href="tftp__request__packet_8cj.html">tftp_request_packet.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1tftp.html">tftp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1tftp_1_1TFTPRequestPacket.html">TFTPRequestPacket</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

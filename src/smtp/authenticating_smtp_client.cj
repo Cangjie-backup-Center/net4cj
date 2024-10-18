@@ -8,6 +8,10 @@ import encoding.hex.toHexString
 import net.tls.TlsClientConfig
 import std.convert.Parsable
 
+
+/**
+* 支持认证的SMTP客户端。
+*/
 public class AuthenticatingSMTPClient <: SMTPSClient {
     /**
      * HMAC使用的hash算法

@@ -9,6 +9,8 @@ import std.io.*
 import std.net.StreamingSocket
 
 /**
+ * POP3基本功能。 
+ *
  * POP3类本身并不打算使用，提供它只是为了方便您在需要时实现自己的POP3客户端。如果您不需要执行自己的实现，那么应该使用 pop3.POP3Client。
  */
 
@@ -69,6 +71,7 @@ public open class POP3 <: SocketClient {
 
     /**
      * 断开客户端与服务器的连接，并将状态设置为 DISCONNECTED_state。
+     *
      * 最后发出的命令中的回复文本信息无效，以允许对用于存储该信息的内存进行垃圾回收。
      */
     public override func disconnect():Unit {
@@ -127,6 +130,7 @@ public open class POP3 <: SocketClient {
 
     /**
      * 返回对上次发送到服务器的命令的答复。该值是包含所有回复行（包括换行符）的单个字符串。
+     *
      * 如果答案是一行，但其格式指示它应该是多行回复，则必须调用getAdditionalReply来获取剩余的应答，然后再次调用getReplyString。
      * 如果使用sendCommand方法实现自己的客户端，则只需担心这一点
      * @return 最后一个服务器响应
@@ -144,6 +148,7 @@ public open class POP3 <: SocketClient {
 
     /**
      * 返回作为对发送到服务器的最后一个命令的答复而接收的行数组。这些行的行尾被截断。
+     *
      * 如果回复是单行，但其格式指示它应该是多行回复，则必须调用 getAdditionalReply 来获取回复的其余部分，然后再次调用 getReplyStrings 。
      * 如果使用 sendCommand 方法实现自己的客户端，那么您只需要担心这一点。
      * @return 最后一个服务器响应

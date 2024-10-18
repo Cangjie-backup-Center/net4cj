@@ -21,8 +21,8 @@ class FTPFileTest {
 
         file.setType(FTPFile.FILE_TYPE);
         file.setSize(32767);
-        file.setUser("Apache");
-        file.setGroup("Apache Group");
+        file.setUser("u1");
+        file.setGroup("g1");
         file.setName("virus.bat");
 
         let _timestamp = TimeZone.load("UTC")

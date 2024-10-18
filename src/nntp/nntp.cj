@@ -10,6 +10,8 @@ import commonsNet.io.CRLFLineReader
 import commonsNet.MalformedServerReplyException
 
 /**
+ * NNTP的基本功能。
+ *
  * NNTP类本身并不打算直接使用，提供它只是为了方便您在需要时实现自己的NNTP客户端。如果你不需要自己的实现，
  * 您应该使用NNTPClient。NNTP类提供各种NNTP常量，提供了一组名称与NNTP命令名称相对应的方法来便于交互。\n
  * 如果客户端空闲时间超过给定时间段，或者服务器被操作员或其他原因关闭，则NNTP服务器可能会选择提前关闭连接。
@@ -186,7 +188,9 @@ public open class NNTP <: SocketClient {
     }
 
     /**
-     * 返回最后一个NNTP回复的回复代码的整数值。通常只有在连接到NNTP服务器后使用此方法来检查连接是否成功，因为connect没有返回值。
+     * 返回最后一个NNTP回复的回复代码的整数值。
+     *
+     * 通常只有在连接到NNTP服务器后使用此方法来检查连接是否成功，因为connect没有返回值。
      *
      * @return 最后一个NNTP回复的回复代码的整数值。
      */
@@ -388,7 +392,9 @@ public open class NNTP <: SocketClient {
     }
 
     /**
-     * 向服务器发送不带参数的NNTP命令，等待答复并返回数字响应代码。调用后，要了解更多详细信息，可以通过调用{@link#getReplyString getReplyString}来访问实际的回复文本。
+     * 向服务器发送不带参数的NNTP命令，等待答复并返回数字响应代码。
+     *
+     * 调用后，要了解更多详细信息，可以通过调用{@link#getReplyString getReplyString}来访问实际的回复文本。
      *
      * @param command 要发送的NNTP命令的文本表示形式。
      * @return 服务器对该命令响应的响应代码的整数值。
@@ -398,7 +404,9 @@ public open class NNTP <: SocketClient {
     }
 
     /**
-     * 向服务器发送NNTP命令，等待答复并返回数字响应代码。调用后，要了解更多详细信息，可以通过调用{@link#getReplyString getReplyString}来访问实际的回复文本。
+     * 向服务器发送NNTP命令，等待答复并返回数字响应代码。
+     *
+     * 调用后，要了解更多详细信息，可以通过调用{@link#getReplyString getReplyString}来访问实际的回复文本。
      *
      * @param command 要发送的NNTP命令的文本表示形式。
      * @param args    NNTP命令的参数，如果为None表示没有参数。

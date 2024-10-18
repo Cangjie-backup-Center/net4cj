@@ -67,6 +67,7 @@ public abstract class DatagramSocketClient {
 
     /**
      * 用于关闭套接字
+     *
      * 应该在类实例使用完后以及再次调用{@link #open open（） } 之前调用此方法
      * _isOpen_ 设置为false
      * _socket_ 设置为none
@@ -89,6 +90,7 @@ public abstract class DatagramSocketClient {
 
     /**
      * 获取客户端的套接字绑定到的本地地址。
+     *
      * 如果在客户端套接字未打开时调用此方法抛出异常
      */
     public func getLocalAddress(): Array<UInt8> {
@@ -101,6 +103,7 @@ public abstract class DatagramSocketClient {
 
     /**
      * 获取本地主机上打开的用于连接的套接字的端口号。
+     *
      * 如果在客户端套接字未打开时调用此方法，则抛出异常
      */
     public func getLocalPort(): UInt16 {
@@ -120,6 +123,7 @@ public abstract class DatagramSocketClient {
 
     /**
      * 在本地主机上的第一个可用端口处打开 DatagramSocket。
+     *
      * _socket_ 设置为新打开的套接字,Udpsocket需要调用bind()绑定
      * _isOpen_ 设置为 true，receiveTimeout和sendTimeout设置为默认超时
      */
@@ -133,6 +137,7 @@ public abstract class DatagramSocketClient {
 
     /**
      * 在本地主机上的指定端口处打开 DatagramSocket
+     *
      * _socket_ 设置为新打开的套接字,Udpsocket需要调用bind()绑定
      * _isOpen_ 设置为 true，receiveTimeout和sendTimeout设置为默认超时
      */
@@ -146,6 +151,7 @@ public abstract class DatagramSocketClient {
 
     /**
      * 在指定端口的本地主机上的指定地址处打开 DatagramSocket
+     *
      * _socket_ 设置为新打开的套接字,Udpsocket需要调用bind()绑定
      * _isOpen_ 设置为 true，receiveTimeout和sendTimeout设置为默认超时
      */
@@ -159,6 +165,7 @@ public abstract class DatagramSocketClient {
 
     /**
      * 设置DatagramSocketClient使用的DatagramSocketFactory来打开DatagramSockets
+     *
      * 如果DatagramSocketFactory为none,则使用默认的DatagramSocketFactory
      */
     public func setDatagramSocketFactory(factory: ?DatagramSocketFactory) {
@@ -167,6 +174,7 @@ public abstract class DatagramSocketClient {
 
     /**
      * 设置打开套接字时使用的默认超时
+     *
      * 此方法应在调用 {@link #open open（）} 之前使用
      */
     public func setDefaultTimeout(timeout: Duration) {
@@ -175,6 +183,7 @@ public abstract class DatagramSocketClient {
 
     /**
      * 设置打开套接字时使用的默认超时
+     *
      * 此方法应在调用 {@link #open open（）} 之前使用
      */
     public func setDefaultTimeout(timeout: Int64) {

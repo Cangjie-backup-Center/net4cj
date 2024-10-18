@@ -8,14 +8,13 @@ import std.format.Formatter
 
 /**
  * TimeStamp 类表示网络时间协议（NTP）时间戳，按照 RFC-1305 和简单网络时间协议（SNTP，RFC-2030）定义。
+ *
  * 它包含一个64位无符号定点数，表示相对于1900年1月1日0时0分0秒的时间，单位为秒。
  * 高阶的32位用来表示整数秒部分，低阶的32位用来表示小数部分。小数部分中，精确度大约为200皮秒。
  * 当日期超过 MAX_LONG 并且回归到0时，假定溢出日期为2036年而非1900年。
  * 根据最高有效位（MSB）选定时间基准：如果 MSB=0，则使用2036年作为基准；如果 MSB=1，则使用1900年作为基准。
  */
-public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
-    //用于验证序列化对象的版本
-    private static let serialVersionUID: Int64 = 8139806907588338737
+public class TimeStamp <: Comparable<TimeStamp> {
 
     /**
      * 如果 bit-0 = 0，则基准NTP时间是2036年2月7日 @ 06:28:16 UTC。
@@ -175,7 +174,8 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
     }
 
     /**
-     * 将64位 NTP 时间戳值转换为字符串表示形式。\n
+     * 将64位 NTP 时间戳值转换为字符串表示形式。
+     *
      * NTP时间戳值以十六进制字符串表示，其中秒和小数秒部分由小数点分隔；例如，c1a089bd.fc904f6d == Tue, Dec 10 2002 10:41:49.986
      *
      * @param ntpTime 64位时间戳
@@ -214,7 +214,8 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
     }
 
     /**
-     * 比较此对象与指定对象是否相等。\n
+     * 比较此对象与指定对象是否相等。
+     *
      * 如果参数为含有与此对象相同时间戳值的 TimeStamp 对象，则返回 true 。
      *
      * @param obj 要与之比较的对象。
@@ -256,7 +257,8 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
     }
 
     /**
-     * 计算此 Timestamp 的哈希码。\n
+     * 计算此 Timestamp 的哈希码。
+     *
      * 结果是由此 TimeStamp 对象表示的64位无符号定点数值的前后两个部分的异或值。
      * @return 此对象的哈希码值
      */
@@ -294,7 +296,8 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
     }
 
     /**
-     * 将此 TimeStamp 对象的值转换为字符串表示形式。\n
+     * 将此 TimeStamp 对象的值转换为字符串表示形式。
+     *
      * NTP时间戳值以十六进制字符串表示，其中秒和小数秒部分由小数点分隔；例如，c1a089bd.fc904f6d == Tue, Dec 10 2002 10:41:49.986
      *
      * @return 表示NTP时间戳64位无符号定点数的十六进制字符串，秒和小数秒部分由小数点分隔
@@ -315,22 +318,6 @@ public class TimeStamp <: Serializable<TimeStamp> & Comparable<TimeStamp> {
             utcFormatter = DateTime.fromUnixTimeStamp(intervaltime).inUTC()
         }
         return utcFormatter.getOrThrow().toString(NTP_DATE_FORMAT + " UTC")
-    }
-
-    /**
-     * 将 DataModel 反序列化为 TimeStamp 对象。TimeStamp 不支持反序列化操作。
-     * @throws UnsupportedOperationException TimeStamp 不支持反序列化操作
-     */
-    public static func deserialize(modelin: DataModel): TimeStamp {
-        throw UnsupportedOperationException("Deserialization is not supported");
-    }
-
-    /**
-     * 将自身序列化为 DataModel。TimeStamp 不支持序列化操作。
-     * @throws UnsupportedOperationException TimeStamp 不支持反序列化操作
-     */
-    public func serialize(): DataModel {
-        throw UnsupportedOperationException("Serialization is not supported");
     }
 
     /**

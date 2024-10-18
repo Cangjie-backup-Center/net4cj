@@ -4,6 +4,7 @@ import std.collection.HashMap
 
 /**
  * This is an implementation of a message threading algorithm, as originally devised by Zamie Zawinski.
+ *
  * See <a href="http://www.jwz.org/doc/threading.html">http://www.jwz.org/doc/threading.html</a> for details.
  * For his Java implementation, see
  * <a href="http://lxr.mozilla.org/mozilla/source/grendel/sources/grendel/view/Threader.java">

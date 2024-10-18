@@ -4,6 +4,7 @@ import commonsNet.discard.DiscardUDPClient
 
 /**
  * EchoUDPClient 类是实现了 RFC 862 中描述的 Echo 协议的 UDP 客户端。
+ *
  * 要使用此类，只需打开本地的 UDP 端口（使用 open() 方法），
  * 然后调用 {@link #echosend()} 方法向服务器发送数据，接着调用 {@link #receive()} 方法接收回显数据。
  * 在完成回显数据操作后，请调用 close() 进行适当的清理。
@@ -29,7 +30,9 @@ public class EchoUDPClient <: DiscardUDPClient {
     }
 
     /**
-     * 接收回显数据并返回其长度。数据可能分散在多个数据报中，可能需要多次调用 receive 方法。此外，UDP 数据包不一定按发送顺序到达。
+     * 接收回显数据并返回其长度。
+     *
+     * 数据可能分散在多个数据报中，可能需要多次调用 receive 方法。此外，UDP 数据包不一定按发送顺序到达。
      *
      * @param data   接收输入的缓冲区
      * @param length 缓冲区的长度

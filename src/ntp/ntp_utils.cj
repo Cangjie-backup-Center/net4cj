@@ -56,6 +56,7 @@ public class NtpUtils {
 
     /**
      * 获取参考时钟字符串（如 GPS、WWV、LCL）。如果字符串无效（非 ASCII 字符），则返回空字符串 ""。
+     *
      * 可参考http://www.eecis.udel.edu/~mills/ntp/html/refclock.html#list
      *
      * @param message 要检查的消息
@@ -91,6 +92,7 @@ public class NtpUtils {
 
     /**
      * 将一个 UInt32 类型的整数转换为相同16进制表示的 Int32 类型整数。
+     *
      * @param orinumber 原 UInt32 类型整数
      * @return 对应的 Int32 类型整数
      */
@@ -106,6 +108,7 @@ public class NtpUtils {
 
     /**
      * 将一个 UInt64 类型的整数转换为相同16进制表示的 Int64 类型整数。
+     *
      * @param orinumber 原 UInt64 类型整数
      * @return 对应的 Int64 类型整数
      */
@@ -121,6 +124,7 @@ public class NtpUtils {
 
     /**
      * 将一个 UInt8 类型的整数转换为相同16进制表示的 Int8 类型整数。
+     *
      * @param orinumber 原 UInt8 类型整数
      * @return 对应的 Int8 类型整数
      */

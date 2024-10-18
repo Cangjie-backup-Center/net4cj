@@ -2,11 +2,13 @@ package commonsNet.ftp
 
 /** 
  * 工厂接口，用于创建 FTP 文件条目解析器 FTPFileEntryParsers
+ *
  * @see FTPFileEntryParsers
  */
 public interface FTPFileEntryParserFactory {
     /**
      * 创建一个FTPFileEntryParser对象，并从提供的 FTPClientConfig 对它进行配置。
+     *
      * 通常只在用户知道服务器使用非默认配置并知道该配置是什么的情况下才调用此方法。
      *
      * @param config 用于配置所创建解析器的 FTPClientConfig
@@ -31,11 +33,13 @@ public interface FTPFileEntryParserFactory {
 
 /**
  * FTP协议中默认的工厂类，用于创建FTPFileEntryParsers 对象。
+ *
  * @see FTPFileEntryParsers
  */
 public class DefaultFTPFileEntryParserFactory <: FTPFileEntryParserFactory {
     /**
      * 创建一个FTPFileEntryParser对象，并从提供的 FTPClientConfig 对它进行配置。
+     *
      * 通常只在用户知道服务器使用非默认配置并知道该配置是什么的情况下才调用此方法。
      *
      * @param config 用于配置所创建解析器的 FTPClientConfig
@@ -63,7 +67,8 @@ public class DefaultFTPFileEntryParserFactory <: FTPFileEntryParserFactory {
     }
 
     /**
-     * 根据提供的键值字符串创建对应的实现接口 FTPFileEntryParser 的实例，并用所提供 FTPClientConfig 对它进行配置。\n
+     * 根据提供的键值字符串创建对应的实现接口 FTPFileEntryParser 的实例，并用所提供 FTPClientConfig 对它进行配置。
+     *
      * 该方法首先识别传入的键值字符串，尝试查看它是否包含FTPClientConfig中已经定义系统标识符之一，这种比较不区分大小写。\n
      * 识别成功后会创建相应解析器类的实例。如果传入的解析器配置为非空，会使用此配置对生成的实例进行配置。
      *
@@ -139,7 +144,7 @@ public class DefaultFTPFileEntryParserFactory <: FTPFileEntryParserFactory {
     }
 
     /**
-     * 创造解析器解析 NT FTP 条目，并进行配置。\n
+     * 创造解析器解析 NT FTP 条目，并进行配置。
      *
      * 首先检查传入配置 config 是否为空，并且配置中设置的服务器系统键是否等于 FTPClientConfig.SYST_NT 。
      * 如果满足条件，按照配置创建一个新的 {@link NTFTPEntryParser} 对象并返回。
@@ -174,6 +179,7 @@ public class DefaultFTPFileEntryParserFactory <: FTPFileEntryParserFactory {
 
     /**
      * 创造解析器解析 OS/2 FTP 条目。
+     *
      * @return 可以读取和解析 OS/2 FTP 条目格式的解析器
      */
     public func createOS2FTPEntryParser(): FTPFileEntryParser {
@@ -223,6 +229,7 @@ public class DefaultFTPFileEntryParserFactory <: FTPFileEntryParserFactory {
 
     /**
      * 创造解析器解析 Unix FTP 条目。
+     *
      * @return 可以读取和解析 Unix FTP 条目格式的解析器
      */
     public func createUnixFTPEntryParser(): FTPFileEntryParser {
@@ -231,6 +238,7 @@ public class DefaultFTPFileEntryParserFactory <: FTPFileEntryParserFactory {
 
     /**
      * 创造解析器解析 VMS Versioning FTP 条目。
+     *
      * @return 可以读取和解析 VMS Versioning FTP 条目格式的解析器
      */
     public func createVMSVersioningFTPEntryParser(): FTPFileEntryParser {

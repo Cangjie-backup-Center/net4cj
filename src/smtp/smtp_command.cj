@@ -31,9 +31,7 @@ public class SMTPCommand {
 
     private static const NEXT = EHLO + 1 //添加新条目时根据需要进行更新
 
-    /**
-     * 指令别名
-     */
+    // 指令别名
     public static const HELLO = HELO
     public static const LOGIN = HELO
     public static const MAIL_FROM = MAIL

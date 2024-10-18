@@ -7,6 +7,7 @@ import std.net.SocketException
 
 /**
  * CharGenUDPClient类是RFC 864中描述的字符生成器协议的客户端的UDP实现。
+ *
  * 它也可以用于Systat（RFC 866）、Quote of the Day（RFC 865）和netstat（端口15）。
  * 所有这些协议都涉及将数据报发送到适当的端口，并读取一个或多个应答数据报中包含的数据。
  * chargen和Quote of the Day协议只发送一个包含512字节或更少字节的回复数据报。其他协议可能使用多个数据报进行回复，在这种情况下，您必须等待超时以确定所有回复数据报都已发送。\n
@@ -37,7 +38,9 @@ public class CharGenUDPClient <: DatagramSocketClient {
     }
 
     /**
-     * 从服务器接收回复数据。这将始终是512字节或更少。chargen和Quote of the Day只返回一个数据包。Netstat和systat需要多次调用receive并检测超时才能接收。
+     * 从服务器接收回复数据。这将始终是512字节或更少。
+     * 
+     * chargen和Quote of the Day只返回一个数据包。Netstat和systat需要多次调用receive并检测超时才能接收。
      *
      * @return 服务器返回的数据
      */

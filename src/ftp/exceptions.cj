@@ -20,24 +20,6 @@ public class FTPConnectionClosedException <: Exception {
 }
 
 /**
- * 当执行不支持操作时抛出的异常。
- */
-public class UnsupportedOperationException <: Exception {
-    /**
-     * 构造一个默认的 UnsupportedOperationException 实例，默认异常信息为空。
-     */
-    public init() {}
-
-    /**
-     * 根据异常信息构造一个 UnsupportedOperationException 实例。
-     * @param message 异常信息
-     */
-    public init(message: String) {
-        super(message)
-    }
-}
-
-/**
  * 解析器实例化时发生的任何任何错误时抛出的异常。
  */
 public class ParserInitializationException <: Exception {

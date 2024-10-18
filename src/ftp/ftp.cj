@@ -14,7 +14,8 @@ import std.collection.ArrayList
 import std.convert.Parsable
 
 /**
- * FTP 扩展了 SocketClient ，提供了实现 FTP 客户端所需的基本功能。\n
+ * FTP 扩展了 SocketClient ，提供了实现 FTP 客户端所需的基本功能。
+ *
  * 从 FTP 派生的{@link FTPClient }类实现了 FTP 客户端所需的所有功能。\n
  * FTP 类供对了各种 FTP 常量的访问，并使具有特殊需求的程序员更容易与 FTP 协议交互并实现自己的客户端。 FTP 类中包含一组名称对应于 FTP 命令的方法，用于促进这种交互。\n
  * 如果客户端空闲时间超过给定的时间周期（通常为900秒）， FTP 服务器可能会选择提前关闭连接。
@@ -88,12 +89,14 @@ public open class FTP <: SocketClient {
 
     /**
      * 用于从 FTP 控制连接中读取文本。
+     *
      * 此成员最初为 None ，在 {@link #_connectAction_()} 中初始化，并在 {@link #disconnect()} 中设置为 None 。
      */
     protected var _controlInput_: ?StringReader<StreamingSocket>
 
     /**
      * 用于将文本写入 FTP 控制连接中。
+     *
      * 此成员最初为 None ，在 {@link #_connectAction_()} 中初始化，并在 {@link #disconnect()} 中设置为 None 。
      */
     protected var _controlOutput_: ?StringWriter<StreamingSocket>
@@ -117,6 +120,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 封装了对成员 _strictMultilineParsing 的访问和修改。
+     *
      * @see _strictMultilineParsing
      */
     public mut prop strictMultilineParsing: Bool {
@@ -130,6 +134,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 封装了对成员 _strictReplyParsing的访问和修改。
+     *
      * @see _strictReplyParsing
      */
     public mut prop strictReplyParsing: Bool {
@@ -190,6 +195,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 从FTP服务器获取回复并返回整数回复代码。
+     *
      * 在调用此方法后，可以调用 {@link #getReplyString() getReplyString()} 或 {@link #getReplyStrings() getReplyStrings()} 中访问实际的回复文本。
      *
      * @return 获取的 FTP 回复的回复代码的整数值。
@@ -368,6 +374,7 @@ public open class FTP <: SocketClient {
 
     /**
      * RFC规范的多行终止检查。
+     *
      * 根据RFC规范，如果 FTP 服务器响应的行不以响应码开头，后面跟着一个空格字符，则继续多行响应。
      *
      * @param line 要检查的来自 FTP 服务器的文本行
@@ -380,6 +387,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 相对宽松地检查 FTP 服务器响应的行是否以数字开头，以判断是否应继续多行响应。
+     *
      * @param line FTP响应的某行内容
      * @return 如果该行满足宽松条件，则返回true；否则返回false。
      *
@@ -392,6 +400,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 将 FTP ABOR 命令发送到服务器，接收回复并返回回复代码。
+     *
      * @return FTP 服务器端回复的整数回复代码
      *
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
@@ -403,6 +412,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 将 FTP ACCT 命令发送到服务器，接收回复并返回回复代码。
+     *
      * @param account 账户名称
      * @return FTP 服务器端回复的整数回复代码
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
@@ -414,6 +424,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 将 FTP ALLO 命令发送到服务器，接收回复并返回回复代码。
+     *
      * @param bytes 分配的字节数
      * @return FTP 服务器端回复的整数回复代码
      *
@@ -426,6 +437,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 将 FTP ALLO 命令发送到服务器，接收回复并返回回复代码。
+     *
      * @param bytes 分配的字节数
      * @param recordSize 每条记录的字节数
      * @return FTP 服务器端回复的整数回复代码
@@ -438,6 +450,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 将 FTP APPE 命令发送到服务器，接收回复并返回回复代码。
+     *
      * @param  pathname 在远程端存储文件的路径名
      * @return FTP 服务器端回复的整数回复代码
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
@@ -564,6 +577,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 发送 FTP LIST 命令到服务器，接收回复并返回回复代码。
+     *
      * @param pathname 要列出的路径名，可以为 None，在这种情况下，命令将不带参数发送。
      * @return 从服务器接收到的回复代码
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
@@ -612,6 +626,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 向服务器发送 FTP MLSD 命令，接收回复并返回回复代码。
+     *
      * @return 从服务器接收到的回复代码
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
@@ -622,6 +637,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 向服务器发送 FTP MLSD 命令，接收回复并返回回复代码。
+     *
      * @param path 执行命令的具体路径
      * @return 从服务器接收到的回复代码
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
@@ -633,6 +649,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 向服务器发送 FTP MLST 命令，接收回复并返回回复代码。
+     *
      * @return 从服务器接收到的回复代码
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
@@ -643,6 +660,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 向服务器发送 FTP MLST 命令，接收回复并返回回复代码。
+     *
      * @param path 执行命令的具体路径
      * @return 从服务器接收到的回复代码
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
@@ -655,6 +673,7 @@ public open class FTP <: SocketClient {
     /**
      * 向服务器发送 FTP MODE 命令，接收回复并返回回复代码。
      *
+     *
      * @param mode 要使用的传输模式（TRANSFER_MODE常量之一）
      * @return 从服务器接收到的回复代码
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
@@ -666,6 +685,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 向服务器发送 FTP NLST 命令，接收回复并返回回复代码。
+     *
      * @return 从服务器接收到的回复代码
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确
@@ -688,6 +708,7 @@ public open class FTP <: SocketClient {
 
     /**
      * 向服务器发送 FTP NOOP 命令，接收回复并返回回复代码。
+     *
      * @return 从服务器接收到的回复代码
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
      * @throws MalformedServerReplyException 解析响应码时发生错误或回复文本格式不正确

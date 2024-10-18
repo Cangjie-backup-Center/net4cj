@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: 成员列表</title>
+<title>COMMONS-NET: 成员列表</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1time_1_1TimeUDPClient.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1time.html">time</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">TimeUDPClient</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="headertitle"><div class="title">commonsNet.time.TimeUDPClient 成员列表</div></div>
 </div><!--header-->
@@ -79,27 +101,27 @@ $(function() {
 
 <p>成员的完整列表，这些成员属于 <a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">commonsNet.time.TimeUDPClient</a>,包括所有继承而来的类成员</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a3267cf9bfd6e77306048f4a66651286b">checkOpen</a>():UdpSocket</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a7060e4aa1d53b57b837bfc280eaa9daf">checkOpen</a>(): UdpSocket</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a95f9d80f21489bb3eb1c251d30b8aeaf">close</a>()</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html#ad56071201c80e00711e492e685aafbc0">getDateTime</a>(String host):DateTime</td><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">commonsNet.time.TimeUDPClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html#adc3232dd7325061e851e582a6782b72b">getDateTime</a>(String host, UInt16 port):DateTime</td><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">commonsNet.time.TimeUDPClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#aba145f68cc4353b103fc6681c375ec86">getDefaultTimeout</a>():Int64</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a3217a222e7cd5360c44a8b9e02c0f80a">getLocalAddress</a>():Array&lt; UInt8 &gt;</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#ab69053bfb1c1adf41712ae05422defe4">getLocalPort</a>():UInt16</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html#a8bf58cafb645d7f1d4410189935414e6">getTime</a>(String host):UInt64</td><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">commonsNet.time.TimeUDPClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html#a33ab5f9536f892c959428a6cf0dbd32d">getTime</a>(String host, UInt16 port):UInt64</td><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">commonsNet.time.TimeUDPClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html#a98f43589688708c1694e0562a2a18c9f">getDateTime</a>(host: String): DateTime</td><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">commonsNet.time.TimeUDPClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html#a06d22aa75dae4026e62a4482faf6b8e4">getDateTime</a>(host: String, port: UInt16): DateTime</td><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">commonsNet.time.TimeUDPClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a8568072f87aa0cc170d01eeea0d4274b">getDefaultTimeout</a>(): Int64</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#aafdf43214202f97695ffe50f8e77c3f6">getLocalAddress</a>(): Array&lt;UInt8&gt;</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#aec74781fb202de91341c1151836dce88">getLocalPort</a>(): UInt16</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html#a181912785f6126b63f729718dd957082">getTime</a>(host: String): UInt64</td><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">commonsNet.time.TimeUDPClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html#ac9a0467674e2ed10203c56797d389604">getTime</a>(host: String, port: UInt16): UInt64</td><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">commonsNet.time.TimeUDPClient</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a9bebd92e7988ee9c12dbcf538f236868">init</a>()</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a06bbf8f30f1530be7ad9736618f77de0">isOpen</a>():Bool</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a537cb7e36f353ef171bc5477cf12d14c">isOpen</a>(): Bool</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html#ac1c23d4e00ebbee652ea42631bfecb24">let dummyData</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">commonsNet.time.TimeUDPClient</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html#a25ce250f7e6c66e732a2e3772a7f6c74">let timeData</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">commonsNet.time.TimeUDPClient</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#ac49b33247f17bf47dd062d1e68d7cb24">open</a>()</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a290bb3e69e7511ea98e7aaa40b76dd88">open</a>(UInt16 port)</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a8add5cccef1554ed973f9cbc33f3ed9f">open</a>(IPSocketAddress IPSocketAddress)</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#ad3207b0abf408d48b903f709263968a2">receiveTimeout</a>:?Duration</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a24b5bd6d0bc8045d7ef2b57d1b694714">sendTimeout</a>:?Duration</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a71c44d62c90e9b0c9d149d3544685f95">setDatagramSocketFactory</a>(?DatagramSocketFactory factory)</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#aaee1bcf7711414bdd6ea31c4ea874ef0">setDefaultTimeout</a>(Duration timeout)</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a948c46f1270653eac496e350af4ee6f7">setDefaultTimeout</a>(Int64 timeout)</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#acfe0264b2b558712ef0605bbe6e6d805">open</a>(port: UInt16)</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#afc3da28ec94b12365a60e0a8e0273409">open</a>(IPSocketAddress: IPSocketAddress)</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a0a94deac969cd5a4cea9634d9195d658">receiveTimeout</a>: ?Duration</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#ac91a43c12fc616a881e49a3764364f2d">sendTimeout</a>: ?Duration</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a07f62c0c51a3d53142f08bc13d447ca0">setDatagramSocketFactory</a>(factory: ?DatagramSocketFactory)</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#a2986e7ad450928ce89e35b38ec539fd8">setDefaultTimeout</a>(timeout: Duration)</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#aa7c800ada59a901f353dab58758525d6">setDefaultTimeout</a>(timeout: Int64)</td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#ac0d2608b3cf17c8a8197a398b349b5b4">static let DEFAULT_SOCKET_FACTORY</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"><span class="mlabel">private</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html#a8100daa6a0375055e29bd421925de692">static let SECONDS_1900_TO_1970</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">commonsNet.time.TimeUDPClient</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html#ad855cbc961ed63847a19bc1cc97f9562">static var DEFAULT_PORT</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1time_1_1TimeUDPClient.html">commonsNet.time.TimeUDPClient</a></td><td class="entry"></td></tr>
@@ -108,9 +130,12 @@ $(function() {
   <tr class="even"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#aae67ef3bfdd385af99f91c034e941bcc">var _socketFactory_</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html#ac1d6e58d6682ffe35a5d1ddd767f747b">var _timeout_</a></td><td class="entry"><a class="el" href="classcommonsNet_1_1DatagramSocketClient.html">commonsNet.DatagramSocketClient</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
 </table></div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

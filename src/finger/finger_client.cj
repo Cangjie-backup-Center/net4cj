@@ -11,6 +11,7 @@ import commonsNet.SocketClient
 
 /**
  * finger客户端
+ *
  * 用于查询远程系统上的用户信息，
  * 如用户名、全名、电话号码、邮件地址、当前项目和一些其他信息
  */
@@ -32,6 +33,7 @@ public open class FingerClient <: SocketClient {
 
     /**
      * 查询远程用户信息
+     *
      * @param longOutput 是否显示长信息
      * @param username   用户名
      * @return 返回查询到的信息
@@ -55,6 +57,7 @@ public open class FingerClient <: SocketClient {
 
     /**
      * 查询远程用户信息
+     *
      * @param longOutput 是否显示长信息
      */
     public func query(longOutput: Bool): String {
@@ -62,6 +65,7 @@ public open class FingerClient <: SocketClient {
     }
     /**
      * 获取远程机器输入流
+     *
      * @param longOutput 是否显示长信息
      * @param username   用户名
      * @return 返回目标输入流
@@ -72,6 +76,7 @@ public open class FingerClient <: SocketClient {
 
     /**
      * 获取远程机器输入流
+     *
      * @param longOutput 是否显示长信息
      * @param username   用户名
      * @param encoding   编码
@@ -94,6 +99,7 @@ public open class FingerClient <: SocketClient {
 
     /**
      * 获取远程机器输入流
+     *
      * @param longOutput 是否显示长信息
      * @return 返回目标输入流
      */

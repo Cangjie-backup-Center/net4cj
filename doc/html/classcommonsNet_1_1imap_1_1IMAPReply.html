@@ -5,13 +5,22 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.6"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>HNU-CJ-COMMONS-NET: commonsNet.imap.IMAPReply类 参考</title>
+<title>COMMONS-NET: commonsNet.imap.IMAPReply类 参考</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -21,9 +30,21 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">HNU-CJ-COMMONS-NET
+   <div id="projectname">COMMONS-NET
    </div>
   </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
  </tr>
  </tbody>
 </table>
@@ -35,17 +56,23 @@
 var searchBox = new SearchBox("searchBox", "search/",'.html');
 /* @license-end */
 </script>
-<script type="text/javascript" src="menudata.js"></script>
-<script type="text/javascript" src="menu.js"></script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',true,false,'search.php','搜索');
-  $(document).ready(function() { init_search(); });
-});
+$(document).ready(function(){initNavTree('classcommonsNet_1_1imap_1_1IMAPReply.html',''); initResizable(); });
 /* @license-end */
 </script>
-<div id="main-nav"></div>
+<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow"
      onmouseover="return searchBox.OnSearchSelectShow()"
@@ -67,11 +94,6 @@ $(function() {
 </div>
 </div>
 
-<div id="nav-path" class="navpath">
-  <ul>
-<li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1imap.html">imap</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html">IMAPReply</a></li>  </ul>
-</div>
-</div><!-- top -->
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
@@ -82,49 +104,67 @@ $(function() {
   <div class="headertitle"><div class="title">commonsNet.imap.IMAPReply类 参考</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>IMAPReply记录IMAP回复代码常量。  
+ <a href="classcommonsNet_1_1imap_1_1IMAPReply.html#details">更多...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a3e27081ced6d062165e2d4ec56493436"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a3e27081ced6d062165e2d4ec56493436">getReplyCode</a> (String line)</td></tr>
-<tr class="separator:a3e27081ced6d062165e2d4ec56493436"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2b8ce47cf4c2fb1ed40128435d740d81"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a2b8ce47cf4c2fb1ed40128435d740d81">getUntaggedReplyCode</a> (String line)</td></tr>
-<tr class="separator:a2b8ce47cf4c2fb1ed40128435d740d81"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a44c63b1dee87c67b2b4385f2021ad702"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a44c63b1dee87c67b2b4385f2021ad702">isContinuation</a> (Int64 replyCode)</td></tr>
-<tr class="separator:a44c63b1dee87c67b2b4385f2021ad702"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7c1e4d32c97d6c62d075376d2b0211e1"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a7c1e4d32c97d6c62d075376d2b0211e1">isContinuation</a> (String line)</td></tr>
-<tr class="separator:a7c1e4d32c97d6c62d075376d2b0211e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa74a9b36b5ec57f6bab86e4225ae79b1"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#aa74a9b36b5ec57f6bab86e4225ae79b1">isSuccess</a> (Int64 replyCode)</td></tr>
-<tr class="separator:aa74a9b36b5ec57f6bab86e4225ae79b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a222c024a328f827ae4adfbfb04580a1f"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a222c024a328f827ae4adfbfb04580a1f">isUntagged</a> (String line)</td></tr>
-<tr class="separator:a222c024a328f827ae4adfbfb04580a1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a05aba8596cf81db16964e790f18c3eb6"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a05aba8596cf81db16964e790f18c3eb6">literalCount</a> (String line)</td></tr>
-<tr class="separator:a05aba8596cf81db16964e790f18c3eb6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a421e0cfaeab561f05455a022055f3e60"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a421e0cfaeab561f05455a022055f3e60">getReplyCode</a> (line: String)</td></tr>
+<tr class="memdesc:a421e0cfaeab561f05455a022055f3e60"><td class="mdescLeft">&#160;</td><td class="mdescRight">将有标签响应中的字符串回复代码（OK、NO、BAD）解释为整数。  <br /></td></tr>
+<tr class="separator:a421e0cfaeab561f05455a022055f3e60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ae49970a4115de9ec11eba40102f2aa"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a1ae49970a4115de9ec11eba40102f2aa">getUntaggedReplyCode</a> (line: String)</td></tr>
+<tr class="memdesc:a1ae49970a4115de9ec11eba40102f2aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">将无标签响应中的字符串回复代码（OK、NO、BAD）解释为整数。  <br /></td></tr>
+<tr class="separator:a1ae49970a4115de9ec11eba40102f2aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9538d1be851375e09bcaddb4849874f2"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a9538d1be851375e09bcaddb4849874f2">isContinuation</a> (replyCode: Int64)</td></tr>
+<tr class="memdesc:a9538d1be851375e09bcaddb4849874f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查回复行是否延续，即以"+"开头  <br /></td></tr>
+<tr class="separator:a9538d1be851375e09bcaddb4849874f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a029218ac226f2990f96288222f6f484b"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a029218ac226f2990f96288222f6f484b">isContinuation</a> (line: String)</td></tr>
+<tr class="memdesc:a029218ac226f2990f96288222f6f484b"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查回复行是否延续，即以"+"开头  <br /></td></tr>
+<tr class="separator:a029218ac226f2990f96288222f6f484b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8a4dd5fcd7b4847e531bd7999b95896"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#aa8a4dd5fcd7b4847e531bd7999b95896">isSuccess</a> (replyCode: Int64)</td></tr>
+<tr class="memdesc:aa8a4dd5fcd7b4847e531bd7999b95896"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查回复代码是否表示成功  <br /></td></tr>
+<tr class="separator:aa8a4dd5fcd7b4847e531bd7999b95896"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc66a97c4f2b65228ba784ff5a97e986"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#acc66a97c4f2b65228ba784ff5a97e986">isUntagged</a> (line: String)</td></tr>
+<tr class="memdesc:acc66a97c4f2b65228ba784ff5a97e986"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查回复行是否无标签，例如"* OK ..."  <br /></td></tr>
+<tr class="separator:acc66a97c4f2b65228ba784ff5a97e986"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f416d99a8ee61a81307aadb7b8e4f6a"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a4f416d99a8ee61a81307aadb7b8e4f6a">literalCount</a> (line: String)</td></tr>
+<tr class="memdesc:a4f416d99a8ee61a81307aadb7b8e4f6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">检查该行是否引入了内容，即以{dd}结尾  <br /></td></tr>
+<tr class="separator:a4f416d99a8ee61a81307aadb7b8e4f6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public 属性</h2></td></tr>
 <tr class="memitem:a635e49a0c903dd711f6a19f5ca319dc9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a635e49a0c903dd711f6a19f5ca319dc9">static let OK</a> = 0</td></tr>
+<tr class="memdesc:a635e49a0c903dd711f6a19f5ca319dc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">表示操作成功的回复代码。  <br /></td></tr>
 <tr class="separator:a635e49a0c903dd711f6a19f5ca319dc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1a7e9d4e3b20a82c0b590788b5b13dae"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a1a7e9d4e3b20a82c0b590788b5b13dae">static let NO</a> = 1</td></tr>
+<tr class="memdesc:a1a7e9d4e3b20a82c0b590788b5b13dae"><td class="mdescLeft">&#160;</td><td class="mdescRight">表示操作失败的回复代码。  <br /></td></tr>
 <tr class="separator:a1a7e9d4e3b20a82c0b590788b5b13dae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac843ae1bc0132385df11d37ba36c5e19"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#ac843ae1bc0132385df11d37ba36c5e19">static let BAD</a> = 2</td></tr>
+<tr class="memdesc:ac843ae1bc0132385df11d37ba36c5e19"><td class="mdescLeft">&#160;</td><td class="mdescRight">表示命令被拒绝的回复代码。  <br /></td></tr>
 <tr class="separator:ac843ae1bc0132385df11d37ba36c5e19"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a35dfedcfd126a1b2eaa42c5e0655b133"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a35dfedcfd126a1b2eaa42c5e0655b133">static let CONT</a> = 3</td></tr>
+<tr class="memdesc:a35dfedcfd126a1b2eaa42c5e0655b133"><td class="mdescLeft">&#160;</td><td class="mdescRight">指示继续命令的回复代码。  <br /></td></tr>
 <tr class="separator:a35dfedcfd126a1b2eaa42c5e0655b133"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3b151ed093384a7d30fb2c912ced08ae"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a3b151ed093384a7d30fb2c912ced08ae">static let PARTIAL</a> = 3</td></tr>
+<tr class="memdesc:a3b151ed093384a7d30fb2c912ced08ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">表示部分响应的回复代码。当注册了一个块侦听器并且侦听器请求清除回复行时，会返回此选项。  <br /></td></tr>
 <tr class="separator:a3b151ed093384a7d30fb2c912ced08ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private 成员函数</h2></td></tr>
-<tr class="memitem:a22f3de7f4b91cc1cf9a1bcbe9d26ebcf"><td class="memItemLeft" align="right" valign="top">private static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a22f3de7f4b91cc1cf9a1bcbe9d26ebcf">getReplyCode</a> (String line, Regex pattern):Int64</td></tr>
-<tr class="separator:a22f3de7f4b91cc1cf9a1bcbe9d26ebcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a578049ae2d8ba5a139a356e88dbe54c3"><td class="memItemLeft" align="right" valign="top">private static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a578049ae2d8ba5a139a356e88dbe54c3">getReplyCode</a> (line: String, pattern: Regex): Int64</td></tr>
+<tr class="separator:a578049ae2d8ba5a139a356e88dbe54c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private 属性</h2></td></tr>
 <tr class="memitem:a8341430c9f53647cd691bc430d869fe1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a8341430c9f53647cd691bc430d869fe1">static let IMAP_OK</a> = &quot;OK&quot;</td></tr>
+<tr class="memdesc:a8341430c9f53647cd691bc430d869fe1"><td class="mdescLeft">&#160;</td><td class="mdescRight">表示操作成功的IMAP回复字符串。  <br /></td></tr>
 <tr class="separator:a8341430c9f53647cd691bc430d869fe1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7c5156d371b2eb99ca5b83096c760a6f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a7c5156d371b2eb99ca5b83096c760a6f">static let IMAP_NO</a> = &quot;NO&quot;</td></tr>
+<tr class="memdesc:a7c5156d371b2eb99ca5b83096c760a6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">表示操作失败的IMAP回复字符串。  <br /></td></tr>
 <tr class="separator:a7c5156d371b2eb99ca5b83096c760a6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2ecb0e91ac2af19f38f3b37afef30848"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a2ecb0e91ac2af19f38f3b37afef30848">static let IMAP_BAD</a> = &quot;BAD&quot;</td></tr>
+<tr class="memdesc:a2ecb0e91ac2af19f38f3b37afef30848"><td class="mdescLeft">&#160;</td><td class="mdescRight">表示命令拒绝的IMAP回复字符串。  <br /></td></tr>
 <tr class="separator:a2ecb0e91ac2af19f38f3b37afef30848"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a63b10acc06b41c701464d85a3662fa7e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html#a63b10acc06b41c701464d85a3662fa7e">static let IMAP_UNTAGGED_PREFIX</a> = &quot;* &quot;</td></tr>
 <tr class="separator:a63b10acc06b41c701464d85a3662fa7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -144,8 +184,8 @@ Private 属性</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
 <div class="textblock"><p>IMAPReply记录IMAP回复代码常量。 </p>
 </div><h2 class="groupheader">成员函数说明</h2>
-<a id="a3e27081ced6d062165e2d4ec56493436" name="a3e27081ced6d062165e2d4ec56493436"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3e27081ced6d062165e2d4ec56493436">&#9670;&#160;</a></span>getReplyCode() <span class="overload">[1/2]</span></h2>
+<a id="a421e0cfaeab561f05455a022055f3e60" name="a421e0cfaeab561f05455a022055f3e60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a421e0cfaeab561f05455a022055f3e60">&#9670;&#160;</a></span>getReplyCode() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -159,7 +199,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>将有标签响应中的字符串回复代码（OK、NO、BAD）解释为整数。</p>
+
+<p>将有标签响应中的字符串回复代码（OK、NO、BAD）解释为整数。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">line</td><td>要检查的有标签响应行 </td></tr>
@@ -170,8 +211,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a22f3de7f4b91cc1cf9a1bcbe9d26ebcf" name="a22f3de7f4b91cc1cf9a1bcbe9d26ebcf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a22f3de7f4b91cc1cf9a1bcbe9d26ebcf">&#9670;&#160;</a></span>getReplyCode() <span class="overload">[2/2]</span></h2>
+<a id="a578049ae2d8ba5a139a356e88dbe54c3" name="a578049ae2d8ba5a139a356e88dbe54c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a578049ae2d8ba5a139a356e88dbe54c3">&#9670;&#160;</a></span>getReplyCode() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -206,8 +247,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a2b8ce47cf4c2fb1ed40128435d740d81" name="a2b8ce47cf4c2fb1ed40128435d740d81"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2b8ce47cf4c2fb1ed40128435d740d81">&#9670;&#160;</a></span>getUntaggedReplyCode()</h2>
+<a id="a1ae49970a4115de9ec11eba40102f2aa" name="a1ae49970a4115de9ec11eba40102f2aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ae49970a4115de9ec11eba40102f2aa">&#9670;&#160;</a></span>getUntaggedReplyCode()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -221,7 +262,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>将无标签响应中的字符串回复代码（OK、NO、BAD）解释为整数。</p>
+
+<p>将无标签响应中的字符串回复代码（OK、NO、BAD）解释为整数。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">line</td><td>要检查的无标签响应行 </td></tr>
@@ -232,34 +274,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a44c63b1dee87c67b2b4385f2021ad702" name="a44c63b1dee87c67b2b4385f2021ad702"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a44c63b1dee87c67b2b4385f2021ad702">&#9670;&#160;</a></span>isContinuation() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">public static func commonsNet.imap.IMAPReply.isContinuation </td>
-          <td>(</td>
-          <td class="paramname"><em>replyCode</em>:&#160;</td>
-          <td class="paramtype">Int64</td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>检查回复行是否延续，即以"+"开头</p>
-<dl class="params"><dt>参数</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">replyCode</td><td>要检查的代码 </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>返回</dt><dd>true如果响应是延续 </dd></dl>
-
-</div>
-</div>
-<a id="a7c1e4d32c97d6c62d075376d2b0211e1" name="a7c1e4d32c97d6c62d075376d2b0211e1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7c1e4d32c97d6c62d075376d2b0211e1">&#9670;&#160;</a></span>isContinuation() <span class="overload">[2/2]</span></h2>
+<a id="a029218ac226f2990f96288222f6f484b" name="a029218ac226f2990f96288222f6f484b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a029218ac226f2990f96288222f6f484b">&#9670;&#160;</a></span>isContinuation() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -273,7 +289,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>检查回复行是否延续，即以"+"开头</p>
+
+<p>检查回复行是否延续，即以"+"开头 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">line</td><td>要检查的行 </td></tr>
@@ -284,8 +301,35 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="aa74a9b36b5ec57f6bab86e4225ae79b1" name="aa74a9b36b5ec57f6bab86e4225ae79b1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa74a9b36b5ec57f6bab86e4225ae79b1">&#9670;&#160;</a></span>isSuccess()</h2>
+<a id="a9538d1be851375e09bcaddb4849874f2" name="a9538d1be851375e09bcaddb4849874f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9538d1be851375e09bcaddb4849874f2">&#9670;&#160;</a></span>isContinuation() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">public static func commonsNet.imap.IMAPReply.isContinuation </td>
+          <td>(</td>
+          <td class="paramname"><em>replyCode</em>:&#160;</td>
+          <td class="paramtype">Int64</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>检查回复行是否延续，即以"+"开头 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">replyCode</td><td>要检查的代码 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>true如果响应是延续 </dd></dl>
+
+</div>
+</div>
+<a id="aa8a4dd5fcd7b4847e531bd7999b95896" name="aa8a4dd5fcd7b4847e531bd7999b95896"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8a4dd5fcd7b4847e531bd7999b95896">&#9670;&#160;</a></span>isSuccess()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -299,7 +343,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>检查回复代码是否表示成功</p>
+
+<p>检查回复代码是否表示成功 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">replyCode</td><td>要检查的代码 </td></tr>
@@ -310,8 +355,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a222c024a328f827ae4adfbfb04580a1f" name="a222c024a328f827ae4adfbfb04580a1f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a222c024a328f827ae4adfbfb04580a1f">&#9670;&#160;</a></span>isUntagged()</h2>
+<a id="acc66a97c4f2b65228ba784ff5a97e986" name="acc66a97c4f2b65228ba784ff5a97e986"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc66a97c4f2b65228ba784ff5a97e986">&#9670;&#160;</a></span>isUntagged()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -325,7 +370,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>检查回复行是否无标签，例如"* OK ..."</p>
+
+<p>检查回复行是否无标签，例如"* OK ..." </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">line</td><td>要检查的行 </td></tr>
@@ -336,8 +382,8 @@ Private 属性</h2></td></tr>
 
 </div>
 </div>
-<a id="a05aba8596cf81db16964e790f18c3eb6" name="a05aba8596cf81db16964e790f18c3eb6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a05aba8596cf81db16964e790f18c3eb6">&#9670;&#160;</a></span>literalCount()</h2>
+<a id="a4f416d99a8ee61a81307aadb7b8e4f6a" name="a4f416d99a8ee61a81307aadb7b8e4f6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f416d99a8ee61a81307aadb7b8e4f6a">&#9670;&#160;</a></span>literalCount()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -351,7 +397,8 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>检查该行是否引入了内容，即以{dd}结尾</p>
+
+<p>检查该行是否引入了内容，即以{dd}结尾 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">line</td><td>要检查的行 </td></tr>
@@ -374,6 +421,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>表示命令被拒绝的回复代码。 </p>
 
 </div>
@@ -389,6 +437,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>指示继续命令的回复代码。 </p>
 
 </div>
@@ -412,6 +461,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>表示命令拒绝的IMAP回复字符串。 </p>
 
 </div>
@@ -457,6 +507,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>表示操作失败的IMAP回复字符串。 </p>
 
 </div>
@@ -480,6 +531,7 @@ Private 属性</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
 <p>表示操作成功的IMAP回复字符串。 </p>
 
 </div>
@@ -539,6 +591,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>表示操作失败的回复代码。 </p>
 
 </div>
@@ -554,6 +607,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>表示操作成功的回复代码。 </p>
 
 </div>
@@ -569,6 +623,7 @@ Private 属性</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
 <p>表示部分响应的回复代码。当注册了一个块侦听器并且侦听器请求清除回复行时，会返回此选项。 </p>
 
 </div>
@@ -665,9 +720,13 @@ Private 属性</h2></td></tr>
 <li>src/imap/<a class="el" href="imap__reply_8cj.html">imap_reply.cj</a></li>
 </ul>
 </div><!-- contents -->
+</div><!-- doc-content -->
 <!-- start footer part -->
-<hr class="footer"/><address class="footer"><small>
-制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6
-</small></address>
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1imap.html">imap</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1imap_1_1IMAPReply.html">IMAPReply</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+  </ul>
+</div>
 </body>
 </html>

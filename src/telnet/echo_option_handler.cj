@@ -13,6 +13,7 @@ public class EchoOptionHandler <: TelnetOptionHandler {
 
     /**
      * EchoOptionHandler 的构造函数。
+     *
      * 允许定义此选项的本地/远程激活所需的初始设置，以及在收到此选项的本地/远程激活请求时的行为。
      *
      * @param initlocal    - 如果设置为 true，则在连接时发送 WILL

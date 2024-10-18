@@ -10,6 +10,7 @@ import std.net.SocketException
 /**
  * NTPUDPClient 类是基于UDP协议的 Network Time Protocol (NTP) 客户端实现，
  * 符合 RFC 1305 描述的 NT P协议以及 RFC-2030 描述的简单网络时间协议（SNTP）。
+ *
  * 使用本类时，只需通过 open 方法打开本地数据报套接字，
  * 调用 getTime 方法获取时间，然后调用 close 方法正确关闭连接。
  */
@@ -23,6 +24,7 @@ public class NTPUDPClient <: DatagramSocketClient {
 
     /**
      * 从指定服务器上的默认 NTP 端口检索时间信息并返回。
+     *
      * 时间以毫秒为单位，自1900年1月1日00:00（午夜）以来的毫秒数，根据RFC 1305规定。
      * 此方法读取原始的NTP数据包，并构造一个 TimeInfo 对象，允许访问 NTP 消息头的所有字段。
      *
@@ -36,6 +38,7 @@ public class NTPUDPClient <: DatagramSocketClient {
 
     /**
      * 从指定服务器和端口检索时间信息并返回。
+     *
      * 时间以毫秒为单位，自1900年1月1日00:00（午夜）以来的毫秒数，根据RFC 1305规定。
      * 此方法读取原始的NTP数据包，并构造一个 TimeInfo 对象，允许访问 NTP 消息头的所有字段。
      *

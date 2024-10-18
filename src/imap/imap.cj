@@ -18,7 +18,7 @@ public open class IMAP <: SocketClient {
     public static let DEFAULT_PORT = 143u16
 
     /**
-     * 只返回true，不进行其他操作的 IMAP chunk listener\n
+     * 只返回true，不进行其他操作的 IMAP chunk listener
      *
      * 这是为了与合适的ProtocolCommandListener一起使用。如果IMAP响应包含多行数据，则将为每个多行块调用协议侦听器。
      * 调用监听器后，累积的回复数据将被清除。如果响应很长，这可以显著降低内存需求。侦听器也将更早地开始接收响应数据，因为它不必等待读取整个响应。\n
@@ -29,7 +29,8 @@ public open class IMAP <: SocketClient {
     public static let TRUE_CHUNK_LISTENER: (IMAP) -> Bool = {_ => true}
 
     /**
-     * 必要时为输入字符串添加引号。如果字符串被双引号括起来，则原封不动地返回。\n
+     * 必要时为输入字符串添加引号。如果字符串被双引号括起来，则原封不动地返回。
+     *
      * 如果是空字符串，则返回""。如果输入字符串包含空格，则将其括在双引号中，反斜杠和双引号字符会进行转义。
      *
      * @param input 要加引号的字符串
@@ -303,7 +304,9 @@ public open class IMAP <: SocketClient {
     }
 
     /**
-     * 设置当前块侦听器。如果已注册侦听器并且实现返回true，则任何已注册的PrintCommandListener侦听器实例将使用部分响应和状态IMAPReply.PARTIAL调用，以表示最终回复代码尚不清楚。
+     * 设置当前块侦听器。
+     *
+     * 如果已注册侦听器并且实现返回true，则任何已注册的PrintCommandListener侦听器实例将使用部分响应和状态IMAPReply.PARTIAL调用，以表示最终回复代码尚不清楚。
      *
      * @param 要使用的块监听器，或者None
      */
