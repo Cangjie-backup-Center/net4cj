@@ -1,12 +1,11 @@
 var indexSectionsWithContent =
 {
-  0: "!<=>_`abcdefghilmnopqrstuvwx待",
+  0: "!<=>_`abcdefghilmnopqrstuvwx",
   1: "acdefhimnoprstuvw",
   2: "c",
   3: "acdefimnprstuw",
   4: "!<=>_`abcdefghilmnopqrstuvwx",
-  5: "acdilnpsvwx",
-  6: "待"
+  5: "acdilnpsvwx"
 };
 
 var indexSectionNames =
@@ -16,8 +15,7 @@ var indexSectionNames =
   2: "namespaces",
   3: "files",
   4: "functions",
-  5: "variables",
-  6: "pages"
+  5: "variables"
 };
 
 var indexSectionLabels =
@@ -27,7 +25,6 @@ var indexSectionLabels =
   2: "命名空间",
   3: "文件",
   4: "函数",
-  5: "变量",
-  6: "页"
+  5: "变量"
 };
 
