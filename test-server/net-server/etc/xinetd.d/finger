@@ -1,0 +1,10 @@
+service finger
+{
+    disable         = no
+    socket_type     = stream
+    wait            = no
+    user            = root
+    server          = /usr/bin/finger
+    log_on_failure  += USERID
+    log_on_success  += USERID
+}

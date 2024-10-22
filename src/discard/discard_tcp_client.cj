@@ -3,6 +3,7 @@ package commonsNet.discard
 import commonsNet.SocketClient
 
 import std.net.TcpSocket
+import std.io.OutputStream
 
 /**
  * DiscardTCPClient 类是实现了 RFC 863 中描述的 Discard 协议的 TCP 客户端。
@@ -14,7 +15,7 @@ import std.net.TcpSocket
  */
 public open class DiscardTCPClient <: SocketClient {
     /** 默认的 Discard 协议端口，根据 RFC 863 设置为 9。*/
-    public static let DISCARD_DEFAULT_PORT: UInt16 = 9;
+    public static let DISCARD_DEFAULT_PORT: UInt16 = 9
 
     /**
      * 默认的 DiscardTCPClient 构造函数。它仅将默认端口设置为 DISCARD_DEFAULT_PORT 。
@@ -24,14 +25,14 @@ public open class DiscardTCPClient <: SocketClient {
     }
 
     /**
-     * 返回一个 Socket ，通过它您可以向服务器写入数据和读取数据。
+     * 返回一个 OutputStream ，通过它您可以向服务器写入数据。
      *
      * 在完成读取后，调用 disconnect() 方法进行适当的清理和关闭端口。
      *
-     * @return 一个 Socket ，通过它可以向服务器写入数据和读取数据
-     * @throws NoneValueException 目前未创建用于连接的套接字
+     * @return 一个 OutputStream ，通过它可以向服务器写入数据和读取数据
+     * @throws NoneValueException 未与服务器建立连接
      */
-    public func getSocket(): ?TcpSocket {
-        return _socket_.getOrThrow() as TcpSocket
+    public func getOutputStream(): OutputStream {
+        return super._output_.getOrThrow()
     }
 }

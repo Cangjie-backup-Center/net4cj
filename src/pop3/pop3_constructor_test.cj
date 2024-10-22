@@ -5,12 +5,13 @@ import std.net.IPSocketAddress
 import std.unittest.*
 import std.unittest.testmacro.*
 
-let user = "@qq.com"
-let password = ""
-let mailhost = "pop.qq.com"
 
 @Test
 class POP3constructorTest {
+    let user = "user@example.com"
+    let password = "123"
+    let mailhost = "127.0.0.1"
+    
     @TestCase
     public func testDefaultConstructor():Unit {
         var pop = POP3()

@@ -10,7 +10,7 @@ class rcmdTest {
     public func testrcmd(): Unit {
         let r = RCommandClient()
         r.connect("127.0.0.1") 
-        r.rcommand("zsz","zsz", "ls -l")
+        r.rcommand("u","telnet", "pwd")
         let reader = StringReader(r.getInputStream().getOrThrow())
         while (let Some(line) <- reader.readln()) {
             println(line)

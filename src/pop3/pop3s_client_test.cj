@@ -5,15 +5,17 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import net.tls.TlsClientConfig
 
-
-
 @Test
 class POP3SClientTest {
+    let user = "user@example.com"
+    let password = "123"
+    let mailhost = "127.0.0.1"
+
     @TestCase
     public func testpop3sImplicit(): Unit {
         var p = POP3SClient(true)
         p.setVerifyMode(TrustAll)
-        p.connect("pop.qq.com", 995)
+        p.connect(mailhost, 995)
         p.login(user, password)
         @Assert(POP3.TRANSACTION_STATE, p.getState())
         p.listMessages()
@@ -27,7 +29,7 @@ class POP3SClientTest {
         var p = POP3SClient()
         p.setVerifyMode(TrustAll)
         p.setTlsConfig(TlsClientConfig())
-        p.connect("pop.qq.com", 110)
+        p.connect(mailhost, 110)
         p.login(user, password)
         @Assert(POP3.TRANSACTION_STATE, p.getState())
         p.execTLS()
@@ -41,7 +43,7 @@ class POP3SClientTest {
     public func testpop3sDefault(): Unit {
         var p = POP3SClient("TLS")
         p.setVerifyMode(TrustAll)
-        p.connect("pop.qq.com", 110)
+        p.connect(mailhost, 110)
         p.login(user, password)
         @Assert(POP3.TRANSACTION_STATE, p.getState())
         p.execTLS()
@@ -53,7 +55,7 @@ class POP3SClientTest {
         let con = TlsClientConfig()
         var p2 = POP3SClient(con)
         p2.setVerifyMode(TrustAll)
-        p2.connect("pop.qq.com", 110)
+        p2.connect(mailhost, 110)
         p2.login(user, password)
         @Assert(POP3.TRANSACTION_STATE, p2.getState())
         p2.execTLS()

@@ -3,19 +3,25 @@ package commonsNet.pop3
 import std.net.IPSocketAddress
 import std.unittest.*
 import std.unittest.testmacro.*
+import commonsNet.PrintCommandListener
 
 @Test
 class POP3ClientTest {
+    let user = "user@example.com"
+    let password = "123"
+    let mailhost = "127.0.0.1"
+
     @TestCase
     public func testconnectandlogin():Unit {
         var p = POP3Client()
+        // p.addProtocolCommandListener(PrintCommandListener())
         p.connect(mailhost)
         @Assert(p.isConnected())
         @Assert(POP3.AUTHORIZATION_STATE, p.getState())
         @Assert(p.login(user, password))
         @Assert(POP3.TRANSACTION_STATE, p.getState())
 
-        @Assert(POP3Command.getCommand(12),"CAPA")
+        @Assert(POP3Command.getCommand(POP3Command.CAPA),"CAPA")
         @Assert(p.capa())
 
         p.setState(POP3.UPDATE_STATE)

@@ -7,10 +7,11 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import std.time.DateTime
 
-let nntpServer = "news.eternal-september.org"
 
 @Test
 class NNTPClientTest {
+    let nntpServer = "news.eternal-september.org"
+
     @TestCase
     public func test() {
         let client = NNTPClient()

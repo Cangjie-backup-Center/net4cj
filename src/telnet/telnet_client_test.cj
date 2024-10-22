@@ -10,10 +10,13 @@ import std.convert.*
 import std.fs.*
 import std.io.*
 
-let ip = IPSocketAddress("192.168.3.97", 23)
+
 
 @Test
 class telnetClientTest {
+    
+    let ip = "127.0.0.1"
+
     // @TestCase
     // public func example(): Unit {
     //     let telnet = TelnetClient()

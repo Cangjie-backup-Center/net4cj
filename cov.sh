@@ -1,18 +1,15 @@
-cjpm test src/bsd --coverage
-cjpm test src/chargen --coverage
-cjpm test src/daytime --coverage
-cjpm test src/discard --coverage
-cjpm test src/echo --coverage
-cjpm test src/finger --coverage
-cjpm test src/ftp --coverage
-cjpm test src/imap --coverage
-cjpm test src/io --coverage
-cjpm test src/nntp --coverage
-cjpm test src/ntp --coverage
-cjpm test src/pop3 --coverage
-cjpm test src/smtp --coverage
-cjpm test src/telnet --coverage
-cjpm test src/tftp --coverage
-cjpm test src/time --coverage
-cjpm test src/whois --coverage
-cjcov -o output --html-details
+user=$(whoami)
+
+sudo su <<EOF
+. $CANGJIE_HOME/envsetup.sh
+cjpm clean
+cjpm test --coverage src/smtp
+for package in src/*; do
+    if [ -d "\$package" -a "\$package" != src/smtp ]; then
+        cjpm test --coverage \$package
+    fi
+done
+cjcov --html-details --output cov_html
+cjpm clean
+chown -R $user cov_html
+EOF

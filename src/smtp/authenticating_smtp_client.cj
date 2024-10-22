@@ -140,7 +140,6 @@ public class AuthenticatingSMTPClient <: SMTPSClient {
                     return false
                 }
                 return SMTPReply.isPositiveCompletion(sendCommand(toBase64String(password.toArray())))
-
             case XOAUTH | XOAUTH2 => return SMTPReply.isPositiveIntermediate(
                 sendCommand(toBase64String(user.toArray())))
         }

@@ -9,7 +9,7 @@ import std.random.Random
 
 @Test
 class TFTPClientTest {
-    let ip = "192.168.3.8"
+    let ip = "127.0.0.1"
     let text = "./doc/user_manual.md"
     let photo = "./doc/readme-image/readme-icon-introduction.png"
 

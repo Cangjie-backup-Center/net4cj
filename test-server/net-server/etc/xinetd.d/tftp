@@ -1,0 +1,12 @@
+service tftp
+{
+    socket_type     = dgram
+    protocol        = udp
+    wait            = yes
+    user            = root
+    server          = /usr/sbin/in.tftpd
+    server_args     = -s /var/lib/tftpboot -c
+    disable         = no
+    log_on_success  += PID HOST
+    log_on_failure  += HOST
+}

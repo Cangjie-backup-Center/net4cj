@@ -9,17 +9,16 @@ import std.console.Console
 import net.tls.TlsClientConfig
 import net.tls.CertificateVerifyMode
 
-const user = "@qq.com"
-const pass = ""
-const server = "imap.qq.com"
-
 @Test
 class IMAPClientTest {
+    static const user = "user@example.com"
+    static const pass = "123"
+    static const server = "127.0.0.1"
+
     @TestCase
     public func test() {
         let client = IMAPClient()
-        // client.createCommandSupport()
-        // client.addProtocolCommandListener(PrintCommandListener(Console.stdOut, true, None, true))
+        client.addProtocolCommandListener(PrintCommandListener())
         client.connect(server)
         try {
             @Assert(client.login(user, pass))
@@ -75,19 +74,39 @@ class IMAPClientTest {
     @TestCase
     public func testselected() {
         let client = IMAPClient()
-        // client.createCommandSupport()
-        // client.addProtocolCommandListener(PrintCommandListener(Console.stdOut, true, None, true))
+        client.addProtocolCommandListener(PrintCommandListener())
         client.connect(server)
         try {
             client.login(user, pass)
             @Assert(client.select("inbox"))
             @Assert(client.check())
-            @Assert(client.append("inbox", "Seen", "2024-08-02", "hello"))
+            @Assert(client.append("inbox", "(\\Seen)", None, """
+Return-Path: <>
+Delivered-To: user@example.com
+Received: from mail.example.com
+	by mail.example.com with LMTP
+	id MGpMBclNF2dPAwAAYIgGOA
+	(envelope-from <>)
+	for <user@example.com>; Tue, 22 Oct 2024 15:01:29 +0800
+Received: from localhost (localhost [127.0.0.1])
+	by mail.example.com (Postfix) with ESMTP id 13CED14E7F
+	for <user@example.com>; Tue, 22 Oct 2024 15:01:29 +0800 (CST)
+Date: Tue, 22 Oct 2024 15:01:28 GMT+8
+From: user@example.com
+To: user@example.com
+Cc: , user@example.com
+Subject: test
+Message-Id: <20241022070129.13CED14E7F@mail.example.com>
+
+hello test
+
+
+"""))
             @Assert(client.search(SEARCH_CRITERIA.ANSWERED))
-            @Assert(client.copy("80", "inbox"))
-            @Assert(client.uid("fetch", "1042 (FLAGS BODY[HEADER.FIELDS (DATE FROM TO SUBJECT)])"))
-            @Assert(client.fetch("1042", "(FLAGS BODY[HEADER.FIELDS (DATE FROM TO SUBJECT)])"))
-            @Assert(client.store("80", "(FLAGS BODY[HEADER.FIELDS (DATE FROM TO SUBJECT)])", "Seen"))
+            @Assert(client.copy("1", "inbox"))
+            @Assert(client.uid("fetch", "1 (FLAGS BODY[HEADER.FIELDS (DATE FROM TO SUBJECT)])"))
+            @Assert(client.fetch("1", "(FLAGS BODY[HEADER.FIELDS (DATE FROM TO SUBJECT)])"))
+            @Assert(client.store("1", "-FLAGS", "(\\Seen)"))
             @Assert(client.search(SEARCH_CRITERIA.ANSWERED))
             @Assert(client.expunge())
             @Assert(client.close())
@@ -112,13 +131,12 @@ class IMAPClientTest {
     @TestCase
     public func testIMAPSExplicit() {
         let client = IMAPSClient()
-        client.setVerifyMode(CertificateVerifyMode.TrustAll)
         client.setTlsConfig(TlsClientConfig())
-        // client.createCommandSupport()
-        // client.addProtocolCommandListener(PrintCommandListener(Console.stdOut, false, None, true))
+        client.setVerifyMode(CertificateVerifyMode.TrustAll)
+        // client.addProtocolCommandListener(PrintCommandListener())
         try {
-            client.connect("imap.qq.com", 143)
-            // client.execTLS()
+            client.connect(server, 143)
+            client.execTLS()
             @Assert(client.capability())
         } finally {
             client.disconnect()
@@ -126,8 +144,10 @@ class IMAPClientTest {
 
         let client2 = IMAPSClient(TlsClientConfig())
         client2.setVerifyMode(CertificateVerifyMode.TrustAll)
+        client.addProtocolCommandListener(PrintCommandListener())
         try {
-            client2.connect("imap.qq.com", 143)
+            client2.connect(server, 143)
+            client2.execTLS()
             @Assert(client2.capability())
         } finally {
             client2.disconnect()
@@ -137,9 +157,8 @@ class IMAPClientTest {
     @TestCase
     public func testAuth() {
         let client = AuthenticatingIMAPClient(true)
+        client.addProtocolCommandListener(PrintCommandListener())
         client.setVerifyMode(CertificateVerifyMode.TrustAll)
-        // client.createCommandSupport()
-        // client.addProtocolCommandListener(PrintCommandListener(Console.stdOut, false, None, true))
         client.connect(server)
         try {
             @Assert(client.authenticate(IMAP_AUTH_METHOD.LOGIN, user, pass))
@@ -148,58 +167,36 @@ class IMAPClientTest {
             client.disconnect()
         }
 
-        let client2 = AuthenticatingIMAPClient(true)
-        client2.setVerifyMode(CertificateVerifyMode.TrustAll)
-        client2.connect(server)
+        client.connect(server)
         try {
-            @Assert(client2.authenticate(IMAP_AUTH_METHOD.PLAIN, user, pass))
-            @Assert(client2.capability())
+            @Assert(client.authenticate(IMAP_AUTH_METHOD.PLAIN, user, pass))
+            @Assert(client.capability())
         } finally {
-            client2.disconnect()
+            client.disconnect()
         }
 
-        let client3 = AuthenticatingIMAPClient(true)
-        client3.setVerifyMode(CertificateVerifyMode.TrustAll)
-        // client3.createCommandSupport()
-        // client3.addProtocolCommandListener(PrintCommandListener(Console.stdOut, false, None, true))
-        client3.connect(server)
-        try { //imap.qq.com Not support CRAM-MD5
-            @Assert(!client3.authenticate(IMAP_AUTH_METHOD.CRAM_MD5, user, pass))
-            @Assert(client3.capability())
+        client.connect(server)
+        try { // server not support CRAM-MD5
+            @Assert(!client.authenticate(IMAP_AUTH_METHOD.CRAM_MD5, user, pass))
+            @Assert(client.capability())
         } finally {
-            client3.disconnect()
+            client.disconnect()
         }
 
-        let client4 = AuthenticatingIMAPClient(true)
-        client4.setVerifyMode(CertificateVerifyMode.TrustAll)
-        // client4.createCommandSupport()
-        // client4.addProtocolCommandListener(PrintCommandListener(Console.stdOut, false, None, true))
-        client4.connect(server)
-        try { // Error Authenticate parameters!
-            @Assert(!client4.authenticate(IMAP_AUTH_METHOD.XOAUTH2, user, pass))
-            @Assert(client4.capability())
+        client.connect(server)
+        try { // server not support
+            @Assert(!client.authenticate(IMAP_AUTH_METHOD.XOAUTH2, user, pass))
+            @Assert(client.capability())
         } finally {
-            client4.disconnect()
+            client.disconnect()
         }
 
-        let client5 = AuthenticatingIMAPClient()
-        client5.setVerifyMode(CertificateVerifyMode.TrustAll)
-        client5.connect(server, 143)
+        client.connect(server, 993)
         try {
-            @Assert(client5.authenticate(IMAP_AUTH_METHOD.LOGIN, user, pass))
-            @Assert(client5.capability())
+            @Assert(client.authenticate(IMAP_AUTH_METHOD.LOGIN, user, pass))
+            @Assert(client.capability())
         } finally {
-            client5.disconnect()
-        }
-
-        let client6 = AuthenticatingIMAPClient(TlsClientConfig())
-        client6.setVerifyMode(CertificateVerifyMode.TrustAll)
-        client6.connect(server, 143)
-        try {
-            @Assert(client6.authenticate(IMAP_AUTH_METHOD.LOGIN, user, pass))
-            @Assert(client6.capability())
-        } finally {
-            client6.disconnect()
+            client.disconnect()
         }
     }
 }

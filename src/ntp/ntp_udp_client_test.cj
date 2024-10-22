@@ -9,7 +9,7 @@ class NTPUDPClientTest {
     @TestCase
     public func testgetTime(): Unit {
         var ntpclient: NTPUDPClient = NTPUDPClient()
-        var time: TimeInfo = ntpclient.getTime("ntp.tencent.com")
+        var time: TimeInfo = ntpclient.getTime("ntp.aliyun.com")
         var returntime: String = (DateTime.fromUnixTimeStamp(Duration.millisecond * time.getReturnTime()) + (DateTime.
             now() - DateTime.nowUTC())).toString("www, MMM dd YYYY HH:mm:ss.S")
         println("ReturnTime=" + returntime)

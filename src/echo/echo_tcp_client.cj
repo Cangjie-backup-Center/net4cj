@@ -24,4 +24,14 @@ public class EchoTCPClient <: DiscardTCPClient {
     public EchoTCPClient() {
         setDefaultPort(ECHO_DEFAULT_PORT);
     }
+
+
+    /**
+     * 返回一个从服务器读取数据的InputStream。
+     *
+     * @return 从服务器读取数据的InputStream。
+     */
+    public func getInputStream(): InputStream{
+        return super._input_.getOrThrow()
+    }
 }

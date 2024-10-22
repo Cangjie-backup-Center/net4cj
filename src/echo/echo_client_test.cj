@@ -5,50 +5,38 @@ import std.unittest.*
 import std.unittest.testmacro.*
 import std.net.TcpSocket
 
-//将 echo 和 discard 一起测试
 @Test
 class EchoClientTest {
     @TestCase
     public func testEchoTcp(): Unit {
-        var testechotcp: EchoTCPClient = EchoTCPClient()
-        testechotcp.connect("192.168.3.97") //找一个echo服务器端口
-        @Assert(testechotcp.getDefaultPort(),7)
-        var localsocket: TcpSocket = testechotcp.getSocket().getOrThrow()
+        let echo: EchoTCPClient = EchoTCPClient()
+        echo.connect("127.0.0.1")
+        @Assert(echo.getDefaultPort(),7)
+        let output = echo.getOutputStream()
 
-        var senddata: Array<Byte> = "hello world!test tcp echo".toArray()
-        localsocket.write(senddata)
-        var getdata: Array<Byte> = Array<Byte>(128, repeat: 0)
-        var number: Int64 = localsocket.read(getdata)
+        let input = echo.getInputStream()
+
+        let senddata: Array<Byte> = "hello world!test tcp echo".toArray()
+        output.write(senddata)
+        let buffer: Array<Byte> = Array<Byte>(128, repeat: 0)
+        let number: Int64 = input.read(buffer)
         @Assert(senddata.size,number)
-        @Assert(senddata,getdata[0..number])
-        testechotcp.disconnect()
+        @Assert(senddata,buffer[0..number])
+        echo.disconnect()
     }
 
     @TestCase
     public func testEchoUdp(): Unit {
-        var testudp: EchoUDPClient = EchoUDPClient()
-        testudp.setDefaultTimeout(Duration.second * 5)
-        testudp.open()
-        var senddata: Array<Byte> = "test udp echo".toArray()
-        testudp.echosend(senddata, "192.168.3.97")
+        let echo: EchoUDPClient = EchoUDPClient()
+        echo.setDefaultTimeout(Duration.second * 5)
+        echo.open()
+        let senddata: Array<Byte> = "test udp echo".toArray()
+        echo.echosend(senddata, "127.0.0.1")
         var getdata: Array<Byte> = Array<Byte>(32, repeat: 0)
-        var number = testudp.receive(getdata)
-        getdata = testudp.getreceivedata()
+        let number = echo.receive(getdata)
+        getdata = echo.getreceivedata()
         @Assert(senddata.size,number)
         @Assert(senddata,getdata[0..number])
-        testudp.close()
-    }
-
-    @TestCase
-    public func testdiscardUdpsend(): Unit {
-        var testdiscard: DiscardUDPClient = DiscardUDPClient()
-        testdiscard.setDefaultTimeout(Duration.second * 5)
-        testdiscard.open()
-        var senddata: Array<Byte> = "test udp discard send".toArray()
-        testdiscard.send(senddata, "192.168.3.97")
-
-        //查看服务器端接受数据
-
-        testdiscard.close()
+        echo.close()
     }
 }

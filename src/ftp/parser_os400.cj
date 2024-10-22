@@ -3,11 +3,6 @@ package commonsNet.ftp
 import std.time.TimeParseException
 import std.convert.Parsable
 
-@When[os == "Windows"]
-const PATH_SEPARATOR = "\\"
-@When[os != "Windows"]
-const PATH_SEPARATOR = "/"
-
 /**
  * 一个用于 OS400 操作系统的 FTP 文件条目解析器的实现类。
  */
@@ -123,13 +118,6 @@ public class OS400FTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
                     if (!(isNullOrEmpty(filesize) && isNullOrEmpty(datestr))) {
                         return None;
                     }
-
-                    // Quick and dirty bug fix to make SelectorUtils work.
-                    // Class SelectorUtils uses 'File.separator' to splitt
-                    // a given path into pieces. But actually it had to
-                    // use the separator of the FTP server, which is a forward
-                    // slash in case of an AS/400.
-                    name = name.getOrThrow().replace("/", PATH_SEPARATOR)
                 }
             }
 

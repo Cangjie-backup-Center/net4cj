@@ -5,6 +5,7 @@ import net.tls.TlsServerConfig
 import net.tls.CertificateVerifyMode
 import net.tls.TlsSocket
 import net.tls.TlsException
+import net.tls.TlsSession
 import encoding.base64.toBase64String
 import encoding.base64.fromBase64String
 import std.net.StreamingSocket
@@ -71,6 +72,9 @@ public class FTPSClient <: FTPClient {
 
     /** 如果为 true ，表示数据连接使用 TLS 。*/
     private var dataWithTls = false
+
+    /** 用于恢复会话 */ 
+    var lastSession: ?TlsSession = None
 
     /**
      * 构造一个默认的 FTPSClient 对象。默认使用 TLS 协议，并且安全模式为显式（isImplicit = false）。
@@ -429,8 +433,9 @@ public class FTPSClient <: FTPClient {
         let socket = super._openDataConnection_(command, arg)
         if (dataWithTls) {
             if (let Some(socket) <- socket) {
-                let s = TlsSocket.client(socket, session: None, clientConfig: tlsClientConfig)
+                let s = TlsSocket.client(socket, session: lastSession, clientConfig: tlsClientConfig)
                 s.handshake()
+                lastSession = s.session
                 return s
             }
         }
@@ -446,8 +451,9 @@ public class FTPSClient <: FTPClient {
      */
     protected func sslNegotiation(): Unit {
         plainSocket = _socket_
-        let socket = TlsSocket.client(_socket_.getOrThrow(), session: None, clientConfig: tlsClientConfig)
+        let socket = TlsSocket.client(_socket_.getOrThrow(), session: lastSession, clientConfig: tlsClientConfig)
         socket.handshake()
+        lastSession = socket.session
         _socket_ = socket
         _controlInput_ = StringReader(socket)
         _controlOutput_ = StringWriter(socket)

@@ -13,4 +13,4 @@ unittest
 
 *.macrocall
 
-*_test_params.cj
+cov_output

@@ -18,5 +18,4 @@ class fingerTest {
         @Assert(!s.isEmpty())
         f.disconnect()
     }
-
 }
