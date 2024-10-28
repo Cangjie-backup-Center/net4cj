@@ -95,28 +95,12 @@ public abstract class SocketClient {
     }
 
     /**
-     * @return 客户端连接到的远程地址。委托给{@link StreamingSocket#remoteAddress}
-     */
-    public func getRemoteAddress() {
-        return remoteAddress
-    }
-
-    /**
      * 客户端连接到的远程主机的端口号
      */
     public prop remotePort: UInt16 {
         get() {
             IPSocketAddress.parse(_socket_.getOrThrow().remoteAddress.toString()).port
         }
-    }
-
-    /**
-     * 客户端连接到的远程主机的端口号
-     *
-     * @return 客户端连接到的远程主机的端口号
-     */
-    public func getRemotePort() {
-        return remotePort
     }
 
     /**
@@ -129,30 +113,12 @@ public abstract class SocketClient {
     }
 
     /**
-     * 客户端套接字绑定到的本地地址。委托给{@link StreamingSocket#localAddress}
-     *
-     * @return 客户端套接字绑定到的本地地址
-     */
-    public func getLocalAddress() {
-        return localAddress
-    }
-
-    /**
      * 客户端绑定到的本地端口号
      */
     public prop localPort: UInt16 {
         get() {
             IPSocketAddress.parse(_socket_.getOrThrow().localAddress.toString()).port
         }
-    }
-
-    /**
-     * 客户端绑定到的本地端口号
-     *
-     * @return 客户端绑定到的本地端口号
-     */
-    public func getLocalPort() {
-        return localPort
     }
 
     /** 客户端应连接的默认端口。 */
@@ -166,23 +132,6 @@ public abstract class SocketClient {
     }
 
     /**
-     * 获取当前记录的默认端口号
-     *
-     * @return 当前记录的默认端口号
-     */
-    public func getDefaultPort() {
-        return _defaultPort_
-    }
-    /**
-     * 设置客户端应该连接的默认端口号
-     *
-     * @param port 默认端口号
-     */
-    public func setDefaultPort(port: UInt16) {
-        _defaultPort_ = port
-    }
-
-    /**
      * 连接超时时间，将传递给socket对象的connect方法。
      */
     public mut prop connectTimeout: Duration {
@@ -192,23 +141,6 @@ public abstract class SocketClient {
         set(value) {
             this._connectTimeout_ = value
         }
-    }
-
-    /**
-     * 获取连接超时时间
-     *
-     * @return timeout
-     */
-    public func getConnectTimeout() {
-        return this._connectTimeout_
-    }
-    /**
-     * 设置连接超时时间
-     *
-     * @param connectTimeout 连接超时时间
-     */
-    public func setConnectTimeout(connectTimeout: Duration) {
-        this._connectTimeout_ = connectTimeout
     }
 
     /**
@@ -360,11 +292,9 @@ public abstract class SocketClient {
     // helper method to allow code to be shared with connect(String,...) methods
     private func _connect(address: SocketAddress, localAddress!: Option<SocketAddress>) {
         this._remoteSocketAddress_ = address
-        this._socket_ = this._socketFactory_.createSocket(address, localAddress: localAddress)
-        match (this._socket_) {
-            case Some(socket: TcpSocket) => socket.connect(timeout: connectTimeout)
-            case _ => ()
-        }
+        let s =  this._socketFactory_.createSocket(address, localAddress: localAddress)
+        s.connect(timeout: connectTimeout)
+        this._socket_ = s
         _connectAction_()
     }
 }

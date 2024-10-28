@@ -7,7 +7,6 @@ import commonsNet.io.FromNetAsciiInputStream
 import commonsNet.io.ToNetAsciiInputStream
 import commonsNet.io.ToNetAsciiOutputStream
 import commonsNet.io.CopyStreamListener
-import commonsNet.io.CopyStreamEvent
 import commonsNet.MalformedServerReplyException
 import std.net.StreamingSocket
 import std.net.ServerSocket
@@ -202,9 +201,6 @@ public open class FTPClient <: FTP & Configurable {
     /**启用或禁用被动模式下替换内部IP地址的策略。*/
     private var passiveNatWorkaroundStrategy: ?HostnameResolver = None
 
-    /**如果为 true ，将启动自动服务器编码检测功能（仅支持 UTF-8 ）。*/
-    private var autodetectEncoding: Bool = false
-
     /**如果为true ，将从 PASV 响应中解析服务器的 IP 地址。*/
     private var ipAddressFromPasvResponse: Bool = false
 
@@ -279,22 +275,6 @@ public open class FTPClient <: FTP & Configurable {
     protected override func _connectAction_(socketIsReader: ?StringReader<StreamingSocket>): Unit {
         super._connectAction_(socketIsReader); // sets up _input_ and _output_
         initDefaults();
-        // must be after super._connectAction_(), because otherwise we get an
-        // Exception claiming we're not connected
-        if (autodetectEncoding) {
-            let oldReplyLines: ArrayList<String> = ArrayList(_replyLines);
-            let oldReplyCode: Int64 = _replyCode;
-            if (hasFeature("UTF8") || hasFeature("UTF-8")) // UTF8 appears to be the default
-            {
-                _controlInput_ = StringReader(_socket_.getOrThrow())
-                _controlOutput_ = StringWriter(_socket_.getOrThrow())
-            }
-            // restore the original reply (server greeting)
-            _replyLines.clear();
-            _replyLines.appendAll(oldReplyLines);
-            _replyCode = oldReplyCode
-            _newReplyString = true
-        }
     }
 
     /**
@@ -312,7 +292,7 @@ public open class FTPClient <: FTP & Configurable {
      * @throws IOException  如果在向服务器发送命令或从服务器接收回复时发生I/O错误
      */
     protected open func _openDataConnection_(command: String, arg: ?String): ?StreamingSocket {
-        var socket: ?StreamingSocket = None
+        var socket: ?TcpSocket = None
         let isIPv6 = super.remoteAddress.isIPv6()
 
         if (dataConnectionMode == ACTIVE_LOCAL_DATA_CONNECTION_MODE) {
@@ -341,22 +321,12 @@ public open class FTPClient <: FTP & Configurable {
                 socket = server.accept(timeout: dataTimeout)
                 socket.getOrThrow().readTimeout = dataTimeout
 
-                match (socket) {
-                    case Some(socket: TcpSocket) =>
-                        if (receiveDataSocketBufferSize > 0) {
-                            socket.receiveBufferSize = receiveDataSocketBufferSize
-                        }
-                        if (sendDataSocketBufferSize > 0) {
-                            socket.sendBufferSize = sendDataSocketBufferSize
-                        }
-                    // case Some(socket: UnixSocket) =>
-                    //     if (receiveDataSocketBufferSize > 0) {
-                    //         socket.receiveBufferSize = receiveDataSocketBufferSize
-                    //     }
-                    //     if (sendDataSocketBufferSize > 0) {
-                    //         socket.sendBufferSize = sendDataSocketBufferSize
-                    //     }
-                    case _ => ()
+                if (receiveDataSocketBufferSize > 0) {
+                    socket?.receiveBufferSize = receiveDataSocketBufferSize
+                }
+
+                if (sendDataSocketBufferSize > 0) {
+                    socket?.sendBufferSize = sendDataSocketBufferSize
                 }
             }
         } else if (dataConnectionMode == PASSIVE_LOCAL_DATA_CONNECTION_MODE) {
@@ -375,7 +345,7 @@ public open class FTPClient <: FTP & Configurable {
                 _parsePassiveModeReply(_replyLines[0])
             }
 
-            socket = super._socketFactory_.createSocket(
+            let s = super._socketFactory_.createSocket(
                 IPSocketAddress(passiveHost, passivePort),
                 localAddress: if (let Some(local) <- passiveLocalHost) {
                     IPSocketAddress(local, 0)
@@ -383,26 +353,14 @@ public open class FTPClient <: FTP & Configurable {
                     None
                 }
             )
-            match (socket) {
-                case Some(socket: TcpSocket) =>
-                    if (receiveDataSocketBufferSize > 0) {
-                        socket.receiveBufferSize = receiveDataSocketBufferSize
-                    }
-                    if (sendDataSocketBufferSize > 0) {
-                        socket.sendBufferSize = sendDataSocketBufferSize
-                    }
-                    socket.connect(timeout: connectTimeout)
-                // case Some(socket: UnixSocket) =>
-                //     if (receiveDataSocketBufferSize > 0) {
-                //         socket.receiveBufferSize = receiveDataSocketBufferSize
-                //     }
-                //     if (sendDataSocketBufferSize > 0) {
-                //         socket.sendBufferSize = sendDataSocketBufferSize
-                //     }
-                //     socket.connect(timeout: connectTimeout)
-                case _ => ()
+            if (receiveDataSocketBufferSize > 0) {
+                s.receiveBufferSize = receiveDataSocketBufferSize
             }
-
+            if (sendDataSocketBufferSize > 0) {
+                s.sendBufferSize = sendDataSocketBufferSize
+            }
+            s.connect(timeout: connectTimeout)
+            socket = s
             if (restartOffset > 0 && !restart(restartOffset)) {
                 return None
             }
@@ -426,7 +384,7 @@ public open class FTPClient <: FTP & Configurable {
             case None => return None
         }
 
-        return socket
+        return socket ?? None
     }
 
     /**
@@ -550,7 +508,7 @@ public open class FTPClient <: FTP & Configurable {
                 input,
                 local,
                 getBufferSize(),
-                CopyStreamEvent.UNKNOWN_STREAM_SIZE,
+                CopyStreamListener.UNKNOWN_STREAM_SIZE,
                 mergeListeners(csl ?? None),
                 false
             );
@@ -634,7 +592,7 @@ public open class FTPClient <: FTP & Configurable {
                 local,
                 output,
                 getBufferSize(),
-                CopyStreamEvent.UNKNOWN_STREAM_SIZE,
+                CopyStreamListener.UNKNOWN_STREAM_SIZE,
                 mergeListeners(csl ?? None),
                 false
             );
@@ -1798,7 +1756,7 @@ public open class FTPClient <: FTP & Configurable {
 
     /**
      * 通过 NLST 命令获取当前工作目录中的文件名列表。
-     * 
+     *
      * 如果目录不为空，则返回目录中的文件名数组。若目录为空，仅当 FTP 服务器返回正面完成代码时才返回零长度数组，否则返回 None（ 如：FTP 服务器返回 550 错误时表示未找到文件）。
      *
      * @return 当前工作目录中包含的文件名列表。如果无法获取列表，则返回 None 。如果目录中没有文件，则返回零长度数组。
@@ -2374,17 +2332,6 @@ public open class FTPClient <: FTP & Configurable {
     }
 
     /**
-     * 启用或禁用自动服务器编码检测（仅支持UTF-8）。
-     *
-     * 不会影响现有连接，必须在建立连接之前调用。
-     *
-     * @param autodetect 如果为 true ，则启用自动服务器编码检测。
-     */
-    public func setAutodetectUTF8(autodetect: Bool): Unit {
-        autodetectEncoding = autodetect
-    }
-
-    /**
      * 设置缓冲数据流的内部缓冲区大小。
      *
      * @param bufSize 缓冲区的大小。使用非正值以使用默认值。
@@ -2900,15 +2847,6 @@ class CSL <: CopyStreamListener {
         notAcked = 0
         acksAcked = 0
         ioErrors = 0
-    }
-
-    /**
-     * 实现接口方法，处理字节传输事件。
-     *
-     * @param event 传输事件对象
-     */
-    public override func bytesTransferred(event: CopyStreamEvent): Unit {
-        bytesTransferred(event.getTotalBytesTransferred(), event.getBytesTransferred(), event.getStreamSize());
     }
 
     /**

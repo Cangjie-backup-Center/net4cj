@@ -1,6 +1,6 @@
 package commonsNet.echo
 
-import commonsNet.discard.DiscardUDPClient
+
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.net.TcpSocket
@@ -11,7 +11,7 @@ class EchoClientTest {
     public func testEchoTcp(): Unit {
         let echo: EchoTCPClient = EchoTCPClient()
         echo.connect("127.0.0.1")
-        @Assert(echo.getDefaultPort(),7)
+        @Assert(echo.defaultPort,7)
         let output = echo.getOutputStream()
 
         let input = echo.getInputStream()

@@ -58,11 +58,7 @@ public abstract class DatagramSocketClient {
      * 得到非空的UdpSocket或者抛出异常
      */
     protected func checkOpen(): UdpSocket {
-        if (let Some(s) <- this._socket_) {
-            return s
-        } else {
-            throw NoneValueException("DatagramSocket is None.")
-        }
+        return this._socket_.getOrThrow {NoneValueException("DatagramSocket is None.")}
     }
 
     /**

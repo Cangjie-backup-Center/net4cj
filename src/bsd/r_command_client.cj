@@ -8,6 +8,8 @@ import std.net.IPAddress
 import std.net.TcpSocket
 import std.net.StreamingSocket
 import std.io.IOException
+import net.http.Server
+import std.net.TcpServerSocket
 
 /**
  * RCommandClient与RExecClient非常相似，它是从RExecClient派生而来的，并实现了在4.2BSD Unix中的rcmd()功能。
@@ -54,7 +56,7 @@ public open class RCommandClient <: RExecClient {
 
     /**
      * 打开一个套接字，该套接字在指定的端口连接到远程主机，并使用BSD rshell守护进程可接受的范围内的端口从指定的本地地址发起。
-     * 
+     *
      * 返回之前，将调用_connectAction_（）来执行连接初始化操作。
      *
      * @param host      远端主机
@@ -65,12 +67,9 @@ public open class RCommandClient <: RExecClient {
         var localPort = MAX_CLIENT_PORT
         while (localPort >= MIN_CLIENT_PORT) {
             try {
-                _socket_ = _socketFactory_.createSocket(address, localAddress: IPSocketAddress(localAddress, localPort))
-
-                match (_socket_) {
-                    case Some(socket: TcpSocket) => socket.connect(timeout: connectTimeout)
-                    case _ => ()
-                }
+                let s = _socketFactory_.createSocket(address, localAddress: IPSocketAddress(localAddress, localPort))
+                s.connect(timeout: connectTimeout)
+                _socket_ = s
             } catch (e: SocketException) {
                 localPort--
                 continue
@@ -160,9 +159,14 @@ public open class RCommandClient <: RExecClient {
     private func createServer(): ServerSocket {
         var localPort = MAX_CLIENT_PORT
         while (localPort >= MIN_CLIENT_PORT) {
+            var server: ?TcpServerSocket = None
             try {
-                return _serverSocketFactory_.createServerSocket(IPSocketAddress(getLocalAddress(), localPort))
+                server = _serverSocketFactory_.createServerSocket(IPSocketAddress(localAddress, localPort))
+                server?.backlogSize = 1
+                server?.bind()
+                return server.getOrThrow()
             } catch (_: SocketException) {
+                server?.close()
                 localPort--
                 continue
             }
@@ -174,14 +178,14 @@ public open class RCommandClient <: RExecClient {
     // port number limitations.
     protected override func createErrorStream(): StreamingSocket {
         var socket = None<StreamingSocket>
-        let _output_ = _socket_.getOrThrow()
+        let output = _output_.getOrThrow()
 
         try (server = createServer()) {
-            let ipsa = IPSocketAddress.parse(server.localAddress.toString())
-            _output_.write(ipsa.port.toString().toArray())
-            _output_.write(NULL_CHAR)
-            _output_.flush()
-            socket = server.accept()
+            let port = IPSocketAddress.parse(server.localAddress.toString()).port
+            output.write(port.toString().toArray())
+            output.write(NULL_CHAR)
+            output.flush()
+            socket = server.accept(timeout: Duration.second * 5)
         }
 
         if (isRemoteVerificationEnabled() && !verifyRemote(socket.getOrThrow())) {

@@ -90,11 +90,9 @@ public class FTPHTTPClient <: FTPClient {
             passiveHost = this.getPassiveHost()
         }
 
-        let socket: StreamingSocket = _socketFactory_.createSocket(proxyHost, proxyPort);
-        match (socket) {
-            case s: TcpSocket => s.connect()
-            case _ => ()
-        }
+        let socket = _socketFactory_.createSocket(proxyHost, proxyPort);
+        socket.connect()
+
         tunnelHandshake(passiveHost, this.getPassivePort(), socket);
         if (getRestartOffset() > 0 && !restart(getRestartOffset())) {
             socket.close();
@@ -118,11 +116,9 @@ public class FTPHTTPClient <: FTPClient {
      * @throws IOException 隧道建立失败或代理响应无效
      */
     public override func connect(host: String, port: UInt16): Unit {
-        _socket_ = _socketFactory_.createSocket(proxyHost, proxyPort)
-        match (_socket_) {
-            case Some(s: TcpSocket) => s.connect()
-            case _ => ()
-        }
+        let s = _socketFactory_.createSocket(proxyHost, proxyPort)
+        s.connect()
+        this._socket_ = s
 
         if (let Some(socketIsReader) <- tunnelHandshake(host, port, this._socket_.getOrThrow())) {
             super._connectAction_(socketIsReader)

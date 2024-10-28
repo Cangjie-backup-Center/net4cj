@@ -17,94 +17,6 @@ class telnetClientTest {
     
     let ip = "127.0.0.1"
 
-    // @TestCase
-    // public func example(): Unit {
-    //     let telnet = TelnetClient()
-
-    //     telnet.registerNotifHandler(NotifyHandler())
-
-    //     let h1 = TerminalTypeOptionHandler("VT100", false, false, true, false)
-    //     let h2 = EchoOptionHandler(true, false, true, false)
-    //     let h3 = SuppressGAOptionHandler(true, true, true, true)
-    //     telnet.addOptionHandler(h1)
-    //     telnet.addOptionHandler(h2)
-    //     telnet.addOptionHandler(h3)
-    //     telnet.connect(ip)
-
-    //     spawn {
-    //         let reader = StringReader(telnet.getInputStream().getOrThrow())
-    //         try {
-    //             while (let Some(ch) <- reader.read()) {
-    //                 print(ch)
-    //             }
-    //         } catch (e: Exception) {
-    //             e.printStackTrace()
-    //         } finally {
-    //             println("disconnect")
-    //             telnet.disconnect()
-    //         }
-    //     }
-
-    //     let out = telnet.getOutputStream().getOrThrow()
-    //     let sb = StringBuilder()
-
-    //     // telnet.registerSpyStream(File("out.log", OpenOption.CreateOrAppend))
-
-    //     // telnet.deleteOptionHandler(TelnetOption.ECHO)
-
-    //     while (let Some(ch) <- Console.stdIn.read()) {
-    //         sb.append(ch)
-    //         if (ch == '\n') {
-    //             if (!telnet.isConnected()) {
-    //                 break
-    //             }
-    //             let line = sb.toString()
-    //             match {
-    //                 case line.startsWith("AYT") =>
-    //                     println("Sending AYT")
-    //                     println("AYT response:${telnet.sendAYT(Duration.second * 5)}")
-    //                 case line.startsWith("OPT") =>
-    //                     println("tatus of options:")
-    //                     for (ii in 0..25) {
-    //                         println(
-    //                             "Local Opitno ${ii}:${telnet.getLocalOptionState(ii)} Remote Option ${ii}:${telnet.getRemoteOptionState(ii)}"
-    //                         )
-    //                     }
-    //                 case line.startsWith("REGISTER") =>
-    //                     let arr = line.split(" ")
-    //                     telnet.addOptionHandler(
-    //                         SimpleOptionHandler(
-    //                             Int64.parse(arr[1].trimAscii()),
-    //                             Bool.parse(arr[2].trimAscii()),
-    //                             Bool.parse(arr[3].trimAscii()),
-    //                             Bool.parse(arr[4].trimAscii()),
-    //                             Bool.parse(arr[5].trimAscii())
-    //                         )
-    //                     )
-    //                 case line.startsWith("UNREGISTER") =>
-    //                     let arr = line.split(" ")
-    //                     telnet.deleteOptionHandler(Int64.parse(arr[1].trimAscii()))
-
-    //                 case Regex("^\\^[A-Z^]\\r?\\n?$").matches(line).isSome() =>
-    //                     let toSend = line[1]
-    //                     if (toSend == b'^') {
-    //                         out.write([toSend])
-    //                     } else {
-    //                         out.write([toSend - b'A' + 1])
-    //                     }
-    //                     out.flush()
-    //                 case _ =>
-    //                     out.write(line.toArray())
-    //                     out.flush()
-    //             }
-    //             sb.reset()
-    //         }
-    //     }
-
-    //     telnet.closeOutputStream()
-    //     telnet.disconnect()
-    // }
-
     @TestCase
     public func testTelnet(): Unit {
         let telnet = TelnetClient()
@@ -139,8 +51,8 @@ class telnetClientTest {
 
         try {
             let out = telnet.getOutputStream().getOrThrow()
-            out.write("root\r\n".toArray())
-            out.write("root\n".toArray())
+            out.write("telnet\r\n".toArray())
+            out.write("pwd\n".toArray())
             out.flush()
             telnet.sendCommand(TelnetCommand.AYT)
             sleep(Duration.second)
@@ -153,9 +65,9 @@ class telnetClientTest {
         telnet.stopSpyStream()
         telnet.disconnect()
         @Assert(stream.length > 0)
-        // unsafe {
-        //     println(String.fromUtf8Unchecked(stream.bytes()))
-        // }
+        unsafe {
+            println(String.fromUtf8Unchecked(stream.bytes()))
+        }
     }
 
     @TestCase

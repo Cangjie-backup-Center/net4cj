@@ -30,7 +30,7 @@ public class CharGenTCPClient <: SocketClient {
      * CharGenTCPClient的默认构造函数，将默认端口设置为DEFAULT_PORT
      */
     public init() {
-        setDefaultPort(DEFAULT_PORT)
+        defaultPort = DEFAULT_PORT
     }
 
     /**

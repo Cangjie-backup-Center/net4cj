@@ -9,7 +9,7 @@ class TimeTcpClientTest {
     @TestCase
     public func testTimeTcp(): Unit {
         var testTimetcp: TimeTCPClient = TimeTCPClient()
-        testTimetcp.connect("time.nist.gov")
+        testTimetcp.connect("127.0.0.1")
         var tcpdatetime = testTimetcp.getDateTime()
         var tcptime = testTimetcp.getTime()
 

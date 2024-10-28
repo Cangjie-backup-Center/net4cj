@@ -15,7 +15,7 @@ class POP3constructorTest {
     @TestCase
     public func testDefaultConstructor():Unit {
         var pop = POP3()
-        @Assert(110, pop.getDefaultPort())
+        @Assert(110, pop.defaultPort)
         @Assert(POP3.DISCONNECTED_STATE, pop.getState())
         @Assert(pop.reader.isNone())
         @Assert(pop.replyLines.isEmpty())
@@ -30,7 +30,7 @@ class POP3constructorTest {
     @TestCase
     public func testPOP3Clientconstructor():Unit {
         var pop = POP3Client()
-        @Assert(110, pop.getDefaultPort())
+        @Assert(110, pop.defaultPort)
         @Assert(POP3.DISCONNECTED_STATE, pop.getState())
         @Assert(pop.reader.isNone())
         @Assert(pop.replyLines.isEmpty())

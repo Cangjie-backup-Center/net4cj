@@ -19,3 +19,15 @@ service shell
     log_on_success  += USERID
     log_on_failure  += USERID
 }
+
+
+service exec
+{
+    disable         = no
+    socket_type     = stream
+    wait            = no
+    user            = root
+    server          = /usr/sbin/in.rshd
+    log_on_success  += USERID
+    log_on_failure  += USERID
+}

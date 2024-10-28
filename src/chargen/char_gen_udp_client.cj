@@ -58,7 +58,7 @@ public class CharGenUDPClient <: DatagramSocketClient {
     public func send(host: String): Unit {
         let ips = IPAddress.resolve(host)
         if (!ips.isEmpty()) {
-            send(IPSocketAddress(host, DEFAULT_PORT))
+            send(IPSocketAddress(ips[0], DEFAULT_PORT))
         } else {
             throw SocketException("can't resolve host ${host}")
         }
@@ -70,6 +70,6 @@ public class CharGenUDPClient <: DatagramSocketClient {
      * @param address 服务器地址
      */
     public func send(address: IPSocketAddress) {
-        checkOpen().sendTo(address, []);
+        checkOpen().sendTo(address, [0]);
     }
 }

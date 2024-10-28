@@ -120,15 +120,10 @@ public class TFTPClient <: TFTP {
                         if (justStarted) {
                             justStarted = false
                             if (recdPort == port) { // must not use the control port here
-                                let error: TFTPErrorPacket = TFTPErrorPacket(
-                                    recdAddress,
-                                    recdPort,
-                                    TFTPErrorPacket.UNKNOWN_TID,
-                                    "INCORRECT SOURCE PORT"
-                                );
+                                let error: TFTPErrorPacket = TFTPErrorPacket(recdAddress, recdPort,
+                                    TFTPErrorPacket.UNKNOWN_TID, "INCORRECT SOURCE PORT");
                                 send(error);
-                                throw IOException("Incorrect source port (" + recdPort.toString() + ") in request reply."
-                                );
+                                throw IOException("Incorrect source port (${recdPort}) in request reply.");
                             }
                             hostPort = recdPort
                             ack.setPort(hostPort);
@@ -144,9 +139,7 @@ public class TFTPClient <: TFTP {
                             match (received.getPacketType()) {
                                 case 5 => //TFTPPacket.ERROR=5
                                     var error: TFTPErrorPacket = (received as TFTPErrorPacket).getOrThrow()
-                                    throw IOException(
-                                        "Error code " + error.getError().toString() + " received: " + error.getMessage()
-                                    )
+                                    throw IOException("Error code ${error.getError()} received: " + error.getMessage())
                                 case 3 => //TFTPPacket.DATA=3
                                     var data: TFTPDataPacket = (received as TFTPDataPacket).getOrThrow()
                                     dataLength = data.getDataLength()
@@ -157,12 +150,8 @@ public class TFTPClient <: TFTP {
                                             var actualdata: Array<Byte> = data.getData().slice(data.offset, data.length)
                                             output.write(actualdata);
                                         } catch (e: IOException) {
-                                            var error = TFTPErrorPacket(
-                                                remotehost,
-                                                hostPort,
-                                                TFTPErrorPacket.OUT_OF_SPACE,
-                                                "File write failed."
-                                            );
+                                            var error = TFTPErrorPacket(remotehost, hostPort,
+                                                TFTPErrorPacket.OUT_OF_SPACE, "File write failed.");
                                             send(error);
                                             throw e;
                                         }
@@ -191,12 +180,8 @@ public class TFTPClient <: TFTP {
                                     "Received unexpected packet type (" + received.getPacketType().toString() + ")");
                             }
                         } else { // incorrect host or TID
-                            var error = TFTPErrorPacket(
-                                recdAddress,
-                                recdPort,
-                                TFTPErrorPacket.UNKNOWN_TID,
-                                "Unexpected host or port."
-                            );
+                            var error = TFTPErrorPacket(recdAddress, recdPort, TFTPErrorPacket.UNKNOWN_TID,
+                                "Unexpected host or port.");
                             send(error);
                         }
                     } catch (e: SocketException | NoneValueException | SocketTimeoutException) {
@@ -271,15 +256,10 @@ public class TFTPClient <: TFTP {
                         if (justStarted) {
                             justStarted = false
                             if (recdPort == port) { // must not use the control port here
-                                let error: TFTPErrorPacket = TFTPErrorPacket(
-                                    recdAddress,
-                                    recdPort,
-                                    TFTPErrorPacket.UNKNOWN_TID,
-                                    "INCORRECT SOURCE PORT"
-                                );
+                                let error: TFTPErrorPacket = TFTPErrorPacket(recdAddress, recdPort,
+                                    TFTPErrorPacket.UNKNOWN_TID, "INCORRECT SOURCE PORT");
                                 send(error);
-                                throw IOException("Incorrect source port (" + recdPort.toString() + ") in request reply."
-                                );
+                                throw IOException("Incorrect source port (${recdPort}) in request reply.");
                             }
                             hostPort = recdPort
                             data.setPort(hostPort);
@@ -295,9 +275,7 @@ public class TFTPClient <: TFTP {
                             match (received.getPacketType()) {
                                 case 5 => //TFTPPacket.ERROR=5
                                     let error: TFTPErrorPacket = (received as TFTPErrorPacket).getOrThrow();
-                                    throw IOException(
-                                        "Error code " + error.getError().toString() + " received: " + error.getMessage()
-                                    );
+                                    throw IOException("Error code ${error.getError()} received: " + error.getMessage());
                                 case 4 => // TFTPPacket.ACKNOWLEDGEMENT = 4;
 
                                     let lastBlock = (received as TFTPAckPacket).getOrThrow().getBlockNumber();
@@ -316,12 +294,8 @@ public class TFTPClient <: TFTP {
                                 case _ => throw IOException("Received unexpected packet type.");
                             }
                         } else { // wrong host or TID; send error
-                            let error: TFTPErrorPacket = TFTPErrorPacket(
-                                recdAddress,
-                                recdPort,
-                                TFTPErrorPacket.UNKNOWN_TID,
-                                "Unexpected host or port."
-                            );
+                            let error: TFTPErrorPacket = TFTPErrorPacket(recdAddress, recdPort,
+                                TFTPErrorPacket.UNKNOWN_TID, "Unexpected host or port.");
                             send(error)
                         }
                     } catch (e: SocketException | NoneValueException | SocketTimeoutException) {

@@ -22,7 +22,7 @@ public class EchoTCPClient <: DiscardTCPClient {
      * 构造一个默认的 EchoTCPClient 对象。它仅将默认端口设置为 ECHO_DEFAULT_PORT 。
      */
     public EchoTCPClient() {
-        setDefaultPort(ECHO_DEFAULT_PORT);
+        defaultPort = ECHO_DEFAULT_PORT
     }
 
 

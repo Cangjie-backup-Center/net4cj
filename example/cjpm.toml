@@ -1,0 +1,11 @@
+[dependencies]
+  commonsNet = {path = "../../"}
+
+[workspace]
+  build-members = []
+  compile-option = ""
+  link-option = ""
+  members = [ "telnet"]
+  override-compile-option = ""
+  target-dir = ""
+  test-members = []

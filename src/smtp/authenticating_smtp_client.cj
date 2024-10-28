@@ -79,7 +79,7 @@ public class AuthenticatingSMTPClient <: SMTPSClient {
      * @return 如果成功完成，则为true，否则为false。
      */
     public func elogin(): Bool {
-        var host = this.getLocalAddress()
+        var host = this.localAddress
         // var name = host.hostName
         // if (name.isNone()) {
         //     name = host.toString()

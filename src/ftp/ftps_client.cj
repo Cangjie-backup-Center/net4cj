@@ -73,7 +73,7 @@ public class FTPSClient <: FTPClient {
     /** 如果为 true ，表示数据连接使用 TLS 。*/
     private var dataWithTls = false
 
-    /** 用于恢复会话 */ 
+    /** 用于恢复会话 */
     var lastSession: ?TlsSession = None
 
     /**
@@ -113,7 +113,7 @@ public class FTPSClient <: FTPClient {
         }
         this.isImplicit = isImplicit
         if (isImplicit) {
-            setDefaultPort(DEFAULT_FTPS_PORT)
+            defaultPort = DEFAULT_FTPS_PORT
             dataWithTls = true
         }
     }

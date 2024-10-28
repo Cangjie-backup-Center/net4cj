@@ -149,7 +149,7 @@ spawn {
     let reader = StringReader(telnet.getInputStream().getOrThrow())
     try {
         while (let Some(ch) <- reader.read()) {
-            print(ch)
+            Console.stdOut.write(ch)
         }
     } catch (e: Exception) {
         e.printStackTrace()
@@ -165,9 +165,14 @@ spawn {
 ```cangjie
 let out = telnet.getOutputStream().getOrThrow()
 while (let Some(line) <- Console.stdIn.readln()) {
-    out.write(line.toArray())
-    out.flush()
-} 
+    if (telnet.isConnected()) {
+        out.write("${line}\r\n".toArray())
+        out.flush()
+    } else {
+        break
+    }
+}
+telnet.disconnect()
 ```
 
 ### NNTP
@@ -227,7 +232,7 @@ client.login(user, pass)
 // 列出邮箱（文件夹）
 client.list("", "*")
 
-// 订阅邮箱
+// 查看邮箱
 client.examine("mailbox")
 
 // 选择收件箱

@@ -15,4 +15,14 @@ class DiscardClientTest {
         //查看服务器端接受数据
         testdiscard.close()
     }
+
+    
+    @TestCase
+    public func testDiscardTcp(): Unit {
+        let client = DiscardTCPClient()
+        client.connect("127.0.0.1")
+        client.getOutputStream().write("discard test".toArray())
+        //查看服务器端接受数据
+        client.disconnect()
+    }
 }

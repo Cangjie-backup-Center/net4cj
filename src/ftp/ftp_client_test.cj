@@ -226,10 +226,10 @@ class FTPClientTest {
         ftp.setControlKeepAliveReplyTimeout(t)
         ftp.setControlKeepAliveTimeout(t)
         ftp.setDataTimeout(t)
-        ftp.setConnectTimeout(t)
+        ftp.connectTimeout = t
 
         @Assert(ftp.getControlKeepAliveReplyTimeoutDuration(),ftp.getControlKeepAliveTimeoutDuration())
-        @Assert(ftp.getDataTimeout(),ftp.getConnectTimeout())
+        @Assert(ftp.getDataTimeout(), ftp.connectTimeout)
 
         let _csl = CSL(ftp, t, t)
         ftp.setCopyStreamListener(_csl)
@@ -260,7 +260,6 @@ class FTPClientTest {
         let ftp = FTPClient()
         ftp.connect("127.0.0.1")
         ftp.login("anonymous", "")
-        ftp.setAutodetectUTF8(true)
 
         if (let (Some(ostream), done) <- ftp.storeFileStream("/upload/words.txt")) {
             ostream.write("123".toArray())

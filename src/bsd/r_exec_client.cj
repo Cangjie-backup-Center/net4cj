@@ -51,7 +51,8 @@ public open class RExecClient <: SocketClient {
         var socket = None<StreamingSocket>
         let _output_ = _socket_.getOrThrow()
 
-        try (server = _serverSocketFactory_.createServerSocket(IPSocketAddress(getLocalAddress(), 0))) {
+        try (server = _serverSocketFactory_.createServerSocket(IPSocketAddress(localAddress, 0))) {
+            server.bind()
             let port = IPSocketAddress.parse(server.localAddress.toString()).port
             _output_.write(port.toString().toArray()) // $NON-NLS-1$
             _output_.write(NULL_CHAR)

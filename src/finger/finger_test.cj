@@ -11,7 +11,7 @@ class fingerTest {
     public func testfinger(): Unit {
         var f = FingerClient()
         f.connect("127.0.0.1") 
-        @Assert(f.getDefaultPort(),79)
+        @Assert(f.defaultPort,79)
         var _longOutput = true
         f.getInputStream(_longOutput)
         var s = f.query(_longOutput)

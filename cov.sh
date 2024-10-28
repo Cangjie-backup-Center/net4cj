@@ -9,7 +9,8 @@ for package in src/*; do
         cjpm test --coverage \$package
     fi
 done
-cjcov --html-details --output cov_html
+cjpm test --coverage src
+cjcov --html-details -e *_test.cj --output cov_html
 cjpm clean
 chown -R $user cov_html
 EOF
