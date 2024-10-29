@@ -11,10 +11,10 @@ public class NewsgroupInfo <: ToString {
      */
     public static let UNKNOWN_POSTING_PERMISSION = 0
 
-    /** 一个常数，表示新闻组moderated。 */
+    /** 一个常数，表示新闻组需要审核。 */
     public static let MODERATED_POSTING_PERMISSION = 1
 
-    /** 一个常数，表示一个新闻组是公开的并且unmoderated. */
+    /** 一个常数，表示一个新闻组是公开的并且无需审核。 */
     public static let PERMITTED_POSTING_PERMISSION = 2
 
     /**

@@ -1,7 +1,7 @@
 package commonsNet.nntp
 
 import commonsNet.ProtocolCommandListener
-import commonsNet.ProtocolCommandEvent
+import commonsNet.PrintCommandListener
 import std.net.IPSocketAddress
 import std.unittest.*
 import std.unittest.testmacro.*
@@ -175,13 +175,15 @@ class NNTPClientTest {
     @TestCase
     public func testPost() {
         let client = NNTPClient()
-        // client.createCommandSupport()
-        // client.addProtocolCommandListener(MyListener())
+        client.addProtocolCommandListener(PrintCommandListener())
         client.connect(nntpServer)
-
-        let writer = client.postArticle()
-        writer?.close()
-        @Assert(client.completePendingCommand(),false)
+        
+        let writer = client.postArticle().getOrThrow()
+        let header = SimpleNNTPHeader("test@example.com", "test nntp post")
+        header.addNewsgroup("eternal-september.test")
+        writer.write(header.toString() + "post body ${DateTime.now()}")
+        writer.close()
+        @Assert(client.completePendingCommand())
 
         @Assert(client.authenticate("user", "pass"),false)
 
