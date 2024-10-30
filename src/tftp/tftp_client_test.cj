@@ -23,24 +23,24 @@ class TFTPClientTest {
         let textName = "./tftp_test_" + Random().nextInt64().toString() + ".txt"
         let textFile = File(text, OpenOption.Open(true, false))
 
-        client.sendFile(textName, 0, textFile, ip)
+        client.sendFile(textName, TFTP.ASCII_MODE, textFile, ip)
         textFile.close()
         @Assert(client.getTotalBytesSent() > 0)
 
         let photoName = "./tftp_test_" + Random().nextInt64().toString() + ".png"
         let photoFile = File(photo, OpenOption.Open(true, false))
 
-        client.sendFile(photoName, 0, photoFile, ip)
+        client.sendFile(photoName, TFTP.BINARY_MODE, photoFile, ip)
         photoFile.close()
         @Assert(client.getTotalBytesSent() > 0)
 
         let textLocal = File(textName, OpenOption.Create(true))
-        let receivenumber1 = client.receiveFile(textName, 0, textLocal, ip)
+        let receivenumber1 = client.receiveFile(textName, TFTP.ASCII_MODE, textLocal, ip)
         textLocal.close()
         @Assert(client.getTotalBytesReceived(), receivenumber1)
 
         let photoLocal = File(photoName, OpenOption.Create(true))
-        let receivenumber2 = client.receiveFile(photoName, 1, photoLocal, ip)
+        let receivenumber2 = client.receiveFile(photoName, TFTP.BINARY_MODE, photoLocal, ip)
         photoLocal.close()
         @Assert(client.getTotalBytesReceived(), receivenumber2)
         

@@ -35,7 +35,7 @@ public class TFTPClient <: TFTP {
     /**
      * 创建一个 TFTPClient 实例，具有 DEFAULT_TIMEOUT 的默认超时值，DEFAULT_MAX_TIMEOUTS 的最大超时值。
      */
-    TFTPClient() {
+    public TFTPClient() {
         maxTimeouts = DEFAULT_MAX_TIMEOUTS
         totalBytesReceived = 0
         totalBytesSent = 0
