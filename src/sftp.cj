@@ -3,6 +3,9 @@ package sftp
 /**
  * @file SFTP客户端的定义。
  */
+import sftp.libssh2.*
+import sftp.socket.connect
+import sftp.socket.SOCKET
 import std.collection.ArrayList
 import std.collection.map
 import std.collection.collectArrayList
@@ -11,7 +14,9 @@ import std.fs.File
 import std.fs.OpenOption
 import std.io.InputStream
 import std.io.OutputStream
-import std.socket.SocketAddress
+import std.net.IPAddress
+import std.net.IPSocketAddress
+import std.net.SocketException
 
 /**
  * SFTP提供了实现SFTP客户端的基本功能。\n
@@ -24,97 +29,221 @@ public class Sftp {
      * @throws Libssh2Exception libssh2初始化失败，抛出异常
      */
     static init() {
-        let rc = unsafe { init_libssh2() }
+        let rc = libssh2Init()
         if (rc != 0) {
             throw Libssh2Exception("init libssh2 failed.", rc)
         }
     }
 
     /**
-     * 清理和释放所占的资源。
+     * 清理和释放所占的资源。在使用结束后，退出程序前调用一次。
      */
     public static func cleanup() {
-        unsafe {
-            exit_libssh2()
-        }
+        libssh2Exit()
     }
 
     /**
-     *
-     * 指向与远程服务器建立的会话上下文的指针
+     * 底层socket文件描述符
      */
-    private var sftpCtx: CPointer<SFTP_CONTEXT> = CPointer<SFTP_CONTEXT>()
-
-    /**初始化SFTP。*/
-    public init() {}
+    private var sock: SOCKET = !0
+    /**
+     * libss2会话数据
+     */
+    private var session = CPointer<LIBSSH2_SESSION>()
+    /**
+     * libss2 sftp会话数据
+     */
+    private var sftp = CPointer<LIBSSH2_SFTP_SESSION>()
 
     /**
-     * @brief sftp类终结器，在sftp类实例回收时自动调用，释放系统资源。
-     *
-     * sftp类终结器会断开与sftp服务器的连接，释放会话上下文SFTP_CONTXT，并将指向SFTP_CONTXT的指针sftpCtx置为NULL。
-     *
+     * 传输数据时使用的buffer大小
+     */
+    private var bufferSize = 1024 * 1024
+
+    /**
+     * 列出目录时记录文件名的buffer大小
+     */
+    private var nameSize = 512
+
+    /**
+     * 列出目录时记录长文件名（原始条目信息）的buffer大小
+     */
+    private var longNameSize = 1024
+
+    /**初始化SFTP。*/
+    public init() {
+    }
+    /**
+     * 设置传输数据时使用的buffer大小
+     * @param size 字节数
+     */
+    public func setBufferSize(size: Int64) {
+        this.bufferSize = size
+    }
+    /**
+     * 设置列出目录时记录文件名的buffer大小
+     * @param size 字节数
+     */
+    public func setNameSize(size: Int64) {
+        this.nameSize = size
+    }
+    /**
+     * 设置列出目录时记录长文件名（原始条目信息）的buffer大小
+     * @param size 字节数
+     */
+    public func setLongNameSize(size: Int64) {
+        this.longNameSize = size
+    }
+
+    /**
+     * 释放系统资源。
      */
     ~init() {
-        if (!sftpCtx.isNull()) {
-            unsafe {
-                sftp_disconnect(sftpCtx)
-                free_sftp_ctx(sftpCtx)
-                sftpCtx = CPointer<SFTP_CONTEXT>()
-            }
-        }
+        libssh2Shutdown(sftp, session, sock)
+    }
+
+    /**
+     * 使用默认端口连接sftp服务器，并进行用户的登陆认证。
+     * @param addr 连接的远程主机的主机
+     * @param username 用于登陆的用户名
+     * @param password 登陆用户的密码
+     * @throws Libssh2Exception 在初始化SSH会话 或 在SSH握手过程中 或 在用户认证时发生错误
+     */
+    public func connect(addr: String, username: String, password: String): Unit {
+        connect(addr, 22, username, password)
     }
 
     /**
      * 连接sftp服务器，并进行用户的登陆认证。
-     * @param host 连接的远程主机的主机
+     * @param addr 连接的远程主机的主机
      * @param port 连接的远程主机的端口号
      * @param username 用于登陆的用户名
      * @param password 登陆用户的密码
      * @throws Libssh2Exception 在初始化SSH会话 或 在SSH握手过程中 或 在用户认证时发生错误
      */
-    public func connect(host: String, port: UInt16, username: String, password: String): Unit {
-        if (!sftpCtx.isNull()) {
+    public func connect(addr: String, port: UInt16, username: String, password: String): Unit {
+        let ips = IPAddress.resolve(addr)
+        if (ips.isEmpty()) {
+            throw SocketException("unknow host: ${addr}")
+        }
+        connect(IPSocketAddress(ips[0], port), username, password)
+    }
+
+    /**
+     * 连接sftp服务器，并进行用户的登陆认证。
+     * @param addr 连接的远程主机的主机
+     * @param port 连接的远程主机的端口号
+     * @param username 用于登陆的用户名
+     * @param password 登陆用户的密码
+     * @throws Libssh2Exception 在初始化SSH会话 或 在SSH握手过程中 或 在用户认证时发生错误
+     */
+    public func connect(addr: IPSocketAddress, username: String, password: String): Unit {
+        if (!this.session.isNull()) {
             return
         }
-        let addr = SocketAddress.resolve(host, port).getOrThrow()
 
-        unsafe {
-            sftpCtx = malloc_sftp_ctx()
+        let (sock, retcode) = connect(addr)
+        this.sock = sock
+        if (retcode != 0) {
+            disconnect()
+            throw Libssh2Exception("connect server failed.", retcode)
+        }
 
-            let hostC = LibC.mallocCString(addr.hostAddress)
-            var rc = sftp_connect(sftpCtx, hostC, port)
-            LibC.free(hostC)
+        this.session = libssh2InitSession()
+        if (session.isNull()) {
+            disconnect()
+            throw Libssh2Exception("init session failed.", -1)
+        }
 
-            if (rc != LIBSSH2_ERROR_NONE) {
-                disconnect()
-                throw Libssh2Exception("connect server failed.", rc)
+        var rc: Int32
+
+        rc = libssh2SessionHandshake(session, sock)
+        if (rc != LIBSSH2_ERROR_NONE) {
+            disconnect()
+            throw Libssh2Exception("authentication failed.", rc)
+        }
+
+        rc = libssh2UserauthPassword(session, username, password)
+        if (rc != LIBSSH2_ERROR_NONE) {
+            disconnect()
+            throw Libssh2Exception("authentication failed.", rc)
+        }
+
+        this.sftp = libssh2InitSftpSession(session)
+        if (sftp.isNull()) {
+            rc = libssh2LastError(session)
+            disconnect()
+            throw Libssh2Exception("init sftp session failed.", rc)
+        }
+    }
+
+    /**
+     * 将本地输入流中的数据写入到指定的远程文件中。
+     *
+     * @param local 本地输入流
+     * @param remote 远程文件路径字符串
+     * @param flags 文件打开方式，LIBSSH2_FXF_XXXX
+     * @param mode 创建的文件的权限，SFTP_S_IXXXX
+     * @throws Libssh2Exception 打开指定的远程文件时失败或写入文件时发生SFTP协议错误外的错误
+     * @throws SftpException 打开指定的远程文件时失败或写入文件时在SFTP协议的通信过程中发生错误
+     * @throws Expection 读取输入流失败
+     */
+    public func put(local: InputStream, remote: String, flags: UInt32, mode: UInt32): Unit {
+        let handle = libssh2SftpOpenFile(sftp, remote, flags, mode)
+
+        if (handle.isNull()) {
+            let rc = libssh2LastError(session)
+            if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                throw Libssh2Exception("open remote file failed.", rc)
+            } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                let error = libssh2SftpLastError(sftp)
+                throw SftpException("open remote file failed.", error)
             }
+        }
 
-            let usernameC = LibC.mallocCString(username)
-            let passwordC = LibC.mallocCString(password)
-            rc = sftp_auth_pass(sftpCtx, usernameC, passwordC)
-            LibC.free(usernameC)
-            LibC.free(passwordC)
+        let buffer = Array<Byte>(bufferSize, repeat: 0)
+        let cBuffer = LibC.malloc<Byte>(count: bufferSize)
+        try {
+            while (true) {
+                var nread = local.read(buffer)
+                if (nread <= 0) {
+                    break
+                }
 
-            if (rc != LIBSSH2_ERROR_NONE) {
-                disconnect()
-                throw Libssh2Exception("authentication failed.", rc)
+                for (i in 0..nread) {
+                    unsafe {
+                        (cBuffer + i).write(buffer[i])
+                    }
+                }
+
+                var ptr = cBuffer
+                do {
+                    let nwritten = Int64(libssh2SftpWrite(handle, cBuffer, UIntNative(nread)))
+                    if (nwritten < 0) {
+                        let rc = libssh2LastError(session)
+                        if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                            throw Libssh2Exception("write data failed.", rc)
+                        } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                            let error = libssh2SftpLastError(sftp)
+                            throw SftpException("write data failed.", error)
+                        }
+                    }
+                    nread -= nwritten
+                    ptr = unsafe { ptr + nwritten }
+                } while (nread > 0)
             }
-
-            rc = sftp_session_init(sftpCtx)
-            if (rc != LIBSSH2_ERROR_NONE) {
-                disconnect()
-                throw Libssh2Exception("init sftp session failed.", rc)
+        } catch (e: Exception) {
+            throw e
+        } finally {
+            libssh2SftpCloseHandle(handle)
+            unsafe {
+                LibC.free(cBuffer)
             }
         }
     }
 
     /**
-     *
-     * 将本地输入流中的数据写入到指定的远程文件中。\n
-     * 当文件存在时，会先将文件清空再进行写入。\n
-     * 当文件不存在时，会创建这个文件，并且文件权限设置为用户可读可写，组可读，其他用户可读。
-     *
+     * 将本地输入流中的数据写入到指定的远程文件中。
      * @param local 本地输入流
      * @param remote 远程文件路径字符串
      * @throws Libssh2Exception 打开指定的远程文件时失败或写入文件时发生SFTP协议错误外的错误
@@ -122,58 +251,9 @@ public class Sftp {
      * @throws Expection 读取输入流失败
      */
     public func put(local: InputStream, remote: String): Unit {
-        unsafe {
-            let remoteC = LibC.mallocCString(remote)
-            let handle = sftp_open_file(
-                sftpCtx,
-                remoteC,
-                LIBSSH2_FXF_WRITE | LIBSSH2_FXF_CREAT | LIBSSH2_FXF_TRUNC,
-                SFTP_S_IRUSR | SFTP_S_IWUSR | SFTP_S_IRGRP | SFTP_S_IROTH
-            )
-            LibC.free(remoteC)
-
-            if (handle.isNull()) {
-                let rc = libssh2_last_error(sftpCtx)
-                if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                    throw Libssh2Exception("open remote file failed.", rc)
-                } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                    let error = sftp_last_error(sftpCtx)
-                    throw SftpException("open remote file failed.", error)
-                }
-            }
-
-            let bufferSize = 1024
-            let buffer = LibC.malloc<Byte>(count: bufferSize)
-            try {
-                while (true) {
-                    var nread = readFromStream(buffer, bufferSize, local)
-                    if (nread <= 0) {
-                        break
-                    }
-
-                    var ptr = buffer
-                    do {
-                        let nwritten = sftp_write(handle, buffer, UInt64(nread))
-                        if (nwritten < 0) {
-                            let rc = libssh2_last_error(sftpCtx)
-                            if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                                throw Libssh2Exception("write data failed.", rc)
-                            } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                                let error = sftp_last_error(sftpCtx)
-                                throw SftpException("write data failed.", error)
-                            }
-                        }
-                        nread -= nwritten
-                        ptr += nwritten
-                    } while (nread > 0)
-                }
-            } catch (e: Exception) {
-                throw e
-            } finally {
-                sftp_close_handle(handle)
-                LibC.free(buffer)
-            }
-        }
+        let flags = LIBSSH2_FXF_WRITE | LIBSSH2_FXF_CREAT | LIBSSH2_FXF_TRUNC
+        let mode = SFTP_S_IRUSR | SFTP_S_IWUSR | SFTP_S_IRGRP | SFTP_S_IROTH
+        put(local, remote, flags, mode)
     }
 
     /**
@@ -196,38 +276,40 @@ public class Sftp {
      * @param local 本地输出流
      * @throws Libssh2Exception 打开指定的远程文件时失败或读取文件时发生SFTP协议错误外的错误
      * @throws SftpException 打开指定的远程文件时失败或读取文件时在SFTP协议的通信过程中发生错误
-     * @throws  Expection 数据写入输出流失败或者只写入了部分数据
+     * @throws Expection 数据写入输出流失败或者只写入了部分数据
      */
     public func get(remote: String, local: OutputStream): Unit {
-        unsafe {
-            let remoteC = LibC.mallocCString(remote)
-            let handle = sftp_open_file(sftpCtx, remoteC, LIBSSH2_FXF_READ, 0)
-            LibC.free(remoteC)
-            if (handle.isNull()) {
-                let rc = libssh2_last_error(sftpCtx)
-                if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                    throw Libssh2Exception("open remote file failed.", rc)
-                } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                    let error = sftp_last_error(sftpCtx)
-                    throw SftpException("open remote file failed.", error)
-                }
-            }
+        let handle = libssh2SftpOpenFile(sftp, remote, LIBSSH2_FXF_READ, 0)
 
-            let bufferSize = 1024
-            let buffer = LibC.malloc<Byte>(count: bufferSize)
-            try {
-                while (true) {
-                    let len = sftp_read(handle, buffer, UInt64(bufferSize))
-                    if (len <= 0) {
-                        break
-                    }
-                    writeToStream(buffer, len, local)
+        if (handle.isNull()) {
+            let rc = libssh2LastError(session)
+            if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                throw Libssh2Exception("open remote file failed.", rc)
+            } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                let error = libssh2SftpLastError(sftp)
+                throw SftpException("open remote file failed.", error)
+            }
+        }
+
+        let cBuffer = LibC.malloc<Byte>(count: bufferSize)
+        let buffer = Array<Byte>(bufferSize, repeat: 0)
+        try {
+            while (true) {
+                let len = Int64(libssh2SftpRead(handle, cBuffer, UIntNative(bufferSize)))
+                if (len <= 0) {
+                    break
                 }
-            } catch (e: Exception) {
-                throw e
-            } finally {
-                sftp_close_handle(handle)
-                LibC.free(buffer)
+                for (i in 0..len) {
+                    buffer[i] = unsafe { (cBuffer + i).read() }
+                }
+                local.write(buffer[0..len])
+            }
+        } catch (e: Exception) {
+            throw e
+        } finally {
+            libssh2SftpCloseHandle(handle)
+            unsafe {
+                LibC.free(cBuffer)
             }
         }
     }
@@ -263,7 +345,6 @@ public class Sftp {
         for (entry in entries) {
             let remote = join(remoteDir, entry.filename)
             let local = join(localDir, entry.filename)
-
             if (entry.attrs.isDir()) {
                 recursiveDownloadFolder(remote, local)
             } else {
@@ -312,68 +393,64 @@ public class Sftp {
      */
     public func lsEntries(path: String, filter: Option<(entry: LsEntry) -> Bool>): ArrayList<LsEntry> {
         let entries = ArrayList<LsEntry>()
-
-        unsafe {
-            let pathC = LibC.mallocCString(path)
-            let handle = sftp_open_dir(sftpCtx, pathC)
-            LibC.free(pathC)
-
-            if (handle.isNull()) {
-                let rc = libssh2_last_error(sftpCtx)
-                if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                    throw Libssh2Exception("open remote dir failed.", rc)
-                } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                    let error = sftp_last_error(sftpCtx)
-                    if (error == LIBSSH2_FX_NO_SUCH_FILE) {
-                        return entries
+        let handle = libssh2SftpOpenDir(sftp, path)
+        if (handle.isNull()) {
+            let rc = libssh2LastError(session)
+            if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                throw Libssh2Exception("open remote dir failed.", rc)
+            } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                let error = libssh2SftpLastError(sftp)
+                if (error == LIBSSH2_FX_NO_SUCH_FILE) {
+                    return entries
+                }
+                throw SftpException("open remote dir failed.", error)
+            }
+        }
+        let buffer = LibC.malloc<Byte>(count: nameSize)
+        let longEntry = LibC.malloc<Byte>(count: longNameSize)
+        let attrs = LibC.malloc<LIBSSH2_SFTP_ATTRIBUTES>()
+        try {
+            while (true) {
+                let rc = libssh2SftpReadDir(
+                    handle,
+                    buffer,
+                    UIntNative(nameSize),
+                    longEntry,
+                    UIntNative(longNameSize),
+                    attrs
+                )
+                if (rc > 0) {
+                    unsafe {
+                        (buffer + nameSize - 1).write(0)
                     }
-                    throw SftpException("open remote dir failed.", error)
+                    let filename = CString(buffer).toString()
+                    if (filename == "." || filename == "..") {
+                        continue
+                    }
+                    unsafe {
+                        (longEntry + nameSize - 1).write(0)
+                    }
+                    let longname = CString(longEntry).toString()
+                    let sftpAttrs = SftpAttrs.of(attrs)
+                    let entry = LsEntry(filename, longname, sftpAttrs)
+                    if (filter.isNone() || (filter.getOrThrow())(entry)) {
+                        entries.append(entry)
+                    }
+                } else {
+                    break
                 }
             }
-
-            let bufferSize = 512
-            let buffer = LibC.malloc<Byte>(count: bufferSize)
-            let longEntry = LibC.malloc<Byte>(count: bufferSize * 2)
-
-            let attrs = sftp_malloc_attr()
-            try {
-                while (true) {
-                    let rc = sftp_read_dir(
-                        sftpCtx,
-                        handle,
-                        buffer,
-                        UInt64(bufferSize),
-                        longEntry,
-                        UInt64(bufferSize),
-                        attrs
-                    )
-                    if (rc > 0) {
-                        let filename = getString(buffer, bufferSize)
-                        if (filename == "." || filename == "..") {
-                            continue
-                        }
-
-                        let longname = getString(longEntry, bufferSize)
-                        let sftpAttrs = SftpAttrs.of(attrs)
-                        let entry = LsEntry(filename, longname, sftpAttrs)
-                        if (filter.isNone() || (filter.getOrThrow())(entry)) {
-                            entries.append(entry)
-                        }
-                    } else {
-                        break
-                    }
-                }
-            } catch (e: Exception) {
-                throw e
-            } finally {
+        } catch (e: Exception) {
+            throw e
+        } finally {
+            unsafe {
                 LibC.free(buffer)
                 LibC.free(longEntry)
-                sftp_free_attr(attrs)
-                sftp_close_handle(handle)
+                LibC.free(attrs)
             }
-
-            return entries
+            libssh2SftpCloseHandle(handle)
         }
+        return entries
     }
 
     /**
@@ -418,17 +495,12 @@ public class Sftp {
      * @throws SftpException  删除SFTP文件时在SFTP协议的通信过程中发生错误
      */
     public func delFile(filename: String): Bool {
-        unsafe {
-            let f = LibC.mallocCString(filename)
-            let rc = sftp_del_file(sftpCtx, f)
-            LibC.free(f)
-
-            if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                throw Libssh2Exception("delete failed.", rc)
-            } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                let error = sftp_last_error(sftpCtx)
-                throw SftpException("delete failed.", error)
-            }
+        let rc = libssh2SftpDelFile(sftp, filename)
+        if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+            throw Libssh2Exception("delete failed.", rc)
+        } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+            let error = libssh2SftpLastError(sftp)
+            throw SftpException("delete failed.", error)
         }
         return true
     }
@@ -451,44 +523,48 @@ public class Sftp {
             }
         }
 
-        unsafe {
-            let f = LibC.mallocCString(path)
-            let rc = sftp_del_dir(sftpCtx, f)
-            LibC.free(f)
-            if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                throw Libssh2Exception("delete failed.", rc)
-            } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                let error = sftp_last_error(sftpCtx)
-                throw SftpException("delete failed.", error)
-            }
+        let rc = libssh2SftpDelDir(sftp, path)
+        if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+            throw Libssh2Exception("delete failed.", rc)
+        } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+            let error = libssh2SftpLastError(sftp)
+            throw SftpException("delete failed.", error)
         }
         return true
     }
 
     /**
-     * 在指定路径下创建文件夹。对于该文件夹，持有者具有读、写、执行权限。组和其他用户具有读、执行权限。
+     * 在指定路径下创建文件夹。
+     * @param path 需要创建文件夹的路径字符串
+     * @param mode 创建的目录权限，SFTP_S_IXXXX
+     * @return 如果创建文件夹成功，则返回true；否则返回false
+     * @throws Libssh2Exception 创建SFTP目录时发生SFTP协议错误外的错误
+     * @throws SftpException  创建SFTP目录时在SFTP协议的通信过程中发生错误
+     */
+    public func mkDir(path: String, mode: UInt32): Bool {
+        if (isDir(path)) {
+            return true
+        }
+
+        let rc = libssh2SftpMkDir(sftp, path, mode)
+        if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+            throw Libssh2Exception("make dir failed.", rc)
+        } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+            let error = libssh2SftpLastError(sftp)
+            throw SftpException("make dir failed.", error)
+        }
+
+        return true
+    }
+    /**
+     * 在指定路径下创建文件夹。
      * @param path 需要创建文件夹的路径字符串
      * @return 如果创建文件夹成功，则返回true；否则返回false
      * @throws Libssh2Exception 创建SFTP目录时发生SFTP协议错误外的错误
      * @throws SftpException  创建SFTP目录时在SFTP协议的通信过程中发生错误
      */
     public func mkDir(path: String): Bool {
-        if (isDir(path)) {
-            return true
-        }
-        unsafe {
-            let f = LibC.mallocCString(path)
-            let rc = sftp_mkdir(sftpCtx, f, SFTP_S_IRWXU | SFTP_S_IRGRP | SFTP_S_IXGRP | SFTP_S_IROTH | SFTP_S_IXOTH)
-            LibC.free(f)
-
-            if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                throw Libssh2Exception("make dir failed.", rc)
-            } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                let error = sftp_last_error(sftpCtx)
-                throw SftpException("make dir failed.", error)
-            }
-        }
-        return true
+        return mkDir(path, SFTP_S_IRWXU | SFTP_S_IRGRP | SFTP_S_IXGRP | SFTP_S_IROTH | SFTP_S_IXOTH)
     }
 
     /**
@@ -499,40 +575,30 @@ public class Sftp {
      * @throws SftpException  获取SFTP服务器上指定路径的文件或目录的属性信息时在SFTP协议的通信过程中发生错误
      */
     public func isDir(path: String): Bool {
-        unsafe {
-            let pathC = LibC.mallocCString(path)
-            let attrs = sftp_malloc_attr()
-            let rc = sftp_stat(sftpCtx, pathC, attrs)
-            LibC.free(pathC)
-
+        let attrs = LibC.malloc<LIBSSH2_SFTP_ATTRIBUTES>()
+        try {
+            let rc = libssh2SftpSata(sftp, path, attrs)
             if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                sftp_free_attr(attrs)
                 throw Libssh2Exception("get stat failed.", rc)
             } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                sftp_free_attr(attrs)
-                let error = sftp_last_error(sftpCtx)
+                let error = libssh2SftpLastError(sftp)
                 if (error == LIBSSH2_FX_NO_SUCH_FILE) {
                     return false
                 }
                 throw SftpException("get stat failed.", error)
             }
-
-            let sftpAttrs = SftpAttrs.of(attrs)
-            sftp_free_attr(attrs)
-            return sftpAttrs.isDir()
+            return SftpAttrs.of(attrs).isDir()
+        } finally {
+            unsafe { LibC.free(attrs) }
         }
     }
 
     /**关闭SFTP会话，断开SSH连接。*/
     public func disconnect(): Unit {
-        if (sftpCtx.isNull()) {
-            return
-        }
-        unsafe {
-            sftp_disconnect(sftpCtx)
-            free_sftp_ctx(sftpCtx)
-            sftpCtx = CPointer<SFTP_CONTEXT>()
-        }
+        libssh2Shutdown(sftp, session, sock)
+        this.sftp = CPointer<LIBSSH2_SFTP_SESSION>()
+        this.session = CPointer<LIBSSH2_SFTP_SESSION>()
+        this.sock = !0
     }
 }
 

@@ -3,6 +3,7 @@ package sftp
 /**
  * @file 关于SFTP文件属性SftAttrs的声明。
  */
+import sftp.libssh2.LIBSSH2_SFTP_ATTRIBUTES
 import std.time.DateTime
 
 /**
@@ -221,22 +222,16 @@ public class SftpAttrs <: ToString {
         return "${getPermissionsString()}\t${filesize}\t${getAtime()}\t${getMtime()}"
     }
 
-    /**
-     * 从已有的LIBSSH2_SFTP_ATTRIBUTES实例生成SftpAttrs
-     * @param ptr 指向已有的LIBSSH2_SFTP_ATTRIBUTES实例的指针
-     * @return 根据LIBSSH2_SFTP_ATTRIBUTES实例生成的SftpAttrs
-     */
-    static func of(ptr: CPointer<LIBSSH2_SFTP_ATTRIBUTES>): SftpAttrs {
-        unsafe {
-            return SftpAttrs(
-                sftp_attrs_flags(ptr),
-                sftp_attrs_filesize(ptr),
-                sftp_attrs_uid(ptr),
-                sftp_attrs_gid(ptr),
-                sftp_attrs_permissions(ptr),
-                sftp_attrs_atime(ptr),
-                sftp_attrs_mtime(ptr)
-            )
-        }
+    public static func of(attrs: CPointer<LIBSSH2_SFTP_ATTRIBUTES>) {
+        let _attrs = unsafe { attrs.read() }
+        return SftpAttrs(
+            UInt32(_attrs.flags),
+            Int64(_attrs.filesize),
+            UInt32(_attrs.uid),
+            UInt32(_attrs.gid),
+            UInt32(_attrs.permissions),
+            UInt32(_attrs.atime),
+            UInt32(_attrs.mtime)
+        )
     }
 }

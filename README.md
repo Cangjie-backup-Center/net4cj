@@ -1,13 +1,60 @@
-# SFTP
+<div align="center">
+<h1>SFTP</h1>
+</div>
+<p align="center">
+
+<img alt="" src="https://img.shields.io/badge/cjc-v0.55.3-brightgreen" style="display: inline-block;" />
+
+## <img alt="" src="./docs/readme-image/readme-icon-introduction.png" style="display: inline-block;" width=3%/> 介绍
 
 基于libssh2的仓颉sftp工具库，提供连接登录/上传/下载等功能
 
-### 依赖
+### 特性
+- 实现了sftp连接登录/上传/下载等功能
 
-#### libssh2
+## <img alt="" src="./docs/readme-image/readme-icon-framework.png" style="display: inline-block;" width=3%/> 软件架构
 
-libssh2是一个c语言的ssh库，其中提供了sftp的功能。本库通过仓颉的跨语言调用基于其实现sftp功能。
-如果已经存在libssh2，并且可以被cmake找到，可以跳过该步骤。
+通过跨语言调用，基于c库libssh2，提供仓颉的sftp客户端。
+
+### 源码结构
+
+```text
+├── doc
+├───src
+    ├──constants.cj
+    ├──exceptions.cj
+    ├──sftp.cj
+    ├──sftp_attrs.cj
+    ├──sftp_test.cj
+    ├──sftp_test.cj.macrocall
+    ├──util.cj
+    │
+    ├───libssh2
+    │   ├──foreign.cj
+    │   └──libssh2.cj
+    │ 
+    └───socket
+        └──socket.cj
+
+```
+
+主要文件夹说明：
+
+- doc：文档
+- src/：主要源代码 
+- src/libssh2：调用libssh2的相关代码
+- src/socket：调用底层socket的相关代码
+
+### 接口说明
+
+主要类和函数接口说明，详见 [API 文档](./docs/html/index.html)。
+
+## <img alt="" src="./docs/readme-image/readme-icon-compile.png" style="display: inline-block;" width=3%/> 使用说明
+### 编译构建(Win/Linux)
+
+添加依赖
+
+1. 下载安装libssh2，如果已有，可以跳过该步骤。
 
 ```shell
 # 下载解压libssh2
@@ -18,20 +65,29 @@ tar -zxf libssh2-1.11.0.tar.gz
 cmake -S libssh2-1.11.0 -B libssh2-1.11.0/build
 cmake --build libssh2-1.11.0/build --target libssh2_shared
 ```
-这将在`libssh2-1.11.0/build`目录下生成libssh2的编译产物。
 
-#### ssh2adpt
+2. 选择下面一种方式配置依赖：
 
-由于使用跨语言调用很难直接使用libssh2中的函数，因此使用c语言对其进行了简单的封装，提供更便捷的调用形式。
-
-```shell
-cmake -S ssh2adpt -B ssh2adpt/build
-cmake --build ssh2adpt/build --target ssh2adpt
-#如果存在多个libssh2，或者cmake找不到正确的路径，可以通过 -DLibssh2_DIR="libssh2路径" 进行指定。
+- 配置文件中添加c库依赖
+```toml
+[ffi.c]
+    "ssh2" = {path="libssh2的路径"}
 ```
-这将在`ssh2adpt/build`目录下生成ssh2adpt的编译产物。
+- 在链接选项中添加 `-L libssh2的路径 -lssh2`
 
-### 使用示例
+
+Windows编译
+```shell
+cjpm build
+```
+
+Linux 编译
+```shell
+cjpm build
+```
+
+### 功能示例
+
 
 ```cangjie
 import sftp.Sftp // 导入
@@ -61,3 +117,10 @@ main(): Int64 {
     return 0
 }
 ```
+
+## 开源协议
+
+
+## <img alt="" src="./docs/readme-image/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 参与贡献
+
+欢迎给我们提交PR，欢迎给我们提交Issue，欢迎参与任何形式的贡献。

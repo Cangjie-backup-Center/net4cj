@@ -1,10 +1,10 @@
 [dependencies]
 
 [ffi.c]
-    ssh2adpt = { path = "./ssh2adpt/build" }
+    "ssh2" = {path=""}
 
 [package]
-    cjc-version = "0.53.4"
+    cjc-version = "0.55.3"
     compile-option = "-Woff unused"
     description = ""
     link-option = ""
@@ -12,5 +12,5 @@
     output-type = "dynamic"
     src-dir = ""
     target-dir = ""
-    version = "0.0.1"
+    version = "0.0.2"
     package-configuration = {}

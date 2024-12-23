@@ -1,9 +1,5 @@
 package sftp
 
-type SFTP_CONTEXT = Unit
-type LIBSSH2_SFTP_HANDLE = Unit
-type LIBSSH2_SFTP_ATTRIBUTES = Unit
-
 /* SFTP attribute flag bits */
 const SFTP_ATTR_SIZE: UInt32 = 0x00000001
 const SFTP_ATTR_UIDGID: UInt32 = 0x00000002
@@ -49,30 +45,30 @@ const LIBSSH2_FXF_TRUNC: UInt32 = 0x00000010
 const LIBSSH2_FXF_EXCL: UInt32 = 0x00000020
 
 /* SFTP Status Codes (returned by libssh2_sftp_last_error() ) */
-const LIBSSH2_FX_OK                     :UInt32 =  0
-const LIBSSH2_FX_EOF                    :UInt32 =  1
-const LIBSSH2_FX_NO_SUCH_FILE           :UInt32 =  2
-const LIBSSH2_FX_PERMISSION_DENIED      :UInt32 =  3
-const LIBSSH2_FX_FAILURE                :UInt32 =  4
-const LIBSSH2_FX_BAD_MESSAGE            :UInt32 =  5
-const LIBSSH2_FX_NO_CONNECTION          :UInt32 =  6
-const LIBSSH2_FX_CONNECTION_LOST        :UInt32 =  7
-const LIBSSH2_FX_OP_UNSUPPORTED         :UInt32 =  8
-const LIBSSH2_FX_INVALID_HANDLE         :UInt32 =  9
-const LIBSSH2_FX_NO_SUCH_PATH           :UInt32 =  10
-const LIBSSH2_FX_FILE_ALREADY_EXISTS    :UInt32 =  11
-const LIBSSH2_FX_WRITE_PROTECT          :UInt32 =  12
-const LIBSSH2_FX_NO_MEDIA               :UInt32 =  13
-const LIBSSH2_FX_NO_SPACE_ON_FILESYSTEM :UInt32 =  14
-const LIBSSH2_FX_QUOTA_EXCEEDED         :UInt32 =  15
-const LIBSSH2_FX_UNKNOWN_PRINCIPLE      :UInt32 =  16 /* Initial mis-spelling */
-const LIBSSH2_FX_UNKNOWN_PRINCIPAL      :UInt32 =  16
-const LIBSSH2_FX_LOCK_CONFlICT          :UInt32 =  17 /* Initial mis-spelling */
-const LIBSSH2_FX_LOCK_CONFLICT          :UInt32 =  17
-const LIBSSH2_FX_DIR_NOT_EMPTY          :UInt32 =  18
-const LIBSSH2_FX_NOT_A_DIRECTORY        :UInt32 =  19
-const LIBSSH2_FX_INVALID_FILENAME       :UInt32 =  20
-const LIBSSH2_FX_LINK_LOOP              :UInt32 =  21
+const LIBSSH2_FX_OK: UInt32 = 0
+const LIBSSH2_FX_EOF: UInt32 = 1
+const LIBSSH2_FX_NO_SUCH_FILE: UInt32 = 2
+const LIBSSH2_FX_PERMISSION_DENIED: UInt32 = 3
+const LIBSSH2_FX_FAILURE: UInt32 = 4
+const LIBSSH2_FX_BAD_MESSAGE: UInt32 = 5
+const LIBSSH2_FX_NO_CONNECTION: UInt32 = 6
+const LIBSSH2_FX_CONNECTION_LOST: UInt32 = 7
+const LIBSSH2_FX_OP_UNSUPPORTED: UInt32 = 8
+const LIBSSH2_FX_INVALID_HANDLE: UInt32 = 9
+const LIBSSH2_FX_NO_SUCH_PATH: UInt32 = 10
+const LIBSSH2_FX_FILE_ALREADY_EXISTS: UInt32 = 11
+const LIBSSH2_FX_WRITE_PROTECT: UInt32 = 12
+const LIBSSH2_FX_NO_MEDIA: UInt32 = 13
+const LIBSSH2_FX_NO_SPACE_ON_FILESYSTEM: UInt32 = 14
+const LIBSSH2_FX_QUOTA_EXCEEDED: UInt32 = 15
+const LIBSSH2_FX_UNKNOWN_PRINCIPLE: UInt32 = 16 /* Initial mis-spelling */
+const LIBSSH2_FX_UNKNOWN_PRINCIPAL: UInt32 = 16
+const LIBSSH2_FX_LOCK_CONFlICT: UInt32 = 17 /* Initial mis-spelling */
+const LIBSSH2_FX_LOCK_CONFLICT: UInt32 = 17
+const LIBSSH2_FX_DIR_NOT_EMPTY: UInt32 = 18
+const LIBSSH2_FX_NOT_A_DIRECTORY: UInt32 = 19
+const LIBSSH2_FX_INVALID_FILENAME: UInt32 = 20
+const LIBSSH2_FX_LINK_LOOP: UInt32 = 21
 
 /* Error Codes (defined by libssh2) */
 const LIBSSH2_ERROR_NONE: Int32 = 0

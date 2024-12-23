@@ -23,6 +23,10 @@ public class Libssh2Exception <: Exception {
     public init(message: String, error: Int32) {
         super("Error(${error}): ${message}")
     }
+
+    public override func getClassName() {
+        return "Libssh2Exception"
+    }
 }
 
 /**
@@ -78,5 +82,9 @@ public class SftpException <: Exception {
      */
     public init(message: String, error: UInt32) {
         super("${sftpErrorMsg(error)}(${error}): ${message}")
+    }
+
+    public override func getClassName() {
+        return "SftpException"
     }
 }
