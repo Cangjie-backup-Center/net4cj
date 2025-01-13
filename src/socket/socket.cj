@@ -65,14 +65,9 @@ public func connect(addr: IPSocketAddress): (socket: UInt64, retcode: Int32) {
         if (sock == !0) {
             return (sock, -1)
         }
-        let data = LibC.malloc<Byte>(count: addr.size)
-        var ptr = CPointer<Byte>(data)
-        for (b in addr.getAddressBytes()) {
-            ptr.write(b)
-            ptr = ptr + 1
-        }
-        let rc = connect(sock, data, Int32(addr.size))
-        LibC.free(data)
+        let h = acquireArrayRawData(addr.getAddressBytes())
+        let rc = connect(sock, h.pointer, Int32(addr.size))
+        releaseArrayRawData(h)
         return (sock, rc)
     }
 }

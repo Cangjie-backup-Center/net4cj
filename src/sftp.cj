@@ -201,43 +201,33 @@ public class Sftp {
             }
         }
 
-        let buffer = Array<Byte>(bufferSize, repeat: 0)
-        let cBuffer = LibC.malloc<Byte>(count: bufferSize)
-        try {
-            while (true) {
-                var nread = local.read(buffer)
-                if (nread <= 0) {
-                    break
-                }
-
-                for (i in 0..nread) {
-                    unsafe {
-                        (cBuffer + i).write(buffer[i])
+        unsafe {
+            let buffer = acquireArrayRawData(Array<Byte>(bufferSize, repeat: 0))
+            try {
+                while (true) {
+                    var nread = local.read(buffer.array)
+                    if (nread <= 0) {
+                        break
                     }
-                }
-
-                var ptr = cBuffer
-                do {
-                    let nwritten = Int64(libssh2SftpWrite(handle, cBuffer, UIntNative(nread)))
-                    if (nwritten < 0) {
-                        let rc = libssh2LastError(session)
-                        if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                            throw Libssh2Exception("write data failed.", rc)
-                        } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
-                            let error = libssh2SftpLastError(sftp)
-                            throw SftpException("write data failed.", error)
+                    do {
+                        let nwritten = Int64(libssh2SftpWrite(handle, buffer.pointer, UIntNative(nread)))
+                        if (nwritten < 0) {
+                            let rc = libssh2LastError(session)
+                            if (rc != LIBSSH2_ERROR_NONE && rc != LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                                throw Libssh2Exception("write data failed.", rc)
+                            } else if (rc == LIBSSH2_ERROR_SFTP_PROTOCOL) {
+                                let error = libssh2SftpLastError(sftp)
+                                throw SftpException("write data failed.", error)
+                            }
                         }
-                    }
-                    nread -= nwritten
-                    ptr = unsafe { ptr + nwritten }
-                } while (nread > 0)
-            }
-        } catch (e: Exception) {
-            throw e
-        } finally {
-            libssh2SftpCloseHandle(handle)
-            unsafe {
-                LibC.free(cBuffer)
+                        nread -= nwritten
+                    } while (nread > 0)
+                }
+            } catch (e: Exception) {
+                throw e
+            } finally {
+                libssh2SftpCloseHandle(handle)
+                releaseArrayRawData(buffer)
             }
         }
     }
@@ -291,25 +281,21 @@ public class Sftp {
             }
         }
 
-        let cBuffer = LibC.malloc<Byte>(count: bufferSize)
-        let buffer = Array<Byte>(bufferSize, repeat: 0)
-        try {
-            while (true) {
-                let len = Int64(libssh2SftpRead(handle, cBuffer, UIntNative(bufferSize)))
-                if (len <= 0) {
-                    break
+        unsafe {
+            let buffer = acquireArrayRawData(Array<Byte>(bufferSize, repeat: 0))
+            try {
+                while (true) {
+                    let len = Int64(libssh2SftpRead(handle, buffer.pointer, UIntNative(bufferSize)))
+                    if (len <= 0) {
+                        break
+                    }
+                    local.write(buffer.array[0..len])
                 }
-                for (i in 0..len) {
-                    buffer[i] = unsafe { (cBuffer + i).read() }
-                }
-                local.write(buffer[0..len])
-            }
-        } catch (e: Exception) {
-            throw e
-        } finally {
-            libssh2SftpCloseHandle(handle)
-            unsafe {
-                LibC.free(cBuffer)
+            } catch (e: Exception) {
+                throw e
+            } finally {
+                libssh2SftpCloseHandle(handle)
+                releaseArrayRawData(buffer)
             }
         }
     }
