@@ -6,8 +6,7 @@ var searchData=
   ['configurable_3',['Configurable',['../interfacecommonsNet_1_1ftp_1_1Configurable.html',1,'commonsNet::ftp']]],
   ['configurableftpfileentryparserimpl_4',['ConfigurableFTPFileEntryParserImpl',['../classcommonsNet_1_1ftp_1_1ConfigurableFTPFileEntryParserImpl.html',1,'commonsNet::ftp']]],
   ['copystreamadapter_5',['CopyStreamAdapter',['../classcommonsNet_1_1io_1_1CopyStreamAdapter.html',1,'commonsNet::io']]],
-  ['copystreamevent_6',['CopyStreamEvent',['../classcommonsNet_1_1io_1_1CopyStreamEvent.html',1,'commonsNet::io']]],
-  ['copystreamlistener_7',['CopyStreamListener',['../classcommonsNet_1_1io_1_1CopyStreamListener.html',1,'commonsNet::io']]],
-  ['crlflinereader_8',['CRLFLineReader',['../interfacecommonsNet_1_1io_1_1CRLFLineReader.html',1,'commonsNet::io']]],
-  ['csl_9',['CSL',['../classcommonsNet_1_1ftp_1_1CSL.html',1,'commonsNet::ftp']]]
+  ['copystreamlistener_6',['CopyStreamListener',['../classcommonsNet_1_1io_1_1CopyStreamListener.html',1,'commonsNet::io']]],
+  ['crlflinereader_7',['CRLFLineReader',['../interfacecommonsNet_1_1io_1_1CRLFLineReader.html',1,'commonsNet::io']]],
+  ['csl_8',['CSL',['../classcommonsNet_1_1ftp_1_1CSL.html',1,'commonsNet::ftp']]]
 ];

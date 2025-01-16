@@ -21,7 +21,6 @@ var hierarchy =
       ] ],
       [ "commonsNet.ftp.FTPTimestampParserImpl", "classcommonsNet_1_1ftp_1_1FTPTimestampParserImpl.html", null ]
     ] ],
-    [ "commonsNet.io.CopyStreamEvent", "classcommonsNet_1_1io_1_1CopyStreamEvent.html", null ],
     [ "commonsNet.io.CopyStreamListener", "classcommonsNet_1_1io_1_1CopyStreamListener.html", [
       [ "commonsNet.ftp.CSL", "classcommonsNet_1_1ftp_1_1CSL.html", null ],
       [ "commonsNet.io.CopyStreamAdapter", "classcommonsNet_1_1io_1_1CopyStreamAdapter.html", null ]

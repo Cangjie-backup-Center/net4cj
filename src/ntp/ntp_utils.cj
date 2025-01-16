@@ -57,8 +57,6 @@ public class NtpUtils {
     /**
      * 获取参考时钟字符串（如 GPS、WWV、LCL）。如果字符串无效（非 ASCII 字符），则返回空字符串 ""。
      *
-     * 可参考http://www.eecis.udel.edu/~mills/ntp/html/refclock.html#list
-     *
      * @param message 要检查的消息
      * @return 参考时钟字符串
      */

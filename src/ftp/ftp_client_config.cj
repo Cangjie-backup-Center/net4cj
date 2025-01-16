@@ -299,7 +299,6 @@ public class FTPClientConfig {
      *
      * 这个属性指定了一个主要的日期格式，该格式将由使用次配置的解析器用于解析文件时间戳。\n
      * 如果出入参数为 None ，解析器将使用在 en_US 区域设置下的最常用日期格式作为默认值。\n
-     * 此日期格式应符合java.text.SimpleDateFormat中描述的格式要求。(https://www.example.com/server-utils-docs)
      *
      * @param defaultDateFormatStr 所设置的日期格式字符串
      */

@@ -6,9 +6,7 @@ var namespacecommonsNet =
     [ "discard", "namespacecommonsNet_1_1discard.html", null ],
     [ "echo", "namespacecommonsNet_1_1echo.html", null ],
     [ "finger", "namespacecommonsNet_1_1finger.html", null ],
-    [ "ftp", "namespacecommonsNet_1_1ftp.html", [
-      [ "const PATH_SEPARATOR", "namespacecommonsNet_1_1ftp.html#af69bef1246d9c5a504a73e659b1451ea", null ]
-    ] ],
+    [ "ftp", "namespacecommonsNet_1_1ftp.html", null ],
     [ "imap", "namespacecommonsNet_1_1imap.html", null ],
     [ "io", "namespacecommonsNet_1_1io.html", [
       [ "closeQuietly<T>", "namespacecommonsNet_1_1io.html#a7c3d23fa6324deab0f36a5dc3b9c1475", null ],

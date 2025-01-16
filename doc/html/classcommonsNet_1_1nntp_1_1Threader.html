@@ -1,3 +1,4 @@
+<!-- HTML header for doxygen 1.9.6-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
 <head>
@@ -21,7 +22,7 @@
   $(document).ready(function() { init_search(); });
 /* @license-end */
 </script>
-<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="style.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -103,32 +104,32 @@ $(document).ready(function(){initNavTree('classcommonsNet_1_1nntp_1_1Threader.ht
 </div><!--header-->
 <div class="contents">
 
-<p>This is an implementation of a message threading algorithm, as originally devised by Zamie Zawinski.  
+<p>一个消息线程算法的实现。  
  <a href="classcommonsNet_1_1nntp_1_1Threader.html#details">更多...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
 <tr class="memitem:ac72f6326865a6caef348094c2e6732dd"><td class="memItemLeft" align="right" valign="top">public static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Threader.html#ac72f6326865a6caef348094c2e6732dd">thread&lt;E&gt;</a> (messages: Iterable&lt;E&gt;): ?E where E &lt;: <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a></td></tr>
-<tr class="memdesc:ac72f6326865a6caef348094c2e6732dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The client passes in a list of Threadable objects, and the Threader constructs a connected 'graph' of messages  <br /></td></tr>
+<tr class="memdesc:ac72f6326865a6caef348094c2e6732dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端传入一个Threadable对象的列表，Threader构建一个连接的消息“图”  <br /></td></tr>
 <tr class="separator:ac72f6326865a6caef348094c2e6732dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private 成员函数</h2></td></tr>
 <tr class="memitem:a7eaaca68d225c5df816f7a66a50e66d2"><td class="memItemLeft" align="right" valign="top">private static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Threader.html#a7eaaca68d225c5df816f7a66a50e66d2">buildContainer</a> (threadable: <a class="el" href="interfacecommonsNet_1_1nntp_1_1Threadable.html">Threadable</a>, idTable: HashMap&lt;String, <a class="el" href="classcommonsNet_1_1nntp_1_1NntpThreadContainer.html">NntpThreadContainer</a>&gt;): Unit</td></tr>
+<tr class="memdesc:a7eaaca68d225c5df816f7a66a50e66d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">构建消息容器  <br /></td></tr>
 <tr class="separator:a7eaaca68d225c5df816f7a66a50e66d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aab29e3a31c433668cd75904af18a5346"><td class="memItemLeft" align="right" valign="top">private static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Threader.html#aab29e3a31c433668cd75904af18a5346">findRootSet</a> (idTable: HashMap&lt;String, <a class="el" href="classcommonsNet_1_1nntp_1_1NntpThreadContainer.html">NntpThreadContainer</a>&gt;): <a class="el" href="classcommonsNet_1_1nntp_1_1NntpThreadContainer.html">NntpThreadContainer</a></td></tr>
-<tr class="memdesc:aab29e3a31c433668cd75904af18a5346"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find the root set of all existing ThreadContainers  <br /></td></tr>
+<tr class="memdesc:aab29e3a31c433668cd75904af18a5346"><td class="mdescLeft">&#160;</td><td class="mdescRight">查找所有现有ThreadContainer的根集合  <br /></td></tr>
 <tr class="separator:aab29e3a31c433668cd75904af18a5346"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ada89c5f6ebaeb574d39dd429683c4a1c"><td class="memItemLeft" align="right" valign="top">private static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Threader.html#ada89c5f6ebaeb574d39dd429683c4a1c">gatherSubjects</a> (root: <a class="el" href="classcommonsNet_1_1nntp_1_1NntpThreadContainer.html">NntpThreadContainer</a>): Unit</td></tr>
-<tr class="memdesc:ada89c5f6ebaeb574d39dd429683c4a1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">If any two members of the root set have the same subject, merge them.  <br /></td></tr>
+<tr class="memdesc:ada89c5f6ebaeb574d39dd429683c4a1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">如果根集合中的任何两个成员具有相同的主题，则将它们合并。这是为了尝试处理没有References头的消息。  <br /></td></tr>
 <tr class="separator:ada89c5f6ebaeb574d39dd429683c4a1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aea81225f5e0ec051cbfb5e706d1bb743"><td class="memItemLeft" align="right" valign="top">private static func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1nntp_1_1Threader.html#aea81225f5e0ec051cbfb5e706d1bb743">pruneEmptyContainers</a> (parent: <a class="el" href="classcommonsNet_1_1nntp_1_1NntpThreadContainer.html">NntpThreadContainer</a>): Unit</td></tr>
-<tr class="memdesc:aea81225f5e0ec051cbfb5e706d1bb743"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete any empty or dummy ThreadContainers  <br /></td></tr>
+<tr class="memdesc:aea81225f5e0ec051cbfb5e706d1bb743"><td class="mdescLeft">&#160;</td><td class="mdescRight">删除任何空的或虚拟的ThreadContainer  <br /></td></tr>
 <tr class="separator:aea81225f5e0ec051cbfb5e706d1bb743"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p>This is an implementation of a message threading algorithm, as originally devised by Zamie Zawinski. </p>
-<p>See <a href="http://www.jwz.org/doc/threading.html">http://www.jwz.org/doc/threading.html</a> for details. For his Java implementation, see <a href="http://lxr.mozilla.org/mozilla/source/grendel/sources/grendel/view/Threader.java">http://lxr.mozilla.org/mozilla/source/grendel/sources/grendel/view/Threader.java</a> </p>
+<div class="textblock"><p>一个消息线程算法的实现。 </p>
 </div><h2 class="groupheader">成员函数说明</h2>
 <a id="a7eaaca68d225c5df816f7a66a50e66d2" name="a7eaaca68d225c5df816f7a66a50e66d2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7eaaca68d225c5df816f7a66a50e66d2">&#9670;&#160;</a></span>buildContainer()</h2>
@@ -163,10 +164,12 @@ Private 成员函数</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>构建消息容器 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">threadable</td><td></td></tr>
-    <tr><td class="paramname">idTable</td><td></td></tr>
+    <tr><td class="paramname">threadable</td><td>可线程化的消息对象 </td></tr>
+    <tr><td class="paramname">idTable</td><td>ID表 </td></tr>
   </table>
   </dd>
 </dl>
@@ -197,14 +200,14 @@ Private 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Find the root set of all existing ThreadContainers </p>
+<p>查找所有现有ThreadContainer的根集合 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">idTable</td><td></td></tr>
+    <tr><td class="paramname">idTable</td><td>ID表 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>root the NntpThreadContainer representing the root node </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>root 表示根节点的NntpThreadContainer </dd></dl>
 
 </div>
 </div>
@@ -232,11 +235,10 @@ Private 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>If any two members of the root set have the same subject, merge them. </p>
-<p>This is to attempt to accomodate messages without References: headers.</p>
+<p>如果根集合中的任何两个成员具有相同的主题，则将它们合并。这是为了尝试处理没有References头的消息。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">root</td><td></td></tr>
+    <tr><td class="paramname">root</td><td>根节点 </td></tr>
   </table>
   </dd>
 </dl>
@@ -267,10 +269,10 @@ Private 成员函数</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Delete any empty or dummy ThreadContainers </p>
+<p>删除任何空的或虚拟的ThreadContainer </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">parent</td><td></td></tr>
+    <tr><td class="paramname">parent</td><td>父节点 </td></tr>
   </table>
   </dd>
 </dl>
@@ -293,14 +295,14 @@ Private 成员函数</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>The client passes in a list of Threadable objects, and the Threader constructs a connected 'graph' of messages </p>
+<p>客户端传入一个Threadable对象的列表，Threader构建一个连接的消息“图” </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
-    <tr><td class="paramname">messages</td><td>list of messages to thread, must not be empty </td></tr>
+    <tr><td class="paramname">messages</td><td>要线程化的消息列表，不能为空 </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>返回</dt><dd>result or None if messages list is empty or root.child is None </dd></dl>
+<dl class="section return"><dt>返回</dt><dd>result 如果消息列表为空或root.child为空，则返回None </dd></dl>
 
 </div>
 </div>
@@ -309,11 +311,12 @@ Private 成员函数</h2></td></tr>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.9.6-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1nntp.html">nntp</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1nntp_1_1Threader.html">Threader</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+    <li class="footer">制作者 <img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
   </ul>
 </div>
 </body>

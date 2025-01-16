@@ -8,7 +8,6 @@ import std.net.IPAddress
 import std.net.TcpSocket
 import std.net.StreamingSocket
 import std.io.IOException
-import net.http.Server
 import std.net.TcpServerSocket
 
 /**

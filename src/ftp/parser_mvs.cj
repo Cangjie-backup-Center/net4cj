@@ -33,7 +33,6 @@ public class MVSFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     /**
      * 文件列表条目正则表达式。
      * 
-     * 可以参阅：(https://www.ibm.com/support/knowledgecenter/zosbasics/com.ibm.zos.zconcepts/zconcepts_159.htm)\n
      * 匹配条目示例如下：\n
      * <pre>
      *  Volume Unit    Referred Ext Used Recfm Lrecl BlkSz Dsorg Dsname

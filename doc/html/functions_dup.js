@@ -1,9 +1,7 @@
 var functions_dup =
 [
     [ "!", "functions.html", null ],
-    [ "<", "functions_<.html", null ],
     [ "=", "functions_=.html", null ],
-    [ ">", "functions_>.html", null ],
     [ "_", "functions__.html", null ],
     [ "`", "functions_`.html", null ],
     [ "a", "functions_a.html", null ],

@@ -292,7 +292,7 @@ client.retrieveMessage(messageId)
 //创建
 var testdaytimetcp: DaytimeTCPClient = DaytimeTCPClient()
 //链接
-testdaytimetcp.connect("time.nist.gov")
+testdaytimetcp.connect("127.0.0.1")
 //获取服务器时间
 var tcptime = testdaytimetcp.getTime()
 println("Tcp Daytime get time:\n" + tcptime)
@@ -424,7 +424,7 @@ NTPUDPClient用于发送时间请求，与时间服务器交换时间，从而�
 //创建
 var ntpclient: NTPUDPClient = NTPUDPClient()
 //与指定ntp服务器连接并获取时间包
-var time: TimeInfo = ntpclient.getTime("ntp.tencent.com")
+var time: TimeInfo = ntpclient.getTime("ntp.aliyun.com")
 
 //根据时间包获取服务器时间的某种形式的字符串。
 //其中time.getReturnTime()会得到获得传回的时间值，为从UnixEpoch开始经过的毫秒数
@@ -526,7 +526,7 @@ TimeTCPClient 类是基于 TCP 的时间协议客户端实现，使用其检索�
 //创建
 var testTimetcp: TimeTCPClient = TimeTCPClient()
 //连接诶服务器
-testTimetcp.connect("time.nist.gov")
+testTimetcp.connect("127.0.0.1")
 //获取服务器时间对应的DateTime对象，并且已转换为本地时区
 var tcpdatetime = testTimetcp.getDateTime()
 //获取服务器时间。时间表示为自1900年1月1日00:00(午夜)GMT以来的秒数
@@ -559,9 +559,9 @@ TimeUDPClient 类是基于 UDP 的时间协议客户端实现，使用其检索�
  //打开连接诶
  testudp.open()
  //获取服务器时间对应的DateTime对象,并且已转换为本地时区
- var getdata = testudp.getTime("time.nist.gov")
+ var getdata = testudp.getTime("127.0.0.1")
  //获取服务器时间。时间表示为自1900年1月1日00:00(午夜)GMT以来的秒数
- var getdatetime = testudp.getDateTime("time.nist.gov")
+ var getdatetime = testudp.getDateTime("127.0.0.1")
  //断开连接
  testudp.close()
 ```

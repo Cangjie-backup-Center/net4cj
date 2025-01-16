@@ -1,7 +1,7 @@
 package commonsNet.nntp
 
 /**
- * A placeholder interface for threadable message objects Author: Rory Winston (rwinston@checkfree.com)
+ * 一个用于线程化消息对象的占位符接口
  */
 public interface Threadable {
     func isDummy(): Bool

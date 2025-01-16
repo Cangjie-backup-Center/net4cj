@@ -1,6 +1,5 @@
 var classcommonsNet_1_1ftp_1_1CSL =
 [
-    [ "bytesTransferred", "classcommonsNet_1_1ftp_1_1CSL.html#a3222df4b91395f2427cf9d3151f578d2", null ],
     [ "bytesTransferred", "classcommonsNet_1_1ftp_1_1CSL.html#acffd14378b8bbc701330eb12fa55a845", null ],
     [ "cleanUp", "classcommonsNet_1_1ftp_1_1CSL.html#ae383d9246ffca9215e7c25cf1b214664", null ],
     [ "let currentReadTimeout", "classcommonsNet_1_1ftp_1_1CSL.html#ae5981ce3ef6fac70553abaa0adbe478b", null ],

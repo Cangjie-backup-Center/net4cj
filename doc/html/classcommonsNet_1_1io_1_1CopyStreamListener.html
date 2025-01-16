@@ -1,3 +1,4 @@
+<!-- HTML header for doxygen 1.9.6-->
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="zh">
 <head>
@@ -21,7 +22,7 @@
   $(document).ready(function() { init_search(); });
 /* @license-end */
 </script>
-<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="style.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -97,12 +98,13 @@ $(document).ready(function(){initNavTree('classcommonsNet_1_1io_1_1CopyStreamLis
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public 成员函数</a> &#124;
+<a href="#pub-attribs">Public 属性</a> &#124;
 <a href="classcommonsNet_1_1io_1_1CopyStreamListener-members.html">所有成员列表</a>  </div>
   <div class="headertitle"><div class="title">commonsNet.io.CopyStreamListener类 参考</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>CopyStreamListener类可以接受CopyStreamEvents来跟踪流复制操作的进度。  
+<p>CopyStreamListener类可以监听流复制操作的进度。  
  <a href="classcommonsNet_1_1io_1_1CopyStreamListener.html#details">更多...</a></p>
 <div class="dynheader">
 类 commonsNet.io.CopyStreamListener 继承关系图:</div>
@@ -111,53 +113,28 @@ $(document).ready(function(){initNavTree('classcommonsNet_1_1io_1_1CopyStreamLis
   <img src="classcommonsNet_1_1io_1_1CopyStreamListener.png" usemap="#commonsNet.io.CopyStreamListener_map" alt=""/>
   <map id="commonsNet.io.CopyStreamListener_map" name="commonsNet.io.CopyStreamListener_map">
 <area href="classcommonsNet_1_1ftp_1_1CSL.html" title="实现了 CopyStreamListener 接口，用于监听 FTPClient 的数据传输情况。" alt="commonsNet.ftp.CSL" shape="rect" coords="0,56,215,80"/>
-<area href="classcommonsNet_1_1io_1_1CopyStreamAdapter.html" title="当调用CopyStreamAdapter的任何一个bytesTransfered（）方法时，CopyStreamAdapter将把CopyStreamEvents中继到侦听器列表。" alt="commonsNet.io.CopyStreamAdapter" shape="rect" coords="225,56,440,80"/>
+<area href="classcommonsNet_1_1io_1_1CopyStreamAdapter.html" title="当调用CopyStreamAdapter的任何一个bytesTransfered（）方法时，CopyStreamAdapter将转发给监听器列表。" alt="commonsNet.io.CopyStreamAdapter" shape="rect" coords="225,56,440,80"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public 成员函数</h2></td></tr>
-<tr class="memitem:a1a03a84d585bdbec9ea251cb83e2ebdd"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1CopyStreamListener.html#a1a03a84d585bdbec9ea251cb83e2ebdd">bytesTransferred</a> (event: <a class="el" href="classcommonsNet_1_1io_1_1CopyStreamEvent.html">CopyStreamEvent</a>): Unit</td></tr>
-<tr class="memdesc:a1a03a84d585bdbec9ea251cb83e2ebdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">CopyStreamEvent源在从流中复制字节块后调用此方法。CopyStreamEvent将包含到目前为止传输的总字节数和上次写入时传输的字节数。  <br /></td></tr>
-<tr class="separator:a1a03a84d585bdbec9ea251cb83e2ebdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae1a2fc4aedbffb5f30aea6389033573e"><td class="memItemLeft" align="right" valign="top">public func&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1CopyStreamListener.html#ae1a2fc4aedbffb5f30aea6389033573e">bytesTransferred</a> (totalBytesTransferred: Int64, bytesTransferred: Int64, streamSize: Int64): Unit</td></tr>
-<tr class="memdesc:ae1a2fc4aedbffb5f30aea6389033573e"><td class="mdescLeft">&#160;</td><td class="mdescRight">CopyStreamEvent源在从流中复制字节块后调用此方法。它在一个字节块之后被调用，通知监听器传输。  <br /></td></tr>
+<tr class="memdesc:ae1a2fc4aedbffb5f30aea6389033573e"><td class="mdescLeft">&#160;</td><td class="mdescRight">在从流中复制字节块后调用此方法。它在一个字节块之后被调用，通知监听器传输。  <br /></td></tr>
 <tr class="separator:ae1a2fc4aedbffb5f30aea6389033573e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public 属性</h2></td></tr>
+<tr class="memitem:ab559c9c423c2c2615c459698be52403c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classcommonsNet_1_1io_1_1CopyStreamListener.html#ab559c9c423c2c2615c459698be52403c">static let UNKNOWN_STREAM_SIZE</a> : Int64 = -1;</td></tr>
+<tr class="memdesc:ab559c9c423c2c2615c459698be52403c"><td class="mdescLeft">&#160;</td><td class="mdescRight">用于指示流大小的常数未知。  <br /></td></tr>
+<tr class="separator:ab559c9c423c2c2615c459698be52403c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">详细描述</h2>
-<div class="textblock"><p>CopyStreamListener类可以接受CopyStreamEvents来跟踪流复制操作的进度。 </p>
-<dl class="section see"><dt>参见</dt><dd>CopyStreamEvent </dd>
-<dd>
-CopyStreamAdapter </dd></dl>
+<div class="textblock"><p>CopyStreamListener类可以监听流复制操作的进度。 </p>
+<dl class="section see"><dt>参见</dt><dd>CopyStreamAdapter </dd></dl>
 </div><h2 class="groupheader">成员函数说明</h2>
-<a id="a1a03a84d585bdbec9ea251cb83e2ebdd" name="a1a03a84d585bdbec9ea251cb83e2ebdd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1a03a84d585bdbec9ea251cb83e2ebdd">&#9670;&#160;</a></span>bytesTransferred() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">public func commonsNet.io.CopyStreamListener.bytesTransferred </td>
-          <td>(</td>
-          <td class="paramname"><em>event</em>:&#160;</td>
-          <td class="paramtype">CopyStreamEvent</td><td>)</td>
-          <td>: Unit</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>CopyStreamEvent源在从流中复制字节块后调用此方法。CopyStreamEvent将包含到目前为止传输的总字节数和上次写入时传输的字节数。 </p>
-<dl class="params"><dt>参数</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">event</td><td>复制字节块时引发的CopyStreamEvent。 </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="ae1a2fc4aedbffb5f30aea6389033573e" name="ae1a2fc4aedbffb5f30aea6389033573e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae1a2fc4aedbffb5f30aea6389033573e">&#9670;&#160;</a></span>bytesTransferred() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1a2fc4aedbffb5f30aea6389033573e">&#9670;&#160;</a></span>bytesTransferred()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -188,15 +165,32 @@ CopyStreamAdapter </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>CopyStreamEvent源在从流中复制字节块后调用此方法。它在一个字节块之后被调用，通知监听器传输。 </p>
+<p>在从流中复制字节块后调用此方法。它在一个字节块之后被调用，通知监听器传输。 </p>
 <dl class="params"><dt>参数</dt><dd>
   <table class="params">
     <tr><td class="paramname">totalBytesTransferred</td><td>到目前为止，复制操作传输的字节总数。 </td></tr>
     <tr><td class="paramname">bytesTransferred</td><td>最近一次写入所复制的字节数。 </td></tr>
-    <tr><td class="paramname">streamSize</td><td>正在复制的流中的字节数。这可能等于CopyStreamEvent。如果大小未知，则输入UNKNOWN_STREAM_SIZE。 </td></tr>
+    <tr><td class="paramname">streamSize</td><td>正在复制的流中的字节数。如果大小未知，则输入UNKNOWN_STREAM_SIZE。 </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<h2 class="groupheader">类成员变量说明</h2>
+<a id="ab559c9c423c2c2615c459698be52403c" name="ab559c9c423c2c2615c459698be52403c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab559c9c423c2c2615c459698be52403c">&#9670;&#160;</a></span>static let UNKNOWN_STREAM_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">commonsNet.io.CopyStreamListener.static let UNKNOWN_STREAM_SIZE : Int64 = -1;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>用于指示流大小的常数未知。 </p>
 
 </div>
 </div>
@@ -205,11 +199,12 @@ CopyStreamAdapter </dd></dl>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
+<!-- HTML footer for doxygen 1.9.6-->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacecommonsNet.html">commonsNet</a></li><li class="navelem"><a class="el" href="namespacecommonsNet_1_1io.html">io</a></li><li class="navelem"><a class="el" href="classcommonsNet_1_1io_1_1CopyStreamListener.html">CopyStreamListener</a></li>
-    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
+    <li class="footer">制作者 <img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.6 </li>
   </ul>
 </div>
 </body>

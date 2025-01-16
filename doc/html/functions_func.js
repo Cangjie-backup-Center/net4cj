@@ -1,9 +1,7 @@
 var functions_func =
 [
     [ "!", "functions_func.html", null ],
-    [ "<", "functions_func_<.html", null ],
     [ "=", "functions_func_=.html", null ],
-    [ ">", "functions_func_>.html", null ],
     [ "_", "functions_func__.html", null ],
     [ "`", "functions_func_`.html", null ],
     [ "a", "functions_func_a.html", null ],

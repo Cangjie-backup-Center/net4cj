@@ -77,7 +77,6 @@ var annotated_dup =
       ] ],
       [ "io", "namespacecommonsNet_1_1io.html", [
         [ "CopyStreamAdapter", "classcommonsNet_1_1io_1_1CopyStreamAdapter.html", "classcommonsNet_1_1io_1_1CopyStreamAdapter" ],
-        [ "CopyStreamEvent", "classcommonsNet_1_1io_1_1CopyStreamEvent.html", "classcommonsNet_1_1io_1_1CopyStreamEvent" ],
         [ "CopyStreamListener", "classcommonsNet_1_1io_1_1CopyStreamListener.html", "classcommonsNet_1_1io_1_1CopyStreamListener" ],
         [ "CRLFLineReader", "interfacecommonsNet_1_1io_1_1CRLFLineReader.html", "interfacecommonsNet_1_1io_1_1CRLFLineReader" ],
         [ "DotTerminatedMessageReader", "classcommonsNet_1_1io_1_1DotTerminatedMessageReader.html", "classcommonsNet_1_1io_1_1DotTerminatedMessageReader" ],

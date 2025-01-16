@@ -3,18 +3,14 @@ package commonsNet.nntp
 import std.collection.HashMap
 
 /**
- * This is an implementation of a message threading algorithm, as originally devised by Zamie Zawinski.
- *
- * See <a href="http://www.jwz.org/doc/threading.html">http://www.jwz.org/doc/threading.html</a> for details.
- * For his Java implementation, see
- * <a href="http://lxr.mozilla.org/mozilla/source/grendel/sources/grendel/view/Threader.java">
- * http://lxr.mozilla.org/mozilla/source/grendel/sources/grendel/view/Threader.java</a>
+ * 一个消息线程算法的实现。
  */
 public class Threader {
     /**
+     * 构建消息容器
      *
-     * @param threadable
-     * @param idTable
+     * @param threadable 可线程化的消息对象
+     * @param idTable ID表
      */
     private static func buildContainer(threadable: Threadable, idTable: HashMap<String, NntpThreadContainer>): Unit {
         var id = threadable.messageThreadId()
@@ -116,10 +112,10 @@ public class Threader {
     }
 
     /**
-     * Find the root set of all existing ThreadContainers
+     * 查找所有现有ThreadContainer的根集合
      *
-     * @param idTable
-     * @return root the NntpThreadContainer representing the root node
+     * @param idTable ID表
+     * @return root 表示根节点的NntpThreadContainer
      */
     private static func findRootSet(idTable: HashMap<String, NntpThreadContainer>): NntpThreadContainer {
         let root = NntpThreadContainer()
@@ -138,9 +134,9 @@ public class Threader {
     }
 
     /**
-     * If any two members of the root set have the same subject, merge them. This is to attempt to accomodate messages without References: headers.
+     * 如果根集合中的任何两个成员具有相同的主题，则将它们合并。这是为了尝试处理没有References头的消息。
      *
-     * @param root
+     * @param root 根节点
      */
     private static func gatherSubjects(root: NntpThreadContainer): Unit {
         let subjectTable = HashMap<String, NntpThreadContainer>()
@@ -287,9 +283,9 @@ public class Threader {
     }
 
     /**
-     * Delete any empty or dummy ThreadContainers
+     * 删除任何空的或虚拟的ThreadContainer
      *
-     * @param parent
+     * @param parent 父节点
      */
     private static func pruneEmptyContainers(parent: NntpThreadContainer): Unit {
         var prev: ?NntpThreadContainer = None
@@ -352,10 +348,10 @@ public class Threader {
     }
 
     /**
-     * The client passes in a list of Threadable objects, and the Threader constructs a connected 'graph' of messages
+     * 客户端传入一个Threadable对象的列表，Threader构建一个连接的消息“图”
      *
-     * @param messages list of messages to thread, must not be empty
-     * @return result or None if messages list is empty or root.child is None
+     * @param messages 要线程化的消息列表，不能为空
+     * @return result 如果消息列表为空或root.child为空，则返回None
      */
     public static func thread<E>(messages: Iterable<E>): ?E where E <: Threadable {
         var idTable = HashMap<String, NntpThreadContainer>()
@@ -400,8 +396,8 @@ public class Threader {
 }
 
 /**
- * A placeholder utility class, used for constructing a tree of Threadables Original implementation by Jamie Zawinski. See the Grendel source for more details
- * <a href="http://lxr.mozilla.org/mozilla/source/grendel/sources/grendel/view/Threader.java#511">here</a> Threadable objects
+ * 一个占位符实用类，用于构建Threadable的树结构。
+ * Threadable对象
  */
 class NntpThreadContainer <: ToString {
     var threadable: ?Threadable = None
@@ -410,9 +406,10 @@ class NntpThreadContainer <: ToString {
     var child: ?NntpThreadContainer = None
 
     /**
+     * 查找目标是否在子节点中
      *
-     * @param target
-     * @return true if child is under self's tree. Detects circular references
+     * @param target 目标节点
+     * @return 如果child在self的树下，则返回true。检测循环引用
      */
     func findChild(target: NntpThreadContainer): Bool {
         if (child.isSome()) {
@@ -424,8 +421,10 @@ class NntpThreadContainer <: ToString {
         return false
     }
 
-    // Copy the NntpThreadContainer tree structure down into the underlying Threadable objects
-    // (Make the Threadable tree look like the NntpThreadContainer tree)
+    /**
+     * 将NntpThreadContainer树结构复制到底层的Threadable对象中
+     * （使Threadable树看起来像NntpThreadContainer树）
+     */
     func flush(): Unit {
         if (parent.isSome() && threadable.isNone()) {
             throw IllegalStateException("no threadable in container")
@@ -446,8 +445,7 @@ class NntpThreadContainer <: ToString {
     }
 
     /**
-     * Reverse the entire set of children
-     *
+     * 反转整个子集
      */
     func reverseChildren(): Unit {
         if (child.isSome()) {

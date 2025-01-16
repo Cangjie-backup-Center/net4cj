@@ -979,8 +979,6 @@ public open class FTPClient <: FTP & Configurable {
         S&gt; 211 END
      * </pre>
      *
-     * 了解更多信息可以参阅(http://www.faqs.org/rfcs/rfc2389.html)
-     *
      * @return 如果操作成功，返回 true ；否则，返回 false 。
      *
      * @throws FTPConnectionClosedException 如果 FTP 服务器由于客户端空闲或其他原因导致发送 FTP 回复代码421而过早关闭连接
@@ -2495,7 +2493,7 @@ public open class FTPClient <: FTP & Configurable {
     /**
      * 发出 FTP MFMT 命令（并非所有服务器都支持）以设置文件的最后修改时间。
      *
-     * FTP服务器通过其对 FEAT 命令的响应来指示是否支持此功能，该响应可以通过 {@link #features()} 获取。更多信息参阅（http://tools.ietf.org/html/draft-somers-ftp-mfxx-04）
+     * FTP服务器通过其对 FEAT 命令的响应来指示是否支持此功能，该响应可以通过 {@link #features()} 获取。
      *
      * @param pathname 需要更改最后修改时间的文件路径
      * @param timeval 要设置的时间戳，格式为 yyyyMMDDhhmmss

@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['_3e_0',['&gt;',['../classcommonsNet_1_1ntp_1_1TimeStamp.html#a0d00163c5535eefda25ecf23e2efadd0',1,'commonsNet::ntp::TimeStamp']]],
-  ['_3e_3d_1',['&gt;=',['../classcommonsNet_1_1ntp_1_1TimeStamp.html#a1e9f0e0ab93a5f856242975e989ed00f',1,'commonsNet::ntp::TimeStamp']]]
+  ['_60type_60_0',['`type`',['../classcommonsNet_1_1ftp_1_1FTP.html#a9a4c906246c35c4c175f9a8960898ac6',1,'commonsNet.ftp.FTP.`type`(fileType: Int64)'],['../classcommonsNet_1_1ftp_1_1FTP.html#a0c79c8248360731ba8d41dd35e014dd1',1,'commonsNet.ftp.FTP.`type`(fileType: Int64, formatOrByteSize: Int64)']]]
 ];

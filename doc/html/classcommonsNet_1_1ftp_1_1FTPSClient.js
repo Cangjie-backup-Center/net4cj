@@ -40,6 +40,7 @@ var classcommonsNet_1_1ftp_1_1FTPSClient =
     [ "static let PROT_COMMAND_VALUE", "classcommonsNet_1_1ftp_1_1FTPSClient.html#a5104c9f89c0f9fd926809cd52d4c40f3", null ],
     [ "var auth", "classcommonsNet_1_1ftp_1_1FTPSClient.html#a622c397335d32b27f3f189125d1171b7", null ],
     [ "var dataWithTls", "classcommonsNet_1_1ftp_1_1FTPSClient.html#a1d43d57a3f608437c322cc22423031ef", null ],
+    [ "var lastSession", "classcommonsNet_1_1ftp_1_1FTPSClient.html#aa5bcc56594118325c8547e75e7365ed9", null ],
     [ "var plainSocket", "classcommonsNet_1_1ftp_1_1FTPSClient.html#a9b0f3437a5bfe7197e3006c3584ccd6c", null ],
     [ "var tlsClientConfig", "classcommonsNet_1_1ftp_1_1FTPSClient.html#a88b83dc778b6dbf21390faf430af4af3", null ]
 ];

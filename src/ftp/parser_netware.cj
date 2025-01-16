@@ -6,7 +6,7 @@ import std.convert.Parsable
 /**
  * 一个用于Netware操作系统的 FTP 文件条目解析器的实现类。
  *
- * 一些针对Novell特定操作的专有扩展不受支持。更多信息参见(http://www.novell.com/documentation/nw65/index.html?page=/documentation/nw65/ftp_enu/data/fbhbgcfa.html)
+ * 一些针对Novell特定操作的专有扩展不受支持。
  */
 public class NetwareFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
     /** 默认的日期格式。*/
@@ -58,8 +58,6 @@ public class NetwareFTPEntryParser <: ConfigurableFTPFileEntryParserImpl {
      * <li><b>F</b> - 文件扫描；查看目录或文件列表的权利。
      * <li><b>A</b> - 访问控制；修改受托人分配和继承权限掩码的权利。
      * </ul>
-     *
-     * 有关详细信息，请参阅(http://www.novell.com/documentation/nfap10/index.html?page=/documentation/nfap10/nfaubook/data/abxraws.html)。
      *
      * @param entry 文件列表中的一行文本
      * @return 与提供的条目对应的 FTPFile 实例

@@ -496,7 +496,7 @@ public open class FTP <: SocketClient {
     }
 
     /**
-     * 发送 FTP EPRT 命令到服务器，接收回复并返回回复代码。更多信息参阅(http://www.faqs.org/rfcs/rfc2428.html)
+     * 发送 FTP EPRT 命令到服务器，接收回复并返回回复代码。
      *
      * @param IPSocketAddress 使用的套接字地址
      *
@@ -600,7 +600,7 @@ public open class FTP <: SocketClient {
     }
 
     /**
-     * 向服务器发送 FTP MFMT 命令，接收回复并返回回复代码。参阅(http://tools.ietf.org/html/draft-somers-ftp-mfxx-04)
+     * 向服务器发送 FTP MFMT 命令，接收回复并返回回复代码。
      *
      * @param pathname 要更改 {@link mtime} 的路径名
      * @param timeval  格式为 yyyyMMDDhhmmss 的时间戳
