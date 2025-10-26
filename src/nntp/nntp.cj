@@ -2,12 +2,13 @@ package commonsNet.nntp
 
 import std.io.StringReader
 import std.io.StringWriter
+import std.io.InputStream
 import std.net.StreamingSocket
 import std.convert.Parsable
 import commonsNet.SocketClient
 import commonsNet.ProtocolCommandSupport
-import commonsNet.io.CRLFLineReader
 import commonsNet.MalformedServerReplyException
+import commonsNet.io.CRLFLineReader
 
 /**
  * NNTP的基本功能。

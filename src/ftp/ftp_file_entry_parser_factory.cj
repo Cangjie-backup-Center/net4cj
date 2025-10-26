@@ -111,7 +111,7 @@ public class DefaultFTPFileEntryParserFactory <: FTPFileEntryParserFactory {
         }
 
         if (let Some(c) <- config) {
-            if (let Some(p) <- parser as Configurable) {
+            if (let Some(p) <- (parser as Configurable)) {
                 p.configure(c)
             }
         }

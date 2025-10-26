@@ -17,7 +17,7 @@ class FTPSClientTest {
         ftp.execPBSZ(0)
         ftp.execPROT(prot: "P")
         @Assert(ftp.login("anonymous", ""))
-        @Assert(ftp.storeFile("/upload/license.txt",File.openRead("./LICENSE")))
+        @Assert(ftp.storeFile("/upload/license.txt",File("./LICENSE",Read)))
         @Assert(ftp.deleteFile("/upload/license.txt"))
         ftp.disconnect()
     }
@@ -31,7 +31,7 @@ class FTPSClientTest {
         ftp.execPBSZ(0)
         ftp.execPROT(prot: "P")
         @Assert(ftp.login("anonymous", ""))
-        @Assert( ftp.storeFile("/upload/license.txt",File.openRead("./LICENSE")))
+        @Assert( ftp.storeFile("/upload/license.txt",File("./LICENSE",Read)))
         @Assert(ftp.deleteFile("/upload/license.txt"))
         @Assert(ftp.parseADATReply("ADAT=MQ==").getOrThrow(), "1".toArray()) // "MQ==" 的 Base64 编码是 "1" 
         ftp.parsePBSZ(0)

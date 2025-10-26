@@ -28,7 +28,7 @@ class telnetClientTest {
         telnet.addOptionHandler(EchoOptionHandler(true, false, true, false))
         telnet.addOptionHandler(SuppressGAOptionHandler(true, true, true, true))
 
-        let stream = ByteArrayStream()
+        let stream = ByteBuffer()
         telnet.registerSpyStream(stream)
 
         telnet.connect(ip)

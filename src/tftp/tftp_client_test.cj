@@ -2,9 +2,7 @@ package commonsNet.tftp
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.fs.File
-import std.fs.OpenOption
-import std.fs.Path
+import std.fs.*
 import std.random.Random
 
 @Test
@@ -21,31 +19,31 @@ class TFTPClientTest {
         @Assert(client.getMaxTimeouts(),6)
 
         let textName = "./tftp_test_" + Random().nextInt64().toString() + ".txt"
-        let textFile = File(text, OpenOption.Open(true, false))
+        let textFile = File(text,OpenMode.Read)
 
         client.sendFile(textName, TFTP.ASCII_MODE, textFile, ip)
         textFile.close()
         @Assert(client.getTotalBytesSent() > 0)
 
         let photoName = "./tftp_test_" + Random().nextInt64().toString() + ".png"
-        let photoFile = File(photo, OpenOption.Open(true, false))
+        let photoFile = File(photo, OpenMode.Read)
 
         client.sendFile(photoName, TFTP.BINARY_MODE, photoFile, ip)
         photoFile.close()
         @Assert(client.getTotalBytesSent() > 0)
 
-        let textLocal = File(textName, OpenOption.Create(true))
+        let textLocal = File(textName, OpenMode.ReadWrite)
         let receivenumber1 = client.receiveFile(textName, TFTP.ASCII_MODE, textLocal, ip)
         textLocal.close()
         @Assert(client.getTotalBytesReceived(), receivenumber1)
 
-        let photoLocal = File(photoName, OpenOption.Create(true))
+        let photoLocal = File(photoName,OpenMode.ReadWrite)
         let receivenumber2 = client.receiveFile(photoName, TFTP.BINARY_MODE, photoLocal, ip)
         photoLocal.close()
         @Assert(client.getTotalBytesReceived(), receivenumber2)
         
-        File.delete(textName)
-        File.delete(photoName)
+        remove(textName)
+        remove(photoName)
         client.close()
     }
 }

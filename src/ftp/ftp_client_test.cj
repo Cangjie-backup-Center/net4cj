@@ -5,10 +5,7 @@ import commonsNet.ProtocolCommandListener
 import commonsNet.ProtocolCommandEvent
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.fs.Directory
-import std.fs.File
-import std.fs.Path
-import std.fs.OpenOption
+import std.fs.*
 import std.io.*
 import std.net.IPAddress
 import std.net.IPSocketAddress
@@ -26,13 +23,13 @@ class FTPClientTest {
         println("Remote system is " + ftp.getSystemType())
         ftp.setFileType(FTP.ASCII_FILE_TYPE)
 
-        ftp.storeFile("/upload/license.txt", File.openRead("./LICENSE"))
+        ftp.storeFile("/upload/license.txt", File("./LICENSE",Read))
         @Assert(ftp.getSize("/upload/license.txt").isSome())
-        ftp.appendFile("/upload/license.txt", File.openRead("./LICENSE"))
+        ftp.appendFile("/upload/license.txt", File("./LICENSE",Read))
         @Assert(ftp.getSize("/upload/license.txt").isSome())
 
         //创建唯一文件，如果文件已经存在，或者文件名未传入，则创建一个.tmp文件
-        @Assert(ftp.storeUniqueFile("/upload/license_unique.txt", File.openRead("./LICENSE")))
+        @Assert(ftp.storeUniqueFile("/upload/license_unique.txt", File("./LICENSE",Read)))
 
         let files = ftp.listFiles()
         println(files.size)
@@ -40,9 +37,9 @@ class FTPClientTest {
             println(f.toFormattedString())
         }
 
-        ftp.retrieveFile("/upload/license.txt", File("./ftp_test_download", OpenOption.CreateOrTruncate(false)))
+        ftp.retrieveFile("/upload/license.txt", File("./ftp_test_download", OpenMode.Write))
         @Assert(File.readFrom("./ftp_test_download").size > 0)
-        File.delete("./ftp_test_download")
+        remove("./ftp_test_download")
 
         ftp.deleteFile("/upload/license.txt")
         ftp.deleteFile("/upload/license_unique.txt")
@@ -70,7 +67,7 @@ class FTPClientTest {
         ftp.connect("127.0.0.1")
         ftp.login("anonymous", "", "")
 
-        ftp.storeFile("/upload/license.txt", File.openRead("./LICENSE"))
+        ftp.storeFile("/upload/license.txt", File("./LICENSE",Read))
         @Assert(ftp.getStatus().isSome())
         @Assert(ftp.getStatus("/upload/license.txt").isSome())
         @Assert(ftp.doCommand("SIZE", "/upload/license.txt"))
@@ -131,7 +128,7 @@ class FTPClientTest {
         for (f in ftp.mlistDir()) {
             // println(f.toFormattedString())
         }
-        ftp.storeFile("/upload/license.txt", File.openRead("./LICENSE"))
+        ftp.storeFile("/upload/license.txt", File("./LICENSE",Read))
         ftp.mlistFile("/upload/license.txt")
         @Assert(ftp.mdtmFile("/upload/license.txt").getOrThrow().toFormattedString().contains(ftp.mdtmDateTime("/upload/license.txt").getOrThrow().toString("YYYY-MM-dd HH:mm:ss")))
         ftp.deleteFile("/upload/license.txt")
@@ -146,7 +143,7 @@ class FTPClientTest {
         ftp.connect("127.0.0.1")
         ftp.login("anonymous", "")
         ftp.enterLocalActiveMode()
-        ftp.storeFile("/upload/license.txt", File.openRead("./LICENSE"))
+        ftp.storeFile("/upload/license.txt", File("./LICENSE",Read))
         ftp.deleteFile("/upload/license.txt")
         @Assert((ftp.getActivePort() >=0 ) && (ftp.getActivePort() <= 50))
         @Assert(ftp.getDataConnectionMode(), 0)
@@ -169,7 +166,7 @@ class FTPClientTest {
         ftp1.login("anonymous", "")
         ftp2.login("anonymous", "")
 
-        ftp1.storeFile("/upload/license.txt", File.openRead("./LICENSE"))
+        ftp1.storeFile("/upload/license.txt", File("./LICENSE",Read))
 
         @Assert(ftp2.enterRemotePassiveMode())
         @Assert(ftp1.enterRemoteActiveMode(IPSocketAddress(ftp2.getPassiveHost(), ftp2.getPassivePort())))
@@ -244,7 +241,7 @@ class FTPClientTest {
         ftp.connect("127.0.0.1")
         ftp.login("anonymous", "")
         ftp.enterLocalPassiveMode()
-        ftp.storeFile("/upload/license.txt", File.openRead("./LICENSE"))
+        ftp.storeFile("/upload/license.txt", File("./LICENSE",Read))
         ftp.deleteFile("/upload/license.txt")
         @Assert(ftp.getDataConnectionMode(), 2)
         let _resolver = NatServerResolverImpl(ftp)

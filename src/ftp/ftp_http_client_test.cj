@@ -16,7 +16,7 @@ class FTPHTTPClientTest {
         client.setIpAddressFromPasvResponse(true)
         client.setPassiveNatWorkaroundStrategy(None)
         @Assert(client.login("Anonymous", ""))
-        @Assert(client.storeFile("/upload/license.txt", File.openRead("./LICENSE")))
+        @Assert(client.storeFile("/upload/license.txt", File("./LICENSE",Read)))
         @Assert(client.deleteFile("/upload/license.txt"))
         client.disconnect()
     }

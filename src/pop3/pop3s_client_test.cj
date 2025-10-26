@@ -4,6 +4,7 @@ import std.net.IPSocketAddress
 import std.unittest.*
 import std.unittest.testmacro.*
 import net.tls.TlsClientConfig
+import net.tls.CertificateVerifyMode 
 
 @Test
 class POP3SClientTest {

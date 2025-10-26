@@ -234,8 +234,8 @@ public open class FTP <: SocketClient {
         }
 
         let code = line[0..REPLY_CODE_LEN]
-        if (let Some(code: Int64) <- Int64.tryParse(code)) {
-            _replyCode = code
+        if (let Some(tempcode: Int64) <- Int64.tryParse(code)) {
+            _replyCode = tempcode
         } else {
             throw MalformedServerReplyException("Could not parse response code.\nServer Reply: " + line)
         }

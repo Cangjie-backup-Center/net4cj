@@ -6,8 +6,10 @@ import std.io.StringWriter
 import std.io.StringReader
 import std.io.BufferedOutputStream
 import std.io.BufferedInputStream
-import std.io.ByteArrayStream
+import std.io.ByteBuffer
+import std.net.SocketException
 import commonsNet.SocketClient
+
 
 /**
  * finger客户端
@@ -40,19 +42,31 @@ public open class FingerClient <: SocketClient {
      * @todo 关闭远程输入流
      */
     public func query(longOutput: Bool, username: String): String {
-        let result = ByteArrayStream(buffer.size)
+        let result = ByteBuffer(buffer.size)
 
-        try (input = BufferedInputStream(this.getInputStream(longOutput, username))) {
-            while (true) {
-                var read: Int64 = input.read(this.buffer)
-                if (read <= 0) {
-                    break
-                }
+        try (socket = this.getInputStream(longOutput, username)) {
+            var read = socket.read(this.buffer)
+            if (read > 0) {
                 result.write(buffer[0..read])
+            }
+            
+            while (read > 0) {
+                try {
+                    read = socket.read(this.buffer)
+                    if (read > 0) {
+                        result.write(buffer[0..read])
+                    }
+                } catch (e: SocketException) {
+                    if (e.message.contains("Connection reset")) {
+                        break 
+                    } else {
+                        throw e
+                    }
+                }
             }
         }
 
-        return String.fromUtf8(result.readToEnd())
+        return String.fromUtf8(result.bytes())
     }
 
     /**

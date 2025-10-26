@@ -4,6 +4,7 @@ import commonsNet.SocketClient
 import commonsNet.io.CRLFLineReader
 import std.io.StringReader
 import std.io.StringWriter
+import std.io.InputStream
 import std.net.StreamingSocket
 import std.net.SocketException
 import std.collection.ArrayList

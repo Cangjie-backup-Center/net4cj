@@ -13,8 +13,8 @@ class fingerTest {
         f.connect("127.0.0.1") 
         @Assert(f.defaultPort,79)
         var _longOutput = true
-        f.getInputStream(_longOutput)
         var s = f.query(_longOutput)
+        println(s)
         @Assert(!s.isEmpty())
         f.disconnect()
     }

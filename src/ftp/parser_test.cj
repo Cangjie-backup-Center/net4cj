@@ -5,7 +5,7 @@ import std.unittest.testmacro.*
 import std.time.DateTime
 import std.time.TimeZone
 import std.collection.LinkedList
-import std.io.ByteArrayStream
+import std.io.ByteBuffer
 
 @Test
 class UnixFTPEntryParserTest {
@@ -1209,7 +1209,7 @@ class VMSFTPEntryParserTest {
             "\r\nTotal 6 files"
         let parser = VMSFTPEntryParser()
         let engine = FTPListParseEngine(parser)
-        let ins = ByteArrayStream()
+        let ins = ByteBuffer()
         ins.write(fullList.toArray())
         engine.readServerList(ins)
         let files = engine.getFiles()
@@ -1232,7 +1232,7 @@ class VMSFTPEntryParserTest {
             "\r\nTotal 6 files"
         let parser = VMSFTPEntryParser(true)
         let engine = FTPListParseEngine(parser)
-        let ins = ByteArrayStream()
+        let ins = ByteBuffer()
         ins.write(fullList.toArray())
         engine.readServerList(ins)
         let files = engine.getFiles()

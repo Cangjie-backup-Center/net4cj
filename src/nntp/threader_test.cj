@@ -1,6 +1,6 @@
 package commonsNet.nntp
 
-import std.io.ByteArrayStream
+import std.io.ByteBuffer
 import std.unittest.*
 import std.unittest.testmacro.*
 
@@ -39,7 +39,7 @@ class ThreaderTest {
 
         let root = Threader.thread(arr)
 
-        let output = ByteArrayStream()
+        let output = ByteBuffer()
         Article.printThread(root.getOrThrow(), output)
     }
 

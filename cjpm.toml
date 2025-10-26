@@ -1,7 +1,7 @@
 [dependencies]
 
 [package]
-  cjc-version = "0.55.3"
+  cjc-version = "0.57.3"
   compile-option = "-Woff unused"
   description = "nothing here"
   link-option = ""

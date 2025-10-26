@@ -2,7 +2,6 @@ package commonsNet.io
 
 import std.io.InputStream
 import std.io.OutputStream
-import std.os.getEnv
 
 @When[os == "Windows"]
 const LINE_SEPARATOR = "\r\n"

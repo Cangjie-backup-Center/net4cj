@@ -65,6 +65,7 @@ class NNTPClientTest {
 
         let fmt = client.listOverviewFmt()
 
+        client.logout()
         client.disconnect()
     }
 
@@ -99,6 +100,8 @@ class NNTPClientTest {
 
         query.addDistribution("comp")
         @Assert(query.getDistributions(), "comp")
+        client.logout()
+        client.disconnect()
     }
 
     @TestCase
@@ -124,7 +127,6 @@ class NNTPClientTest {
 
         client.selectArticle(articleIntfo.articleNumber)
         client.logout()
-
         client.disconnect()
     }
 
@@ -170,6 +172,8 @@ class NNTPClientTest {
         for (g in client.iterateNewsgroups("*g")) {
             @Assert(g.getNewsgroup().endsWith("g"))
         }
+        client.logout()
+        client.disconnect()
     }
 
     @TestCase

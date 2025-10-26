@@ -2,7 +2,7 @@ package commonsNet.io
 
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.io.ByteArrayStream
+import std.io.ByteBuffer
 
 private class Listener <: CopyStreamListener {
 
@@ -16,9 +16,9 @@ class UtilTest {
     @TestCase
     func testCopyStream() {
         let data = "hello, 1234567890".toArray()
-        let src = ByteArrayStream()
+        let src = ByteBuffer()
         src.write(data)
-        let dest = ByteArrayStream()
+        let dest = ByteBuffer()
 
         copyStream(src, dest, 8, src.length, Listener(), true)
 
